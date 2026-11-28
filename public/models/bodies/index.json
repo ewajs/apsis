@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "shapes": [
+    {
+      "id": "phobos",
+      "file": "phobos.glb",
+      "credit": "R. W. Gaskell, NASA Planetary Data System",
+      "licence": "Public domain",
+      "source": "https://sbn.psi.edu/pds/resource/phobosshape.html"
+    },
+    {
+      "id": "vesta",
+      "file": "vesta.glb",
+      "credit": "NASA/JPL-Caltech/UCLA/MPS/DLR/IDA (Dawn), NASA Planetary Data System",
+      "licence": "Public domain",
+      "source": "https://sbn.psi.edu/pds/resource/dawn/dwnvfcshape.html"
+    },
+    {
+      "id": "comet-67p",
+      "file": "comet-67p.glb",
+      "credit": "ESA/Rosetta/MPS for OSIRIS Team MPS/UPD/LAM/IAA/SSO/INTA/UPM/DASP/IDA",
+      "licence": "CC BY-SA 3.0 IGO",
+      "source": "https://pdssbn.astro.umd.edu/holdings/ro-c-multi-5-67p-shape-v2.0/dataset.html"
+    },
+    {
+      "id": "arrokoth",
+      "file": "arrokoth.glb",
+      "credit": "NASA/JHUAPL/SwRI (New Horizons), Porter et al. 2024, NASA Planetary Data System",
+      "licence": "Public domain",
+      "source": "https://pdssbn.astro.umd.edu/holdings/pds4-nh_derived:arrokoth_shapemodel_porter2024-v1.0/SUPPORT/dataset.shtml"
+    }
+  ]
+}

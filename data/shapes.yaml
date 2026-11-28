@@ -1,0 +1,32 @@
+# Real shapes for irregular bodies (docs/guides/close-ups.md): `npm run shapes` builds
+# public/models/bodies/ from this list. Each is a published shape model in km, in the
+# body's own frame (x towards longitude 0, z towards the north pole), simplified to at
+# most `triangles`. Bodies without one stay spheres (Deimos, Psyche, Didymos for now).
+
+- id: phobos
+  url: https://sbn.psi.edu/pds/shape-models/files/phobos/phobos_ver512q.tab.obj
+  page: https://sbn.psi.edu/pds/resource/phobosshape.html
+  credit: R. W. Gaskell, NASA Planetary Data System
+  licence: Public domain
+  triangles: 200000
+
+- id: vesta
+  url: https://sbn.psi.edu/pds/shape-models/files/vesta/Vesta-256V.obj
+  page: https://sbn.psi.edu/pds/resource/dawn/dwnvfcshape.html
+  credit: NASA/JPL-Caltech/UCLA/MPS/DLR/IDA (Dawn), NASA Planetary Data System
+  licence: Public domain
+  triangles: 200000
+
+- id: comet-67p
+  url: https://sbn.psi.edu/pds/shape-models/files/67P/cg_mspcd_shap2_001m_cart.obj
+  page: https://pdssbn.astro.umd.edu/holdings/ro-c-multi-5-67p-shape-v2.0/dataset.html
+  credit: ESA/Rosetta/MPS for OSIRIS Team MPS/UPD/LAM/IAA/SSO/INTA/UPM/DASP/IDA
+  licence: CC BY-SA 3.0 IGO
+  triangles: 200000
+
+- id: arrokoth
+  url: https://pdssbn.astro.umd.edu/holdings/pds4-nh_derived:arrokoth_shapemodel_porter2024-v1.0/arrokoth_porter_2024_v01.obj
+  page: https://pdssbn.astro.umd.edu/holdings/pds4-nh_derived:arrokoth_shapemodel_porter2024-v1.0/SUPPORT/dataset.shtml
+  credit: NASA/JHUAPL/SwRI (New Horizons), Porter et al. 2024, NASA Planetary Data System
+  licence: Public domain
+  triangles: 200000

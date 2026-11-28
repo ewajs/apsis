@@ -1,6 +1,6 @@
 {
   "name": "apsis",
-  "version": "0.7.3",
+  "version": "0.7.4",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -25,7 +25,8 @@
     "data:orbits": "node scripts/data/orbits.ts",
     "data:archive": "node scripts/data/archive.ts",
     "models": "node scripts/models/models.ts",
-    "models:ar": "node scripts/models/models-ar.ts"
+    "models:ar": "node scripts/models/models-ar.ts",
+    "shapes": "node scripts/models/shapes.ts"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

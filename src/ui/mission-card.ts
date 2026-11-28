@@ -5,6 +5,7 @@ import { milestonesAround, type Milestone, type Mission } from '../core/catalogu
 import type { EarthOrbitFacts, Facts } from '../core/facts.ts';
 import type { ArSize } from '../core/ar.ts';
 import type { ModelEntry } from '../core/models.ts';
+import type { ShapeEntry } from '../core/shapes.ts';
 import { lightTimeSeconds } from '../core/units.ts';
 import { bodyType } from '../i18n/bodies.ts';
 import { currentLocale, localized } from '../i18n/localization.ts';
@@ -38,6 +39,8 @@ export type Card = {
   instantMs: number;
   /** Its 3D model, if it has one: the close-up button and the credit. */
   model?: ModelEntry | undefined;
+  /** An irregular body's real shape, if it has one: its credit. */
+  shape?: ShapeEntry | undefined;
   /** Whether the 3D view is close up to the model. */
   closeUp: boolean;
   /**
@@ -396,6 +399,7 @@ export class MissionCard extends LitElement {
             </p>`
           : nothing
       }
+      ${card.shape ? html`<p class="credit">${this.#shapeCredit(card.shape)}</p>` : nothing}
       ${
         card.model
           ? html`<div class="actions">
@@ -592,6 +596,16 @@ export class MissionCard extends LitElement {
   }
 
   /** Who made the model, and its licence; or that we made it, simplified. */
+  /** Where an irregular body's real shape comes from, linked, and under what licence. */
+  #shapeCredit(shape: ShapeEntry) {
+    const licence =
+      shape.licence === 'Public domain'
+        ? msg('dominio público', { id: 'licence-public-domain' })
+        : shape.licence;
+    return html`${msg('Forma 3D:', { id: 'card-shape' })}
+      <a href=${shape.source} target="_blank" rel="noopener">${shape.credit}</a> · ${licence}`;
+  }
+
   #credit(model: ModelEntry) {
     if (model.ours) {
       return msg('Modelo 3D simplificado, hecho para Apsis.', { id: 'card-model-ours' });

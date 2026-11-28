@@ -87,8 +87,8 @@ apparition. Moons and small bodies have only a track: the scripts fetch no helio
 states for them (`TRACK_ONLY`).
 
 They're drawn at least 5 px across, with their orbits around the Sun (fainter on the
-map), Pluto, Ceres and Vesta with their maps, the rest in a plain rock colour: spheres
-for now, real shapes later. The picker lists them in a group of their own, and each
+map), Pluto, Ceres and Vesta with their maps, the rest in a plain rock colour. Vesta,
+67P and Arrokoth, like Phobos, take their real shapes up close (below). The picker lists them in a group of their own, and each
 card says what it is ("Planeta enano", "Cometa"…).
 
 ## The moons
@@ -118,3 +118,28 @@ takes, with the note "Órbita aproximada, calculada con datos de CelesTrak del�
 in 3D, a satellite is framed with Earth (`framedByParent`), with its ellipse around it
 (`elementsFromState`, from its position and velocity). The map and the tabletop leave
 satellites out.
+
+## Real shapes
+
+Phobos, Vesta, comet 67P and Arrokoth aren't round. Up close they take the shape models
+their missions published, built by `npm run shapes` from `data/shapes.yaml` into
+`public/models/bodies/` (with an index the app reads, `core/shapes.ts`):
+
+| Body     | Shape model                                 | Credit                                       | Licence          | Triangles     |
+| -------- | ------------------------------------------- | -------------------------------------------- | ---------------- | ------------- |
+| Phobos   | Gaskell, PDS Small Bodies Node              | R. W. Gaskell, NASA Planetary Data System    | Public domain    | 3.1 M → 200 k |
+| Vesta    | Dawn, PDS Small Bodies Node                 | NASA/JPL-Caltech/UCLA/MPS/DLR/IDA, NASA PDS  | Public domain    | 197 k         |
+| 67P      | Rosetta OSIRIS SHAP2, PDS Small Bodies Node | ESA/Rosetta/MPS for OSIRIS Team (…/DASP/IDA) | CC BY-SA 3.0 IGO | 1.3 M → 200 k |
+| Arrokoth | New Horizons, Porter et al. 2024, PDS       | NASA/JHUAPL/SwRI, NASA PDS                   | Public domain    | 41 k          |
+
+The script simplifies each to at most 200,000 triangles (Meshopt), divides by the body's
+mean radius and turns it into the frame of three's unit sphere, with the sphere's own
+texture coordinates and smooth normals (`scripts/models/shape-uv.ts`, tested against
+`SphereGeometry`). So the scene swaps the sphere's geometry for the shape and nothing
+else changes: the same map (Phobos, Vesta), the same turning, facing the planet for a
+moon. It does so once the body is at its true size and at least 16 px across
+(`#showShape`, `scene/body-shapes.ts`); each file is 0.3–1.7 MB. The card credits the
+shape ("Forma 3D: …").
+
+Deimos's shape (Thomas, PDS) sits behind a download check the script can't pass;
+Psyche and Didymos have no published model in the archive: spheres for now, ours later.

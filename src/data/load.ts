@@ -17,6 +17,7 @@ import {
 } from '../core/ephemeris.ts';
 import type { World } from '../core/positions.ts';
 import { parseModelIndex, type ModelEntry } from '../core/models.ts';
+import { parseShapeIndex, type ShapeEntry } from '../core/shapes.ts';
 import { assertOrbitFile, type OrbitFile } from '../core/orbit-file.ts';
 
 /** What's known before any positions load. */
@@ -150,6 +151,19 @@ export class ChunkStore {
 export async function loadModels(base: string): Promise<ModelEntry[]> {
   try {
     return parseModelIndex(await getJson<unknown>(`${base}index.json`)).models;
+  } catch (error) {
+    console.error(error);
+    return [];
+  }
+}
+
+/**
+ * The irregular bodies' real shapes there are (`<base>index.json`, written by `npm run
+ * shapes`), or none if the index can't be read: the bodies stay spheres.
+ */
+export async function loadShapes(base: string): Promise<ShapeEntry[]> {
+  try {
+    return parseShapeIndex(await getJson<unknown>(`${base}index.json`)).shapes;
   } catch (error) {
     console.error(error);
     return [];

@@ -118,6 +118,12 @@ export class InfoPanel extends LitElement {
         <li>${msg('Posiciones: JPL Horizons, NASA/JPL-Caltech.', { id: 'credit-horizons' })}</li>
         <li>
           ${msg(
+            'Formas de Fobos, Vesta, el cometa 67P y Arrokoth: modelos publicados por la NASA (PDS) y la ESA (Rosetta). Cada ficha dice de dónde sale la suya.',
+            { id: 'credit-shapes' },
+          )}
+        </li>
+        <li>
+          ${msg(
             'Satélites alrededor de la Tierra: datos orbitales de CelesTrak, calculados en Apsis.',
             {
               id: 'credit-celestrak',
