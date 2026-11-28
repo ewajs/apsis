@@ -59,3 +59,14 @@ test('lists dwarf planets, asteroids and comets, and describes one', async ({ pa
     await expect(page.locator(`solar-map [data-orbit="${id}"]`)).toHaveCSS('fill', 'none');
   }
 });
+
+test('swaps Phobos’s sphere for its real shape up close', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name === 'iphone', 'WebKit here draws 3D too slowly for this');
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  const shape = page.waitForResponse(/\/models\/bodies\/phobos\.glb$/, { timeout: 30_000 });
+  await page.goto('./?t=2026-11-28T12:00Z&view=3d&backend=webgl2&focus=phobos');
+  expect((await shape).ok()).toBe(true);
+  await expect(page.locator('mission-card')).toContainText('Forma 3D: R. W. Gaskell');
+  expect(errors).toEqual([]);
+});

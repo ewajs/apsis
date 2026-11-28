@@ -5,6 +5,8 @@ export const templates = {
   language: 'Language',
   tagline: 'Where are they now?',
   'credit-horizons': 'Positions: JPL Horizons, NASA/JPL-Caltech.',
+  'credit-shapes':
+    'Shapes of Phobos, Vesta, comet 67P and Arrokoth: models published by NASA (PDS) and ESA (Rosetta). Each card says where its own comes from.',
   'credit-celestrak': 'Satellites around Earth: orbital data from CelesTrak, computed in Apsis.',
   'data-date': str`Data as of ${0}`,
   sun: 'Sun',
@@ -78,6 +80,7 @@ export const templates = {
   'card-close-up': 'See it up close',
   'card-close-up-out': 'Back to its neighbourhood',
   'ar-offline': 'Offline: this model isn’t saved on this phone yet.',
+  'card-shape': '3D shape:',
   'card-ar-real': 'Real size (AR)',
   'ar-room-note': str`${0} m · scale 1:${1}`,
   'ar-real-note': str`${0} × ${1} m, ${2} m tall`,

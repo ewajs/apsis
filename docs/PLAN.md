@@ -148,8 +148,9 @@ The owner's priority: models and AR first, and they should look stunning (up to 
       smooth hand-over from the solar system.
 - [x] **7.2 Moons.** The Moon, Io, Europa, Ganymede, Callisto, Titan, Enceladus.
 - [x] **7.3 Small bodies.** Pluto, Ceres, Vesta, 67P, Arrokoth, Psyche, Didymos; real
-      shapes where a free shape model exists. Done as spheres; shape models (NASA has
-      several) are for a later step.
+      shapes where a free shape model exists. Done as spheres; real shapes for Phobos,
+      Vesta, 67P and Arrokoth since v0.7.4 (published models); Deimos, Psyche and
+      Didymos still spheres.
 - [x] **7.4 Orbiters from daily elements.** Osculating elements once a day from
       Horizons, propagated in between (tiny data; disclosed as computed): Juno's
       perijoves, Cassini's Grand Finale, BepiColombo at Mercury, Dawn, Rosetta at 67P.
@@ -192,6 +193,12 @@ The owner's priority: models and AR first, and they should look stunning (up to 
 SPICE for missions Horizons lacks; a link to fly a trajectory in gravitas.
 
 ## Releases
+
+### v0.7.4 — Real shapes (2026-11-28)
+
+- Phobos, Vesta, comet 67P and Arrokoth take their real shapes up close, from the
+  models NASA's Planetary Data System and ESA's Rosetta team published; each card
+  credits its own.
 
 ### v0.7.3 — A moon in front of its planet (2026-11-28)
 

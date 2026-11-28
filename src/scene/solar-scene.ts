@@ -14,6 +14,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { defaultAttitude } from '../core/attitude.ts';
 import { position, type BodyKind, type Chunk } from '../core/ephemeris.ts';
 import type { ModelEntry } from '../core/models.ts';
+import type { ShapeEntry } from '../core/shapes.ts';
 import { galacticAxes, toScene } from '../core/frames.ts';
 import { stateFromChunks } from '../core/interpolate.ts';
 import {
@@ -45,6 +46,7 @@ import {
   SUN_MIN_DIAMETER_PX,
   unitsPerPixel,
 } from './apparent-size.ts';
+import { BodyShapes } from './body-shapes.ts';
 import { CraftModels } from './craft-models.ts';
 import { LabelLayer, type ScreenBody } from './label-layer.ts';
 import { flightOrigin } from './flight.ts';
@@ -108,6 +110,8 @@ export type SceneOptions = {
   onPick?: (id: string) => void;
   /** The spacecraft models: their folder (a URL ending in `/`) and what's there. */
   models?: { base: string; entries: readonly ModelEntry[] };
+  /** The irregular bodies' real shapes: their folder and what's there. */
+  shapes?: { base: string; entries: readonly ShapeEntry[] };
 };
 
 /** Vertical field of view, in degrees. */
@@ -172,6 +176,8 @@ type Drawn = {
   orbit?: THREE.Line;
   trail?: THREE.Line;
   modelShown?: boolean;
+  /** Whether its sphere has given way to its real shape (`#showShape`). */
+  shaped?: boolean;
 };
 
 /** Each kind's smallest size on screen. */
@@ -187,6 +193,8 @@ const MINIMUM_PX: Record<BodyKind | 'sun', number> = {
  * and its orbit would only crowd the planet.
  */
 const MOON_CLEARANCE_PX = 8;
+/** An irregular body's real shape loads, and replaces its sphere, from this size on screen. */
+const SHAPE_MIN_PX = 16;
 
 /** The 3D view. Create it with `SolarScene.create`, which resolves once it can draw. */
 export class SolarScene {
@@ -231,6 +239,7 @@ export class SolarScene {
   #onScreen: ScreenBody[] = [];
   #press: { id: number; x: number; y: number } | undefined;
   #models: CraftModels | undefined;
+  #shapes: BodyShapes | undefined;
   #trueScale = false;
   #orbitColor: THREE.Color;
   #craftColor: THREE.Color;
@@ -275,6 +284,11 @@ export class SolarScene {
         options.models.entries,
         () => new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture,
         () => this.refresh(),
+      );
+    }
+    if (options.shapes) {
+      this.#shapes = new BodyShapes(options.shapes.base, options.shapes.entries, () =>
+        this.refresh(),
       );
     }
 
@@ -531,6 +545,8 @@ export class SolarScene {
     this.#textures.load(`${this.#options.texturesBase}${file}`, (texture) => {
       texture.colorSpace = THREE.SRGBColorSpace;
       texture.anisotropy = 8;
+      // A real shape's triangles across the map's edge read past it (u > 1, shape-uv.ts).
+      texture.wrapS = THREE.RepeatWrapping;
       const material = mesh.material as THREE.MeshStandardMaterial;
       material.map = texture;
       material.needsUpdate = true;
@@ -585,6 +601,7 @@ export class SolarScene {
         displayRadius(body.radiusKm, distance, FOV_DEG, this.#height, minimum, trueScale),
       );
       if (body.kind === 'spacecraft') this.#showModel(drawn, distance, at, states.get('earth'));
+      else if (!drawn.shaped) this.#showShape(drawn, distance);
       if (redrawLines && body.rotation) this.#turn(mesh, body.rotation);
       if (redrawLines && orbit && body.orbit) this.#placeOrbit(orbit, body.orbit, at, origin);
       const parent = body.parent ? states.get(body.parent) : undefined;
@@ -706,6 +723,21 @@ export class SolarScene {
     }
     drawn.modelShown = shows;
     if (shows) drawn.mesh.visible = false;
+  }
+
+  /**
+   * Swaps an irregular body's sphere for its real shape (`BodyShapes`) once it's drawn at
+   * its true size and big enough on screen for the shape to tell: from then on, for good.
+   */
+  #showShape(drawn: Drawn, distance: number): void {
+    const { body, mesh } = drawn;
+    if (!this.#shapes?.has(body.id) || mesh.scale.x > body.radiusKm) return;
+    const px = (2 * body.radiusKm) / unitsPerPixel(distance, FOV_DEG, this.#height);
+    if (px < SHAPE_MIN_PX) return;
+    const geometry = this.#shapes.geometry(body.id);
+    if (!geometry) return;
+    mesh.geometry = geometry;
+    drawn.shaped = true;
   }
 
   /** A press that didn't move picks the body under it, if any. */

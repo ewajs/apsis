@@ -20,7 +20,7 @@ import { bodyName } from './i18n/bodies.ts';
 import { SPEEDS, type Playback, type Speed } from './core/playback.ts';
 import { parseInstant, tdbSecondsFromUtcMs } from './core/time.ts';
 import { TimeController } from './time/controller.ts';
-import { ChunkStore, loadCatalogue, loadModels, type Catalogue } from './data/load.ts';
+import { ChunkStore, loadCatalogue, loadModels, loadShapes, type Catalogue } from './data/load.ts';
 import { instantWithData } from './core/catalogue.ts';
 import { earthOrbitFacts, factsAt } from './core/facts.ts';
 import {
@@ -113,6 +113,14 @@ const modelsLoading = loadModels(modelsBase);
 let models: Awaited<typeof modelsLoading> = [];
 void modelsLoading.then((loaded) => {
   models = loaded;
+  showCard();
+});
+/** The irregular bodies' real shapes, fetched once at start-up (a small index). */
+const shapesBase = `${import.meta.env.BASE_URL}models/bodies/`;
+const shapesLoading = loadShapes(shapesBase);
+let shapes: Awaited<typeof shapesLoading> = [];
+void shapesLoading.then((loaded) => {
+  shapes = loaded;
   showCard();
 });
 /** Whether the 3D camera is close up to the selected spacecraft's model. */
@@ -387,6 +395,7 @@ function showCard() {
     computed,
     instantMs: time.playback.instantMs,
     model,
+    shape: shapes.find((entry) => entry.id === selected),
     closeUp,
     ar: !model
       ? undefined
@@ -509,6 +518,7 @@ function startScene(): Promise<SolarScene | undefined> {
       // three.js is large: it loads only when someone asks for 3D.
       const { SolarScene } = await import('./scene/solar-scene.ts');
       models = await modelsLoading;
+      shapes = await shapesLoading;
       const created = await SolarScene.create({
         container: sceneView,
         label: sceneLabel(),
@@ -517,6 +527,7 @@ function startScene(): Promise<SolarScene | undefined> {
         sky: '2k_stars_milky_way.jpg',
         onPick: (id) => select(id),
         models: { base: modelsBase, entries: models },
+        shapes: { base: shapesBase, entries: shapes },
       });
       sceneView.firstChild?.remove(); // the loading text
       sceneView.style.cssText = 'position:relative;display:grid;min-height:0';
