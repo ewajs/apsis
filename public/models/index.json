@@ -172,6 +172,67 @@
       "dimensionsM": [9.754, 13.2, 8.733]
     },
     {
+      "id": "voyager-2",
+      "file": "voyager-2.glb",
+      "lengthM": 13,
+      "credit": "NASA VTAD",
+      "licence": "Public domain",
+      "ours": false,
+      "source": "https://science.nasa.gov/resource/voyager-3d-model/",
+      "dimensionsM": [5.96, 8.486, 13]
+    },
+    {
+      "id": "pioneer-10",
+      "file": "pioneer-10.glb",
+      "lengthM": 8.25,
+      "credit": "NASA",
+      "licence": "Public domain",
+      "ours": false,
+      "source": "https://science.nasa.gov/3d-resources/pioneer/",
+      "dimensionsM": [8.25, 2.542, 4.518]
+    },
+    {
+      "id": "pioneer-11",
+      "file": "pioneer-11.glb",
+      "lengthM": 8.25,
+      "credit": "NASA",
+      "licence": "Public domain",
+      "ours": false,
+      "source": "https://science.nasa.gov/3d-resources/pioneer/",
+      "dimensionsM": [8.25, 2.542, 4.518]
+    },
+    {
+      "id": "ulysses",
+      "file": "ulysses.glb",
+      "lengthM": 10.2,
+      "credit": "NASA",
+      "licence": "Public domain",
+      "ours": false,
+      "source": "https://science.nasa.gov/3d-resources/ulysses/",
+      "dimensionsM": [2.387, 10.2, 7.728]
+    },
+    {
+      "id": "messenger",
+      "file": "messenger.glb",
+      "lengthM": 6.1,
+      "credit": "NASA",
+      "licence": "Public domain",
+      "ours": false,
+      "source": "https://science.nasa.gov/3d-resources/mercury-surface-space-environment-geochemistry-and-ranging-messenger/",
+      "pointing": "sun",
+      "dimensionsM": [2.314, 4.626, 6.1]
+    },
+    {
+      "id": "osiris-rex",
+      "file": "osiris-rex.glb",
+      "lengthM": 6.2,
+      "credit": "NASA VTAD",
+      "licence": "Public domain",
+      "ours": false,
+      "source": "https://science.nasa.gov/resource/osiris-rex-3d-model/",
+      "dimensionsM": [3.719, 2.879, 6.2]
+    },
+    {
       "id": "mars-express",
       "file": "mars-express.glb",
       "lengthM": 12,
