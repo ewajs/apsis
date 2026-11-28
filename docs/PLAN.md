@@ -193,6 +193,10 @@ SPICE for missions Horizons lacks; a link to fly a trajectory in gravitas.
 
 ## Releases
 
+### v0.7.3 — A moon in front of its planet (2026-11-28)
+
+- A moon seen with its planet behind it stays in sight, instead of vanishing.
+
 ### v0.7.2 — Fixes from a real phone (2026-11-28)
 
 - Each spacecraft's model stays with it: looking at one no longer brings along the
