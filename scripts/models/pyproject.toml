@@ -1,0 +1,10 @@
+# Python tools for the model pipeline (npm run models), run with uv: Pixar's USD
+# library writes Quick Look's USDZ files in binary (usdz_binary.py, ADR 0014).
+[project]
+name = "apsis-model-tools"
+version = "0"
+requires-python = ">=3.12"
+dependencies = ["usd-core==26.11"]
+
+[tool.uv]
+package = false

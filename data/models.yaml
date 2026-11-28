@@ -68,6 +68,8 @@
   lengthM: 21.2
   rotate: [-90, 0, 0]
   pointing: sun
+  # Mirror up in AR: standing on the sunshield, not hiding the telescope under it.
+  arUp: -z
 
 - id: cassini
   url: https://assets.science.nasa.gov/content/dam/science/psd/solar/2023/09/c/Cassini.glb

@@ -30,6 +30,9 @@ from `own/parts.ts`), add its entry, run the script, and check it:
   +Z blue). The antenna should face +Z and the arrays run along +Y; adjust `rotate`
   until they do. Spacecraft that fly with a shield to the Sun (Parker, James Webb) put
   the shield on +Z and say `pointing: sun`.
+- **Its pose in AR:** the AR copies stand antenna-up; one whose interesting side would
+  face the floor says `arUp: -z` (James Webb: its mirror up, not its sunshield). Look
+  at the 1 m copy from a standing person's eye before committing.
 - **Its colours:** a source with placeholder colours (Galileo's "black" bus is blue)
   takes ours, by material name: `materials: { 'bus:black': black }`, any material in
   `own/parts.ts`. Its texture, if any, goes.
@@ -45,7 +48,9 @@ Beside each model the script writes `public/models/ar/<id>.glb`, for the phones'
 viewers (ADR 0014), and from it the 1 m copy and both USDZ files (`ar-variants.ts`; see
 [ar.md](ar.md)). `npm run models:ar` (with `--id`) rebuilds only those, and the
 measured sizes in `index.json`, leaving the models as they are. The USDZ step needs
-Python 3: it installs Pixar's usd-core in `.cache/usd-venv` the first time. The AR copy
+[uv](https://docs.astral.sh/uv/): it runs Pixar's usd-core, pinned in
+`scripts/models/pyproject.toml` and `uv.lock`, in `scripts/models/.venv`, made the first
+time. The AR copy
 is plain glTF, textures at most 1024 px (JPEG unless see-through),
 stood antenna-up with its lowest point at floor level, at real size (`arUp: -z` stands
 it the other way, for one whose +Z faces Earth from below). Over 5 MB it's
