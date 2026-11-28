@@ -28,12 +28,21 @@ import {
 import draco3d from 'draco3dgltf';
 import { MeshoptEncoder, MeshoptSimplifier } from 'meshoptimizer';
 import sharp from 'sharp';
-import { Euler, Quaternion } from 'three';
+import {
+  BufferAttribute,
+  BufferGeometry,
+  Euler,
+  Group,
+  Mesh as ThreeMesh,
+  Quaternion,
+} from 'three';
+import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 import { format, resolveConfig } from 'prettier';
 import { parse } from 'yaml';
 import { parseModelIndex, type ModelEntry } from '../../src/core/models.ts';
 import { materials } from './own/parts.ts';
 import { writeArVariants } from './ar-variants.ts';
+import { parseObj } from './shape-uv.ts';
 import { threeToDocument } from './three-to-gltf.ts';
 
 /** One line of `data/models.yaml`. */
@@ -51,6 +60,18 @@ type Recipe = {
   rotate?: [number, number, number];
   /** Our own: built by `scripts/models/own/<id>.ts`. */
   own?: boolean;
+  /**
+   * A model in pieces, as ESA's SPICE kernels give it (one OBJ per part, no materials):
+   * each part downloaded, clipped to `keep` if given (file units), placed (`at`, file
+   * units; `turn`, degrees about x, y, z) and given one of our materials.
+   */
+  parts?: {
+    url: string;
+    material: keyof typeof materials;
+    at?: [number, number, number];
+    turn?: [number, number, number];
+    keep?: { min: [number, number, number]; max: [number, number, number] };
+  }[];
   /**
    * Source materials (by name) to replace with ours from `own/parts.ts`, where a model
    * comes with placeholder colours: `{ 'bus:black': black }`.
@@ -79,6 +100,8 @@ type Recipe = {
 const BUDGET_BYTES = 5e6;
 /** How far the simplifier may move a surface, as a fraction of the part's size. */
 const SIMPLIFY_ERROR = 0.0005;
+/** How sharp an edge must be, in degrees, to keep it sharp in a part's shading. */
+const CREASE_DEG = 30;
 /** Textures are recompressed to WebP, at most this many pixels on a side. */
 const TEXTURE_MAX_PX = 2048;
 /** For AR, smaller textures: phones' AR viewers load the file whole. */
@@ -178,7 +201,8 @@ async function load(recipe: Recipe): Promise<Document> {
     };
     return threeToDocument(build());
   }
-  if (!recipe.url) throw new Error(`${recipe.id}: needs a url, or own: true`);
+  if (recipe.parts) return threeToDocument(await fromParts(recipe.id, recipe.parts));
+  if (!recipe.url) throw new Error(`${recipe.id}: needs a url, parts, or own: true`);
   const cached = `${CACHE}/${recipe.id}.glb`;
   if (!existsSync(cached)) {
     const response = await fetch(recipe.url);
@@ -186,6 +210,55 @@ async function load(recipe: Recipe): Promise<Document> {
     writeFileSync(cached, new Uint8Array(await response.arrayBuffer()));
   }
   return io.read(cached);
+}
+
+/**
+ * A model put together from OBJ parts (`Recipe.parts`), each downloaded once, in our
+ * materials. Edges sharper than `CREASE_DEG` stay sharp, the rest shade smooth: boxes
+ * crisp, dishes round.
+ */
+async function fromParts(id: string, parts: NonNullable<Recipe['parts']>): Promise<Group> {
+  const group = new Group();
+  group.name = id;
+  for (const [i, part] of parts.entries()) {
+    const cached = `${CACHE}/${id}-${i}.obj`;
+    if (!existsSync(cached)) {
+      const response = await fetch(part.url);
+      if (!response.ok) throw new Error(`${id}: ${response.status} for ${part.url}`);
+      writeFileSync(cached, await response.text());
+    }
+    const mesh = parseObj(readFileSync(cached, 'utf8'));
+    const indices = part.keep ? clip(mesh.positions, mesh.indices, part.keep) : mesh.indices;
+    const geometry = new BufferGeometry();
+    geometry.setAttribute('position', new BufferAttribute(mesh.positions, 3));
+    geometry.setIndex(new BufferAttribute(indices, 1));
+    const piece = new ThreeMesh(
+      toCreasedNormals(geometry, (CREASE_DEG * Math.PI) / 180),
+      materials[part.material],
+    );
+    piece.name = `${id}-${i}`;
+    piece.position.fromArray(part.at ?? [0, 0, 0]);
+    const [x, y, z] = (part.turn ?? [0, 0, 0]).map((deg) => (deg * Math.PI) / 180);
+    piece.rotation.set(x!, y!, z!);
+    group.add(piece);
+  }
+  return group;
+}
+
+/** The triangles whose corners all lie in the box (a part's stray long booms left out). */
+function clip(
+  positions: Float32Array,
+  indices: Uint32Array,
+  { min, max }: { min: [number, number, number]; max: [number, number, number] },
+): Uint32Array {
+  const inside = (v: number) =>
+    [0, 1, 2].every((k) => positions[3 * v + k]! >= min[k]! && positions[3 * v + k]! <= max[k]!);
+  const kept: number[] = [];
+  for (let t = 0; t < indices.length; t += 3) {
+    const corners = [indices[t]!, indices[t + 1]!, indices[t + 2]!];
+    if (corners.every(inside)) kept.push(...corners);
+  }
+  return new Uint32Array(kept);
 }
 
 /**

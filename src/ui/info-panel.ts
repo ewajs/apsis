@@ -118,7 +118,7 @@ export class InfoPanel extends LitElement {
         <li>${msg('Posiciones: JPL Horizons, NASA/JPL-Caltech.', { id: 'credit-horizons' })}</li>
         <li>
           ${msg(
-            'Formas de Fobos, Vesta, el cometa 67P y Arrokoth: modelos publicados por la NASA (PDS) y la ESA (Rosetta). Cada ficha dice de dónde sale la suya.',
+            'Formas de Fobos, Deimos, Vesta, el cometa 67P y Arrokoth: modelos publicados por la NASA (PDS) y la ESA (Rosetta y su servicio SPICE). Cada ficha dice de dónde sale la suya.',
             { id: 'credit-shapes' },
           )}
         </li>
@@ -137,7 +137,7 @@ export class InfoPanel extends LitElement {
         </li>
         <li>
           ${msg(
-            'Modelos 3D de las naves: NASA, sin copyright; BepiColombo y Psyche, simplificados, hechos para Apsis. Cada ficha dice de dónde sale el suyo.',
+            'Modelos 3D de las naves: NASA, sin copyright; Mars Express y TGO, del servicio SPICE de la ESA (CC BY-NC 3.0 IGO), con materiales de Apsis; BepiColombo y Psyche, simplificados, hechos para Apsis. Cada ficha dice de dónde sale el suyo.',
             { id: 'credit-models' },
           )}
         </li>

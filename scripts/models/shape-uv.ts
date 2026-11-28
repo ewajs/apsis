@@ -111,7 +111,9 @@ export function mapLikeSphere(mesh: Mesh): MappedMesh {
 export function parseObj(text: string): Mesh {
   const positions: number[] = [];
   const indices: number[] = [];
-  for (const line of text.split('\n')) {
+  for (const raw of text.split('\n')) {
+    // Some exporters indent every line (ESA's SPICE kernels).
+    const line = raw.trimStart();
     if (line.startsWith('v ')) {
       const [, x, y, z] = line.trim().split(/\s+/);
       positions.push(Number(x), Number(y), Number(z));

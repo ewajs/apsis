@@ -9,6 +9,13 @@
       "source": "https://sbn.psi.edu/pds/resource/phobosshape.html"
     },
     {
+      "id": "deimos",
+      "file": "deimos.glb",
+      "credit": "P. C. Thomas; ESA SPICE Service and the Mars Express team, converted by Apsis",
+      "licence": "CC BY-NC 3.0 IGO",
+      "source": "https://www.cosmos.esa.int/web/spice/operational-kernels"
+    },
+    {
       "id": "vesta",
       "file": "vesta.glb",
       "credit": "NASA/JPL-Caltech/UCLA/MPS/DLR/IDA (Dawn), NASA Planetary Data System",

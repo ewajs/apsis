@@ -170,6 +170,26 @@
       "ours": false,
       "source": "https://science.nasa.gov/3d-resources/",
       "dimensionsM": [9.754, 13.2, 8.733]
+    },
+    {
+      "id": "mars-express",
+      "file": "mars-express.glb",
+      "lengthM": 12,
+      "credit": "ESA SPICE Service and the Mars Express team, converted by Apsis",
+      "licence": "CC BY-NC 3.0 IGO",
+      "ours": false,
+      "source": "https://www.cosmos.esa.int/web/spice/operational-kernels",
+      "dimensionsM": [3.377, 4.661, 12]
+    },
+    {
+      "id": "exomars-tgo",
+      "file": "exomars-tgo.glb",
+      "lengthM": 17.5,
+      "credit": "ESA SPICE Service and the ExoMars TGO team, converted by Apsis",
+      "licence": "CC BY-NC 3.0 IGO",
+      "ours": false,
+      "source": "https://www.cosmos.esa.int/web/spice/operational-kernels",
+      "dimensionsM": [4.729, 3.185, 17.5]
     }
   ]
 }
