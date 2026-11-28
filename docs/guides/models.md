@@ -83,6 +83,13 @@ frames), clipped if needed (Mars Express's 40 m MARSIS booms would dwarf everyth
 given one of our materials (`own/parts.ts`: gold blanket, solar cells, white), with
 edges over 30° kept sharp.
 
+Where each part sits comes from the mission's other kernels: its turn from the frames
+kernel (`fk/*.tf`, e.g. JUICE's wings: their frame's +Z along the dish), its place from
+the structures SPK (`spk/*_struct_*.bsp`, binary: each part's fixed offset from the
+spacecraft is the first position of its segment). JUICE's are from `juice_v46.tf` and
+`juice_struct_v22.bsp`; its wings sit in their zero position, cells toward the dish, and
+its magnetometer boom deployed, away from it.
+
 | Spacecraft     | Source                                                          | Credit                          | Size   |
 | -------------- | --------------------------------------------------------------- | ------------------------------- | ------ |
 | Juno           | science.nasa.gov 3D model                                       | NASA VTAD                       | 0.9 MB |
@@ -109,6 +116,7 @@ edges over 30° kept sharp.
 | OSIRIS-REx     | science.nasa.gov 3D model (sampling arm out)                    | NASA VTAD                       | 0.5 MB |
 | Mars Express   | ESA SPICE kernels (DSK), our materials; MARSIS booms left out   | ESA SPICE Service, MEX team     | 0.2 MB |
 | ExoMars TGO    | ESA SPICE kernels (DSK), our materials (antenna's pose stowed)  | ESA SPICE Service, TGO team     | 0.3 MB |
+| JUICE          | ESA SPICE kernels (DSK), our materials (medium-gain stowed)     | ESA SPICE Service, JUICE team   | 0.6 MB |
 
 Hope and Tiangong have no free model yet: markers for now, ours later. BepiColombo stays
 ours: its SPICE kernels are binary (DSK), not OBJ.

@@ -137,7 +137,7 @@ export class InfoPanel extends LitElement {
         </li>
         <li>
           ${msg(
-            'Modelos 3D de las naves: NASA, sin copyright; Mars Express y TGO, del servicio SPICE de la ESA (CC BY-NC 3.0 IGO), con materiales de Apsis; BepiColombo y Psyche, simplificados, hechos para Apsis. Cada ficha dice de dónde sale el suyo.',
+            'Modelos 3D de las naves: NASA, sin copyright; Mars Express, TGO y JUICE, del servicio SPICE de la ESA (CC BY-NC 3.0 IGO), con materiales de Apsis; BepiColombo y Psyche, simplificados, hechos para Apsis. Cada ficha dice de dónde sale el suyo.',
             { id: 'credit-models' },
           )}
         </li>

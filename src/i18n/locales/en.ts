@@ -128,6 +128,6 @@ export const templates = {
   'info-sources': 'Where it all comes from',
   'credit-textures': 'Textures: Solar System Scope, CC BY 4.0, based on NASA data.',
   'credit-models':
-    'Spacecraft 3D models: NASA, without copyright; Mars Express and TGO, from ESA’s SPICE service (CC BY-NC 3.0 IGO), with Apsis materials; BepiColombo and Psyche, simplified, made for Apsis. Each card says where its own comes from.',
+    'Spacecraft 3D models: NASA, without copyright; Mars Express, TGO and JUICE, from ESA’s SPICE service (CC BY-NC 3.0 IGO), with Apsis materials; BepiColombo and Psyche, simplified, made for Apsis. Each card says where its own comes from.',
   'info-code': 'Open source',
 };
