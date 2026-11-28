@@ -5,14 +5,14 @@
  * - `ar/<id>.usdz` and `ar/<id>-1m.usdz`: both for the iPhone's Quick Look, converted
  *   with three's USDZ exporter, the one the page used to run on the phone. It needs a
  *   browser's canvas for the textures, so it runs here in headless Chromium. It writes
- *   USD as text, three times the GLB's size; Pixar's usd-core (Python, in a pinned
- *   virtual environment under `.cache/`, made on first use) rewrites it in binary.
+ *   USD as text, three times the GLB's size; Pixar's usd-core rewrites it in binary
+ *   (Python, run with uv from `scripts/models/pyproject.toml` and its lock file).
  *
  * Also measures each copy, for the card ("109 × 73 × 20 m"). `npm run models` calls it
  * for what it builds; `npm run models:ar` (with `--id` for one) rebuilds only these.
  */
 import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { NodeIO, getBounds } from '@gltf-transform/core';
 import { chromium } from '@playwright/test';
 import { ROOM_LENGTH_M, arFile } from '../../src/core/ar.ts';
@@ -21,9 +21,6 @@ const AR_DIR = 'public/models/ar';
 /** A made-up origin the headless page loads from; every request to it is answered here. */
 const ORIGIN = 'http://ar.local';
 const THREE = 'node_modules/three';
-/** Pixar's USD library, for binary USDZ; pinned, so every run writes the same files. */
-const USD_CORE = 'usd-core==0.26.11';
-const VENV = '.cache/usd-venv';
 
 /** A model's real size in AR, metres: across, up, and front to back (x, y, z). */
 export type Dimensions = [number, number, number];
@@ -120,13 +117,23 @@ const PAGE = `<!doctype html>
   };
 </script>`;
 
-/** Rewrites USDZ files with binary layers (`usdz_binary.py`), making usd-core's venv once. */
+/**
+ * Rewrites USDZ files with binary layers (`usdz_binary.py`), with the locked usd-core:
+ * uv makes `scripts/models/.venv` the first time.
+ */
 function toBinaryUsd(files: readonly string[]): void {
-  const python = `${VENV}/bin/python`;
-  if (!existsSync(python)) {
-    console.log(`  installing ${USD_CORE} in ${VENV}`);
-    execFileSync('python3', ['-m', 'venv', VENV], { stdio: 'inherit' });
-    execFileSync(`${VENV}/bin/pip`, ['install', '--quiet', USD_CORE], { stdio: 'inherit' });
-  }
-  execFileSync(python, ['-I', 'scripts/models/usdz_binary.py', ...files], { stdio: 'inherit' });
+  execFileSync(
+    'uv',
+    [
+      'run',
+      '--project',
+      'scripts/models',
+      '--locked',
+      'python',
+      '-I',
+      'scripts/models/usdz_binary.py',
+      ...files,
+    ],
+    { stdio: 'inherit' },
+  );
 }
