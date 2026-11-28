@@ -193,6 +193,15 @@ SPICE for missions Horizons lacks; a link to fly a trajectory in gravitas.
 
 ## Releases
 
+### v0.7.2 — Fixes from a real phone (2026-11-28)
+
+- Each spacecraft's model stays with it: looking at one no longer brings along the
+  models of those seen before.
+- Flights keep where they go in view all the way, instead of looking at empty space
+  and jumping at the end.
+- The solar system on your table shows in Quick Look, not a blue ball with a ring.
+- James Webb stands mirror-up in AR, its telescope in sight.
+
 ### v0.7.1 — AR at two sizes (2026-11-28)
 
 - A spacecraft in AR comes in two sizes: "En tu casa (RA)", 1 m long and resizable,
