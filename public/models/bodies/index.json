@@ -35,6 +35,13 @@
       "credit": "NASA/JHUAPL/SwRI (New Horizons), Porter et al. 2024, NASA Planetary Data System",
       "licence": "Public domain",
       "source": "https://pdssbn.astro.umd.edu/holdings/pds4-nh_derived:arrokoth_shapemodel_porter2024-v1.0/SUPPORT/dataset.shtml"
+    },
+    {
+      "id": "didymos",
+      "file": "didymos.glb",
+      "credit": "NASA/JHUAPL (DART); ESA SPICE Service and the Hera team, converted by Apsis",
+      "licence": "CC BY-NC 3.0 IGO",
+      "source": "https://www.cosmos.esa.int/web/spice/operational-kernels"
     }
   ]
 }
