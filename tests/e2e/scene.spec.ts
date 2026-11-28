@@ -27,6 +27,11 @@ function collectErrors(page: Page): string[] {
  */
 const PIXELS_MS = 20_000;
 
+// A scene test waits up to 20 s for the canvas, then up to 20 s for pixels, sometimes
+// twice: past Playwright's 30 s budget whenever software rendering is slow. Each gets
+// a minute; a real failure still fails, only later.
+test.describe.configure({ timeout: 60_000 });
+
 /** How many pixels near the middle of the canvas look like `kind`. */
 async function countMiddlePixels(page: Page, kind: 'sun' | 'neptune'): Promise<number> {
   const canvas = page.locator('canvas[data-backend]');
@@ -191,8 +196,6 @@ test('zooms from the tool column', async ({ page }, testInfo) => {
 });
 
 test('dives to a spacecraft’s model, and back out', async ({ page }, testInfo) => {
-  // Its waits add up to 50 s, past the default 30 s budget, when software rendering is slow.
-  test.slow();
   await page.goto(sceneAddress(testInfo.project.name, '&focus=psyche'));
   const canvas = page.locator('canvas[data-backend]');
   await expect(canvas).toBeVisible({ timeout: 20_000 });
@@ -216,7 +219,6 @@ test('dives to a spacecraft’s model, and back out', async ({ page }, testInfo)
 });
 
 test('leaves a spacecraft’s model behind when it flies to another', async ({ page }, testInfo) => {
-  test.slow();
   await page.goto(sceneAddress(testInfo.project.name, '&focus=psyche'));
   const canvas = page.locator('canvas[data-backend]');
   await expect(canvas).toBeVisible({ timeout: 20_000 });
