@@ -39,6 +39,7 @@ import {
   MOON_MIN_DIAMETER_PX,
   SMALL_MIN_DIAMETER_PX,
   modelShows,
+  moonCrowds,
   nearPlaneKm,
   MIN_DIAMETER_PX,
   SUN_MIN_DIAMETER_PX,
@@ -794,12 +795,16 @@ export class SolarScene {
     mesh.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z));
   }
 
-  /** Hides moons (and their orbits) too close to their planet on screen to tell apart. */
+  /**
+   * Hides moons (and their orbits) drawn as markers too close to their planet on screen
+   * to tell apart (`moonCrowds`). The moon in view never hides.
+   */
   #hideCrowdedMoons(): void {
     const [moon, planet] = [new THREE.Vector3(), new THREE.Vector3()];
     for (const drawn of this.#drawn) {
       // Spacecraft are what the app is about: never hidden beside their planet.
       if (drawn.body.kind !== 'moon' || !drawn.body.parent || !drawn.mesh.visible) continue;
+      if (drawn.body.id === this.#focus) continue;
       const parent = this.#drawn.find((other) => other.body.id === drawn.body.parent);
       if (!parent?.mesh.visible) continue;
       moon.copy(drawn.mesh.position).project(this.#camera);
@@ -810,7 +815,8 @@ export class SolarScene {
       );
       const distance = this.#camera.position.distanceTo(parent.mesh.position);
       const planetPx = parent.mesh.scale.x / unitsPerPixel(distance, FOV_DEG, this.#height);
-      const shows = apartPx > planetPx + MOON_CLEARANCE_PX;
+      const enlarged = drawn.mesh.scale.x > drawn.body.radiusKm;
+      const shows = !moonCrowds(enlarged, apartPx, planetPx, MOON_CLEARANCE_PX);
       drawn.mesh.visible = shows;
       if (drawn.orbit) drawn.orbit.visible &&= shows;
     }

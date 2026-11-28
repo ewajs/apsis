@@ -69,3 +69,21 @@ export function modelShows(lengthKm: number, distanceKm: number, fovDeg: number,
 export function nearPlaneKm(distanceKm: number): number {
   return Math.min(1, Math.max(1e-6, distanceKm / 1000));
 }
+
+/**
+ * Whether a moon would only crowd its planet on screen, and so is better hidden: drawn
+ * as a marker (enlarged past its true size to be seen at all) and less than
+ * `clearancePx` clear of the planet's disc. At its true size a moon is a body like any
+ * other, whatever the planet behind it: in front it shows, behind it the planet hides it.
+ * @param enlarged Whether it's drawn bigger than it is.
+ * @param apartPx How far its centre is from the planet's on screen.
+ * @param planetPx The planet's radius on screen.
+ */
+export function moonCrowds(
+  enlarged: boolean,
+  apartPx: number,
+  planetPx: number,
+  clearancePx: number,
+): boolean {
+  return enlarged && apartPx <= planetPx + clearancePx;
+}

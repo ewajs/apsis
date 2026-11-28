@@ -3,6 +3,7 @@ import {
   apparentPx,
   displayRadius,
   modelShows,
+  moonCrowds,
   nearPlaneKm,
   unitsPerPixel,
 } from './apparent-size.ts';
@@ -49,5 +50,16 @@ describe('spacecraft models', () => {
     expect(nearPlaneKm(3 * 1.5e8)).toBe(1);
     expect(nearPlaneKm(0.05)).toBeCloseTo(5e-5, 12);
     expect(nearPlaneKm(1e-9)).toBe(1e-6);
+  });
+});
+
+describe('moonCrowds', () => {
+  it('hides a marker crowding its planet, never a moon at its true size', () => {
+    // A 4 px marker 10 px from a 30 px Jupiter: only clutter.
+    expect(moonCrowds(true, 10, 30, 8)).toBe(true);
+    // The same marker well clear of the disc shows.
+    expect(moonCrowds(true, 60, 30, 8)).toBe(false);
+    // Io seen close, at its true size, right in front of Jupiter: it shows.
+    expect(moonCrowds(false, 0, 300, 8)).toBe(false);
   });
 });
