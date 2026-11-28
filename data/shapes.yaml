@@ -1,7 +1,7 @@
 # Real shapes for irregular bodies (docs/guides/close-ups.md): `npm run shapes` builds
 # public/models/bodies/ from this list. Each is a published shape model in km, in the
 # body's own frame (x towards longitude 0, z towards the north pole), simplified to at
-# most `triangles`. Bodies without one stay spheres (Psyche and Didymos for now).
+# most `triangles`. Bodies without one stay spheres (Psyche for now).
 
 - id: phobos
   url: https://sbn.psi.edu/pds/shape-models/files/phobos/phobos_ver512q.tab.obj
@@ -37,4 +37,13 @@
   page: https://pdssbn.astro.umd.edu/holdings/pds4-nh_derived:arrokoth_shapemodel_porter2024-v1.0/SUPPORT/dataset.shtml
   credit: NASA/JHUAPL/SwRI (New Horizons), Porter et al. 2024, NASA Planetary Data System
   licence: Public domain
+  triangles: 200000
+
+- id: didymos
+  # Hera's SPC model from DART's images (1.165 m sampling). The same folder has
+  # Dimorphos's (g_00243mm_spc_obj_dimo_0000n00000_v004.obj), for when the moon is a body.
+  url: https://spiftp.esac.esa.int/data/SPICE/HERA/kernels/dsk/g_01165mm_spc_obj_didy_0000n00000_v003.obj
+  page: https://www.cosmos.esa.int/web/spice/operational-kernels
+  credit: NASA/JHUAPL (DART); ESA SPICE Service and the Hera team, converted by Apsis
+  licence: CC BY-NC 3.0 IGO
   triangles: 200000

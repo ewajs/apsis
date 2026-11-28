@@ -88,7 +88,7 @@ states for them (`TRACK_ONLY`).
 
 They're drawn at least 5 px across, with their orbits around the Sun (fainter on the
 map), Pluto, Ceres and Vesta with their maps, the rest in a plain rock colour. Vesta,
-67P and Arrokoth, like Phobos, take their real shapes up close (below). The picker lists them in a group of their own, and each
+Didymos, 67P and Arrokoth, like Phobos, take their real shapes up close (below). The picker lists them in a group of their own, and each
 card says what it is ("Planeta enano", "Cometa"…).
 
 ## The moons
@@ -121,7 +121,7 @@ satellites out.
 
 ## Real shapes
 
-Phobos, Deimos, Vesta, comet 67P and Arrokoth aren't round. Up close they take the shape models
+Phobos, Deimos, Vesta, Didymos, comet 67P and Arrokoth aren't round. Up close they take the shape models
 their missions published, built by `npm run shapes` from `data/shapes.yaml` into
 `public/models/bodies/` (with an index the app reads, `core/shapes.ts`):
 
@@ -132,6 +132,7 @@ their missions published, built by `npm run shapes` from `data/shapes.yaml` into
 | Vesta    | Dawn, PDS Small Bodies Node                 | NASA/JPL-Caltech/UCLA/MPS/DLR/IDA, NASA PDS  | Public domain    | 197 k         |
 | 67P      | Rosetta OSIRIS SHAP2, PDS Small Bodies Node | ESA/Rosetta/MPS for OSIRIS Team (…/DASP/IDA) | CC BY-SA 3.0 IGO | 1.3 M → 200 k |
 | Arrokoth | New Horizons, Porter et al. 2024, PDS       | NASA/JHUAPL/SwRI, NASA PDS                   | Public domain    | 41 k          |
+| Didymos  | DART (SPC), among Hera's SPICE kernels      | NASA/JHUAPL (DART); ESA SPICE Service, Hera  | CC BY-NC 3.0 IGO | 3.1 M → 200 k |
 
 The script simplifies each to at most 200,000 triangles (Meshopt), divides by the body's
 mean radius and turns it into the frame of three's unit sphere, with the sphere's own
@@ -142,4 +143,6 @@ moon. It does so once the body is at its true size and at least 16 px across
 (`#showShape`, `scene/body-shapes.ts`); each file is 0.04–1.7 MB. The card credits the
 shape ("Forma 3D: …").
 
-Psyche and Didymos have no published model in the archive: spheres for now, ours later.
+Psyche has no published model: a sphere for now, ours later. Dimorphos's model sits beside
+Didymos's in Hera's kernels (`g_00243mm_spc_obj_dimo_0000n00000_v004.obj`), for when the moon
+is a body of its own.
