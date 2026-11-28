@@ -31,14 +31,20 @@ const webkitEnv = Object.fromEntries(
     ]),
 );
 
+/**
+ * The port the production build is served on: 4173 unless `E2E_PORT` says otherwise,
+ * for a machine where another project's tests hold it (`E2E_PORT=4174 npm run e2e`).
+ */
+const port = Number(process.env.E2E_PORT ?? 4173);
+
 export default defineConfig({
   testDir: 'tests/e2e',
   fullyParallel: true,
   reporter: 'list',
-  use: { baseURL: 'http://localhost:4173/apsis/', trace: 'off' },
+  use: { baseURL: `http://localhost:${port}/apsis/`, trace: 'off' },
   webServer: {
-    command: 'npx vite preview --port 4173 --strictPort',
-    url: 'http://localhost:4173/apsis/',
+    command: `npx vite preview --port ${port} --strictPort`,
+    url: `http://localhost:${port}/apsis/`,
     reuseExistingServer: false,
   },
   projects: [

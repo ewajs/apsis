@@ -11,3 +11,5 @@ playwright-report/
 dev-dist/
 public/data/
 .cache/
+# uv's environment for the model tools (scripts/models/pyproject.toml).
+.venv/
