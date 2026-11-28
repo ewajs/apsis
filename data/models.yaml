@@ -256,3 +256,41 @@
   lengthM: 17.5
   # Wings along its z, the antenna's side along its y.
   rotate: [90, 0, 0]
+
+- id: juice
+  parts:
+    # In km, in the spacecraft's frame (the dish on −x): the bus with its dish, radar
+    # antenna and probes as one piece. Every other part is placed and turned from its own
+    # frame as juice_v46.tf and juice_struct_v22.bsp give them.
+    - url: https://spiftp.esac.esa.int/data/SPICE/JUICE/kernels/dsk/juice_sc_bus_v03.obj
+      material: silver
+    # The wings, outward along their +y, cells facing the dish (their zero position).
+    - url: https://spiftp.esac.esa.int/data/SPICE/JUICE/kernels/dsk/juice_sc_sa%2By_v03.obj
+      material: cells
+      at: [0.0000194, 0.0010001, 0.0016519]
+      turn: [0, -90, 0]
+    - url: https://spiftp.esac.esa.int/data/SPICE/JUICE/kernels/dsk/juice_sc_sa-y_v03.obj
+      material: cells
+      at: [0.0000194, -0.0010001, 0.0016519]
+      turn: [180, -90, 0]
+    # The medium-gain antenna and its pointing mechanism, stowed.
+    - url: https://spiftp.esac.esa.int/data/SPICE/JUICE/kernels/dsk/juice_sc_mga_v01.obj
+      material: white
+      at: [-0.001398, -0.0008933, 0.0034416]
+    - url: https://spiftp.esac.esa.int/data/SPICE/JUICE/kernels/dsk/juice_sc_mga_apm_v01.obj
+      material: aluminium
+      at: [-0.001398, -0.0008933, 0.0034416]
+      turn: [0, 0, 180]
+    # The 10.6 m magnetometer boom, deployed away from the dish (its hinge frame).
+    - url: https://spiftp.esac.esa.int/data/SPICE/JUICE/kernels/dsk/juice_sc_mag_boom_v01.obj
+      material: aluminium
+      at: [0.0013801, -0.0008574, 0.0001682]
+      turn: [180, 90, 0]
+  page: https://www.cosmos.esa.int/web/spice/operational-kernels
+  credit: ESA SPICE Service and the JUICE team, converted by Apsis
+  licence: CC BY-NC 3.0 IGO
+  lengthM: 30
+  # Its dish faces −x, its wings run along y.
+  rotate: [0, 90, 0]
+  # Dish down in AR: antenna-up, it would stand on its 10 m magnetometer boom.
+  arUp: -z

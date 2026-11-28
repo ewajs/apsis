@@ -251,6 +251,16 @@
       "ours": false,
       "source": "https://www.cosmos.esa.int/web/spice/operational-kernels",
       "dimensionsM": [4.729, 3.185, 17.5]
+    },
+    {
+      "id": "juice",
+      "file": "juice.glb",
+      "lengthM": 30,
+      "credit": "ESA SPICE Service and the JUICE team, converted by Apsis",
+      "licence": "CC BY-NC 3.0 IGO",
+      "ours": false,
+      "source": "https://www.cosmos.esa.int/web/spice/operational-kernels",
+      "dimensionsM": [7.382, 19.985, 30]
     }
   ]
 }

@@ -16,8 +16,8 @@
   shapes are CC BY-NC 3.0 IGO, which a free, non-commercial app meets with credit. The
   code stays MIT; each asset keeps its own licence, stated beside it and on the card (as
   the textures' CC BY), so a commercial fork would have to replace those files. Only
-  files under a mission's `kernels/` folder, which the licence names. Mars Express and
-  TGO so far.
+  files under a mission's `kernels/` folder, which the licence names. Mars Express, TGO
+  and JUICE so far.
 - **Not used:** ESA's Scifleet models (their terms forbid redistribution and derivative
   works without written permission), NASA's Eyes assets (no licence stated), and
   Sketchfab uploads of unclear provenance. BepiColombo and Psyche are therefore ours.
