@@ -32,6 +32,9 @@ export function bodyName(id: string): string {
     vesta: () => msg('Vesta', { id: 'small-vesta' }),
     'psyche-asteroid': () => msg('Psyche (asteroide)', { id: 'small-psyche' }),
     didymos: () => msg('Dídimo', { id: 'small-didymos' }),
+    bennu: () => msg('Bennu', { id: 'small-bennu' }),
+    ryugu: () => msg('Ryugu', { id: 'small-ryugu' }),
+    apophis: () => msg('Apofis', { id: 'small-apophis' }),
     'comet-67p': () => msg('67P/Churiumov-Guerasimenko', { id: 'small-67p' }),
     arrokoth: () => msg('Arrokoth', { id: 'small-arrokoth' }),
   };
@@ -46,6 +49,9 @@ export function bodyType(id: string): string {
     vesta: () => msg('Asteroide', { id: 'type-asteroid' }),
     'psyche-asteroid': () => msg('Asteroide metálico', { id: 'type-metal-asteroid' }),
     didymos: () => msg('Asteroide cercano a la Tierra', { id: 'type-near-earth-asteroid' }),
+    bennu: () => msg('Asteroide cercano a la Tierra', { id: 'type-near-earth-asteroid' }),
+    ryugu: () => msg('Asteroide cercano a la Tierra', { id: 'type-near-earth-asteroid' }),
+    apophis: () => msg('Asteroide cercano a la Tierra', { id: 'type-near-earth-asteroid' }),
     'comet-67p': () => msg('Cometa', { id: 'type-comet' }),
     arrokoth: () => msg('Objeto del cinturón de Kuiper', { id: 'type-kuiper-belt' }),
   };

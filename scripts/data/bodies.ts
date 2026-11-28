@@ -129,6 +129,9 @@ export const SMALL_BODIES: readonly Body[] = [
   { id: 'vesta', horizonsId: '4;', kind: 'small', track: SUN_TRACK },
   { id: 'psyche-asteroid', horizonsId: '16;', kind: 'small', track: SUN_TRACK },
   { id: 'didymos', horizonsId: '65803;', kind: 'small', track: SUN_TRACK },
+  { id: 'bennu', horizonsId: '101955;', kind: 'small', track: SUN_TRACK },
+  { id: 'ryugu', horizonsId: '162173;', kind: 'small', track: SUN_TRACK },
+  { id: 'apophis', horizonsId: '99942;', kind: 'small', track: SUN_TRACK },
   { id: 'comet-67p', horizonsId: 'DES=1000012;CAP;', kind: 'small', track: SUN_TRACK },
   { id: 'arrokoth', horizonsId: '486958;', kind: 'small', track: SUN_TRACK },
 ];

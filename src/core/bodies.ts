@@ -32,6 +32,9 @@ export const RADIUS_KM: Readonly<Record<string, number>> = {
   vesta: 262.7,
   'psyche-asteroid': 111,
   didymos: 0.39,
+  bennu: 0.245,
+  ryugu: 0.448,
+  apophis: 0.17,
   'comet-67p': 1.65,
   arrokoth: 9,
 };
