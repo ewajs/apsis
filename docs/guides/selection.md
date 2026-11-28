@@ -102,14 +102,21 @@ it.
 ## In 3D: the flight
 
 `scene.select(id)` changes the focus (what the camera orbits, the floating origin;
-see [scene.md](scene.md)) and starts a flight of `FLIGHT_MS` (1.2 s), or none for
-those who prefer reduced motion. Each frame of the flight (`#fly`):
+see [scene.md](scene.md)) and starts a flight of `FLIGHT_MS` (0.9 to 3.2 s, longer
+the more orders of magnitude it crosses), or none for those who prefer reduced
+motion. Each frame of the flight (`#fly`), eased in and out (smoothstep):
 
-- **The origin** moves from where it was towards the new focus, easing in and out
-  (smoothstep), so everything glides rather than jumps.
 - **The distance** changes by equal factors (interpolated on a log scale): from 3 AU
   to Neptune's 12 radii is a factor of 1,700, and a straight line would rush through
   the close part.
+- **The origin**, what the camera looks at, moves from where it was towards the new
+  focus at the distance's pace (`flightOrigin`, `scene/flight.ts`): flying in, its
+  offset to the focus shrinks with the camera's distance, so the focus grows in the
+  middle of the view; flying out, the view holds on where it started until the camera
+  is far enough to take in where it goes. Moved linearly instead (until v0.7.2), a
+  flight from Juno to the ISS looked at empty space for most of the way, 200,000 km
+  off the station with the camera 50,000 km from it, and the station leapt in at the
+  end.
 - **The direction** stays for a planet or the Sun. A spacecraft has no size to frame,
   so the camera stands outside it, at 1.5 times its distance from the Sun, tilted 32°
   above the ecliptic and looking in: the neighbourhood ADR 0005 asks for, the inner

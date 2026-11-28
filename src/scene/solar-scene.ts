@@ -46,6 +46,7 @@ import {
 } from './apparent-size.ts';
 import { CraftModels } from './craft-models.ts';
 import { LabelLayer, type ScreenBody } from './label-layer.ts';
+import { flightOrigin } from './flight.ts';
 import { sphereBasis } from './sphere-basis.ts';
 
 /** A body the scene can draw. */
@@ -612,8 +613,9 @@ export class SolarScene {
    * Moves the camera along a flight, if one is under way, and returns this frame's
    * origin: part of the way from where the flight started to the focus, easing in and
    * out. The distance changes by equal factors (log scale), so a flight from 30 AU to a
-   * planet's 12 radii doesn't rush through the last part. A spacecraft is seen from
-   * outside its distance from the Sun, looking in (`CRAFT_FOCUS_SUN_DISTANCES`).
+   * planet's 12 radii doesn't rush through the last part, and the origin keeps pace
+   * with it (`flightOrigin`), so the focus never leaves the view. A spacecraft is seen
+   * from outside its distance from the Sun, looking in (`CRAFT_FOCUS_SUN_DISTANCES`).
    */
   #fly(focusAt: Vector3): Vector3 {
     const flight = this.#flight;
@@ -623,11 +625,10 @@ export class SolarScene {
     const t = flight.still ? 1 : Math.min(1, (performance.now() - flight.at) / to.ms);
     const eased = t * t * (3 - 2 * t);
     const along = flight.direction.clone().lerp(to.direction, eased).normalize();
-    this.#camera.position.copy(
-      along.multiplyScalar(flight.distance * (to.distance / flight.distance) ** eased),
-    );
+    const distance = flight.distance * (to.distance / flight.distance) ** eased;
+    this.#camera.position.copy(along.multiplyScalar(distance));
     if (t === 1) this.#flight = undefined;
-    return add(flight.from, scale(subtract(focusAt, flight.from), eased));
+    return flightOrigin(flight.from, focusAt, eased, distance, flight.distance, to.distance);
   }
 
   /** Where a flight to the focus (at `focusAt`) ends, and how long it takes from `from` km. */
