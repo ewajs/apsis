@@ -150,6 +150,67 @@
   rotate: [0, -90, 90]
   arUp: -z
 
+# Voyager 2 is Voyager 1's twin: the same model.
+- id: voyager-2
+  url: https://assets.science.nasa.gov/content/dam/science/psd/solar/2023/09/v/Voyager.glb
+  page: https://science.nasa.gov/resource/voyager-3d-model/
+  credit: NASA VTAD
+  licence: Public domain
+  lengthM: 13
+  rotate: [90, 0, 0]
+
+# Pioneer 11 is Pioneer 10's twin: the same model, in metres (its dish is 2.74 m).
+- id: pioneer-10
+  url: https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Pioneer%2010/Pioneer%2010.glb
+  page: https://science.nasa.gov/3d-resources/pioneer/
+  credit: NASA
+  licence: Public domain
+  lengthM: 8.25
+  # Its dish faces −z; the RTG trusses run along x, the magnetometer boom along −y.
+  rotate: [180, 0, -90]
+
+- id: pioneer-11
+  url: https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Pioneer%2010/Pioneer%2010.glb
+  page: https://science.nasa.gov/3d-resources/pioneer/
+  credit: NASA
+  licence: Public domain
+  lengthM: 8.25
+  rotate: [180, 0, -90]
+
+- id: ulysses
+  url: https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Ulysses/Ulysses.glb
+  page: https://science.nasa.gov/3d-resources/ulysses/
+  credit: NASA
+  licence: Public domain
+  # The 72 m wire antenna, along x, left out: it would dwarf everything else.
+  keep: { min: [-3, -20, -20], max: [3, 20, 20] }
+  lengthM: 10.2
+  # Its dish faces +y, the axial boom −y, the radial boom −z.
+  rotate: [90, 0, 0]
+  # Body on the floor and the axial boom up, rather than standing on the boom.
+  arUp: -z
+
+- id: messenger
+  url: https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/MErcury%20Surface%2C%20Space%20ENvironment%2C%20GEochemistry%2C%20and%20Ranging%20(MESSENGER)/MErcury%20Surface%2C%20Space%20ENvironment%2C%20GEochemistry%2C%20and%20Ranging%20(MESSENGER).glb
+  page: https://science.nasa.gov/3d-resources/mercury-surface-space-environment-geochemistry-and-ranging-messenger/
+  credit: NASA
+  licence: Public domain
+  # About 6 m across its solar panels (JHU/APL).
+  lengthM: 6.1
+  # Its sunshade faces +x, the panels run along z.
+  rotate: [-90, 0, -90]
+  pointing: sun
+
+- id: osiris-rex
+  url: https://assets.science.nasa.gov/content/dam/science/psd/solar/2023/09/o/Osiris_Rex.glb
+  page: https://science.nasa.gov/resource/osiris-rex-3d-model/
+  credit: NASA VTAD
+  licence: Public domain
+  # 6.2 m across its solar arrays; the sampling arm (TAGSAM) out, as at Bennu.
+  lengthM: 6.2
+  # Its dish faces +x, the arrays run along z.
+  rotate: [-90, 0, -90]
+
 # ESA's SPICE kernels (CC BY-NC 3.0 IGO): shapes in pieces, without materials, so each
 # part gets ours (ADR 0013). Only files under a mission's kernels/ folder, which the
 # licence names.

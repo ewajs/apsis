@@ -33,8 +33,10 @@ import {
   BufferGeometry,
   Euler,
   Group,
+  Matrix4,
   Mesh as ThreeMesh,
   Quaternion,
+  Vector3,
 } from 'three';
 import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 import { format, resolveConfig } from 'prettier';
@@ -56,6 +58,12 @@ type Recipe = {
   page?: string;
   /** A direct download of a GLB or glTF file. */
   url?: string;
+  /**
+   * For a downloaded model: only the triangles wholly inside this box (file units and
+   * axes) are kept, to leave out what would dwarf the spacecraft (Ulysses's 72 m wire
+   * antenna).
+   */
+  keep?: Box;
   /** Turns, in degrees about x, then y, then z, that bring it into the body frame. */
   rotate?: [number, number, number];
   /** Our own: built by `scripts/models/own/<id>.ts`. */
@@ -70,7 +78,7 @@ type Recipe = {
     material: keyof typeof materials;
     at?: [number, number, number];
     turn?: [number, number, number];
-    keep?: { min: [number, number, number]; max: [number, number, number] };
+    keep?: Box;
   }[];
   /**
    * Source materials (by name) to replace with ours from `own/parts.ts`, where a model
@@ -95,6 +103,9 @@ type Recipe = {
    */
   arUp?: '+z' | '-z';
 };
+
+/** A box, `min` to `max` corners. */
+type Box = { min: [number, number, number]; max: [number, number, number] };
 
 /** The size a model should stay under, in bytes (ADR 0013). */
 const BUDGET_BYTES = 5e6;
@@ -209,7 +220,38 @@ async function load(recipe: Recipe): Promise<Document> {
     if (!response.ok) throw new Error(`${recipe.id}: ${response.status} for ${recipe.url}`);
     writeFileSync(cached, new Uint8Array(await response.arrayBuffer()));
   }
-  return io.read(cached);
+  const document = await io.read(cached);
+  if (recipe.keep) clipDocument(document, recipe.keep);
+  return document;
+}
+
+/** Leaves out every triangle of the document not wholly inside the box (`Recipe.keep`). */
+function clipDocument(document: Document, keep: Box): void {
+  const buffer = document.getRoot().listBuffers()[0]!;
+  for (const node of document.getRoot().listNodes()) {
+    const mesh = node.getMesh();
+    if (!mesh) continue;
+    const world = new Matrix4().fromArray(node.getWorldMatrix());
+    for (const primitive of mesh.listPrimitives()) {
+      const position = primitive.getAttribute('POSITION')!;
+      const points = new Float32Array(position.getCount() * 3);
+      const point = new Vector3();
+      for (let i = 0; i < position.getCount(); i++) {
+        point
+          .fromArray(position.getElement(i, []))
+          .applyMatrix4(world)
+          .toArray(points, 3 * i);
+      }
+      const indices = primitive.getIndices()?.getArray();
+      const all = indices
+        ? Uint32Array.from(indices)
+        : Uint32Array.from({ length: position.getCount() }, (_, i) => i);
+      const kept = clip(points, all, keep);
+      primitive.setIndices(
+        document.createAccessor().setType('SCALAR').setArray(kept).setBuffer(buffer),
+      );
+    }
+  }
 }
 
 /**
@@ -249,8 +291,8 @@ async function fromParts(id: string, parts: NonNullable<Recipe['parts']>): Promi
 function clip(
   positions: Float32Array,
   indices: Uint32Array,
-  { min, max }: { min: [number, number, number]; max: [number, number, number] },
-): Uint32Array {
+  { min, max }: Box,
+): Uint32Array<ArrayBuffer> {
   const inside = (v: number) =>
     [0, 1, 2].every((k) => positions[3 * v + k]! >= min[k]! && positions[3 * v + k]! <= max[k]!);
   const kept: number[] = [];

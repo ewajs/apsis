@@ -38,6 +38,12 @@ from `own/parts.ts`), add its entry, run the script, and check it:
   `own/parts.ts`. Its texture, if any, goes.
 - **Its look in the app,** close up, under the Sun.
 
+A part that would dwarf the rest is left out with `keep`, a box in the file's units: only
+the triangles wholly inside stay (Ulysses's 72 m wire antenna, as Mars Express's MARSIS
+booms below). Twins share a source (Voyager 1 and 2, Pioneer 10 and 11), each with its own
+files. MESSENGER flies with its sunshade to the Sun, so the shade is its +Z and it says
+`pointing: sun`.
+
 Heavy sources take `simplify` (the fraction of triangles to keep: Europa Clipper keeps
 35% of 204,000), and `simplifyError` where seams keep the simplifier from removing much
 (the ISS). Textures become WebP, at most 2048 px; the script warns above 5 MB.
@@ -96,6 +102,11 @@ edges over 30° kept sharp.
 | Mars Odyssey   | science.nasa.gov Mars 3D resources (antenna's pose approximate) | NASA                            | 0.5 MB |
 | ISS            | science.nasa.gov 3D model, simplified                           | NASA                            | 5.8 MB |
 | Hubble         | science.nasa.gov 3D model                                       | NASA                            | 0.6 MB |
+| Voyager 2      | science.nasa.gov 3D model (Voyager 1's)                         | NASA VTAD                       | 0.4 MB |
+| Pioneer 10, 11 | nasa/NASA-3D-Resources (one model for the twins)                | NASA                            | 0.2 MB |
+| Ulysses        | nasa/NASA-3D-Resources, its 72 m wire antenna left out          | NASA                            | 0.2 MB |
+| MESSENGER      | nasa/NASA-3D-Resources                                          | NASA                            | 0.3 MB |
+| OSIRIS-REx     | science.nasa.gov 3D model (sampling arm out)                    | NASA VTAD                       | 0.5 MB |
 | Mars Express   | ESA SPICE kernels (DSK), our materials; MARSIS booms left out   | ESA SPICE Service, MEX team     | 0.2 MB |
 | ExoMars TGO    | ESA SPICE kernels (DSK), our materials (antenna's pose stowed)  | ESA SPICE Service, TGO team     | 0.3 MB |
 
