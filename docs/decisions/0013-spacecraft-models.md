@@ -12,11 +12,15 @@
   the source); otherwise **our own**, built in code from simple parts and labelled
   "simplified, made for Apsis" on the card. Every model's credit and licence travel with
   it (`public/models/index.json`) and show on the card.
+- **ESA's SPICE kernels, used** (amended 2026-11-28, v0.7.5, the owner's call): their
+  shapes are CC BY-NC 3.0 IGO, which a free, non-commercial app meets with credit. The
+  code stays MIT; each asset keeps its own licence, stated beside it and on the card (as
+  the textures' CC BY), so a commercial fork would have to replace those files. Only
+  files under a mission's `kernels/` folder, which the licence names. Mars Express and
+  TGO so far.
 - **Not used:** ESA's Scifleet models (their terms forbid redistribution and derivative
-  works), ESA's SPICE models (CC BY-NC 3.0 IGO: usable by a non-commercial app, but they
-  would tie every fork of an MIT project to non-commercial use), NASA's Eyes assets (no
-  licence stated), and Sketchfab uploads of unclear provenance. BepiColombo and Psyche
-  are therefore ours.
+  works without written permission), NASA's Eyes assets (no licence stated), and
+  Sketchfab uploads of unclear provenance. BepiColombo and Psyche are therefore ours.
 - **One pipeline,** `npm run models` (`data/models.yaml` → `public/models/`): fetch (cached
   in `.cache/`), bring into **one body frame** (metres, centred, +Z along the high-gain
   antenna, +Y along the solar arrays), scale to the real size, merge and prune, quantise

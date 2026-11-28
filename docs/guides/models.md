@@ -64,8 +64,18 @@ in the page and hands it to Quick Look (`scene/ar-export.ts`).
 ## The models, and where they come from
 
 Checked 2026-11-28 (5.1). NASA's models carry no copyright ("free and without
-copyright"; NASA credited as the source). ESA's are not usable here: Scifleet forbids
-redistribution and derivative works, the SPICE models are non-commercial (ADR 0013).
+copyright"; NASA credited as the source). ESA's: its SPICE service publishes spacecraft
+shapes among the missions' kernels, under CC BY-NC 3.0 IGO (credit the SPICE service and
+the mission team, say what was changed, no commercial use), which a free app meets; we
+take only files under a mission's `kernels/` folder, which the licence names, not its
+`misc/` models. Scifleet forbids redistribution and derivative works without written
+permission (ADR 0013).
+
+ESA's kernel shapes come in pieces without materials (`parts` in `data/models.yaml`):
+each part downloaded, placed where it sits on the spacecraft (wings come in their own
+frames), clipped if needed (Mars Express's 40 m MARSIS booms would dwarf everything) and
+given one of our materials (`own/parts.ts`: gold blanket, solar cells, white), with
+edges over 30° kept sharp.
 
 | Spacecraft     | Source                                                          | Credit                          | Size   |
 | -------------- | --------------------------------------------------------------- | ------------------------------- | ------ |
@@ -86,9 +96,11 @@ redistribution and derivative works, the SPICE models are non-commercial (ADR 00
 | Mars Odyssey   | science.nasa.gov Mars 3D resources (antenna's pose approximate) | NASA                            | 0.5 MB |
 | ISS            | science.nasa.gov 3D model, simplified                           | NASA                            | 5.8 MB |
 | Hubble         | science.nasa.gov 3D model                                       | NASA                            | 0.6 MB |
+| Mars Express   | ESA SPICE kernels (DSK), our materials; MARSIS booms left out   | ESA SPICE Service, MEX team     | 0.2 MB |
+| ExoMars TGO    | ESA SPICE kernels (DSK), our materials (antenna's pose stowed)  | ESA SPICE Service, TGO team     | 0.3 MB |
 
-Mars Express, TGO and Hope have no free model yet (ESA's and the UAE's terms, ADR
-0013), nor has Tiangong: markers for now.
+Hope and Tiangong have no free model yet: markers for now, ours later. BepiColombo stays
+ours: its SPICE kernels are binary (DSK), not OBJ.
 
 The ISS is over the 5 MB budget, knowingly: 195,000 triangles of real detail across 343
 parts, after the simplifier took what it could without blurring the trusses; it loads

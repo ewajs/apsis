@@ -46,7 +46,7 @@ describe('mapLikeSphere', () => {
 
 describe('parseObj', () => {
   it('reads vertices and faces, polygons as fans, with or without slashes', () => {
-    const mesh = parseObj('# x\nv 0 0 0\nv 1 0 0\nv 1 1 0\nv 0 1 0\nf 1/1 2/2 3/3 4/4\n');
+    const mesh = parseObj('# x\nv 0 0 0\nv 1 0 0\n  v 1 1 0\nv 0 1 0\n  f 1/1 2/2 3/3 4/4\n');
     expect(mesh.positions.length).toBe(12);
     expect(Array.from(mesh.indices)).toEqual([0, 1, 2, 0, 2, 3]);
   });

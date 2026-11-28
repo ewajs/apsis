@@ -121,13 +121,14 @@ satellites out.
 
 ## Real shapes
 
-Phobos, Vesta, comet 67P and Arrokoth aren't round. Up close they take the shape models
+Phobos, Deimos, Vesta, comet 67P and Arrokoth aren't round. Up close they take the shape models
 their missions published, built by `npm run shapes` from `data/shapes.yaml` into
 `public/models/bodies/` (with an index the app reads, `core/shapes.ts`):
 
 | Body     | Shape model                                 | Credit                                       | Licence          | Triangles     |
 | -------- | ------------------------------------------- | -------------------------------------------- | ---------------- | ------------- |
 | Phobos   | Gaskell, PDS Small Bodies Node              | R. W. Gaskell, NASA Planetary Data System    | Public domain    | 3.1 M → 200 k |
+| Deimos   | Thomas, among Mars Express's SPICE kernels  | P. C. Thomas; ESA SPICE Service, MEX team    | CC BY-NC 3.0 IGO | 5 k           |
 | Vesta    | Dawn, PDS Small Bodies Node                 | NASA/JPL-Caltech/UCLA/MPS/DLR/IDA, NASA PDS  | Public domain    | 197 k         |
 | 67P      | Rosetta OSIRIS SHAP2, PDS Small Bodies Node | ESA/Rosetta/MPS for OSIRIS Team (…/DASP/IDA) | CC BY-SA 3.0 IGO | 1.3 M → 200 k |
 | Arrokoth | New Horizons, Porter et al. 2024, PDS       | NASA/JHUAPL/SwRI, NASA PDS                   | Public domain    | 41 k          |
@@ -138,8 +139,7 @@ texture coordinates and smooth normals (`scripts/models/shape-uv.ts`, tested aga
 `SphereGeometry`). So the scene swaps the sphere's geometry for the shape and nothing
 else changes: the same map (Phobos, Vesta), the same turning, facing the planet for a
 moon. It does so once the body is at its true size and at least 16 px across
-(`#showShape`, `scene/body-shapes.ts`); each file is 0.3–1.7 MB. The card credits the
+(`#showShape`, `scene/body-shapes.ts`); each file is 0.04–1.7 MB. The card credits the
 shape ("Forma 3D: …").
 
-Deimos's shape (Thomas, PDS) sits behind a download check the script can't pass;
 Psyche and Didymos have no published model in the archive: spheres for now, ours later.

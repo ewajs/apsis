@@ -6,7 +6,7 @@ export const templates = {
   tagline: 'Where are they now?',
   'credit-horizons': 'Positions: JPL Horizons, NASA/JPL-Caltech.',
   'credit-shapes':
-    'Shapes of Phobos, Vesta, comet 67P and Arrokoth: models published by NASA (PDS) and ESA (Rosetta). Each card says where its own comes from.',
+    'Shapes of Phobos, Deimos, Vesta, comet 67P and Arrokoth: models published by NASA (PDS) and ESA (Rosetta and its SPICE service). Each card says where its own comes from.',
   'credit-celestrak': 'Satellites around Earth: orbital data from CelesTrak, computed in Apsis.',
   'data-date': str`Data as of ${0}`,
   sun: 'Sun',
@@ -128,6 +128,6 @@ export const templates = {
   'info-sources': 'Where it all comes from',
   'credit-textures': 'Textures: Solar System Scope, CC BY 4.0, based on NASA data.',
   'credit-models':
-    'Spacecraft 3D models: NASA, without copyright; BepiColombo and Psyche, simplified, made for Apsis. Each card says where its own comes from.',
+    'Spacecraft 3D models: NASA, without copyright; Mars Express and TGO, from ESA’s SPICE service (CC BY-NC 3.0 IGO), with Apsis materials; BepiColombo and Psyche, simplified, made for Apsis. Each card says where its own comes from.',
   'info-code': 'Open source',
 };

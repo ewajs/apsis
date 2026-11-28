@@ -149,8 +149,8 @@ The owner's priority: models and AR first, and they should look stunning (up to 
 - [x] **7.2 Moons.** The Moon, Io, Europa, Ganymede, Callisto, Titan, Enceladus.
 - [x] **7.3 Small bodies.** Pluto, Ceres, Vesta, 67P, Arrokoth, Psyche, Didymos; real
       shapes where a free shape model exists. Done as spheres; real shapes for Phobos,
-      Vesta, 67P and Arrokoth since v0.7.4 (published models); Deimos, Psyche and
-      Didymos still spheres.
+      Vesta, 67P and Arrokoth since v0.7.4 and Deimos since v0.7.5 (published models);
+      Psyche and Didymos still spheres.
 - [x] **7.4 Orbiters from daily elements.** Osculating elements once a day from
       Horizons, propagated in between (tiny data; disclosed as computed): Juno's
       perijoves, Cassini's Grand Finale, BepiColombo at Mercury, Dawn, Rosetta at 67P.
@@ -193,6 +193,12 @@ The owner's priority: models and AR first, and they should look stunning (up to 
 SPICE for missions Horizons lacks; a link to fly a trajectory in gravitas.
 
 ## Releases
+
+### v0.7.5 — ESA's Mars Express and TGO (2026-11-28)
+
+- Mars Express and the ExoMars Trace Gas Orbiter up close and in AR, from the shapes
+  ESA's SPICE service publishes (CC BY-NC 3.0 IGO), dressed in Apsis's materials.
+- Deimos takes its real shape too.
 
 ### v0.7.4 — Real shapes (2026-11-28)
 

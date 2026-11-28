@@ -1,13 +1,21 @@
 # Real shapes for irregular bodies (docs/guides/close-ups.md): `npm run shapes` builds
 # public/models/bodies/ from this list. Each is a published shape model in km, in the
 # body's own frame (x towards longitude 0, z towards the north pole), simplified to at
-# most `triangles`. Bodies without one stay spheres (Deimos, Psyche, Didymos for now).
+# most `triangles`. Bodies without one stay spheres (Psyche and Didymos for now).
 
 - id: phobos
   url: https://sbn.psi.edu/pds/shape-models/files/phobos/phobos_ver512q.tab.obj
   page: https://sbn.psi.edu/pds/resource/phobosshape.html
   credit: R. W. Gaskell, NASA Planetary Data System
   licence: Public domain
+  triangles: 200000
+
+- id: deimos
+  # Thomas's shape, as ESA's SPICE service publishes it among Mars Express's kernels.
+  url: https://spiftp.esac.esa.int/data/SPICE/MARS-EXPRESS/kernels/dsk/DEIMOS_K005_THO_V02.OBJ
+  page: https://www.cosmos.esa.int/web/spice/operational-kernels
+  credit: P. C. Thomas; ESA SPICE Service and the Mars Express team, converted by Apsis
+  licence: CC BY-NC 3.0 IGO
   triangles: 200000
 
 - id: vesta
