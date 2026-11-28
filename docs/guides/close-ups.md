@@ -34,8 +34,11 @@ Moons are `SceneBody`s with a `parent` and a `localOrbit`:
 - **turned** so the same face looks at their planet, as tidally locked moons do;
 - **orbits** from the day's elements (`sampleOrbit`), around the planet's position,
   through the moon (`orbitPathThrough`, as for planets);
-- **hidden** with their orbits while they're within 8 px of their planet's disc on
-  screen (`#hideCrowdedMoons`): from across the solar system they'd only crowd it.
+- **hidden** with their orbits while they're drawn as markers (enlarged to be seen)
+  within 8 px of their planet's disc on screen (`moonCrowds`, `#hideCrowdedMoons`):
+  from across the solar system they'd only crowd it. A moon at its true size is never
+  hidden this way: in front of its planet it shows, behind it the planet hides it. Nor
+  is the moon in view (until v0.7.3, Io vanished with Jupiter behind it).
 
 The 2D map and the AR tabletop leave moons out: at their scale a moon sits on its
 planet.
