@@ -1,6 +1,6 @@
 /**
- * Loads what `npm run data` built (ADR 0011): first the index, the catalogue and the
- * planet orbits, then each body's years on demand, as the shown instant needs them
+ * Loads what `npm run data` built (ADR 0011): first the index, the catalogue, the objects
+ * (ADR 0020) and the planet orbits, then each body's years on demand, as the shown instant needs them
  * (`ChunkStore`). See docs/guides/data.md.
  */
 import type { Mission } from '../core/catalogue.ts';
@@ -16,13 +16,20 @@ import {
   type YearEntry,
 } from '../core/ephemeris.ts';
 import type { World } from '../core/positions.ts';
+import { parseObjects, type ObjectRecord } from '../core/objects.ts';
 import { parseModelIndex, type ModelEntry } from '../core/models.ts';
 import { parseShapeIndex, type ShapeEntry } from '../core/shapes.ts';
 import { parseGalleryIndex, type GalleryImage } from '../core/gallery.ts';
 import { assertOrbitFile, type OrbitFile } from '../core/orbit-file.ts';
 
 /** What's known before any positions load. */
-export type Catalogue = { index: DataIndex; missions: Mission[]; orbits: OrbitFile };
+export type Catalogue = {
+  index: DataIndex;
+  missions: Mission[];
+  /** Checked, not linked yet: the look and pictures join them as they arrive. */
+  objects: ObjectRecord[];
+  orbits: OrbitFile;
+};
 
 async function getJson<T>(url: string): Promise<T> {
   const response = await fetch(url);
@@ -31,15 +38,16 @@ async function getJson<T>(url: string): Promise<T> {
 }
 
 /**
- * Fetches the index, the catalogue and the orbits under `base` (the site's base URL plus
+ * Fetches the index, the catalogue, the objects and the orbits under `base` (the site's base URL plus
  * `data/`). Right after an app update, the service worker may still hold an index in
  * the previous format: then a fresh one is fetched, past the cache (the query string
  * makes it a different address).
  */
 export async function loadCatalogue(base: string): Promise<Catalogue> {
-  const [cached, missions, orbits] = await Promise.all([
+  const [cached, missions, objects, orbits] = await Promise.all([
     getJson<DataIndex>(`${base}index.json`),
     getJson<Mission[]>(`${base}catalogue.json`),
+    getJson<unknown>(`${base}objects.json`),
     getJson<unknown>(`${base}orbits.json`),
   ]);
   const index =
@@ -49,7 +57,8 @@ export async function loadCatalogue(base: string): Promise<Catalogue> {
   if (index.format !== DATA_FORMAT) throw new Error(`index.json: format ${index.format}`);
   const planets = index.bodies.filter((body) => body.kind === 'planet').map((body) => body.id);
   assertOrbitFile(orbits, planets);
-  return { index, missions, orbits };
+  // Checked again here: only the check makes ids `ObjectId`s, and it's cheap.
+  return { index, missions, objects: parseObjects(objects), orbits };
 }
 
 /** Bodies' yearly chunks, fetched on demand and kept for the visit. */

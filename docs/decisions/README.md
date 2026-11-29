@@ -25,3 +25,4 @@ not silently contradicted by code.
 | [0017](0017-gallery.md)                            | Mission pictures: hand-picked, converted once and committed            |
 | [0018](0018-updates-while-open.md)                 | Updates while open: at a safe moment, then a reload that says so       |
 | [0019](0019-camera-and-navigation.md)              | The camera turns with the focus and its parent; going back is explicit |
+| [0020](0020-objects.md)                            | One model for every object: typed records, linked once at load         |

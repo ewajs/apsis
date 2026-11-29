@@ -1,4 +1,5 @@
-node_modules/
+# No trailing slash: in a worktree it's a symlink, which `node_modules/` would miss.
+node_modules
 dist/
 coverage/
 .vite/

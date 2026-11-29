@@ -1,0 +1,192 @@
+# The planets (ADR 0020, docs/guides/objects.md), from the Sun outwards.
+#
+# - Radii are the volumetric mean (gas giants' at the 1-bar level). Radii, day (solar
+#   day, sunrise to sunrise), year (sidereal orbit period) and moons: NASA's planetary
+#   fact sheets, https://nssdc.gsfc.nasa.gov/planetary/factsheet/ (updated 13 November
+#   2026); mean temperatures from its overview table.
+# - Saturn's rings, as drawn: from the inner edge of the C ring to the outer edge of the
+#   A ring (NASA's Saturn fact sheet).
+# - A pull request that changes facts links its sources.
+
+- id: mercury
+  kind: planet
+  around: sun
+  name: { es: Mercurio, en: Mercury }
+  blurb:
+    es: 'El planeta más chico y el más cercano al Sol. Da una vuelta en 88 días, pero un día entero, de amanecer a amanecer, le dura el doble: 176.'
+    en: 'The smallest planet and the closest to the Sun. It goes round in 88 days, yet one full day, sunrise to sunrise, lasts twice as long: 176.'
+  size: { radiusKm: 2439.7 }
+  facts:
+    - label: { es: Duración del día, en: Length of day }
+      value: { es: 176 días terrestres, en: 176 Earth days }
+    - label: { es: Duración del año, en: Length of year }
+      value: { es: 88 días, en: 88 days }
+    - label: { es: Temperatura media, en: Mean temperature }
+      value: { es: 167 °C, en: 167 °C }
+    - label: { es: Lunas conocidas, en: Known moons }
+      value: { es: Ninguna, en: None }
+  links:
+    - { url: 'https://es.wikipedia.org/wiki/Mercurio_(planeta)', lang: es }
+    - { url: 'https://en.wikipedia.org/wiki/Mercury_(planet)', lang: en }
+    - { url: 'https://science.nasa.gov/mercury/' }
+
+- id: venus
+  kind: planet
+  around: sun
+  name: { es: Venus, en: Venus }
+  blurb:
+    es: Casi del tamaño de la Tierra, pero envuelto en nubes de ácido sulfúrico sobre un suelo a 464 °C, el más caliente del sistema solar. Gira al revés que casi todos los planetas.
+    en: Nearly Earth's size, but wrapped in clouds of sulphuric acid over ground at 464 °C, the hottest in the solar system. It spins the opposite way to almost every other planet.
+  size: { radiusKm: 6051.8 }
+  facts:
+    - label: { es: Duración del día, en: Length of day }
+      value: { es: 117 días terrestres, en: 117 Earth days }
+    - label: { es: Duración del año, en: Length of year }
+      value: { es: 225 días, en: 225 days }
+    - label: { es: Temperatura media, en: Mean temperature }
+      value: { es: 464 °C, en: 464 °C }
+    - label: { es: Lunas conocidas, en: Known moons }
+      value: { es: Ninguna, en: None }
+  links:
+    - { url: 'https://es.wikipedia.org/wiki/Venus_(planeta)', lang: es }
+    - { url: 'https://en.wikipedia.org/wiki/Venus', lang: en }
+    - { url: 'https://science.nasa.gov/venus/' }
+
+- id: earth
+  kind: planet
+  around: sun
+  name: { es: Tierra, en: Earth }
+  blurb:
+    es: El único planeta con agua líquida en la superficie y el único lugar donde sabemos que hay vida. De acá salieron todas las naves que ves en Apsis.
+    en: The only planet with liquid water on its surface, and the only place we know has life. Every spacecraft you see in Apsis set out from here.
+  size: { radiusKm: 6371.0 }
+  facts:
+    - label: { es: Duración del día, en: Length of day }
+      value: { es: 24 horas, en: 24 hours }
+    - label: { es: Duración del año, en: Length of year }
+      value: { es: 365 días y 6 horas, en: 365 days and 6 hours }
+    - label: { es: Temperatura media, en: Mean temperature }
+      value: { es: 15 °C, en: 15 °C }
+    - label: { es: Lunas conocidas, en: Known moons }
+      value: { es: '1', en: '1' }
+  links:
+    - { url: 'https://es.wikipedia.org/wiki/Tierra', lang: es }
+    - { url: 'https://en.wikipedia.org/wiki/Earth', lang: en }
+    - { url: 'https://science.nasa.gov/earth/' }
+
+- id: mars
+  kind: planet
+  around: sun
+  name: { es: Marte, en: Mars }
+  blurb:
+    es: Un desierto frío y rojo, teñido por el óxido de hierro de su polvo. Tiene el volcán más alto del sistema solar, el monte Olimpo, y hoy lo recorren robots.
+    en: A cold red desert, coloured by the iron oxide in its dust. It has the tallest volcano in the solar system, Olympus Mons, and robots roam it today.
+  size: { radiusKm: 3389.5 }
+  facts:
+    - label: { es: Duración del día, en: Length of day }
+      value: { es: 24 h 40 min, en: 24 h 40 min }
+    - label: { es: Duración del año, en: Length of year }
+      value: { es: 687 días, en: 687 days }
+    - label: { es: Temperatura media, en: Mean temperature }
+      value: { es: −65 °C, en: −65 °C }
+    - label: { es: Lunas conocidas, en: Known moons }
+      value: { es: '2', en: '2' }
+  links:
+    - { url: 'https://es.wikipedia.org/wiki/Marte_(planeta)', lang: es }
+    - { url: 'https://en.wikipedia.org/wiki/Mars', lang: en }
+    - { url: 'https://science.nasa.gov/mars/' }
+
+- id: jupiter
+  kind: planet
+  around: sun
+  name: { es: Júpiter, en: Jupiter }
+  blurb:
+    es: 'El gigante: adentro le entran más de mil Tierras. Es casi todo hidrógeno y helio, y su Gran Mancha Roja es una tormenta más ancha que nuestro planeta.'
+    en: "The giant: more than a thousand Earths would fit inside. It's almost all hydrogen and helium, and its Great Red Spot is a storm wider than our planet."
+  size: { radiusKm: 69911 }
+  facts:
+    - label: { es: Duración del día, en: Length of day }
+      value: { es: 9 h 56 min, en: 9 h 56 min }
+    - label: { es: Duración del año, en: Length of year }
+      value: { es: '11,9 años', en: 11.9 years }
+    - label: { es: Temperatura media, en: Mean temperature }
+      value: { es: −110 °C, en: −110 °C }
+    - label: { es: Lunas conocidas, en: Known moons }
+      value: { es: '95', en: '95' }
+  links:
+    - { url: 'https://es.wikipedia.org/wiki/J%C3%BApiter_(planeta)', lang: es }
+    - { url: 'https://en.wikipedia.org/wiki/Jupiter', lang: en }
+    - { url: 'https://science.nasa.gov/jupiter/' }
+
+- id: saturn
+  kind: planet
+  around: sun
+  name: { es: Saturno, en: Saturn }
+  blurb:
+    es: El de los anillos, de hielo y roca, que miden más de 270.000 km de punta a punta. Es tan poco denso que flotaría en el agua, si hubiera una pileta tan grande.
+    en: The one with the rings, of ice and rock, more than 270,000 km from edge to edge. It's so light for its size that it would float in water, given a pool big enough.
+  size: { radiusKm: 58232 }
+  rings: { innerKm: 74658, outerKm: 136775 }
+  facts:
+    - label: { es: Duración del día, en: Length of day }
+      value: { es: 10 h 39 min, en: 10 h 39 min }
+    - label: { es: Duración del año, en: Length of year }
+      value: { es: '29,4 años', en: 29.4 years }
+    - label: { es: Temperatura media, en: Mean temperature }
+      value: { es: −140 °C, en: −140 °C }
+    - label: { es: Lunas conocidas, en: Known moons }
+      value: { es: '274', en: '274' }
+  links:
+    - { url: 'https://es.wikipedia.org/wiki/Saturno_(planeta)', lang: es }
+    - { url: 'https://en.wikipedia.org/wiki/Saturn', lang: en }
+    - { url: 'https://science.nasa.gov/saturn/' }
+
+- id: uranus
+  kind: planet
+  around: sun
+  name: { es: Urano, en: Uranus }
+  blurb:
+    es: 'Un gigante de hielo que gira acostado, con el eje casi sobre el plano de su órbita: cada polo pasa 42 años de día y 42 de noche. Fue el primer planeta descubierto con un telescopio.'
+    en: 'An ice giant that spins on its side, its axis nearly in the plane of its orbit: each pole gets 42 years of day, then 42 of night. It was the first planet found with a telescope.'
+  size: { radiusKm: 25362 }
+  discovered: { date: 1781-03-13, by: { es: William Herschel, en: William Herschel } }
+  facts:
+    - label: { es: Duración del día, en: Length of day }
+      value: { es: 17 h 14 min, en: 17 h 14 min }
+    - label: { es: Duración del año, en: Length of year }
+      value: { es: 84 años, en: 84 years }
+    - label: { es: Temperatura media, en: Mean temperature }
+      value: { es: −195 °C, en: −195 °C }
+    - label: { es: Lunas conocidas, en: Known moons }
+      value: { es: '28', en: '28' }
+  links:
+    - { url: 'https://es.wikipedia.org/wiki/Urano_(planeta)', lang: es }
+    - { url: 'https://en.wikipedia.org/wiki/Uranus', lang: en }
+    - { url: 'https://science.nasa.gov/uranus/' }
+
+- id: neptune
+  kind: planet
+  around: sun
+  name: { es: Neptuno, en: Neptune }
+  blurb:
+    es: El más lejano, de un azul intenso, con los vientos más rápidos del sistema solar. Lo encontraron en 1846 donde las cuentas decían que tenía que estar, antes de que nadie lo viera.
+    en: The farthest, a deep blue, with the fastest winds in the solar system. It was found in 1846 where calculations said it had to be, before anyone had seen it.
+  size: { radiusKm: 24622 }
+  discovered:
+    date: 1846-09-23
+    by:
+      es: Johann Galle, con los cálculos de Urbain Le Verrier
+      en: "Johann Galle, from Urbain Le Verrier's calculations"
+  facts:
+    - label: { es: Duración del día, en: Length of day }
+      value: { es: 16 h 7 min, en: 16 h 7 min }
+    - label: { es: Duración del año, en: Length of year }
+      value: { es: 165 años, en: 165 years }
+    - label: { es: Temperatura media, en: Mean temperature }
+      value: { es: −200 °C, en: −200 °C }
+    - label: { es: Lunas conocidas, en: Known moons }
+      value: { es: '16', en: '16' }
+  links:
+    - { url: 'https://es.wikipedia.org/wiki/Neptuno_(planeta)', lang: es }
+    - { url: 'https://en.wikipedia.org/wiki/Neptune', lang: en }
+    - { url: 'https://science.nasa.gov/neptune/' }

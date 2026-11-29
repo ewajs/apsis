@@ -13,8 +13,9 @@
 import '@fontsource-variable/inter';
 import '@fontsource-variable/space-grotesk';
 import './ui/styles.css';
-import { pickLocale, setLocale, type Locale } from './i18n/localization.ts';
-import { RADIUS_KM, SATURN_RINGS_KM } from './core/bodies.ts';
+import { localized, pickLocale, setLocale, type Locale } from './i18n/localization.ts';
+import { RADIUS_KM } from './core/bodies.ts';
+import { findObject, linkCatalogue, type Objects } from './core/objects.ts';
 import { ROTATION } from './core/rotation.ts';
 import { bodyName } from './i18n/bodies.ts';
 import { SPEEDS, type Playback, type Speed } from './core/playback.ts';
@@ -109,6 +110,8 @@ const TEXTURES: Readonly<Record<string, string>> = {
   vesta: 'bodies/2k_vesta.jpg',
   bennu: 'bodies/2k_bennu.jpg',
 };
+/** Rings' textures (with transparency), by planet id. */
+const RING_TEXTURES: Readonly<Record<string, string>> = { saturn: '2k_saturn_ring_alpha.png' };
 /** Moons and small bodies without a map: a rock colour each. */
 const COLORS: Readonly<Record<string, string>> = {
   hyperion: '#a39684',
@@ -137,12 +140,37 @@ sceneView.hidden = true;
 app.append(map, sceneView);
 
 let data: Catalogue | undefined;
+/** Everything Apsis shows, linked (ADR 0020); empty until the data arrives. */
+let objects: Objects = new Map();
+
+/**
+ * Links the objects again with what has arrived of their look (models, shapes) and
+ * pictures: cheap, and each arrives once.
+ */
+function relink() {
+  if (!data) return;
+  objects = linkCatalogue(data.objects, { maps: TEXTURES, colors: COLORS, models, shapes });
+}
+
+/** A body's mean radius, km: the Sun's and the planets' from the objects. Spacecraft: 0. */
+function radiusKm(id: string): number {
+  const object = findObject(objects, id);
+  if (object) return object.kind === 'spacecraft' ? 0 : object.size.radiusKm;
+  return RADIUS_KM[id] ?? 0;
+}
+
+/** A planet's rings, if it has any to draw. */
+function ringsOf(id: string) {
+  const object = findObject(objects, id);
+  return object?.kind === 'planet' ? object.rings : undefined;
+}
 /** The spacecraft models there are (ADR 0013), fetched once at start-up. */
 const modelsBase = `${import.meta.env.BASE_URL}models/`;
 const modelsLoading = loadModels(modelsBase);
 let models: Awaited<typeof modelsLoading> = [];
 void modelsLoading.then((loaded) => {
   models = loaded;
+  relink();
   showCard();
 });
 /** The irregular bodies' real shapes, fetched once at start-up (a small index). */
@@ -151,6 +179,7 @@ const shapesLoading = loadShapes(shapesBase);
 let shapes: Awaited<typeof shapesLoading> = [];
 void shapesLoading.then((loaded) => {
   shapes = loaded;
+  relink();
   showCard();
 });
 /**
@@ -195,7 +224,7 @@ function tableBodies(): TableBody[] {
       id: 'sun',
       kind: 'sun',
       at: [0, 0, 0],
-      radiusKm: RADIUS_KM.sun!,
+      radiusKm: radiusKm('sun'),
       texture: TEXTURES.sun,
       rotation: ROTATION.sun,
     },
@@ -213,14 +242,11 @@ function tableBodies(): TableBody[] {
             id: body.id,
             kind: 'planet',
             at,
-            radiusKm: RADIUS_KM[body.id] ?? 0,
+            radiusKm: radiusKm(body.id),
             texture: TEXTURES[body.id],
             orbit: data!.orbits.planets[body.id],
             rotation: ROTATION[body.id],
-            rings:
-              body.id === 'saturn'
-                ? { innerKm: SATURN_RINGS_KM.inner, outerKm: SATURN_RINGS_KM.outer }
-                : undefined,
+            rings: ringsOf(body.id),
           }
         : { id: body.id, kind: 'spacecraft', at, radiusKm: 0, trail: trailPoints(chunks, tdb) },
     );
@@ -338,6 +364,7 @@ app.addEventListener('locale-change', (event) => {
   localStorage.setItem(LOCALE_KEY, locale);
   void showLocale(locale).then(() => {
     scene?.setNames(names());
+    map.names = names();
     fillPicker();
     showCard();
   });
@@ -517,9 +544,10 @@ function fillPicker() {
     body.kind === 'moon' && body.track ? [{ id: body.id, parent: body.track.center }] : [],
   );
   const small = data.index.bodies.filter((body) => body.kind === 'small').map((body) => body.id);
+  const named = names();
   app.pickerEntries = pickerEntries(
     data.missions,
-    planets.map((body) => body.id),
+    ['sun', ...planets.map((body) => body.id)].map((id) => ({ id, name: named[id] ?? id })),
     moons,
     small,
   );
@@ -667,12 +695,16 @@ function startScene(): Promise<SolarScene | undefined> {
   return sceneStarting;
 }
 
-/** Every body's name in the language showing now: planets translated, missions as named. */
+/**
+ * Every body's name in the language showing now: the objects' (the Sun, the planets),
+ * moons and small bodies translated, missions as named.
+ */
 function names(): Record<string, string> {
-  const all: Record<string, string> = { sun: bodyName('sun') };
+  const all: Record<string, string> = {};
+  for (const object of objects.values()) all[object.id] = localized(object.name);
   for (const body of data?.index.bodies ?? []) {
-    all[body.id] =
-      body.kind === 'planet' || body.kind === 'moon' || body.kind === 'small'
+    all[body.id] ??=
+      body.kind === 'moon' || body.kind === 'small'
         ? bodyName(body.id)
         : (data!.missions.find((mission) => mission.id === body.id)?.name ?? body.id);
   }
@@ -717,33 +749,30 @@ function fillScene() {
   if (!scene || !data) return;
   const named = names();
   scene.setBodies(
-    data.index.bodies.map((body) => ({
-      id: body.id,
-      kind: body.kind,
-      name: named[body.id]!,
-      // Spacecraft are metres across: always drawn at their minimum size.
-      radiusKm: RADIUS_KM[body.id] ?? 0,
-      chunks: store!.chunks.get(body.id) ?? new Map(),
-      texture: TEXTURES[body.id],
-      orbit: data!.orbits.planets[body.id],
-      rotation: ROTATION[body.id],
-      rings:
-        body.id === 'saturn'
-          ? {
-              innerKm: SATURN_RINGS_KM.inner,
-              outerKm: SATURN_RINGS_KM.outer,
-              texture: '2k_saturn_ring_alpha.png',
-            }
-          : undefined,
-      // One way to place everything: a track where there is one, else states (ADR 0015).
-      place: (t: number) => positionAt(body.id, t, store!.world),
-      color: COLORS[body.id],
-      ...(body.track && trackExtras(body.id, body.track.center)),
-      ...(body.satellite && satelliteExtras(body.id)),
-    })),
+    data.index.bodies.map((body) => {
+      const rings = ringsOf(body.id);
+      const ringTexture = RING_TEXTURES[body.id];
+      return {
+        id: body.id,
+        kind: body.kind,
+        name: named[body.id]!,
+        // Spacecraft are metres across: always drawn at their minimum size.
+        radiusKm: radiusKm(body.id),
+        chunks: store!.chunks.get(body.id) ?? new Map(),
+        texture: TEXTURES[body.id],
+        orbit: data!.orbits.planets[body.id],
+        rotation: ROTATION[body.id],
+        rings: rings && ringTexture ? { ...rings, texture: ringTexture } : undefined,
+        // One way to place everything: a track where there is one, else states (ADR 0015).
+        place: (t: number) => positionAt(body.id, t, store!.world),
+        color: COLORS[body.id],
+        ...(body.track && trackExtras(body.id, body.track.center)),
+        ...(body.satellite && satelliteExtras(body.id)),
+      };
+    }),
     {
       name: named.sun!,
-      radiusKm: RADIUS_KM.sun!,
+      radiusKm: radiusKm('sun'),
       texture: TEXTURES.sun!,
       rotation: ROTATION.sun!,
     },
@@ -941,13 +970,13 @@ if (justUpdated()) say(appUpdated(__APP_VERSION__));
 try {
   const base = `${import.meta.env.BASE_URL}data/`;
   data = await loadCatalogue(base);
+  relink();
   store = new ChunkStore(base, data.index);
   // The map leaves moons and satellites out: at its scale they sit on their planet.
   const onMap = data.index.bodies.filter((body) => body.kind !== 'moon' && !body.satellite);
   const bodies: MapBody[] = onMap.map((body) => ({
     id: body.id,
     kind: body.kind,
-    name: data!.missions.find((mission) => mission.id === body.id)?.name ?? body.id,
     chunks: store!.chunks.get(body.id) ?? new Map(),
     years: body.years.map((entry) => entry.year),
     orbit: data!.orbits.planets[body.id],
@@ -957,6 +986,7 @@ try {
     }),
   }));
   map.bodies = bodies;
+  map.names = names();
   fillPicker();
   if (selected) select(selected, 'jump');
   await store.ensure(yearsToLoad(time.playback.instantMs, time.playback.rate));
