@@ -73,7 +73,9 @@ console.log(`Wrote ${count} images for ${Object.keys(missions).length} missions 
 /** Downloads one picture (once) and writes its large WebP and thumbnail. */
 async function build(id: string, recipe: Recipe): Promise<GalleryImage> {
   const name = imageName(recipe);
-  const original = await download(name, recipe.url);
+  const downloaded = await download(name, recipe.url);
+  // A scan's flat frame goes: trim() cuts the border that matches the corner pixel.
+  const original = recipe.trim ? await sharp(downloaded).trim().toBuffer() : downloaded;
   const file = `${id}/${name}.webp`;
   const thumb = `${id}/${name}-thumb.webp`;
   // `rotate()` with no angle applies a camera's orientation tag, so portraits stand up.
