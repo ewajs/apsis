@@ -253,6 +253,27 @@ test('opens 3D for a close-up asked for on the map', async ({ page }, testInfo) 
   });
 });
 
+test('opens a close-up asked for before the spacecraft’s data has arrived', async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name === 'webgpu', 'The map is the same on every backend');
+  test.skip(testInfo.project.name === 'phone', 'Software WebGL at a phone’s size is too slow');
+  // A slow connection, or a busy phone: the positions come in after 3D has started.
+  const until = Date.now() + 2000;
+  await page.route(/\/data\/(live|archive)\//, async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, Math.max(0, until - Date.now())));
+    await route.continue();
+  });
+  await page.goto('./?t=2026-11-23T12:00Z&focus=psyche&backend=webgl2');
+  await page
+    .locator('mission-card')
+    .getByRole('button', { name: /See it up close|Ver la nave de cerca/ })
+    .click();
+  await expect(page.locator('canvas[data-backend]')).toHaveAttribute('data-model', 'psyche', {
+    timeout: 20_000,
+  });
+});
+
 test('draws the Milky Way behind everything', async ({ page }, testInfo) => {
   await page.goto(sceneAddress(testInfo.project.name));
   await expect(page.locator('canvas[data-backend]')).toBeVisible({ timeout: 20_000 });
