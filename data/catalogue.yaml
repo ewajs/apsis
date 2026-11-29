@@ -1086,3 +1086,158 @@
     es: 'Estudió el clima de Venus: sus nubes de ácido sulfúrico y los vientos que dan la vuelta al planeta 60 veces más rápido de lo que el planeta gira. Llegó en un segundo intento, cinco años después de pasar de largo, frenando con sus propulsores chicos.'
     en: "Studied Venus's weather: its sulphuric acid clouds and the winds that circle the planet 60 times faster than the planet turns. It got there at a second attempt, five years after flying past, braking with its small thrusters."
   links: [https://global.jaxa.jp/projects/sas/planet_c/]
+
+- id: juice
+  name: JUICE
+  agency: ESA
+  launch: 2023-04-14
+  target: { es: las lunas heladas de Júpiter, en: Jupiter's icy moons }
+  status: active
+  horizons: '-28'
+  coverage: { from: 2023-04-15, to: 2031-07-20 }
+  milestones:
+    - {
+        date: 2024-08-19,
+        encounter: true,
+        es: 'Pasa por la Luna y, un día después, por la Tierra: el primer doble impulso de la historia',
+        en: 'Swings past the Moon and, a day later, Earth: the first such double boost ever',
+      }
+    - {
+        date: 2025-08-31,
+        encounter: true,
+        es: Pasa por Venus para tomar impulso,
+        en: Swings past Venus for a boost,
+      }
+    - {
+        date: 2026-09-28,
+        encounter: true,
+        es: Pasa otra vez por la Tierra,
+        en: Swings past Earth again,
+      }
+    - {
+        date: 2029-01-17,
+        encounter: true,
+        es: Pasa por la Tierra por última vez,
+        en: Swings past Earth for the last time,
+      }
+    - { date: 2031-07, es: Llega a Júpiter, en: Arrives at Jupiter }
+    - { date: 2034-12, es: Entra en órbita de Ganímedes, en: Enters orbit around Ganymede }
+  blurb:
+    es: Va hacia Júpiter para estudiar Ganímedes, Calisto y Europa, lunas heladas que podrían esconder océanos bajo la superficie. Va a ser la primera nave en orbitar una luna que no es la nuestra.
+    en: On its way to Jupiter to study Ganymede, Callisto and Europa, icy moons that may hide oceans beneath their surface. It will be the first spacecraft to orbit a moon other than ours.
+  links: [https://www.esa.int/Science_Exploration/Space_Science/Juice]
+
+- id: lucy
+  name: Lucy
+  agency: NASA
+  launch: 2021-10-16
+  target: { es: los asteroides troyanos de Júpiter, en: Jupiter's Trojan asteroids }
+  status: active
+  horizons: '-49'
+  coverage: { from: 2021-10-17, to: 2033-03-12 }
+  milestones:
+    - {
+        date: 2022-10-16,
+        encounter: true,
+        es: Pasa por la Tierra para tomar impulso,
+        en: Swings past Earth for a boost,
+      }
+    - {
+        date: 2023-11-01,
+        encounter: true,
+        es: Pasa por el asteroide Dinkinesh y le descubre una luna doble,
+        en: Flies past the asteroid Dinkinesh and finds it has a double moon,
+      }
+    - {
+        date: 2024-12-13,
+        encounter: true,
+        es: Pasa otra vez por la Tierra,
+        en: Swings past Earth again,
+      }
+    - {
+        date: 2025-04-20,
+        encounter: true,
+        es: Pasa por el asteroide Donaldjohanson,
+        en: Flies past the asteroid Donaldjohanson,
+      }
+    - {
+        date: 2027-08-11,
+        encounter: true,
+        es: 'Pasa por Eurybates, su primer troyano',
+        en: 'Flies past Eurybates, its first Trojan',
+      }
+    - { date: 2027-09-14, encounter: true, es: Pasa por Polymele, en: Flies past Polymele }
+    - { date: 2028-04-18, encounter: true, es: Pasa por Leucus, en: Flies past Leucus }
+    - { date: 2028-11-11, encounter: true, es: Pasa por Orus, en: Flies past Orus }
+    - {
+        date: 2030-12-26,
+        encounter: true,
+        es: Vuelve a pasar por la Tierra,
+        en: Swings past Earth once more,
+      }
+    - {
+        date: 2033-03-03,
+        encounter: true,
+        es: 'Pasa por Patroclo y Menecio, dos troyanos que giran juntos',
+        en: 'Flies past Patroclus and Menoetius, two Trojans that orbit each other',
+      }
+  blurb:
+    es: Visita los troyanos, asteroides que acompañan a Júpiter en su órbita, por delante y por detrás, desde que se formaron los planetas. Su nombre viene del fósil Lucy, que ayudó a entender de dónde venimos.
+    en: Visiting the Trojans, asteroids that share Jupiter's orbit, ahead of it and behind it, since the planets formed. It is named after the Lucy fossil, which helped us understand where we come from.
+  links: [https://science.nasa.gov/mission/lucy/]
+
+- id: solar-orbiter
+  name: Solar Orbiter
+  agency: ESA / NASA
+  launch: 2020-02-10
+  target: { es: el Sol, en: the Sun }
+  status: active
+  horizons: '-144'
+  coverage: { from: 2020-02-11, to: 2030-11-19 }
+  milestones:
+    - {
+        date: 2020-12-27,
+        encounter: true,
+        es: Pasa por Venus para acercarse al Sol,
+        en: Swings past Venus to get closer to the Sun,
+      }
+    - {
+        date: 2021-08-09,
+        encounter: true,
+        es: Pasa otra vez por Venus,
+        en: Swings past Venus again,
+      }
+    - { date: 2021-11-27, encounter: true, es: Pasa por la Tierra, en: Swings past Earth }
+    - {
+        date: 2022-03-26,
+        encounter: true,
+        es: 'Primera pasada cerca del Sol, más adentro que Mercurio',
+        en: "First close pass by the Sun, inside Mercury's orbit",
+      }
+    - {
+        date: 2022-09-04,
+        encounter: true,
+        es: Pasa por Venus por tercera vez,
+        en: Swings past Venus a third time,
+      }
+    - {
+        date: 2025-02-18,
+        encounter: true,
+        es: Venus le inclina la órbita para ver los polos del Sol,
+        en: Venus tilts its orbit so it can see the Sun's poles,
+      }
+    - {
+        date: 2025-03-16,
+        es: Fotografía por primera vez un polo del Sol,
+        en: Photographs one of the Sun's poles for the first time,
+      }
+    - {
+        date: 2026-12-24,
+        encounter: true,
+        es: Venus le inclina la órbita todavía más,
+        en: Venus tilts its orbit further still,
+      }
+  blurb:
+    es: Se acerca al Sol más que Mercurio, y con cada pasada por Venus inclina su órbita un poco más para mirar los polos del Sol, que nadie había visto. En 2025 sacó las primeras fotos del polo sur.
+    en: It comes closer to the Sun than Mercury, and with every pass by Venus it tilts its orbit a little more to look at the Sun's poles, which no one had ever seen. In 2025 it took the first pictures of the south pole.
+  links: [https://www.esa.int/Science_Exploration/Space_Science/Solar_Orbiter]
