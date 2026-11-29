@@ -197,7 +197,7 @@ Contract first, on the Sun and planets; then moons, small bodies and spacecraft.
   load, so `io.around` is Jupiter and `jupiter.satellites` its moons; the generated
   look, shapes, models and gallery joined by id. `npm run coverage` lists what's
   missing. The Sun and planets first.
-- [ ] **9.2 One card for every object:** facts, photos, links (Wikipedia in Spanish and
+- [x] **9.2 One card for every object:** facts, photos, links (Wikipedia in Spanish and
       English among them), up and down the hierarchy.
 - [ ] **9.3 AR for every object at 1 m:** planets as globes with their maps, irregular
       bodies with their shapes; real size only for spacecraft up to about 30 m.

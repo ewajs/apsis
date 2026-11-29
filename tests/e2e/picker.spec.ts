@@ -95,9 +95,12 @@ test.describe('the card', () => {
 
   test('describes a planet without measuring Earth from itself', async ({ page }) => {
     await page.goto('./?t=2026-11-23T12:00Z&focus=earth');
-    await expect(card(page)).toContainText('Planeta');
-    await expect(fact(page, 'Distancia al Sol')).toHaveText(/^0,98\d UA$/);
-    await expect(card(page).getByText('Distancia a la Tierra')).toHaveCount(0);
+    const earth = page.locator('object-card');
+    await expect(earth).toContainText('Planeta');
+    await expect(
+      earth.locator('dl > div', { hasText: 'Distancia al Sol' }).locator('dd'),
+    ).toHaveText(/^0,98\d UA$/);
+    await expect(earth.getByText('Distancia a la Tierra')).toHaveCount(0);
   });
 
   test('closes, clearing the selection', async ({ page }) => {

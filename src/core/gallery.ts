@@ -1,5 +1,5 @@
 /**
- * The missions' photo galleries (`public/gallery/index.json`, written by `npm run
+ * The photo galleries of missions and objects (`public/gallery/index.json`, written by `npm run
  * gallery` from `data/gallery.yaml`; ADR 0017) and their validation. Pure.
  */
 import type { Localized } from './catalogue.ts';
@@ -36,7 +36,10 @@ export type GalleryImage = {
   caption: Localized;
 };
 
-/** The gallery index: each mission's pictures, by catalogue id, in the order shown. */
+/**
+ * The gallery index: each mission's or object's pictures, by id, in the order shown. (The
+ * key kept its first name when objects joined: missions become objects in step 9.5.)
+ */
 export type GalleryIndex = { version: 1; missions: Record<string, GalleryImage[]> };
 
 /** Whether `licence` is one an image may come under. */

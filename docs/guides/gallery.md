@@ -1,10 +1,12 @@
-# Mission pictures
+# Pictures
 
-Each mission's story ("Más sobre la misión") has a row of three or four pictures; a tap
+Each mission's story ("Más sobre la misión"), and the Sun's and each planet's card, has a
+row of three or four pictures; a tap
 opens one large, with its caption, credit and licence (ADR 0017). Code:
 `data/gallery.yaml` (what to show), `scripts/gallery/` (the pipeline), `public/gallery/`
 (what it built), `src/core/gallery.ts` (the index and the licences allowed),
-`src/ui/image-viewer.ts` (the viewer), `src/ui/mission-card.ts` (the thumbnails).
+`src/ui/image-viewer.ts` (the viewer), `src/ui/mission-card.ts` and `src/ui/object-card.ts`
+(the thumbnails).
 
 | The story, on a phone           | The viewer, on a phone              | On a desktop                           |
 | ------------------------------- | ----------------------------------- | -------------------------------------- |
@@ -41,9 +43,9 @@ keep it forever: a different picture gets a different name.
 
 ## In the app
 
-- `main.ts` fetches `gallery/index.json` the first time any mission's card shows
-  (`loadGallery` in `data/load.ts`, which makes the paths full URLs) and hands each card
-  its mission's pictures.
+- `main.ts` fetches `gallery/index.json` the first time any card shows (`loadGallery` in
+  `data/load.ts`, which makes the paths full URLs). A mission's card is handed its
+  pictures; an object's come joined to it (`linkCatalogue`, [objects.md](objects.md)).
 - The card lists the thumbnails in its story as buttons, each with the caption as the
   picture's alternative text, `loading="lazy"`: a hidden story (a phone, before "More")
   fetches nothing.
@@ -69,3 +71,8 @@ reason; their galleries are artist's impressions and their own pictures. OSIRIS-
 recovery photos are left out (people are their subject). Solar Orbiter has three (ESA's artist's
 impressions of it are under its standard licence; its own Sun is CC BY-SA). Pioneer 11 has three: NASA's
 library has no Saturn picture of its own that we found.
+
+The Sun and the planets have three each (step 9.2), NASA's but for two of Uranus's,
+ESA/Webb's (CC BY 4.0): Voyager 2's are its only close-ups, and the one Voyager picture not
+already in its mission's gallery is a thin crescent. A picture can't appear twice in the
+list, so the planets' are others than those in their missions' galleries.

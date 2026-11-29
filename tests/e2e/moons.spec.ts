@@ -77,9 +77,10 @@ test('goes one level up from a moon to its planet, then to the solar system', as
   await expect(card.getByRole('heading', { name: 'Ío' })).toBeVisible();
   await card.getByRole('button', { name: 'Júpiter', exact: true }).click();
   await expect(page).toHaveURL(/focus=jupiter/);
-  await expect(card.getByRole('heading', { name: 'Júpiter' })).toBeVisible();
+  const planet = page.locator('object-card');
+  await expect(planet.getByRole('heading', { name: 'Júpiter' })).toBeVisible();
   // A planet's level up is the whole solar system: nothing selected, the overview.
-  await card.getByRole('button', { name: 'Sistema solar', exact: true }).click();
-  await expect(card).toHaveCount(0);
+  await planet.getByRole('button', { name: 'Sistema solar', exact: true }).click();
+  await expect(planet).toHaveCount(0);
   await expect(page).not.toHaveURL(/focus=/);
 });

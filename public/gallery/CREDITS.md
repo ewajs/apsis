@@ -279,3 +279,75 @@ copyright; NASA is credited as the source.
 | `stardust/47c922394e.webp` | NASA/KSC         | Public domain | [page](https://images.nasa.gov/details/KSC-99pc0136), [original](https://images-assets.nasa.gov/image/KSC-99pc0136/KSC-99pc0136~orig.jpg) |
 | `stardust/2284cd76f2.webp` | NASA/KSC         | Public domain | [page](https://images.nasa.gov/details/KSC-99pc0158), [original](https://images-assets.nasa.gov/image/KSC-99pc0158/KSC-99pc0158~orig.jpg) |
 | `stardust/ad80ee227f.webp` | NASA/JPL-Caltech | Public domain | [page](https://images.nasa.gov/details/PIA05004), [original](https://images-assets.nasa.gov/image/PIA05004/PIA05004~orig.jpg)             |
+
+## sun
+
+| File                  | Credit                               | Licence       | Source                                                                                                                                              |
+| --------------------- | ------------------------------------ | ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `sun/17ff88bd92.webp` | NASA/Aubrey Gemignani                | Public domain | [page](https://images.nasa.gov/details/NHQ201708210100), [original](https://images-assets.nasa.gov/image/NHQ201708210100/NHQ201708210100~large.jpg) |
+| `sun/bf86053c03.webp` | NASA/GSFC/Solar Dynamics Observatory | Public domain | [page](https://images.nasa.gov/details/PIA22661), [original](https://images-assets.nasa.gov/image/PIA22661/PIA22661~orig.jpg)                       |
+| `sun/d4289e69c1.webp` | NASA/GSFC/Solar Dynamics Observatory | Public domain | [page](https://images.nasa.gov/details/PIA22645), [original](https://images-assets.nasa.gov/image/PIA22645/PIA22645~orig.jpg)                       |
+
+## mercury
+
+| File                      | Credit                                                                                      | Licence       | Source                                                                                                                        |
+| ------------------------- | ------------------------------------------------------------------------------------------- | ------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `mercury/3675741176.webp` | NASA/Johns Hopkins University Applied Physics Laboratory/Carnegie Institution of Washington | Public domain | [page](https://images.nasa.gov/details/PIA15162), [original](https://images-assets.nasa.gov/image/PIA15162/PIA15162~orig.jpg) |
+| `mercury/c1b5087cab.webp` | NASA/Johns Hopkins University Applied Physics Laboratory/Carnegie Institution of Washington | Public domain | [page](https://images.nasa.gov/details/PIA17280), [original](https://images-assets.nasa.gov/image/PIA17280/PIA17280~orig.jpg) |
+| `mercury/d7ce7f452c.webp` | NASA/Johns Hopkins University Applied Physics Laboratory/Carnegie Institution of Washington | Public domain | [page](https://images.nasa.gov/details/PIA19421), [original](https://images-assets.nasa.gov/image/PIA19421/PIA19421~orig.jpg) |
+
+## venus
+
+| File                    | Credit   | Licence       | Source                                                                                                                        |
+| ----------------------- | -------- | ------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `venus/61928e61cf.webp` | NASA/JPL | Public domain | [page](https://images.nasa.gov/details/PIA00271), [original](https://images-assets.nasa.gov/image/PIA00271/PIA00271~orig.jpg) |
+| `venus/818819e298.webp` | NASA/JPL | Public domain | [page](https://images.nasa.gov/details/PIA00111), [original](https://images-assets.nasa.gov/image/PIA00111/PIA00111~orig.jpg) |
+| `venus/f4b4e09e11.webp` | NASA/JPL | Public domain | [page](https://images.nasa.gov/details/PIA00254), [original](https://images-assets.nasa.gov/image/PIA00254/PIA00254~orig.jpg) |
+
+## earth
+
+| File                    | Credit                | Licence       | Source                                                                                                                                                                                       |
+| ----------------------- | --------------------- | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `earth/f14609c3fd.webp` | NASA/DSCOVR EPIC team | Public domain | [page](https://images.nasa.gov/details/GSFC_20171208_Archive_e000522), [original](https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000522/GSFC_20171208_Archive_e000522~orig.png) |
+| `earth/179d87a16c.webp` | NASA                  | Public domain | [page](https://images.nasa.gov/details/art002e021278), [original](https://images-assets.nasa.gov/image/art002e021278/art002e021278~orig.jpg)                                                 |
+| `earth/8b9ad15a57.webp` | NASA                  | Public domain | [page](https://images.nasa.gov/details/PIA18033), [original](https://images-assets.nasa.gov/image/PIA18033/PIA18033~orig.jpg)                                                                |
+
+## mars
+
+| File                   | Credit                                 | Licence       | Source                                                                                                                        |
+| ---------------------- | -------------------------------------- | ------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `mars/e8f7c5caee.webp` | NASA/JPL/USGS                          | Public domain | [page](https://images.nasa.gov/details/PIA00407), [original](https://images-assets.nasa.gov/image/PIA00407/PIA00407~orig.jpg) |
+| `mars/236efd41f4.webp` | NASA/JPL-Caltech/ASU/MSSS              | Public domain | [page](https://images.nasa.gov/details/PIA24765), [original](https://images-assets.nasa.gov/image/PIA24765/PIA24765~orig.jpg) |
+| `mars/8c1044fc68.webp` | NASA/JPL-Caltech/University of Arizona | Public domain | [page](https://images.nasa.gov/details/PIA24420), [original](https://images-assets.nasa.gov/image/PIA24420/PIA24420~orig.jpg) |
+
+## jupiter
+
+| File                      | Credit                         | Licence       | Source                                                                                                                        |
+| ------------------------- | ------------------------------ | ------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `jupiter/b08207b400.webp` | NASA/JPL/University of Arizona | Public domain | [page](https://images.nasa.gov/details/PIA02873), [original](https://images-assets.nasa.gov/image/PIA02873/PIA02873~orig.jpg) |
+| `jupiter/38c803b2a9.webp` | NASA/JPL                       | Public domain | [page](https://images.nasa.gov/details/PIA00144), [original](https://images-assets.nasa.gov/image/PIA00144/PIA00144~orig.jpg) |
+| `jupiter/ec6b8c01fa.webp` | NASA/JPL                       | Public domain | [page](https://images.nasa.gov/details/PIA00022), [original](https://images-assets.nasa.gov/image/PIA00022/PIA00022~orig.jpg) |
+
+## saturn
+
+| File                     | Credit                                   | Licence       | Source                                                                                                                        |
+| ------------------------ | ---------------------------------------- | ------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `saturn/a68ad83cfa.webp` | NASA/JPL-Caltech/Space Science Institute | Public domain | [page](https://images.nasa.gov/details/PIA21345), [original](https://images-assets.nasa.gov/image/PIA21345/PIA21345~orig.jpg) |
+| `saturn/58d0c87b07.webp` | NASA/JPL/Space Science Institute         | Public domain | [page](https://images.nasa.gov/details/PIA08329), [original](https://images-assets.nasa.gov/image/PIA08329/PIA08329~orig.jpg) |
+| `saturn/b76d920708.webp` | NASA/JPL/Space Science Institute         | Public domain | [page](https://images.nasa.gov/details/PIA11141), [original](https://images-assets.nasa.gov/image/PIA11141/PIA11141~orig.jpg) |
+
+## uranus
+
+| File                     | Credit                                                                 | Licence       | Source                                                                                                                        |
+| ------------------------ | ---------------------------------------------------------------------- | ------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `uranus/7d36352da3.webp` | NASA, ESA, CSA, STScI                                                  | CC BY 4.0     | [page](https://esawebb.org/images/weic2332a/), [original](https://cdn.esawebb.org/archives/images/large/weic2332a.jpg)        |
+| `uranus/1b881a5817.webp` | ESA/Webb, NASA, CSA, STScI, P. Tiranti, H. Melin, M. Zamani (ESA/Webb) | CC BY 4.0     | [page](https://esawebb.org/images/weic2602a/), [original](https://cdn.esawebb.org/archives/images/large/weic2602a.jpg)        |
+| `uranus/b190e2342f.webp` | NASA/JPL                                                               | Public domain | [page](https://images.nasa.gov/details/PIA00143), [original](https://images-assets.nasa.gov/image/PIA00143/PIA00143~orig.jpg) |
+
+## neptune
+
+| File                      | Credit   | Licence       | Source                                                                                                                        |
+| ------------------------- | -------- | ------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `neptune/dd6ee2c803.webp` | NASA/JPL | Public domain | [page](https://images.nasa.gov/details/PIA00046), [original](https://images-assets.nasa.gov/image/PIA00046/PIA00046~orig.jpg) |
+| `neptune/ff3513975a.webp` | NASA/JPL | Public domain | [page](https://images.nasa.gov/details/PIA02245), [original](https://images-assets.nasa.gov/image/PIA02245/PIA02245~orig.jpg) |
+| `neptune/b4b7cb34c7.webp` | NASA/JPL | Public domain | [page](https://images.nasa.gov/details/PIA02215), [original](https://images-assets.nasa.gov/image/PIA02215/PIA02215~orig.jpg) |

@@ -15,6 +15,8 @@ import './view-tools.ts';
 import './body-picker.ts';
 import './mission-card.ts';
 import type { Card } from './mission-card.ts';
+import './object-card.ts';
+import type { CardView } from '../core/card.ts';
 import type { PickerEntry } from './body-picker.ts';
 
 /**
@@ -23,8 +25,8 @@ import type { PickerEntry } from './body-picker.ts';
  * it. Top: the name (on phones only for screen readers), the picker, then the view switch, the language and the info button; under
  * them, a notice when there is one. Right edge: the tool column. Bottom: the time dock.
  *
- * Properties: `locale`; `pickerEntries` and `selected`, for the picker; `card`, the
- * selection's card; `tabletop`, whether the AR tabletop is on offer; `view` (the
+ * Properties: `locale`; `pickerEntries` and `selected`, for the picker; `objectCard`, the
+ * selection's card when it's an object (ADR 0020), else `card`, a mission's or a moon's; `tabletop`, whether the AR tabletop is on offer; `view` (the
  * map or the 3D scene); `trueScale` and `mapAtHome`
  * (for the tool column); `fetchedAt` and `version` (for the info panel); `notice`, a short message
  * for the visitor, if any; `playback` and `timeRange`, for the time dock.
@@ -44,8 +46,10 @@ export class ApsisApp extends LitElement {
   @property({ attribute: false }) pickerEntries: PickerEntry[] = [];
   /** The selected body's id, if any. */
   @property() selected: string | null = null;
-  /** The selection's card, if anything is selected. */
+  /** The selection's card, if it's a mission, a moon or a small body (until step 9.5). */
   @property({ attribute: false }) card: Card | undefined;
+  /** The selection's card, if it's an object: the Sun or a planet, for now. */
+  @property({ attribute: false }) objectCard: CardView | undefined;
   /** Which view is showing. */
   @property() view: View = 'map';
   /** Whether the view showing is at true scale. */
@@ -150,7 +154,8 @@ export class ApsisApp extends LitElement {
       .notice:empty {
         visibility: hidden;
       }
-      mission-card {
+      mission-card,
+      object-card {
         position: absolute;
         top: calc(var(--hud-top) + env(safe-area-inset-top));
         left: calc(12px + env(safe-area-inset-left));
@@ -159,7 +164,8 @@ export class ApsisApp extends LitElement {
       }
       /* On a phone, above the time dock, as short as it can be. */
       @media (max-width: 600px) {
-        mission-card {
+        mission-card,
+        object-card {
           top: auto;
           right: calc(12px + env(safe-area-inset-right));
           bottom: calc(var(--hud-bottom) + env(safe-area-inset-bottom));
@@ -223,6 +229,7 @@ export class ApsisApp extends LitElement {
         ?tabletop=${this.tabletop}
       ></view-tools>
       ${this.card ? html`<mission-card .card=${this.card}></mission-card>` : nothing}
+      ${this.objectCard ? html`<object-card .view=${this.objectCard}></object-card>` : nothing}
       <time-slider
         class="glass dock"
         .playback=${this.playback}

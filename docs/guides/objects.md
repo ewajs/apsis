@@ -66,6 +66,33 @@ from 6 July 2016. So the time-dependent relations are functions of an instant (U
   else nothing (in cruise).
 - `satellitesAt(object, t)`: its `satellites` whose `aroundAt` is it.
 
+## The card
+
+| Jupiter, on a desktop                      | Saturn, on a phone (after "Más")        |
+| ------------------------------------------ | --------------------------------------- |
+| ![Jupiter's card](object-card-desktop.png) | ![Saturn's card](object-card-phone.png) |
+
+One card for every object (step 9.2; the Sun and the planets so far): `cardView(object,
+t, { lang, position, unmodelled })` in `core/card.ts` works out, purely, what it says;
+`ui/object-card.ts` only lays it out and formats the numbers.
+
+- **Where it is now** (`live`): the distances, the signal time and the speed, from the
+  same `factsAt` as the mission card; the Sun's from Earth only, Earth's from the Sun
+  only. `null` with no position at the instant.
+- **What it is:** the blurb, the radius, the facts as written, the discovery.
+- **Up** (`aroundAt`): what it circles now. Something around the Sun goes up to the
+  whole solar system (the overview, ADR 0019), not to the Sun's card; the Sun has no up.
+- **Down** (`satellitesAt`), grouped by kind: the Sun's planets; a planet's moons and the
+  spacecraft orbiting it now, each a button that selects it. Moons and spacecraft aren't
+  on the model yet, so `main.ts` hands them in as `unmodelled` (what each circles, and an
+  orbiter's dates from the catalogue's `orbiting`): Jupiter lists Juno from 2016, Galileo
+  only until 2003. The bridge goes in step 9.5.
+- **Pictures** (`gallery`, [gallery.md](gallery.md)) and **links** for the language
+  showing: Wikipedia in it, and the agency's page.
+
+On a phone the card stays short, the numbers only, with the rest behind "Más sobre
+Júpiter". Its look is the mission card's (`ui/card-styles.ts`, shared).
+
 ## Adding or changing an object
 
 1. Edit the group's file in `data/objects/`. Text in Spanish (Rioplatense, voseo) and
@@ -78,7 +105,7 @@ from 6 July 2016. So the time-dependent relations are functions of an instant (U
 
 ## Where things still live
 
-Until step 9.5, only the Sun and the planets are objects. Moons' and small bodies' names
+Until step 9.5, only the Sun and the planets are objects; the rest keep the mission card. Moons' and small bodies' names
 are in `src/i18n/bodies.ts` and their radii in `src/core/bodies.ts`; missions are in
 `data/catalogue.yaml` (ADR 0009); textures and colours in `main.ts`; Horizons ids, for
 every body, in `scripts/data/bodies.ts`.
