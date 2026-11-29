@@ -86,6 +86,7 @@ export class ChunkStore {
         states: this.chunks.get(body.id)!,
         track: body.track && { center: body.track.center, chunks: this.tracks.get(body.id)! },
         satellite: body.satellite,
+        coast: body.coast,
       });
     }
     this.world = world;

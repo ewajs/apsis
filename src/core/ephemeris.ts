@@ -5,6 +5,7 @@
 import type { GpElements } from './earth-orbit.ts';
 import type { ElementSample } from './elements.ts';
 import type { Vector3 } from './math.ts';
+import type { Coast } from './two-body.ts';
 
 /** One state vector: `[t, x, y, z, vx, vy, vz]`, with `t` in TDB seconds since J2000. */
 export type Sample = readonly [
@@ -91,6 +92,11 @@ export type DataIndex = {
     track?: { center: string; years: YearEntry[] };
     /** A satellite's orbital data from CelesTrak, fetched with the rest (ADR 0016). */
     satellite?: GpElements;
+    /**
+     * A spacecraft that flies on after its data, within the span: where it was left, to
+     * carry on by two-body motion (ADR 0022). Optional, so the format stays 4.
+     */
+    coast?: Coast;
   }[];
 };
 

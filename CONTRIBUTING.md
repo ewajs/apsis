@@ -11,7 +11,8 @@ prefer explicit code, familiar platform mechanisms and small changes over clever
    pure functions in `src/core`. Network, storage, the clock, three.js and the DOM
    live at the edges and pass data in.
 3. **Real data, honestly shown.** Positions come from Horizons. If we don't have a
-   position, we say so; we never invent one.
+   position, we say so; we never invent one, and never pass off one we compute (a
+   two-body projection past a mission's data, ADR 0022) as measured.
 4. **Code documents itself.** Types and TSDoc on exports are the reference; prose docs
    explain how the pieces fit and why.
 

@@ -68,9 +68,9 @@ export type CardView = {
   computed: boolean;
   /**
    * When that position isn't the spacecraft's measured path (ADR 0022): its `plan`, which
-   * may still change.
+   * may still change, or a two-body `projection` past the end of its data.
    */
-  estimate?: 'plan';
+  estimate?: 'plan' | 'projection';
   /** What a small body is. */
   class?: SmallBodyClass;
   /** An irregular body's real shape, for its credit. */

@@ -86,6 +86,13 @@ export const cardStyles = css`
     font: 600 0.95rem var(--font-display);
     cursor: pointer;
   }
+  .unfold small.estimate {
+    flex: none;
+    font: 600 0.62rem var(--font-display);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-sun);
+  }
   .unfold span:not(.visually-hidden) {
     overflow: hidden;
     text-overflow: ellipsis;

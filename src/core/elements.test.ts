@@ -6,17 +6,14 @@ import junoVectors from '../../tests/fixtures/horizons/juno-jupiter-vectors.json
 import {
   eccentricAnomaly,
   elementsFromState,
-  orbitalPeriod,
   periapsisTimes,
   positionFromSamples,
   propagate,
   sampleOrbit,
-  SUN_MU,
 } from './elements.ts';
 import { parseElementSeries, parseVectors } from './horizons.ts';
 import { distance } from './math.ts';
 import { orbitPoint } from './orbits.ts';
-import { KM_PER_AU } from './units.ts';
 
 // Recorded answers: Io and Juno around Jupiter's centre, 1–3 November 2026.
 const series = {
@@ -109,21 +106,5 @@ describe('elementsFromState', () => {
     expect(orbit.argumentOfPeriapsisDeg).toBeCloseTo(sample[5], 3);
     // And the drawn ellipse passes through the body.
     expect(distance(orbitPoint(orbit, (orbit.trueAnomalyDeg * Math.PI) / 180), r)).toBeLessThan(1);
-  });
-});
-
-describe('the period of an orbit', () => {
-  it('is a year for Earth, about 88 days for Mercury', () => {
-    const year = orbitalPeriod([KM_PER_AU, 0, 0], [0, 29.7847, 0], SUN_MU)!;
-    expect(year / 86_400).toBeCloseTo(365.25, 0);
-    // At Mercury's mean distance, on a circle.
-    const r = 0.387098 * KM_PER_AU;
-    const mercury = orbitalPeriod([0, r, 0], [-Math.sqrt(SUN_MU / r), 0, 0], SUN_MU)!;
-    expect(mercury / 86_400).toBeCloseTo(87.97, 1);
-  });
-
-  it('is none on an escape', () => {
-    // Voyager 1: 163 AU out at 16.9 km/s, far past the Sun's escape speed there.
-    expect(orbitalPeriod([163 * KM_PER_AU, 0, 0], [16.9, 0, 0], SUN_MU)).toBeNull();
   });
 });

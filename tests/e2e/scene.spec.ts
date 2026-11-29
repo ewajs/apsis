@@ -165,6 +165,23 @@ test('shows the map instead when the address asks for it', async ({ page }, test
   await expect(page).toHaveURL(/view=2d/);
 });
 
+test('draws a projected path dashed, without errors', async ({ page }, testInfo) => {
+  const errors = collectErrors(page);
+  // Juno in 2030, two years past its data: coasting round Jupiter (ADR 0022).
+  await page.goto(
+    sceneAddress(testInfo.project.name, '&focus=juno').replace('2026-11-23', '2030-01-15'),
+  );
+  await expect(page.locator('canvas[data-backend]')).toBeVisible({ timeout: 20_000 });
+  await expect(page.locator('object-card')).toContainText(/Projected|Proyectada/i, {
+    timeout: 20_000,
+  });
+  await zoomBy(page, 2 ** -12);
+  await expect(page.locator('[data-label="juno"]')).toHaveCSS('visibility', 'visible', {
+    timeout: 20_000,
+  });
+  expect(errors).toEqual([]);
+});
+
 test.describe('without the 3D code', () => {
   // The failure makes the page reload once (ADR 0018), and the reloaded page could
   // otherwise get the code from the service worker's precache.
