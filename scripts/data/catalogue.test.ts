@@ -43,6 +43,8 @@ describe('data/catalogue.yaml', () => {
       'juice',
       'lucy',
       'solar-orbiter',
+      'near-shoemaker',
+      'stardust',
     ]);
     for (const mission of missions) {
       expect(mission.horizons !== null || mission.celestrak !== undefined).toBe(true);
