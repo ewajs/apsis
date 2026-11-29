@@ -210,7 +210,7 @@ Contract first, on the Sun and planets; then moons, small bodies and spacecraft.
 - [x] **10.1 3D is the only view.** A top-down (zenithal) camera preset replaces the
       2D/3D toggle; the 2D map stays, code kept, only as a fallback where 3D can't start.
 - [x] **10.2 A slimmer tool column** on the right; zoom by gestures on phones.
-- [ ] **10.3 Speed as a logarithmic slider** with detents: pause in the middle, reverse
+- [x] **10.3 Speed as a logarithmic slider** with detents: pause in the middle, reverse
       to the left; real time, 1 min/s, 1 h/s, 1 day/s, 1 week/s, 1 month/s, 1 year/s.
       Play starts at a rate suited to the focus.
 - [ ] **10.4 The date by events** rather than a slider: what's coming up ("Próximamente":

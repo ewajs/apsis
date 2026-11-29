@@ -91,3 +91,42 @@ export function formatMetres(metres: number, locale: string): string {
     metres,
   );
 }
+
+/** The units a rate of time is written in, largest first: seconds of each, and how. */
+const RATE_UNITS: readonly { seconds: number; unit: string; symbol?: string }[] = [
+  { seconds: 365.25 * 86_400, unit: 'year' },
+  { seconds: (365.25 / 12) * 86_400, unit: 'month' },
+  { seconds: 7 * 86_400, unit: 'week' },
+  { seconds: 86_400, unit: 'day' },
+  { seconds: 3_600, unit: 'hour', symbol: 'h' },
+  { seconds: 60, unit: 'minute', symbol: 'min' },
+  { seconds: 1, unit: 'second', symbol: 's' },
+];
+
+/**
+ * How fast time goes, in simulated time per real second, in the largest unit it reaches,
+ * two significant digits: "1 día/s", "3,5 semanas/s", "5 h/s", "12 s/s". Days and up are
+ * words (Intl's); below, the SI symbols, the same in both languages (as `formatDuration`).
+ * Direction is the caller's: this is the speed alone.
+ * @param rate Simulated seconds per real second; its sign is ignored.
+ */
+export function formatRate(rate: number, locale: string): string {
+  const seconds = Math.abs(rate);
+  // A little slack, so a month written as days a second still reads "1 mes/s".
+  const {
+    seconds: each,
+    unit,
+    symbol,
+  } = RATE_UNITS.find((candidate) => seconds >= candidate.seconds * 0.999) ?? RATE_UNITS.at(-1)!;
+  const value = seconds / each;
+  if (symbol) {
+    return `${new Intl.NumberFormat(locale, { maximumSignificantDigits: 2 }).format(value)} ${symbol}/s`;
+  }
+  const words = new Intl.NumberFormat(locale, {
+    style: 'unit',
+    unit,
+    unitDisplay: 'long',
+    maximumSignificantDigits: 2,
+  });
+  return `${words.format(value)}/s`;
+}

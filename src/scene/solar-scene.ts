@@ -1161,6 +1161,13 @@ export class SolarScene {
     this.#renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     this.#renderer.setSize(width, height, false);
     this.#camera.aspect = width / height;
+    // The focus sits in the middle of the room the floating controls leave (`--hud-top`
+    // and `--hud-bottom`, as the map does), not of the screen: on a phone the time dock
+    // takes more of the bottom than the header of the top.
+    const style = getComputedStyle(this.#options.container);
+    const hud = (edge: string) => parseFloat(style.getPropertyValue(`--hud-${edge}`)) || 0;
+    const shift = Math.round((hud('bottom') - hud('top')) / 2);
+    this.#camera.setViewOffset(width, height, 0, shift, width, height);
     this.#camera.updateProjectionMatrix();
   }
 }

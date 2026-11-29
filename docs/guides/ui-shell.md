@@ -23,7 +23,8 @@ start, ADR 0021) fills the screen and every control floats over it.
   in `ui/icons.ts`; colours, fonts and the glass come from tokens in `styles.css`, with
   solid panels under `prefers-reduced-transparency`.
 - `--hud-top/right/bottom/left` say how much room the floating controls take at each
-  edge; the 2D map reads them and centres itself in what's left (narrow screens let the
+  edge (below 760 px wide the time dock has a row more, for the speed, and
+  `--hud-bottom` grows with it); the 2D map reads them and centres itself in what's left (narrow screens let the
   tool column float over the map's edge; short ones let the map run up between the top
   pills).
 - **The tool column** (step 10.2) holds what's used often and puts the rest in a menu, so

@@ -1,37 +1,31 @@
 import { LitElement, css, html, nothing } from 'lit';
-import { customElement, property, state } from 'lit/decorators.js';
+import { customElement, property } from 'lit/decorators.js';
 import { live } from 'lit/directives/live.js';
 import { msg, updateWhenLocaleChanges } from '@lit/localize';
-import { SPEEDS, type Playback, type Range, type Speed } from '../core/playback.ts';
+import type { Playback, Range } from '../core/playback.ts';
+import { DETENTS, positionOf, rateAt, stepRate } from '../core/speed.ts';
 import { currentLocale } from '../i18n/localization.ts';
-import { formatInstant } from './format.ts';
+import { formatInstant, formatRate } from './format.ts';
 import { glass } from './glass.ts';
 import { icons } from './icons.ts';
 
-/** A speed with its direction: what the speed menu lists. */
-type Pace = { speed: Speed; backwards: boolean };
-
-const PACES: readonly Pace[] = [
-  { speed: 'month', backwards: true },
-  { speed: 'week', backwards: true },
-  { speed: 'day', backwards: true },
-  { speed: 'realTime', backwards: false },
-  { speed: 'day', backwards: false },
-  { speed: 'week', backwards: false },
-  { speed: 'month', backwards: false },
-];
-const paceKey = ({ speed, backwards }: Pace) => `${backwards ? '-' : ''}${speed}`;
+/** The speed slider's steps from end to end: positions −1 to 1 in thousandths. */
+const SPEED_STEPS = 1_000;
 
 /**
  * @component The time dock (ADR 0011, 0012): a scrubber across the span there's data
- * for, with a mark at today; then play or pause, the date and time shown (fixed width,
- * "23 nov 2026 · 20:32"), the pace (speed and direction in one menu) and "Ahora".
+ * for, with a mark at today; play or pause, the date and time shown (fixed width,
+ * "23 nov 2026 · 20:32") and "Ahora"; and the speed slider (step 10.3): pause in the
+ * middle, forwards to the right and backwards to the left, logarithmic, with sticky
+ * detents from real time to a year a second (`core/speed.ts`), and the speed it's at.
+ * On a phone the speed has a row of its own; wider, it sits between the date and "Ahora".
  *
  * Properties: `playback`, where time is and how it moves; `range`, the span with data
  * (controls are disabled until it's set).
  * Events (intents; the host drives the time controller):
- * `time-play` (detail: rate in simulated seconds per real second, negative backwards),
- * `time-pause`, `time-seek` (detail: an instant, UTC ms), `time-live`.
+ * `time-play` (detail: rate in simulated seconds per real second, negative backwards; or
+ * `null` from the play button, for the host's suggestion), `time-pause`, `time-seek`
+ * (detail: an instant, UTC ms), `time-live`.
  */
 @customElement('time-slider')
 export class TimeSlider extends LitElement {
@@ -39,9 +33,6 @@ export class TimeSlider extends LitElement {
   @property({ attribute: false }) playback: Playback | undefined;
   /** The span there's data for, in UTC ms. */
   @property({ attribute: false }) range: Range | undefined;
-
-  /** The pace the play button uses; remembered while paused. */
-  @state() private pace: Pace = { speed: 'day', backwards: false };
 
   constructor() {
     super();
@@ -52,10 +43,27 @@ export class TimeSlider extends LitElement {
     glass,
     css`
       :host {
-        display: block;
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        grid-template-areas:
+          'track track track'
+          'play date now'
+          'speed speed speed';
+        align-items: center;
+        column-gap: 6px;
         padding: 6px 10px 8px;
       }
+      @media (min-width: 760px) {
+        :host {
+          grid-template-columns: auto auto minmax(0, 1fr) auto;
+          grid-template-areas:
+            'track track track track'
+            'play date speed now';
+          column-gap: 10px;
+        }
+      }
       .track {
+        grid-area: track;
         position: relative;
         height: 22px;
         margin: 0 4px;
@@ -116,13 +124,8 @@ export class TimeSlider extends LitElement {
         background: var(--color-sun);
         pointer-events: none;
       }
-      .row {
-        display: flex;
-        align-items: center;
-        gap: 6px;
-      }
       .play {
-        flex: none;
+        grid-area: play;
         display: grid;
         place-items: center;
         width: 44px;
@@ -134,7 +137,7 @@ export class TimeSlider extends LitElement {
         cursor: pointer;
       }
       .date {
-        flex: 1;
+        grid-area: date;
         min-width: 0;
         line-height: 1.15;
         white-space: nowrap;
@@ -154,7 +157,7 @@ export class TimeSlider extends LitElement {
         font-variant-numeric: tabular-nums;
       }
       .chip {
-        flex: none;
+        grid-area: now;
         position: relative;
         display: flex;
         align-items: center;
@@ -173,24 +176,53 @@ export class TimeSlider extends LitElement {
         border-color: rgba(255, 181, 71, 0.5);
         color: var(--color-sun);
       }
-      /* The pace menu: a native select under the chip, invisible, tapped through. */
-      .chip select {
+      /* The speed: a slider with its detents marked, and the speed it's at. */
+      .speed {
+        grid-area: speed;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+        height: 32px;
+      }
+      .speed-track {
+        position: relative;
+        flex: 1;
+        height: 28px;
+        margin: 0 4px;
+      }
+      .speed-track input[type='range']::-webkit-slider-runnable-track {
+        background: rgba(255, 255, 255, 0.14);
+      }
+      .detent {
         position: absolute;
-        inset: 0;
-        opacity: 0;
-        cursor: pointer;
-        font-size: 16px;
+        top: 18px;
+        width: 2px;
+        height: 4px;
+        margin-left: -1px;
+        border-radius: 1px;
+        background: var(--color-muted);
+        pointer-events: none;
       }
-      .chip:has(select:focus-visible) {
-        outline: 2px solid var(--color-craft);
-        outline-offset: 2px;
+      /* The pause, in the middle: taller. */
+      .detent.pause {
+        top: 16px;
+        height: 8px;
+        background: var(--color-text);
       }
-      .caret {
+      .rate {
+        flex: none;
+        min-width: 6.6em;
+        font: 600 0.76rem var(--font-display);
+        font-variant-numeric: tabular-nums;
+        text-align: end;
+        white-space: nowrap;
         color: var(--color-muted);
-        font-size: 0.65rem;
+      }
+      .rate.moving {
+        color: var(--color-text);
       }
       button:disabled,
-      select:disabled,
       input:disabled {
         opacity: 0.5;
         cursor: default;
@@ -231,89 +263,128 @@ export class TimeSlider extends LitElement {
             : nothing
         }
       </div>
-      <div class="row">
-        <button
-          type="button"
-          class="play"
-          aria-label=${playing ? msg('Pausar', { id: 'time-pause' }) : msg('Reproducir', { id: 'time-play' })}
-          title=${playing ? msg('Pausar', { id: 'time-pause' }) : msg('Reproducir', { id: 'time-play' })}
-          ?disabled=${!ready}
-          @click=${playing ? this.#pause : this.#play}
+      <button
+        type="button"
+        class="play"
+        aria-label=${playing ? msg('Pausar', { id: 'time-pause' }) : msg('Reproducir', { id: 'time-play' })}
+        title=${playing ? msg('Pausar', { id: 'time-pause' }) : msg('Reproducir', { id: 'time-play' })}
+        ?disabled=${!ready}
+        @click=${playing ? this.#pause : this.#play}
+      >
+        ${playing ? icons.pause() : icons.play()}
+      </button>
+      <div class="date">
+        <small class=${following ? 'live' : ''}>${state}</small>
+        <time datetime=${playback ? new Date(playback.instantMs).toISOString() : ''}
+          >${playback ? formatInstant(playback.instantMs, currentLocale()) : ''}</time
         >
-          ${playing ? icons.pause() : icons.play()}
-        </button>
-        <div class="date">
-          <small class=${following ? 'live' : ''}>${state}</small>
-          <time datetime=${playback ? new Date(playback.instantMs).toISOString() : ''}
-            >${playback ? formatInstant(playback.instantMs, currentLocale()) : ''}</time
-          >
-        </div>
-        <label class="chip">
-          ${this.#paceLabel(this.pace)}<span class="caret" aria-hidden="true">▾</span>
-          <select
-            aria-label=${msg('Velocidad', { id: 'time-speed' })}
-            ?disabled=${!ready}
-            @change=${this.#choosePace}
-          >
-            ${PACES.map(
-              (pace) =>
-                html`<option
-                  value=${paceKey(pace)}
-                  ?selected=${paceKey(pace) === paceKey(this.pace)}
-                >
-                  ${this.#paceLabel(pace)}
-                </option>`,
-            )}
-          </select>
-        </label>
-        <button
-          type="button"
-          class="chip"
-          aria-pressed=${following}
-          ?disabled=${!ready}
-          @click=${() => this.#emit('time-live')}
-        >
-          ${msg('Ahora', { id: 'time-now' })}
-        </button>
       </div>
+      ${this.#speed(ready)}
+      <button
+        type="button"
+        class="chip"
+        aria-pressed=${following}
+        ?disabled=${!ready}
+        @click=${() => this.#emit('time-live')}
+      >
+        ${msg('Ahora', { id: 'time-now' })}
+      </button>
     `;
   }
 
-  /** "1 día/s", "← 1 mes/s", "Tiempo real". */
-  #paceLabel({ speed, backwards }: Pace): string {
-    const label = {
-      realTime: msg('Tiempo real', { id: 'speed-real-time' }),
-      day: msg('1 día/s', { id: 'speed-day' }),
-      week: msg('1 semana/s', { id: 'speed-week' }),
-      month: msg('1 mes/s', { id: 'speed-month' }),
-    }[speed];
-    return backwards ? `← ${label}` : label;
+  /** The speed slider, its detents (both ways, and the pause), and the speed it's at. */
+  #speed(ready: boolean) {
+    const rate = this.#rate();
+    const label = this.#rateLabel(rate);
+    const at = (position: number) => ((position + 1) / 2) * 100;
+    const marks = [0, ...DETENTS.flatMap((detent) => [detent, -detent])];
+    return html`<div class="speed">
+      <div class="speed-track">
+        <input
+          type="range"
+          aria-label=${msg('Velocidad', { id: 'time-speed' })}
+          aria-valuetext=${label}
+          min=${-SPEED_STEPS}
+          max=${SPEED_STEPS}
+          step="1"
+          .value=${live(String(Math.round(positionOf(rate) * SPEED_STEPS)))}
+          ?disabled=${!ready}
+          @input=${this.#chooseSpeed}
+          @keydown=${this.#stepSpeed}
+        />
+        ${marks.map(
+          (mark) =>
+            html`<span
+              class="detent ${mark === 0 ? 'pause' : ''}"
+              style="left: ${at(positionOf(mark))}%"
+            ></span>`,
+        )}
+      </div>
+      <!-- Said by the slider itself (its aria-valuetext): only for the eye. -->
+      <span class="rate ${rate === 0 ? '' : 'moving'}" aria-hidden="true">${label}</span>
+    </div>`;
   }
 
+  /** "1 día/s", "← 3,5 h/s", "Tiempo real", "Pausa". */
+  #rateLabel(rate: number): string {
+    if (rate === 0) return msg('Pausa', { id: 'speed-paused' });
+    const speed =
+      Math.abs(rate) === 1
+        ? msg('Tiempo real', { id: 'speed-real-time' })
+        : formatRate(rate, currentLocale());
+    return rate < 0 ? `← ${speed}` : speed;
+  }
+
+  /** The rate time goes at: real time while following now, 0 paused. */
   #rate(): number {
-    return (this.pace.backwards ? -1 : 1) * SPEEDS[this.pace.speed];
+    return this.playback?.rate ?? 0;
   }
 
+  /** Plays at the speed suited to what's in view: the host decides (`null`). */
   #play() {
-    this.#emit('time-play', this.#rate());
+    this.dispatchEvent(
+      new CustomEvent('time-play', { detail: null, bubbles: true, composed: true }),
+    );
   }
 
   #pause() {
     this.#emit('time-pause');
   }
 
-  #choosePace(event: Event) {
-    const key = (event.target as HTMLSelectElement).value;
-    this.pace = PACES.find((pace) => paceKey(pace) === key) ?? this.pace;
-    if (this.#isPlaying()) this.#play();
+  /** The slider moved: its detent, or the speed between, at once (the pause pauses). */
+  #chooseSpeed(event: Event) {
+    const input = event.target as HTMLInputElement;
+    const rate = rateAt(Number(input.value) / SPEED_STEPS);
+    // Sticky: the thumb sits on the detent it snapped to, not under the finger.
+    input.value = String(Math.round(positionOf(rate) * SPEED_STEPS));
+    this.#setRate(rate);
+  }
+
+  /** Arrow keys (and Page Up/Down) step from detent to detent, through the pause. */
+  #stepSpeed(event: KeyboardEvent) {
+    const direction = (
+      {
+        ArrowRight: 1,
+        ArrowUp: 1,
+        PageUp: 1,
+        ArrowLeft: -1,
+        ArrowDown: -1,
+        PageDown: -1,
+      } as const
+    )[event.key];
+    if (direction === undefined) return;
+    event.preventDefault();
+    this.#setRate(stepRate(this.#rate(), direction));
+  }
+
+  #setRate(rate: number) {
+    if (rate === this.#rate() && !this.playback?.live) return;
+    if (rate === 0) this.#pause();
+    else this.#emit('time-play', rate);
   }
 
   #seek(event: Event) {
     this.#emit('time-seek', Number((event.target as HTMLInputElement).value));
-  }
-
-  #isPlaying(): boolean {
-    return this.playback !== undefined && this.playback.rate !== 0 && !this.playback.live;
   }
 
   #emit(type: string, detail?: number) {
