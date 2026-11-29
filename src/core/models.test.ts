@@ -46,6 +46,38 @@ describe('parseModelIndex', () => {
     ]);
   });
 
+  it('accepts part labels, and lists what is wrong with them', () => {
+    const labels = [
+      { part: 'high-gain-antenna', at: [0, 0, 2] },
+      { part: 'magnetometer', at: [-10, 0, 0.4] },
+    ];
+    expect(
+      parseModelIndex({ version: 1, models: [{ ...juno, labels }] }).models[0]!.labels,
+    ).toEqual(labels);
+    expect(() =>
+      parseModelIndex({
+        version: 1,
+        models: [
+          {
+            ...juno,
+            labels: [
+              { part: 'High gain', at: [0, 0, 1] },
+              { part: 'rtg', at: [0, 0, 30] },
+              { part: 'rtg', at: [0, 1] },
+            ],
+          },
+        ],
+      }),
+    ).toThrow(
+      [
+        'models[0].labels[0].part must be a name in kebab case',
+        'models[0].labels[1].at must be a point within the model, in metres',
+        'models[0].labels[2].part rtg is there twice',
+        'models[0].labels[2].at must be a point within the model, in metres',
+      ].join('\n  '),
+    );
+  });
+
   it('refuses another shape', () => {
     expect(() => parseModelIndex([juno])).toThrow(/version: 1/);
   });

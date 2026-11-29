@@ -37,6 +37,7 @@ in Blender), add its entry, run the script, and check it:
   takes ours, by material name: `materials: { 'bus:black': black }`, any material in
   `materials.ts`. Its texture, if any, goes.
 - **Its look in the app,** close up, under the Sun.
+- **Its part labels,** if it has them (see "Part labels" below).
 
 A part that would dwarf the rest is left out with `keep`, a box in the file's units: only
 the triangles wholly inside stay (Ulysses's 72 m wire antenna, as Mars Express's MARSIS
@@ -243,3 +244,23 @@ Reference photos go in `.cache/references/<id>/`, never committed (they aren't o
   then a separate button on the card): 2.2 model-lengths away, on the sunlit side. While a model fills the view the
   canvas carries `data-model="<id>"`, and the spacecraft's label steps aside, as do
   orbit lines and trails: from 50 m away they would cross the sky as stray lines.
+
+## Part labels
+
+In a close-up, the model will name its main parts (step 11.2, its scene and words in the
+next pull request): a dot on each part and a button with its name, which opens a short
+note on what it does on that mission. Juno, Cassini, both Voyagers, James Webb and the ISS
+have them so far; `npm run coverage` lists the rest as missing "part labels".
+
+**Where they're pinned.** Each model's `labels` in `data/models.yaml` (twins share theirs
+with a YAML alias, `&voyager` and `*voyager`): a part and a point in the built model's
+body frame, metres from its centre. The pipeline copies them into `index.json`, where
+`parseModelIndex` checks each part is named once and each point lies within the model. To
+find a point, open the preview: it draws the labels as white dots, named, and
+`&from=0,0,-1;1,1,1` adds the sides you ask for. Pin a thin part (a wing, a boom's tip) in
+its middle and a bulky one on its outer side, or at its centre if it's thinner than the
+scene's hiding margin (the ISS's modules). Then try it in the app, from a few sides.
+
+For our Blender models the plan is for each script to mark the points as it builds the
+parts (empties named `label:<part>`, read by the pipeline); none has labels yet, so that
+reading isn't written.

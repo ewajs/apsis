@@ -11,20 +11,23 @@ export type CoverageEntry = {
   map: boolean;
   shape: boolean;
   model: boolean;
+  /** Whether its model names its parts in close-up (step 11.2). */
+  partLabels: boolean;
   pictures: number;
   /** Whether it links to Wikipedia in each language. */
   wikipedia: { es: boolean; en: boolean };
 };
 
 /**
- * What an entry lacks: how it looks (a spacecraft's model; a planet's or the Sun's map; a
- * moon's or small body's map or real shape, a plain colour not counting), pictures,
- * Wikipedia in each language.
+ * What an entry lacks: how it looks (a spacecraft's model, then its part labels; a
+ * planet's or the Sun's map; a moon's or small body's map or real shape, a plain colour not
+ * counting), pictures, Wikipedia in each language.
  */
 export function gaps(entry: CoverageEntry): string[] {
   const missing: string[] = [];
   if (entry.kind === 'spacecraft') {
     if (!entry.model) missing.push('3D model');
+    else if (!entry.partLabels) missing.push('part labels');
   } else if (entry.kind === 'star' || entry.kind === 'planet') {
     if (!entry.map) missing.push('map');
   } else if (!entry.map && !entry.shape) {
