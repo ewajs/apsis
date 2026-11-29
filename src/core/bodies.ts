@@ -26,6 +26,13 @@ export const RADIUS_KM: Readonly<Record<string, number>> = {
   deimos: 6.27,
   triton: 1_353.4,
   charon: 606,
+  mimas: 198.2,
+  tethys: 531.0,
+  dione: 561.4,
+  rhea: 763.5,
+  hyperion: 135,
+  iapetus: 734.3,
+  phoebe: 106.5,
   // Small bodies (mean radii; Arrokoth and 67P are far from round).
   pluto: 1_188.3,
   ceres: 469.7,
