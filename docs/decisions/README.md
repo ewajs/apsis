@@ -27,3 +27,4 @@ not silently contradicted by code.
 | [0019](0019-camera-and-navigation.md)              | The camera turns with the focus and its parent; going back is explicit |
 | [0020](0020-objects.md)                            | One model for every object: typed records, linked once at load         |
 | [0021](0021-one-view.md)                           | 3D is the view; the 2D map only stands in                              |
+| [0022](0022-the-future.md)                         | The future: flight plans, then two-body projections                    |

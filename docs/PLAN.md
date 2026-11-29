@@ -215,11 +215,11 @@ Contract first, on the Sun and planets; then moons, small bodies and spacecraft.
       Play starts at a rate suited to the focus.
 - [ ] **10.4 The date by events** rather than a slider: what's coming up ("Próximamente":
       flybys, arrivals across missions) and milestones. To design with the owner.
-- [ ] **10.5 The future.** Each mission's planned trajectory from Horizons as far as it
-      goes, marked "plan de vuelo, puede cambiar"; then a two-body projection up to 10
-      years ahead, dashed, "posición proyectada, sin maniobras". Ended spacecraft that
-      still fly (the Pioneers, Ulysses, Dawn at Ceres) projected; destroyed or landed
-      ones gone (`afterData: 'coasts' | 'gone'`).
+- [~] **10.5 The future.** Each mission's planned trajectory from Horizons as far as it
+  goes, marked "plan de vuelo, puede cambiar"; then a two-body projection up to 10
+  years ahead, dashed, "posición proyectada, sin maniobras". Ended spacecraft that
+  still fly (the Pioneers, Ulysses, Dawn at Ceres) projected; destroyed or landed
+  ones gone (`afterData: 'coasts' | 'gone'`).
 
 ## M11 — Polish (v0.11.0)
 

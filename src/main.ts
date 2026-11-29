@@ -442,6 +442,12 @@ function showCard() {
     lang: app.locale === 'en' ? 'en' : 'es',
     position: at && velocity ? factsAt(at, velocity, earth) : null,
     computed,
+    // Past `planFrom`, a mission's positions are its flight plan (ADR 0022).
+    ...(object.kind === 'spacecraft' &&
+      'coverage' in object.mission.positions &&
+      time.playback.instantMs >= Date.parse(`${data.index.planFrom}T00:00Z`) && {
+        estimate: 'plan' as const,
+      }),
     ...(satellite && {
       aroundEarth: {
         facts:

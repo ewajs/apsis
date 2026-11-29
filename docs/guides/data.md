@@ -7,15 +7,15 @@ time), 0011 (archive and loading).
 
 ## Storage at a glance
 
-| Data                                 | Where                                    | Written by             | How often                          | In git |
-| ------------------------------------ | ---------------------------------------- | ---------------------- | ---------------------------------- | ------ |
-| Objects (`data/objects/*.yaml`)      | repository                               | a person, in a PR      | when facts change                  | yes    |
-| Planet orbits (`data/orbits.json`)   | repository                               | `npm run data:orbits`  | once; again only to move the epoch | yes    |
-| Live positions (this year, +60 days) | `public/data/live/` → the deploy         | `npm run data`, in CI  | every build: each push and daily   | no     |
-| Archive (complete past years)        | `data/archive/` → `public/data/archive/` | `npm run data:archive` | once per file, never edited        | yes    |
+| Data                                  | Where                                    | Written by             | How often                          | In git |
+| ------------------------------------- | ---------------------------------------- | ---------------------- | ---------------------------------- | ------ |
+| Objects (`data/objects/*.yaml`)       | repository                               | a person, in a PR      | when facts change                  | yes    |
+| Planet orbits (`data/orbits.json`)    | repository                               | `npm run data:orbits`  | once; again only to move the epoch | yes    |
+| Live positions (this year, +10 years) | `public/data/live/` → the deploy         | `npm run data`, in CI  | every build: each push and daily   | no     |
+| Archive (complete past years)         | `data/archive/` → `public/data/archive/` | `npm run data:archive` | once per file, never edited        | yes    |
 
 Both are one file per body per year. A live file holds the part of the live window in
-that year (from 1 January, or 60 days back if that's earlier, to 60 days ahead) and is
+that year (from 1 January, or 60 days back if that's earlier, to 10 years ahead) and is
 rebuilt from scratch on every build; an archived file holds a whole year and never
 changes. A year in the archive is never fetched live again.
 
@@ -50,8 +50,8 @@ Archive → Run workflow**, with an optional year. Two things about its token:
 
 1. reads and validates `data/objects/` (`parseObjects`), spacecraft included; any
    problem stops the run with the full list;
-2. takes the live window: from 1 January (or 60 days back, if earlier) to 60 days ahead,
-   at a 1-day step, clipped to each spacecraft's coverage and skipping years already
+2. takes the live window: from 1 January (or 60 days back, if earlier) to the same date
+   10 years ahead (ADR 0022), at a 1-day step, clipped to each spacecraft's coverage and skipping years already
    archived; around each `encounter: true` milestone, hourly for 3 days either side
    (`fetchWithEncounters`, which swaps those days' daily samples for hourly ones with
    `mergeSamples`; the archive script does the same);
@@ -67,6 +67,19 @@ Archive → Run workflow**, with an optional year. Two things about its token:
 A failure anywhere exits non-zero with Horizons' own message, leaves the previous
 `public/data/` as it was, and in CI stops the deployment. The live site keeps the last
 good data, which stays correct for about two months.
+
+## The future: flight plans
+
+Since step 10.5 (ADR 0022) the live window reaches 10 years ahead, so the timeline does
+too. For the planets, moons and small bodies that's their ephemeris; for a spacecraft,
+whatever its team has planned, as far as its Horizons coverage goes (Europa Clipper to
+2034, the Voyagers past the window's end). Still one request per body, one at a time:
+only each request's span grows. A run takes about 3 minutes and writes about 21 MB of
+live data (measured 2026-11-29).
+
+`planFrom` in the index (60 days after the build) is where a spacecraft's positions stop
+counting as measured: from there on, its card says "Plan de vuelo: puede cambiar". Plans
+change after every manoeuvre, which is why future years are never archived.
 
 ## Reading a Horizons answer
 
@@ -91,7 +104,7 @@ into a `HorizonsError` carrying the message.
 ## The files
 
 ```text
-public/data/index.json                    { format: 3, fetchedAt, span, bodies: [{ id, horizonsId, kind, years: [{ year, archived }], track? }] }
+public/data/index.json                    { format: 4, fetchedAt, span, planFrom, bodies: [{ id, horizonsId, kind, years: [{ year, archived }], track? }] }
 public/data/live/<body>/<year>.json       { format, body, horizonsId, year, samples: [[t, x, y, z, vx, vy, vz], …] }
 public/data/archive/<body>/<year>.json    the same, for a whole past year
 public/data/…/<body>/<year>.track.json    { format, body, center, year, samples: [[t, a, e, i, Ω, ω, M, n], …] }
@@ -114,7 +127,7 @@ second file. A body-year at a daily step is about 30 KB (14 KB gzipped).
 
 `loadCatalogue` fetches the index, the objects and the orbits. Right after an app
 update, the service worker may hand the new code an index in the previous format; then
-it fetches a fresh one (`index.json?format=3`, an address the cache hasn't seen).
+it fetches a fresh one (`index.json?format=4`, an address the cache hasn't seen).
 
 `ChunkStore` then loads years on demand, states and tracks alike, and offers them all
 as one `world` for `positionAt`. On every change of the shown instant,

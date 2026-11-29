@@ -157,6 +157,10 @@ export const cardStyles = css`
     font-size: 0.72rem;
     color: var(--color-muted);
   }
+  /* A position that isn't measured (a flight plan, ADR 0022): said where it shows. */
+  .note.estimate {
+    color: var(--color-sun);
+  }
   .credit {
     margin: 12px 0 0;
     font-size: 0.72rem;

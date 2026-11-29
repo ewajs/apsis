@@ -134,6 +134,13 @@ export class ObjectCard extends LitElement {
       }
       ${view.satellite ? this.#satelliteNote(view.satellite) : nothing}
       ${
+        view.estimate === 'plan'
+          ? html`<p class="note estimate">
+              ${msg('Plan de vuelo: puede cambiar.', { id: 'card-plan' })}
+            </p>`
+          : nothing
+      }
+      ${
         view.computed
           ? html`<p class="note">
               ${msg('Posición calculada a partir de elementos orbitales diarios de JPL Horizons.', {
