@@ -261,3 +261,21 @@ copyright; NASA is credited as the source.
 | `solar-orbiter/c8f20b9861.webp` | NASA/Ben Smegelsky                                    | Public domain    | [page](https://images.nasa.gov/details/KSC-20200120-PH-JBS01_0029), [original](https://images-assets.nasa.gov/image/KSC-20200120-PH-JBS01_0029/KSC-20200120-PH-JBS01_0029~orig.JPG)                                                                                                           |
 | `solar-orbiter/7089a765c7.webp` | NASA/Tony Gray and Tim Terry                          | Public domain    | [page](https://images.nasa.gov/details/KSC-20200209-PH-AWG03_0008), [original](https://images-assets.nasa.gov/image/KSC-20200209-PH-AWG03_0008/KSC-20200209-PH-AWG03_0008~orig.jpg)                                                                                                           |
 | `solar-orbiter/fc5dde55d8.webp` | ESA & NASA/Solar Orbiter/EUI Team, E. Kraaikamp (ROB) | CC BY-SA 3.0 IGO | [page](https://www.esa.int/media/solar-orbiter-s-widest-high-res-view-of-the-sun), [original](https://media.esa.int/legacy/web/images/esa_multimedia/images/2025/04/solar_orbiter_s_widest_high-res_view_of_the_sun/26672644-4-eng-GB/Solar_Orbiter_s_widest_high-res_view_of_the_Sun.jpg?dl) |
+
+## near-shoemaker
+
+| File                             | Credit          | Licence       | Source                                                                                                                        |
+| -------------------------------- | --------------- | ------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `near-shoemaker/ae917d21d1.webp` | NASA            | Public domain | [page](https://images.nasa.gov/details/PIA18177), [original](https://images-assets.nasa.gov/image/PIA18177/PIA18177~orig.jpg) |
+| `near-shoemaker/2093502a4e.webp` | NASA            | Public domain | [page](https://images.nasa.gov/details/9701593), [original](https://images-assets.nasa.gov/image/9701593/9701593~orig.jpg)    |
+| `near-shoemaker/292c242699.webp` | NASA            | Public domain | [page](https://images.nasa.gov/details/9701595), [original](https://images-assets.nasa.gov/image/9701595/9701595~orig.jpg)    |
+| `near-shoemaker/a83ef56c10.webp` | NASA/JPL/JHUAPL | Public domain | [page](https://images.nasa.gov/details/PIA02467), [original](https://images-assets.nasa.gov/image/PIA02467/PIA02467~orig.jpg) |
+
+## stardust
+
+| File                       | Credit           | Licence       | Source                                                                                                                                    |
+| -------------------------- | ---------------- | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `stardust/e5cc23d0b4.webp` | NASA/JPL         | Public domain | [page](https://images.nasa.gov/details/PIA03183), [original](https://images-assets.nasa.gov/image/PIA03183/PIA03183~orig.jpg)             |
+| `stardust/47c922394e.webp` | NASA/KSC         | Public domain | [page](https://images.nasa.gov/details/KSC-99pc0136), [original](https://images-assets.nasa.gov/image/KSC-99pc0136/KSC-99pc0136~orig.jpg) |
+| `stardust/2284cd76f2.webp` | NASA/KSC         | Public domain | [page](https://images.nasa.gov/details/KSC-99pc0158), [original](https://images-assets.nasa.gov/image/KSC-99pc0158/KSC-99pc0158~orig.jpg) |
+| `stardust/ad80ee227f.webp` | NASA/JPL-Caltech | Public domain | [page](https://images.nasa.gov/details/PIA05004), [original](https://images-assets.nasa.gov/image/PIA05004/PIA05004~orig.jpg)             |
