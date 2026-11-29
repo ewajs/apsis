@@ -99,6 +99,11 @@ const TEXTURES: Readonly<Record<string, string>> = {
   dione: 'bodies/2k_dione.jpg',
   rhea: 'bodies/2k_rhea.jpg',
   iapetus: 'bodies/2k_iapetus.jpg',
+  miranda: 'bodies/2k_miranda.jpg',
+  ariel: 'bodies/2k_ariel.jpg',
+  umbriel: 'bodies/2k_umbriel.jpg',
+  titania: 'bodies/2k_titania.jpg',
+  oberon: 'bodies/2k_oberon.jpg',
   pluto: 'bodies/2k_pluto.jpg',
   ceres: 'bodies/2k_ceres.jpg',
   vesta: 'bodies/2k_vesta.jpg',
@@ -108,6 +113,10 @@ const TEXTURES: Readonly<Record<string, string>> = {
 const COLORS: Readonly<Record<string, string>> = {
   hyperion: '#a39684',
   phoebe: '#3f3c39',
+  amalthea: '#8c5a46',
+  proteus: '#4b4946',
+  nix: '#bdbab4',
+  hydra: '#c6c3be',
   'psyche-asteroid': '#8d877d',
   didymos: '#77716b',
   // Ryugu is among the darkest asteroids known; Apophis is a paler stony one.

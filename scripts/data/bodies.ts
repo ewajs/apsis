@@ -156,6 +156,60 @@ export const MOONS: readonly Body[] = [
     kind: 'moon',
     track: { center: 'saturn', centerCode: '500@699' },
   },
+  {
+    id: 'amalthea',
+    horizonsId: '505',
+    kind: 'moon',
+    track: { center: 'jupiter', centerCode: '500@599' },
+  },
+  {
+    id: 'miranda',
+    horizonsId: '705',
+    kind: 'moon',
+    track: { center: 'uranus', centerCode: '500@799' },
+  },
+  {
+    id: 'ariel',
+    horizonsId: '701',
+    kind: 'moon',
+    track: { center: 'uranus', centerCode: '500@799' },
+  },
+  {
+    id: 'umbriel',
+    horizonsId: '702',
+    kind: 'moon',
+    track: { center: 'uranus', centerCode: '500@799' },
+  },
+  {
+    id: 'titania',
+    horizonsId: '703',
+    kind: 'moon',
+    track: { center: 'uranus', centerCode: '500@799' },
+  },
+  {
+    id: 'oberon',
+    horizonsId: '704',
+    kind: 'moon',
+    track: { center: 'uranus', centerCode: '500@799' },
+  },
+  {
+    id: 'proteus',
+    horizonsId: '808',
+    kind: 'moon',
+    track: { center: 'neptune', centerCode: '500@899' },
+  },
+  {
+    id: 'nix',
+    horizonsId: '902',
+    kind: 'moon',
+    track: { center: 'pluto', centerCode: '500@999' },
+  },
+  {
+    id: 'hydra',
+    horizonsId: '903',
+    kind: 'moon',
+    track: { center: 'pluto', centerCode: '500@999' },
+  },
 ];
 
 /** Around the Sun on slow ellipses: elements every 10 days are plenty (ADR 0015). */

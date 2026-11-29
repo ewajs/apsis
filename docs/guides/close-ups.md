@@ -100,16 +100,21 @@ card says what it is ("Planeta enano", "Cometa"…).
 
 ## The moons
 
-The Moon; Io, Europa, Ganymede and Callisto; Mimas, Enceladus, Tethys, Dione, Rhea,
-Titan, Hyperion, Iapetus and Phoebe (8.1 added Saturn's other seven); Phobos and Deimos;
-Triton; Charon, around Pluto. Archived from 1972, so the Pioneers' and Voyagers' flybys
+The Moon; Amalthea, Io, Europa, Ganymede and Callisto; Mimas, Enceladus, Tethys, Dione,
+Rhea, Titan, Hyperion, Iapetus and Phoebe; Miranda, Ariel, Umbriel, Titania and Oberon;
+Phobos and Deimos; Triton and Proteus; Charon, Nix and Hydra, around Pluto (step 8.1 added
+sixteen: Saturn's seven besides Enceladus and Titan, Uranus's five, Amalthea, Proteus, Nix
+and Hydra).
+Archived from 1972, so the Pioneers' and Voyagers' flybys
 show the moons they saw.
 
 Their maps (and the small bodies', for step 7.3) are in `public/textures/bodies/`, with
 their sources in `CREDITS.md`: the Moon from Solar System Scope, the rest from USGS
-mosaics of Voyager, Galileo, Cassini, Dawn and New Horizons images, public domain, and
+mosaics of Voyager, Galileo, Cassini, Dawn and New Horizons images, public domain;
 Mimas and Iapetus from Cassini maps on NASA's Photojournal (Iapetus in its published
-enhanced colour). Hyperion and Phoebe have no global map: a plain rock colour.
+enhanced colour); Uranus's five from the USGS/JPL Voyager mosaics in NASA's 3D resources,
+their unimaged northern halves filled. Hyperion, Phoebe, Amalthea, Proteus, Nix and Hydra
+have no global map: a plain colour each.
 Unimaged areas are filled with the surface's average colour; Titan's is its
 near-infrared surface map tinted to its haze, not its true colour. They're never
 precached: the service worker keeps each one once a close-up has shown it.
