@@ -5,6 +5,7 @@
 import { msg, str } from '@lit/localize';
 import { ROOM_LENGTH_M, roomScale, type ArSize } from '../core/ar.ts';
 import type { ModelEntry } from '../core/models.ts';
+import type { SmallBodyClass } from '../core/objects.ts';
 import { currentLocale } from '../i18n/localization.ts';
 import { formatMetres } from './format.ts';
 import type { View } from './view-switch.ts';
@@ -64,3 +65,14 @@ export const arOffline = (): string =>
 /** After the app has reloaded itself into a new version (ADR 0018), with that version. */
 export const appUpdated = (version: string): string =>
   msg(str`Apsis se actualizó · v${version}`, { id: 'app-updated' });
+
+/** What a small body is, in the language showing: a dwarf planet, an asteroid… */
+export function smallBodyClass(kind: SmallBodyClass): string {
+  const labels: Record<SmallBodyClass, () => string> = {
+    'dwarf-planet': () => msg('Planeta enano', { id: 'type-dwarf-planet' }),
+    asteroid: () => msg('Asteroide', { id: 'type-asteroid' }),
+    comet: () => msg('Cometa', { id: 'type-comet' }),
+    'kuiper-belt': () => msg('Objeto del cinturón de Kuiper', { id: 'type-kuiper-belt' }),
+  };
+  return labels[kind]();
+}

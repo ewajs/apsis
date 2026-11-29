@@ -110,7 +110,7 @@ Two rules keep it calm:
 
 ## True scale with a minimum size
 
-Bodies are spheres of their true radius (`core/bodies.ts`), scaled up only when that
+Bodies are spheres of their true radius (`size.radiusKm`, [objects.md](objects.md)), scaled up only when that
 would make them smaller than 7 px across on screen (12 px for the Sun):
 
 ```text
@@ -166,7 +166,7 @@ spacecraft's, then moons and small bodies; with some 30 missions, spacecraft cro
 around Earth and yield there. The 2D map still puts spacecraft before planets. A label
 with no free spot hides; a label whose position hasn't changed isn't touched.
 
-Planet names come from `i18n/bodies.ts` (shared with the map), mission names from the
+Body names come from the objects (shared with the map), mission names from the
 catalogue; `main.ts` renames them after a language switch (`setNames`).
 
 ## Tilt, spin and rings

@@ -39,10 +39,11 @@ test('lists what circles a planet now, each one a way there', async ({ page }) =
   await expect(craft.getByRole('button')).toHaveText(['Juno']);
   await moons.getByRole('button', { name: 'Ío' }).click();
   await expect(page).toHaveURL(/focus=io/);
-  await expect(page.locator('mission-card').getByRole('heading', { name: 'Ío' })).toBeVisible();
+  await expect(card(page).getByRole('heading', { name: 'Ío' })).toBeVisible();
+  await expect(card(page)).toContainText('Luna de Júpiter');
 });
 
-test("lists the Sun's planets, and has no level above it", async ({ page }) => {
+test("lists the Sun's planets and small bodies, and has no level above it", async ({ page }) => {
   await page.goto('./?t=2026-11-29T12:00Z&focus=sun');
   await expect(card(page).getByRole('heading', { name: 'Sol' })).toBeVisible();
   await expect(card(page)).toContainText('Nuestra estrella');
@@ -51,6 +52,7 @@ test("lists the Sun's planets, and has no level above it", async ({ page }) => {
   await expect(card(page).getByRole('list', { name: 'Planetas' }).getByRole('button')).toHaveCount(
     8,
   );
+  await expect(card(page).getByRole('list', { name: 'Cuerpos menores' })).toContainText('Plutón');
   await card(page).getByRole('button', { name: 'Neptuno' }).click();
   await expect(page).toHaveURL(/focus=neptune/);
   await openStory(page, 'Neptuno');

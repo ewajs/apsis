@@ -14,10 +14,10 @@ and names it first, the 3D camera flies to it and orbits it, and the address say
 | ------------------------------ | ------------------------------------- |
 | ![Juno's card](card-phone.png) | ![Voyager 1's card](card-desktop.png) |
 
-Two cards for now: the Sun and the planets have the object card (`ui/object-card.ts`,
-described in [objects.md](objects.md#the-card)), with their facts, pictures and what
-circles them; moons, small bodies and missions keep the mission card until step 9.5
-moves them onto the model. Both show the selection at the displayed instant, so as time
+Two cards for now: the Sun, planets, moons and small bodies have the object card
+(`ui/object-card.ts`, described in [objects.md](objects.md#the-card)), with their facts,
+pictures and what circles them; missions keep the mission card until step 9.5 moves them
+onto the model. Both show the selection at the displayed instant, so as time
 plays the numbers move. `ui/mission-card.ts`:
 
 - **Distance from the Sun and from Earth,** in AU with three significant digits, or in

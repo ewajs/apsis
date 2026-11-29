@@ -4,16 +4,18 @@ import { msg, str, updateWhenLocaleChanges } from '@lit/localize';
 import type { CardGroup, CardView, LiveRow } from '../core/card.ts';
 import type { GalleryImage } from '../core/gallery.ts';
 import type { ObjectKind } from '../core/objects.ts';
+import type { ShapeEntry } from '../core/shapes.ts';
 import { localized, currentLocale } from '../i18n/localization.ts';
 import { cardStyles } from './card-styles.ts';
 import { formatDistance, formatDuration, formatLooseDate, formatSpeed } from './format.ts';
 import { glass } from './glass.ts';
 import { icons } from './icons.ts';
+import { smallBodyClass } from './messages.ts';
 import type { ImageViewer } from './image-viewer.ts';
 import './image-viewer.ts';
 
 /**
- * @component The card for an object (ADR 0020; the Sun and the planets for now): where
+ * @component The card for an object (ADR 0020; all but spacecraft for now): where
  * it is at the displayed instant, what it is, its facts, its pictures, what circles it
  * now and where to read more, all from a `CardView` (`cardView` in `core/card.ts`). Top
  * left on wide screens; above the time dock on phones, short, with the rest behind
@@ -97,7 +99,7 @@ export class ObjectCard extends LitElement {
         <div>
           ${view.up ? this.#up(view.up) : nothing}
           <h2 id="name">${view.name}</h2>
-          <p class="about">${this.#about(view.kind)}</p>
+          <p class="about">${this.#about(view)}</p>
         </div>
         <button
           type="button"
@@ -124,6 +126,15 @@ export class ObjectCard extends LitElement {
           : html`<p class="none">
               ${msg('Sin posición para esta fecha.', { id: 'card-no-position' })}
             </p>`
+      }
+      ${
+        view.computed
+          ? html`<p class="note">
+              ${msg('Posición calculada a partir de elementos orbitales diarios de JPL Horizons.', {
+                id: 'card-computed',
+              })}
+            </p>`
+          : nothing
       }
       <button
         type="button"
@@ -153,6 +164,7 @@ export class ObjectCard extends LitElement {
               </li>`,
           )}
         </ul>
+        ${view.shape ? html`<p class="credit">${this.#shapeCredit(view.shape)}</p>` : nothing}
       </div>
     </article>`;
   }
@@ -265,9 +277,34 @@ export class ObjectCard extends LitElement {
   }
 
   /** The line under the name: what it is. */
-  #about(kind: ObjectKind) {
-    if (kind === 'star') return msg('Nuestra estrella', { id: 'card-star' });
-    return msg('Planeta', { id: 'card-planet' });
+  #about(view: CardView) {
+    switch (view.kind) {
+      case 'star':
+        return msg('Nuestra estrella', { id: 'card-star' });
+      case 'planet':
+        return msg('Planeta', { id: 'card-planet' });
+      case 'moon': {
+        const parent = view.up && view.up !== 'solar-system' ? view.up.name : '';
+        return msg(str`Luna de ${parent}`, { id: 'card-moon-of' });
+      }
+      case 'small':
+        return view.class ? smallBodyClass(view.class) : '';
+      case 'spacecraft':
+        return '';
+    }
+  }
+
+  /** Where an irregular body's real shape comes from, linked, and under what licence. */
+  #shapeCredit(shape: ShapeEntry) {
+    if (shape.ours) {
+      return msg('Forma 3D aproximada, hecha para Apsis.', { id: 'card-shape-ours' });
+    }
+    const licence =
+      shape.licence === 'Public domain'
+        ? msg('dominio público', { id: 'licence-public-domain' })
+        : shape.licence;
+    return html`${msg('Forma 3D:', { id: 'card-shape' })}
+      <a href=${shape.source} target="_blank" rel="noopener">${shape.credit}</a> · ${licence}`;
   }
 
   /** The folded card: a pill with the name (tap to unfold) and ×. */

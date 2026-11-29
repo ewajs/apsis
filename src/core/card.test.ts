@@ -24,6 +24,8 @@ const objects = linkCatalogue(
       ...body('jupiter', 'planet', ['Júpiter', 'Jupiter'], 'sun'),
       facts: [{ label: text('Día', 'Day'), value: text('9 h 56 min') }],
     },
+    { ...body('io', 'moon', ['Ío', 'Io'], 'jupiter') },
+    { ...body('ceres', 'small', ['Ceres', 'Ceres'], 'sun'), class: 'dwarf-planet' },
     {
       ...body('earth', 'planet', ['Tierra', 'Earth'], 'sun'),
       discovered: { date: '1781-03-13', by: text('Alguien', 'Someone') },
@@ -35,9 +37,8 @@ const get = (id: string) => findObject(objects, id)!;
 const now = Date.UTC(2026, 10, 29);
 const position = { fromSunKm: 778e6, fromEarthKm: 700e6, speedKmS: 13 };
 
-/** Io and Juno, not on the model yet; Juno around Jupiter from 2016 to 2028. */
+/** Juno, not on the model yet, around Jupiter from 2016 to 2028. */
 const unmodelled: Unmodelled[] = [
-  { id: 'io', name: 'Ío', kind: 'moon', around: 'jupiter' },
   {
     id: 'juno',
     name: 'Juno',
@@ -80,6 +81,7 @@ describe('cardView', () => {
           { id: 'earth', name: 'Tierra' },
         ],
       },
+      { kind: 'small', items: [{ id: 'ceres', name: 'Ceres' }] },
     ]);
     expect(cardView(get('jupiter'), now, { lang: 'es', position, unmodelled }).down).toEqual([
       { kind: 'moon', items: [{ id: 'io', name: 'Ío' }] },
@@ -110,6 +112,21 @@ describe('cardView', () => {
         position: { ...position, fromEarthKm: 0 },
       }).live?.map((row) => row.kind),
     ).toEqual(['from-sun', 'speed']);
+  });
+
+  it('says what a small body is, and goes up from a moon to its planet', () => {
+    expect(cardView(get('ceres'), now, { lang: 'es', position }).class).toBe('dwarf-planet');
+    expect(cardView(get('io'), now, { lang: 'es', position }).up).toEqual({
+      id: 'jupiter',
+      name: 'Júpiter',
+    });
+  });
+
+  it('says whether the position is computed, only when there is one', () => {
+    expect(cardView(get('io'), now, { lang: 'es', position, computed: true }).computed).toBe(true);
+    expect(cardView(get('io'), now, { lang: 'es', position: null, computed: true }).computed).toBe(
+      false,
+    );
   });
 
   it('says so when there is no position', () => {

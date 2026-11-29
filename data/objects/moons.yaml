@@ -1,0 +1,546 @@
+# The moons (ADR 0020, docs/guides/objects.md), by planet outwards, each planet's from
+# its nearest.
+#
+# - Radii: NASA's fact sheets (mean radii), as before in core/bodies.ts.
+# - Orbital period and mean distance (semi-major axis): JPL Solar System Dynamics,
+#   planetary satellite mean elements, https://ssd.jpl.nasa.gov/sats/elem/
+# - Discovery years and discoverers: JPL Solar System Dynamics,
+#   https://ssd.jpl.nasa.gov/sats/discovery.html
+# - Blurbs: NASA's page for each moon, linked.
+
+- id: moon
+  kind: moon
+  around: earth
+  name: { es: Luna, en: Moon }
+  blurb:
+    es: 'La única luna de la Tierra y el único mundo fuera del nuestro que pisaron personas: doce astronautas entre 1969 y 1972. Siempre nos muestra la misma cara.'
+    en: "Earth's only moon, and the only world beyond ours that people have walked on: twelve astronauts between 1969 and 1972. It always shows us the same face."
+  size: { radiusKm: 1737.4 }
+  facts:
+    - label: { es: Da una vuelta a la Tierra en, en: Goes round Earth in }
+      value: { es: '27,3 días', en: 27.3 days }
+    - label: { es: Distancia media a la Tierra, en: Average distance from Earth }
+      value: { es: 384.400 km, en: '384,400 km' }
+  links:
+    - { url: 'https://es.wikipedia.org/wiki/Luna', lang: es }
+    - { url: 'https://en.wikipedia.org/wiki/Moon', lang: en }
+    - { url: 'https://science.nasa.gov/moon/' }
+
+- id: phobos
+  kind: moon
+  around: mars
+  name: { es: Fobos, en: Phobos }
+  blurb:
+    es: 'La más grande de las dos lunas de Marte, una roca llena de cráteres de unos 22 km. Gira tan cerca que va cayendo hacia el planeta: en unos 50 millones de años se va a romper o a estrellar.'
+    en: "The larger of Mars's two moons, a cratered rock about 22 km across. It orbits so close that it is slowly falling towards the planet: in about 50 million years it will break up or crash."
+  size: { radiusKm: 11.08 }
+  discovered: { date: '1877', by: { es: Asaph Hall, en: Asaph Hall } }
+  facts:
+    - label: { es: Da una vuelta a Marte en, en: Goes round Mars in }
+      value: { es: 7 h 39 min, en: 7 h 39 min }
+    - label: { es: Distancia media a Marte, en: Average distance from Mars }
+      value: { es: 9.375 km, en: '9,375 km' }
+  links:
+    - { url: 'https://es.wikipedia.org/wiki/Fobos_(satélite)', lang: es }
+    - { url: 'https://en.wikipedia.org/wiki/Phobos_(moon)', lang: en }
+    - { url: 'https://science.nasa.gov/mars/moons/phobos/' }
+
+- id: deimos
+  kind: moon
+  around: mars
+  name: { es: Deimos, en: Deimos }
+  blurb:
+    es: 'La más chica y lejana de las lunas de Marte, de unos 12 km. Quizás sea un asteroide atrapado, o un pedazo de Marte arrancado por un choque.'
+    en: "The smaller and farther of Mars's moons, about 12 km across. It may be a captured asteroid, or a piece of Mars knocked off by an impact."
+  size: { radiusKm: 6.27 }
+  discovered: { date: '1877', by: { es: Asaph Hall, en: Asaph Hall } }
+  facts:
+    - label: { es: Da una vuelta a Marte en, en: Goes round Mars in }
+      value: { es: '1,26 días', en: 1.26 days }
+    - label: { es: Distancia media a Marte, en: Average distance from Mars }
+      value: { es: 23.457 km, en: '23,457 km' }
+  links:
+    - { url: 'https://es.wikipedia.org/wiki/Deimos_(satélite)', lang: es }
+    - { url: 'https://en.wikipedia.org/wiki/Deimos_(moon)', lang: en }
+    - { url: 'https://science.nasa.gov/mars/moons/deimos/' }
+
+- id: amalthea
+  kind: moon
+  around: jupiter
+  name: { es: Amaltea, en: Amalthea }
+  blurb:
+    es: 'Una luna chica, alargada y rojiza que gira muy cerca de Júpiter, más adentro que Ío. Despide más calor del que recibe del Sol.'
+    en: 'A small, elongated, reddish moon that circles close to Jupiter, inside Io. It gives off more heat than it gets from the Sun.'
+  size: { radiusKm: 83.5 }
+  discovered: { date: '1892', by: { es: Edward E. Barnard, en: Edward E. Barnard } }
+  facts:
+    - label: { es: Da una vuelta a Júpiter en, en: Goes round Jupiter in }
+      value: { es: 12 h, en: 12 h }
+    - label: { es: Distancia media a Júpiter, en: Average distance from Jupiter }
+      value: { es: 181.400 km, en: '181,400 km' }
+  links:
+    - { url: 'https://es.wikipedia.org/wiki/Amaltea_(satélite)', lang: es }
+    - { url: 'https://en.wikipedia.org/wiki/Amalthea_(moon)', lang: en }
+    - { url: 'https://science.nasa.gov/jupiter/jupiter-moons/amalthea/' }
+
+- id: io
+  kind: moon
+  around: jupiter
+  name: { es: Ío, en: Io }
+  blurb:
+    es: 'El mundo con más volcanes activos del sistema solar: cientos, algunos con fuentes de lava de decenas de kilómetros de alto. Lo calientan las mareas de Júpiter.'
+    en: "The most volcanically active world in the solar system: hundreds of volcanoes, some with lava fountains dozens of kilometres high. Jupiter's tides heat it."
+  size: { radiusKm: 1821.6 }
+  discovered: { date: '1610', by: { es: Galileo Galilei, en: Galileo Galilei } }
+  facts:
+    - label: { es: Da una vuelta a Júpiter en, en: Goes round Jupiter in }
+      value: { es: '1,76 días', en: 1.76 days }
+    - label: { es: Distancia media a Júpiter, en: Average distance from Jupiter }
+      value: { es: 421.800 km, en: '421,800 km' }
+  links:
+    - { url: 'https://es.wikipedia.org/wiki/Ío_(satélite)', lang: es }
+    - { url: 'https://en.wikipedia.org/wiki/Io_(moon)', lang: en }
+    - { url: 'https://science.nasa.gov/jupiter/jupiter-moons/io/' }
+
+- id: europa
+  kind: moon
+  around: jupiter
+  name: { es: Europa, en: Europa }
+  blurb:
+    es: Bajo su corteza de hielo hay un océano salado con más agua que todos los de la Tierra. Uno de los mejores lugares para buscar vida; Europa Clipper va en camino.
+    en: "Under its icy crust lies a salty ocean holding more water than all of Earth's. One of the best places to look for life; Europa Clipper is on its way."
+  size: { radiusKm: 1560.8 }
+  discovered: { date: '1610', by: { es: Galileo Galilei, en: Galileo Galilei } }
+  facts:
+    - label: { es: Da una vuelta a Júpiter en, en: Goes round Jupiter in }
+      value: { es: '3,53 días', en: 3.53 days }
+    - label: { es: Distancia media a Júpiter, en: Average distance from Jupiter }
+      value: { es: 671.100 km, en: '671,100 km' }
+  links:
+    - { url: 'https://es.wikipedia.org/wiki/Europa_(satélite)', lang: es }
+    - { url: 'https://en.wikipedia.org/wiki/Europa_(moon)', lang: en }
+    - { url: 'https://science.nasa.gov/jupiter/jupiter-moons/europa/' }
+
+- id: ganymede
+  kind: moon
+  around: jupiter
+  name: { es: Ganimedes, en: Ganymede }
+  blurb:
+    es: 'La luna más grande del sistema solar, más que Mercurio, y la única con un campo magnético propio. JUICE va a quedarse en órbita a su alrededor.'
+    en: 'The largest moon in the solar system, bigger than Mercury, and the only one with a magnetic field of its own. JUICE will settle into orbit around it.'
+  size: { radiusKm: 2634.1 }
+  discovered: { date: '1610', by: { es: Galileo Galilei, en: Galileo Galilei } }
+  facts:
+    - label: { es: Da una vuelta a Júpiter en, en: Goes round Jupiter in }
+      value: { es: '7,16 días', en: 7.16 days }
+    - label: { es: Distancia media a Júpiter, en: Average distance from Jupiter }
+      value: { es: 1.070.400 km, en: '1,070,400 km' }
+  links:
+    - { url: 'https://es.wikipedia.org/wiki/Ganímedes_(satélite)', lang: es }
+    - { url: 'https://en.wikipedia.org/wiki/Ganymede_(moon)', lang: en }
+    - { url: 'https://science.nasa.gov/jupiter/jupiter-moons/ganymede/' }
+
+- id: callisto
+  kind: moon
+  around: jupiter
+  name: { es: Calisto, en: Callisto }
+  blurb:
+    es: 'Una de las superficies más viejas y llenas de cráteres del sistema solar, casi sin cambios en 4.000 millones de años.'
+    en: 'One of the oldest, most heavily cratered surfaces in the solar system, barely changed in 4 billion years.'
+  size: { radiusKm: 2410.3 }
+  discovered: { date: '1610', by: { es: Galileo Galilei, en: Galileo Galilei } }
+  facts:
+    - label: { es: Da una vuelta a Júpiter en, en: Goes round Jupiter in }
+      value: { es: '16,7 días', en: 16.7 days }
+    - label: { es: Distancia media a Júpiter, en: Average distance from Jupiter }
+      value: { es: 1.882.700 km, en: '1,882,700 km' }
+  links:
+    - { url: 'https://es.wikipedia.org/wiki/Calisto_(satélite)', lang: es }
+    - { url: 'https://en.wikipedia.org/wiki/Callisto_(moon)', lang: en }
+    - { url: 'https://science.nasa.gov/jupiter/jupiter-moons/callisto/' }
+
+- id: mimas
+  kind: moon
+  around: saturn
+  name: { es: Mimas, en: Mimas }
+  blurb:
+    es: 'Una luna chica de hielo con un cráter enorme, Herschel, de un tercio de su ancho: vista de frente parece la Estrella de la Muerte.'
+    en: 'A small icy moon with a huge crater, Herschel, a third of its width across: seen face-on it looks like the Death Star.'
+  size: { radiusKm: 198.2 }
+  discovered: { date: '1789', by: { es: William Herschel, en: William Herschel } }
+  facts:
+    - label: { es: Da una vuelta a Saturno en, en: Goes round Saturn in }
+      value: { es: 22 h 37 min, en: 22 h 37 min }
+    - label: { es: Distancia media a Saturno, en: Average distance from Saturn }
+      value: { es: 186.000 km, en: '186,000 km' }
+  links:
+    - { url: 'https://es.wikipedia.org/wiki/Mimas_(satélite)', lang: es }
+    - { url: 'https://en.wikipedia.org/wiki/Mimas', lang: en }
+    - { url: 'https://science.nasa.gov/saturn/moons/mimas/' }
+
+- id: enceladus
+  kind: moon
+  around: saturn
+  name: { es: Encélado, en: Enceladus }
+  blurb:
+    es: 'Una luna blanca y brillante que lanza chorros de agua al espacio desde su polo sur: debajo del hielo tiene un océano. Cassini pasó a través de ellos.'
+    en: 'A bright white moon that sprays jets of water into space from its south pole: there is an ocean beneath its ice. Cassini flew through them.'
+  size: { radiusKm: 252.1 }
+  discovered: { date: '1789', by: { es: William Herschel, en: William Herschel } }
+  facts:
+    - label: { es: Da una vuelta a Saturno en, en: Goes round Saturn in }
+      value: { es: '1,37 días', en: 1.37 days }
+    - label: { es: Distancia media a Saturno, en: Average distance from Saturn }
+      value: { es: 238.400 km, en: '238,400 km' }
+  links:
+    - { url: 'https://es.wikipedia.org/wiki/Encélado_(satélite)', lang: es }
+    - { url: 'https://en.wikipedia.org/wiki/Enceladus', lang: en }
+    - { url: 'https://science.nasa.gov/saturn/moons/enceladus/' }
+
+- id: tethys
+  kind: moon
+  around: saturn
+  name: { es: Tetis, en: Tethys }
+  blurb:
+    es: 'Una luna casi toda de hielo, con un cráter gigante, Odiseo, y un cañón, Ithaca Chasma, que le da tres cuartos de vuelta.'
+    en: 'A moon made almost entirely of ice, with a giant crater, Odysseus, and a canyon, Ithaca Chasma, that runs three quarters of the way around it.'
+  size: { radiusKm: 531.0 }
+  discovered: { date: '1684', by: { es: Giovanni Domenico Cassini, en: Giovanni Domenico Cassini } }
+  facts:
+    - label: { es: Da una vuelta a Saturno en, en: Goes round Saturn in }
+      value: { es: '1,89 días', en: 1.89 days }
+    - label: { es: Distancia media a Saturno, en: Average distance from Saturn }
+      value: { es: 295.000 km, en: '295,000 km' }
+  links:
+    - { url: 'https://es.wikipedia.org/wiki/Tetis_(satélite)', lang: es }
+    - { url: 'https://en.wikipedia.org/wiki/Tethys_(moon)', lang: en }
+    - { url: 'https://science.nasa.gov/saturn/moons/tethys/' }
+
+- id: dione
+  kind: moon
+  around: saturn
+  name: { es: Dione, en: Dione }
+  blurb:
+    es: 'Una luna de hielo cruzada por acantilados brillantes de cientos de metros de alto, que de lejos parecían velos.'
+    en: 'An icy moon crossed by bright ice cliffs hundreds of metres high, which from afar looked like wisps.'
+  size: { radiusKm: 561.4 }
+  discovered: { date: '1684', by: { es: Giovanni Domenico Cassini, en: Giovanni Domenico Cassini } }
+  facts:
+    - label: { es: Da una vuelta a Saturno en, en: Goes round Saturn in }
+      value: { es: '2,74 días', en: 2.74 days }
+    - label: { es: Distancia media a Saturno, en: Average distance from Saturn }
+      value: { es: 377.700 km, en: '377,700 km' }
+  links:
+    - { url: 'https://es.wikipedia.org/wiki/Dione_(satélite)', lang: es }
+    - { url: 'https://en.wikipedia.org/wiki/Dione_(moon)', lang: en }
+    - { url: 'https://science.nasa.gov/saturn/moons/dione/' }
+
+- id: rhea
+  kind: moon
+  around: saturn
+  name: { es: Rea, en: Rhea }
+  blurb:
+    es: 'La segunda luna más grande de Saturno, una bola de hielo sucio llena de cráteres.'
+    en: "Saturn's second-largest moon, a cratered ball of dirty ice."
+  size: { radiusKm: 763.5 }
+  discovered: { date: '1672', by: { es: Giovanni Domenico Cassini, en: Giovanni Domenico Cassini } }
+  facts:
+    - label: { es: Da una vuelta a Saturno en, en: Goes round Saturn in }
+      value: { es: '4,52 días', en: 4.52 days }
+    - label: { es: Distancia media a Saturno, en: Average distance from Saturn }
+      value: { es: 527.200 km, en: '527,200 km' }
+  links:
+    - { url: 'https://es.wikipedia.org/wiki/Rea_(satélite)', lang: es }
+    - { url: 'https://en.wikipedia.org/wiki/Rhea_(moon)', lang: en }
+    - { url: 'https://science.nasa.gov/saturn/moons/rhea/' }
+
+- id: titan
+  kind: moon
+  around: saturn
+  name: { es: Titán, en: Titan }
+  blurb:
+    es: 'Más grande que Mercurio y la única luna con una atmósfera espesa. Tiene lluvia, ríos y mares, pero de metano y etano. La sonda Huygens se posó en ella en 2005.'
+    en: 'Bigger than Mercury, and the only moon with a thick atmosphere. It has rain, rivers and seas, of methane and ethane. The Huygens probe landed on it in 2005.'
+  size: { radiusKm: 2574.7 }
+  discovered: { date: '1655', by: { es: Christiaan Huygens, en: Christiaan Huygens } }
+  facts:
+    - label: { es: Da una vuelta a Saturno en, en: Goes round Saturn in }
+      value: { es: '15,9 días', en: 15.9 days }
+    - label: { es: Distancia media a Saturno, en: Average distance from Saturn }
+      value: { es: 1.221.900 km, en: '1,221,900 km' }
+  links:
+    - { url: 'https://es.wikipedia.org/wiki/Titán_(satélite)', lang: es }
+    - { url: 'https://en.wikipedia.org/wiki/Titan_(moon)', lang: en }
+    - { url: 'https://science.nasa.gov/saturn/moons/titan/' }
+
+- id: hyperion
+  kind: moon
+  around: saturn
+  name: { es: Hiperión, en: Hyperion }
+  blurb:
+    es: 'Una luna irregular y porosa como una esponja, que da tumbos sin un eje fijo mientras gira alrededor de Saturno.'
+    en: 'An irregular moon, porous as a sponge, that tumbles with no fixed axis as it goes round Saturn.'
+  size: { radiusKm: 135 }
+  discovered:
+    {
+      date: '1848',
+      by:
+        {
+          es: 'William C. Bond, George P. Bond y William Lassell',
+          en: 'William C. Bond, George P. Bond and William Lassell',
+        },
+    }
+  facts:
+    - label: { es: Da una vuelta a Saturno en, en: Goes round Saturn in }
+      value: { es: '21,3 días', en: 21.3 days }
+    - label: { es: Distancia media a Saturno, en: Average distance from Saturn }
+      value: { es: 1.481.500 km, en: '1,481,500 km' }
+  links:
+    - { url: 'https://es.wikipedia.org/wiki/Hiperión_(satélite)', lang: es }
+    - { url: 'https://en.wikipedia.org/wiki/Hyperion_(moon)', lang: en }
+    - { url: 'https://science.nasa.gov/saturn/moons/hyperion/' }
+
+- id: iapetus
+  kind: moon
+  around: saturn
+  name: { es: Jápeto, en: Iapetus }
+  blurb:
+    es: 'Una luna de dos caras: una blanca como la nieve y la otra oscura como el carbón. Una cresta de montañas le recorre el ecuador.'
+    en: 'A two-faced moon: one side snow-white, the other dark as coal. A ridge of mountains runs along its equator.'
+  size: { radiusKm: 734.3 }
+  discovered: { date: '1671', by: { es: Giovanni Domenico Cassini, en: Giovanni Domenico Cassini } }
+  facts:
+    - label: { es: Da una vuelta a Saturno en, en: Goes round Saturn in }
+      value: { es: '79,3 días', en: 79.3 days }
+    - label: { es: Distancia media a Saturno, en: Average distance from Saturn }
+      value: { es: 3.561.700 km, en: '3,561,700 km' }
+  links:
+    - { url: 'https://es.wikipedia.org/wiki/Jápeto_(satélite)', lang: es }
+    - { url: 'https://en.wikipedia.org/wiki/Iapetus_(moon)', lang: en }
+    - { url: 'https://science.nasa.gov/saturn/moons/iapetus/' }
+
+- id: phoebe
+  kind: moon
+  around: saturn
+  name: { es: Febe, en: Phoebe }
+  blurb:
+    es: 'Una luna oscura que gira al revés, lejos de Saturno: probablemente un objeto del cinturón de Kuiper que Saturno capturó.'
+    en: 'A dark moon that orbits backwards, far from Saturn: probably a Kuiper belt object Saturn captured.'
+  size: { radiusKm: 106.5 }
+  discovered: { date: '1898', by: { es: William H. Pickering, en: William H. Pickering } }
+  facts:
+    - label: { es: Da una vuelta a Saturno en, en: Goes round Saturn in }
+      value: { es: '1,5 años', en: 1.5 years }
+    - label: { es: Distancia media a Saturno, en: Average distance from Saturn }
+      value: { es: 12.929.400 km, en: '12,929,400 km' }
+  links:
+    - { url: 'https://es.wikipedia.org/wiki/Febe_(satélite)', lang: es }
+    - { url: 'https://en.wikipedia.org/wiki/Phoebe_(moon)', lang: en }
+    - { url: 'https://science.nasa.gov/saturn/moons/phoebe/' }
+
+- id: miranda
+  kind: moon
+  around: uranus
+  name: { es: Miranda, en: Miranda }
+  blurb:
+    es: 'La más chica de las lunas grandes de Urano, un rompecabezas de terrenos que no encajan. Uno de sus acantilados, Verona Rupes, tiene unos 20 km de alto.'
+    en: "The smallest of Uranus's large moons, a jigsaw of terrains that don't fit together. One of its cliffs, Verona Rupes, is about 20 km high."
+  size: { radiusKm: 235.8 }
+  discovered: { date: '1948', by: { es: Gerard Kuiper, en: Gerard Kuiper } }
+  facts:
+    - label: { es: Da una vuelta a Urano en, en: Goes round Uranus in }
+      value: { es: '1,41 días', en: 1.41 days }
+    - label: { es: Distancia media a Urano, en: Average distance from Uranus }
+      value: { es: 129.846 km, en: '129,846 km' }
+  links:
+    - { url: 'https://es.wikipedia.org/wiki/Miranda_(satélite)', lang: es }
+    - { url: 'https://en.wikipedia.org/wiki/Miranda_(moon)', lang: en }
+    - { url: 'https://science.nasa.gov/uranus/moons/miranda/' }
+
+- id: ariel
+  kind: moon
+  around: uranus
+  name: { es: Ariel, en: Ariel }
+  blurb:
+    es: 'La más brillante de las lunas de Urano, con una superficie joven surcada de cañones.'
+    en: "The brightest of Uranus's moons, with a young surface scored by canyons."
+  size: { radiusKm: 578.9 }
+  discovered: { date: '1851', by: { es: William Lassell, en: William Lassell } }
+  facts:
+    - label: { es: Da una vuelta a Urano en, en: Goes round Uranus in }
+      value: { es: '2,52 días', en: 2.52 days }
+    - label: { es: Distancia media a Urano, en: Average distance from Uranus }
+      value: { es: 190.929 km, en: '190,929 km' }
+  links:
+    - { url: 'https://es.wikipedia.org/wiki/Ariel_(satélite)', lang: es }
+    - { url: 'https://en.wikipedia.org/wiki/Ariel_(moon)', lang: en }
+    - { url: 'https://science.nasa.gov/uranus/moons/ariel/' }
+
+- id: umbriel
+  kind: moon
+  around: uranus
+  name: { es: Umbriel, en: Umbriel }
+  blurb:
+    es: 'La más oscura de las lunas grandes de Urano, vieja y llena de cráteres; en ella resalta un anillo brillante, en el cráter Wunda.'
+    en: "The darkest of Uranus's large moons, old and cratered; a bright ring, on the crater Wunda, stands out on it."
+  size: { radiusKm: 584.7 }
+  discovered: { date: '1851', by: { es: William Lassell, en: William Lassell } }
+  facts:
+    - label: { es: Da una vuelta a Urano en, en: Goes round Uranus in }
+      value: { es: '4,14 días', en: 4.14 days }
+    - label: { es: Distancia media a Urano, en: Average distance from Uranus }
+      value: { es: 265.986 km, en: '265,986 km' }
+  links:
+    - { url: 'https://es.wikipedia.org/wiki/Umbriel', lang: es }
+    - { url: 'https://en.wikipedia.org/wiki/Umbriel', lang: en }
+    - { url: 'https://science.nasa.gov/uranus/moons/umbriel/' }
+
+- id: titania
+  kind: moon
+  around: uranus
+  name: { es: Titania, en: Titania }
+  blurb:
+    es: 'La luna más grande de Urano, de hielo y roca, cruzada por cañones de cientos de kilómetros.'
+    en: "Uranus's largest moon, of ice and rock, crossed by canyons hundreds of kilometres long."
+  size: { radiusKm: 788.9 }
+  discovered: { date: '1787', by: { es: William Herschel, en: William Herschel } }
+  facts:
+    - label: { es: Da una vuelta a Urano en, en: Goes round Uranus in }
+      value: { es: '8,71 días', en: 8.71 days }
+    - label: { es: Distancia media a Urano, en: Average distance from Uranus }
+      value: { es: 436.298 km, en: '436,298 km' }
+  links:
+    - { url: 'https://es.wikipedia.org/wiki/Titania_(satélite)', lang: es }
+    - { url: 'https://en.wikipedia.org/wiki/Titania_(moon)', lang: en }
+    - { url: 'https://science.nasa.gov/uranus/moons/titania/' }
+
+- id: oberon
+  kind: moon
+  around: uranus
+  name: { es: Oberón, en: Oberon }
+  blurb:
+    es: 'La más lejana de las lunas grandes de Urano, vieja y llena de cráteres, algunos con el fondo oscuro.'
+    en: "The outermost of Uranus's large moons, old and cratered, some of its craters dark-floored."
+  size: { radiusKm: 761.4 }
+  discovered: { date: '1787', by: { es: William Herschel, en: William Herschel } }
+  facts:
+    - label: { es: Da una vuelta a Urano en, en: Goes round Uranus in }
+      value: { es: '13,5 días', en: 13.5 days }
+    - label: { es: Distancia media a Urano, en: Average distance from Uranus }
+      value: { es: 583.511 km, en: '583,511 km' }
+  links:
+    - { url: 'https://es.wikipedia.org/wiki/Oberón_(satélite)', lang: es }
+    - { url: 'https://en.wikipedia.org/wiki/Oberon_(moon)', lang: en }
+    - { url: 'https://science.nasa.gov/uranus/moons/oberon/' }
+
+- id: proteus
+  kind: moon
+  around: neptune
+  name: { es: Proteo, en: Proteus }
+  blurb:
+    es: 'Una de las lunas más oscuras que se conocen, casi tan grande como puede ser algo sin que su propia gravedad lo vuelva redondo.'
+    en: 'One of the darkest moons known, about as large as a body can be without its own gravity pulling it round.'
+  size: { radiusKm: 210 }
+  discovered:
+    { date: '1989', by: { es: el equipo científico de Voyager 2, en: the Voyager 2 science team } }
+  facts:
+    - label: { es: Da una vuelta a Neptuno en, en: Goes round Neptune in }
+      value: { es: '1,12 días', en: 1.12 days }
+    - label: { es: Distancia media a Neptuno, en: Average distance from Neptune }
+      value: { es: 117.700 km, en: '117,700 km' }
+  links:
+    - { url: 'https://es.wikipedia.org/wiki/Proteo_(satélite)', lang: es }
+    - { url: 'https://en.wikipedia.org/wiki/Proteus_(moon)', lang: en }
+    - { url: 'https://science.nasa.gov/neptune/moons/proteus/' }
+
+- id: triton
+  kind: moon
+  around: neptune
+  name: { es: Tritón, en: Triton }
+  blurb:
+    es: 'La luna grande de Neptuno gira al revés: casi seguro es un objeto del cinturón de Kuiper capturado. Voyager 2 vio géiseres en su superficie helada.'
+    en: "Neptune's large moon orbits backwards: almost certainly a captured Kuiper belt object. Voyager 2 saw geysers on its frozen surface."
+  size: { radiusKm: 1353.4 }
+  discovered: { date: '1846', by: { es: William Lassell, en: William Lassell } }
+  facts:
+    - label: { es: Da una vuelta a Neptuno en, en: Goes round Neptune in }
+      value: { es: '5,88 días', en: 5.88 days }
+    - label: { es: Distancia media a Neptuno, en: Average distance from Neptune }
+      value: { es: 354.800 km, en: '354,800 km' }
+  links:
+    - { url: 'https://es.wikipedia.org/wiki/Tritón_(satélite)', lang: es }
+    - { url: 'https://en.wikipedia.org/wiki/Triton_(moon)', lang: en }
+    - { url: 'https://science.nasa.gov/neptune/moons/triton/' }
+
+- id: charon
+  kind: moon
+  around: pluto
+  name: { es: Caronte, en: Charon }
+  blurb:
+    es: 'Tan grande al lado de Plutón, la mitad de su ancho, que los dos giran alrededor de un punto entre ellos, mostrándose siempre la misma cara. Tiene un polo norte rojizo.'
+    en: 'So large next to Pluto, half its width, that the two circle a point between them, always showing each other the same face. Its north pole is reddish.'
+  size: { radiusKm: 606 }
+  discovered: { date: '1978', by: { es: James W. Christy, en: James W. Christy } }
+  facts:
+    - label: { es: Da una vuelta a Plutón en, en: Goes round Pluto in }
+      value: { es: '6,39 días', en: 6.39 days }
+    - label: { es: Distancia media a Plutón, en: Average distance from Pluto }
+      value: { es: 19.600 km, en: '19,600 km' }
+  links:
+    - { url: 'https://es.wikipedia.org/wiki/Caronte_(satélite)', lang: es }
+    - { url: 'https://en.wikipedia.org/wiki/Charon_(moon)', lang: en }
+    - { url: 'https://science.nasa.gov/dwarf-planets/pluto/moons/charon/' }
+
+- id: nix
+  kind: moon
+  around: pluto
+  name: { es: Nix, en: Nix }
+  blurb:
+    es: 'Una luna chica y alargada de Plutón, que da tumbos mientras gira a su alrededor.'
+    en: 'A small, elongated moon of Pluto that tumbles as it goes round it.'
+  size: { radiusKm: 19 }
+  discovered:
+    {
+      date: '2005',
+      by:
+        {
+          es: 'Harold Weaver, Alan Stern y su equipo, con el Hubble',
+          en: 'Harold Weaver, Alan Stern and their team, with Hubble',
+        },
+    }
+  facts:
+    - label: { es: Da una vuelta a Plutón en, en: Goes round Pluto in }
+      value: { es: '24,9 días', en: 24.9 days }
+    - label: { es: Distancia media a Plutón, en: Average distance from Pluto }
+      value: { es: 49.300 km, en: '49,300 km' }
+  links:
+    - { url: 'https://es.wikipedia.org/wiki/Nix_(satélite)', lang: es }
+    - { url: 'https://en.wikipedia.org/wiki/Nix_(moon)', lang: en }
+    - { url: 'https://science.nasa.gov/dwarf-planets/pluto/moons/nix/' }
+
+- id: hydra
+  kind: moon
+  around: pluto
+  name: { es: Hidra, en: Hydra }
+  blurb:
+    es: 'La más lejana de las lunas chicas de Plutón, alargada y cubierta de hielo de agua casi puro.'
+    en: "The outermost of Pluto's small moons, elongated and coated in almost pure water ice."
+  size: { radiusKm: 19 }
+  discovered:
+    {
+      date: '2005',
+      by:
+        {
+          es: 'Harold Weaver, Alan Stern y su equipo, con el Hubble',
+          en: 'Harold Weaver, Alan Stern and their team, with Hubble',
+        },
+    }
+  facts:
+    - label: { es: Da una vuelta a Plutón en, en: Goes round Pluto in }
+      value: { es: '38,2 días', en: 38.2 days }
+    - label: { es: Distancia media a Plutón, en: Average distance from Pluto }
+      value: { es: 65.200 km, en: '65,200 km' }
+  links:
+    - { url: 'https://es.wikipedia.org/wiki/Hidra_(satélite)', lang: es }
+    - { url: 'https://en.wikipedia.org/wiki/Hydra_(moon)', lang: en }
+    - { url: 'https://science.nasa.gov/dwarf-planets/pluto/moons/hydra/' }

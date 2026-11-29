@@ -20,7 +20,7 @@ import { quantize, reorder, simplify, weld } from '@gltf-transform/functions';
 import { MeshoptEncoder, MeshoptSimplifier } from 'meshoptimizer';
 import { format, resolveConfig } from 'prettier';
 import { parse } from 'yaml';
-import { RADIUS_KM } from '../../src/core/bodies.ts';
+import { readObjects } from '../data/objects.ts';
 import { parseShapeIndex, type ShapeEntry } from '../../src/core/shapes.ts';
 import { mapLikeSphere, parseObj, parseRadiusGrid, toSphereFrame, type Mesh } from './shape-uv.ts';
 
@@ -69,8 +69,9 @@ const entries = new Map(previous.map((entry) => [entry.id, entry]));
 
 for (const recipe of recipes) {
   if (values.id && recipe.id !== values.id) continue;
-  const radius = RADIUS_KM[recipe.id];
-  if (!radius) throw new Error(`${recipe.id}: no radius in core/bodies.ts`);
+  const object = readObjects().find((entry) => entry.id === recipe.id);
+  const radius = object && object.kind !== 'spacecraft' ? object.size.radiusKm : undefined;
+  if (!radius) throw new Error(`${recipe.id}: no radius in data/objects/`);
   const source = await shapeOf(recipe);
   const simplified = await simplifiedTo(source, recipe.triangles);
   const mapped = mapLikeSphere(toSphereFrame(simplified, radius));
