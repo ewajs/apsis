@@ -15,7 +15,7 @@ test('shows the ISS around Earth, from CelesTrak, and says it is approximate', a
   await expect(row(page, 'Da una vuelta a la Tierra en')).toHaveText(/^1 h 3\d min$/);
   await expect(card(page)).toContainText('Órbita aproximada, calculada con datos de CelesTrak');
   // One level up: Earth.
-  await expect(card(page).getByRole('button', { name: 'Tierra' })).toBeVisible();
+  await expect(card(page).getByRole('button', { name: 'Tierra', exact: true })).toBeVisible();
 });
 
 test('brings the time to a satellite’s data when it is picked years away', async ({ page }) => {
