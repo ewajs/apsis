@@ -112,7 +112,7 @@ export const cardStyles = css`
     margin: 2px 0 0;
     font-variant-numeric: tabular-nums;
   }
-  .close-up {
+  .action {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -127,32 +127,27 @@ export const cardStyles = css`
     font: 600 0.88rem var(--font-ui);
     cursor: pointer;
   }
-  .close-up[aria-pressed='true'] {
-    background: var(--color-craft);
-    border-color: transparent;
-    color: var(--color-bg);
-  }
   .actions {
     display: flex;
     gap: 8px;
     margin-top: 14px;
   }
-  .actions .close-up {
+  .actions .action {
     flex: 1;
     margin-top: 0;
   }
-  a.close-up {
+  a.action {
     text-decoration: none;
   }
   /* An AR size: its name, and under it what to expect (scale, or dimensions). */
-  .close-up.ar {
+  .action.ar {
     flex-direction: column;
     gap: 2px;
     padding: 8px 10px;
     border-radius: 16px;
     text-align: center;
   }
-  .close-up.ar small {
+  .action.ar small {
     font-weight: 400;
     font-size: 0.72rem;
     color: var(--color-muted);

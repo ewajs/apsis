@@ -274,74 +274,47 @@ test('does nothing when you tap empty space', async ({ page }, testInfo) => {
     .toBeGreaterThan(200);
 });
 
-test('dives to a spacecraft’s model, and back out', async ({ page }, testInfo) => {
+test('goes straight to a spacecraft’s model, and pinches out to its neighbourhood', async ({
+  page,
+}, testInfo) => {
   await page.goto(sceneAddress(testInfo.project.name, '&focus=psyche'));
   const canvas = page.locator('canvas[data-backend]');
   await expect(canvas).toBeVisible({ timeout: 20_000 });
   const card = page.locator('mission-card');
   await expect(card).toContainText(/Simplified 3D model, made for Apsis|Modelo 3D simplificado/);
-  await card.getByRole('button', { name: /See it up close|Ver la nave de cerca/ }).click();
+  // Selected, it's there up close (step 9.4); the card names it, its label steps aside.
   await expect(canvas).toHaveAttribute('data-model', 'psyche', { timeout: 15_000 });
-  // Close up, the card names it; its label steps aside.
   await expect(page.locator('[data-label="psyche"]')).toHaveCSS('visibility', 'hidden');
-  // The card folds out of the way, keeping the selection; it opens again on a tap.
-  await expect(card.getByText(/From the Sun|Distancia al Sol/)).toHaveCount(0);
-  await card.getByRole('button', { name: /Open the card|Abrir la ficha/ }).click();
   await expect(card.getByText(/From the Sun|Distancia al Sol/)).toBeVisible();
-  await expect(page).toHaveURL(/focus=psyche/);
-  await card.getByRole('button', { name: /Fold the card|Plegar la ficha/ }).click();
-  await expect(canvas).toHaveAttribute('data-model', 'psyche');
-  await card
-    .getByRole('button', { name: /Back to its neighbourhood|Volver a su vecindario/ })
-    .click();
+  // Zooming out (a pinch, the wheel, the tool column) leaves the model for the marker.
+  for (let i = 0; i < 12; i++) {
+    await page.getByRole('button', { name: /Zoom out|Alejar/ }).click();
+  }
   await expect(canvas).not.toHaveAttribute('data-model', /.+/, { timeout: 15_000 });
+  await expect(page).toHaveURL(/focus=psyche/);
 });
 
 test('leaves a spacecraft’s model behind when it flies to another', async ({ page }, testInfo) => {
   await page.goto(sceneAddress(testInfo.project.name, '&focus=psyche'));
   const canvas = page.locator('canvas[data-backend]');
   await expect(canvas).toBeVisible({ timeout: 20_000 });
-  const card = page.locator('mission-card');
-  await card.getByRole('button', { name: /See it up close|Ver la nave de cerca/ }).click();
   await expect(canvas).toHaveAttribute('data-model', 'psyche', { timeout: 15_000 });
   await page.getByRole('button', { name: /Find another|Buscar otro/ }).click();
   await page.keyboard.type('juno');
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/focus=juno/);
-  await card.getByRole('button', { name: /See it up close|Ver la nave de cerca/ }).click();
   await expect(canvas).toHaveAttribute('data-model', 'juno', { timeout: 15_000 });
   // Psyche's model stays with Psyche, out of sight: only Juno's is drawn.
   await expect(canvas).toHaveAttribute('data-models', 'juno');
 });
 
-test('opens 3D for a close-up asked for on the map', async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name === 'webgpu', 'The map is the same on every backend');
-  await page.goto('./?t=2026-11-23T12:00Z&focus=psyche&backend=webgl2');
-  await page
-    .locator('mission-card')
-    .getByRole('button', { name: /See it up close|Ver la nave de cerca/ })
-    .click();
-  await expect(page.locator('canvas[data-backend]')).toHaveAttribute('data-model', 'psyche', {
-    timeout: 20_000,
-  });
-});
-
-test('opens a close-up asked for before the spacecraft’s data has arrived', async ({
+test('goes straight to the selected spacecraft when 3D opens from the map', async ({
   page,
 }, testInfo) => {
   test.skip(testInfo.project.name === 'webgpu', 'The map is the same on every backend');
-  test.skip(testInfo.project.name === 'phone', 'Software WebGL at a phone’s size is too slow');
-  // A slow connection, or a busy phone: the positions come in after 3D has started.
-  const until = Date.now() + 2000;
-  await page.route(/\/data\/(live|archive)\//, async (route) => {
-    await new Promise((resolve) => setTimeout(resolve, Math.max(0, until - Date.now())));
-    await route.continue();
-  });
   await page.goto('./?t=2026-11-23T12:00Z&focus=psyche&backend=webgl2');
-  await page
-    .locator('mission-card')
-    .getByRole('button', { name: /See it up close|Ver la nave de cerca/ })
-    .click();
+  await expect(page.locator('mission-card')).toBeVisible();
+  await page.getByRole('button', { name: /Vista en 3D|3D view/ }).click();
   await expect(page.locator('canvas[data-backend]')).toHaveAttribute('data-model', 'psyche', {
     timeout: 20_000,
   });
@@ -351,13 +324,11 @@ test.describe('with its data held back', () => {
   // Requests a service worker makes don't reach page.route: without one, they all do.
   test.use({ serviceWorkers: 'block' });
 
-  test('frames a spacecraft’s neighbourhood when 3D starts before its data', async ({
-    page,
-  }, testInfo) => {
+  test('goes to a spacecraft when 3D starts before its data', async ({ page }, testInfo) => {
     test.skip(testInfo.project.name === 'webgpu', 'Start-up is the same on every backend');
     // The positions come in only once 3D has started and drawn for a moment. Until v0.7.5
     // the flight to Juno was worked out from the Sun's position meanwhile, and the camera
-    // ended up 0.05 AU above Juno, with nothing of the solar system in view.
+    // ended up 0.05 AU above Juno.
     let release = () => {};
     const released = new Promise<void>((resolve) => (release = resolve));
     await page.route(/\/data\/(live|archive)\//, async (route) => {
@@ -373,10 +344,10 @@ test.describe('with its data held back', () => {
     await expect(page.locator('mission-card')).toContainText(/From the Sun|Distancia al Sol/, {
       timeout: 20_000,
     });
-    await expect(page.locator('[data-label="juno"]')).toHaveCSS('visibility', 'visible');
-    await page.waitForTimeout(1_000);
-    // …it sees Juno from outside its distance from the Sun, looking in: the Sun is in view.
-    await expect(page.locator('[data-label="sun"]')).toHaveCSS('visibility', 'visible');
+    // …it's at Juno, up close (step 9.4).
+    await expect(page.locator('canvas[data-backend]')).toHaveAttribute('data-model', 'juno', {
+      timeout: 20_000,
+    });
   });
 });
 
@@ -449,8 +420,6 @@ test('hides a spacecraft’s model while it has no position', async ({ page }, t
   await page.goto(sceneAddress(testInfo.project.name, '&focus=hubble'));
   const canvas = page.locator('canvas[data-backend]');
   await expect(canvas).toBeVisible({ timeout: 20_000 });
-  const card = page.locator('mission-card');
-  await card.getByRole('button', { name: /See it up close|Ver la nave de cerca/ }).click();
   await expect(canvas).toHaveAttribute('data-models', 'hubble', { timeout: 15_000 });
   await seek(page, satelliteEpoch('hubble') + 10 * DAY_MS);
   await expect(canvas).toHaveAttribute('data-models', '');

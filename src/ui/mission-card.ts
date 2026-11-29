@@ -50,10 +50,8 @@ export type Card = {
    * each opening the viewer.
    */
   gallery?: GalleryImage[] | undefined;
-  /** Its 3D model, if it has one: the close-up button and the credit. */
+  /** Its 3D model, if it has one: its credit, and the AR sizes. */
   model?: ModelEntry | undefined;
-  /** Whether the 3D view is close up to the model. */
-  closeUp: boolean;
   /**
    * How this phone shows the model in AR (its own viewer, ADR 0014): at 1 m, and at real
    * size up to `REAL_SIZE_MAX_M`; none where there's no viewer.
@@ -71,8 +69,7 @@ export type Card = {
  * Properties: `card` (see `Card`).
  * Events: `body-select` with `null` when closed (closing clears the selection; the 3D
  * camera stays where it is), or with the parent's id one level up; `overview` one level
- * up from a planet (the whole solar system, ADR 0019);
- * `close-up` (detail: whether to go close up to the model, or back out); `ar-view`
+ * up from a planet (the whole solar system, ADR 0019); `ar-view`
  * (detail: the size, `room` or `real`: show the model in Quick Look; Scene Viewer's
  * are links that open it themselves, and fire it too, so the shell knows AR has the
  * screen).
@@ -84,7 +81,7 @@ export class MissionCard extends LitElement {
   /** Whether a phone shows the mission's story too. */
   @state() private expanded = false;
   /**
-   * Whether the card is folded into a pill (name, close-up, unfold, ×), out of the way of
+   * Whether the card is folded into a pill (name, unfold, ×), out of the way of
    * what it describes; the selection stays. Going close up folds it.
    */
   @state() private folded = false;
@@ -105,8 +102,6 @@ export class MissionCard extends LitElement {
       this.expanded = false;
       this.folded = false;
     }
-    // Arriving close up, the card steps aside so the spacecraft can be seen.
-    else if (!before?.closeUp && this.card?.closeUp) this.folded = true;
   }
 
   override render() {
@@ -209,25 +204,7 @@ export class MissionCard extends LitElement {
             </p>`
           : nothing
       }
-      ${
-        card.model
-          ? html`<div class="actions">
-                <button
-                  type="button"
-                  class="close-up"
-                  aria-pressed=${card.closeUp}
-                  @click=${() => this.#closeUp(!card.closeUp)}
-                >
-                  ${
-                    card.closeUp
-                      ? msg('Volver a su vecindario', { id: 'card-close-up-out' })
-                      : msg('Ver la nave de cerca', { id: 'card-close-up' })
-                  }
-                </button>
-              </div>
-              ${card.ar ? arActions(this, card.ar, arSizeNotes(card.model)) : nothing}`
-          : nothing
-      }
+      ${card.model && card.ar ? arActions(this, card.ar, arSizeNotes(card.model)) : nothing}
       ${
         around.last || around.next
           ? html`<ul class="milestones">
@@ -332,8 +309,7 @@ export class MissionCard extends LitElement {
   }
 
   /**
-   * The folded card: a pill with the name (tap to unfold), the close-up toggle when
-   * there's a model, and ×.
+   * The folded card: a pill with the name (tap to unfold) and ×.
    */
   #pill(card: Card, close: string) {
     const unfold = msg('Abrir la ficha', { id: 'card-unfold' });
@@ -348,28 +324,6 @@ export class MissionCard extends LitElement {
         <span>${card.name}</span>
         ${icons.unfold()}
       </button>
-      ${
-        card.model
-          ? html`<button
-              type="button"
-              class="icon-button"
-              aria-pressed=${card.closeUp}
-              aria-label=${
-                card.closeUp
-                  ? msg('Volver a su vecindario', { id: 'card-close-up-out' })
-                  : msg('Ver la nave de cerca', { id: 'card-close-up' })
-              }
-              title=${
-                card.closeUp
-                  ? msg('Volver a su vecindario', { id: 'card-close-up-out' })
-                  : msg('Ver la nave de cerca', { id: 'card-close-up' })
-              }
-              @click=${() => this.#closeUp(!card.closeUp)}
-            >
-              ${card.closeUp ? icons.closeOut() : icons.closeIn()}
-            </button>`
-          : nothing
-      }
       <button
         type="button"
         class="icon-button"
@@ -398,12 +352,6 @@ export class MissionCard extends LitElement {
         : model.credit
     }
     · ${licence}`;
-  }
-
-  #closeUp(on: boolean) {
-    this.dispatchEvent(
-      new CustomEvent<boolean>('close-up', { detail: on, bubbles: true, composed: true }),
-    );
   }
 
   /** The way one level up: a button with the parent's name, or the solar system's. */

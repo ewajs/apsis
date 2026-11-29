@@ -113,7 +113,7 @@ test('offers the ISS at 1 m only: at real size it would outgrow any room', async
 test('offers no AR where there’s no AR viewer', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop', 'A desktop browser has none');
   await page.goto('./?t=2026-11-23T12:00Z&focus=juno');
-  await expect(card(page).getByRole('button', { name: 'See it up close' })).toBeVisible();
+  await expect(card(page).getByRole('heading', { name: 'Juno' })).toBeVisible();
   await expect(card(page).getByText('In your room (AR)')).toHaveCount(0);
 });
 

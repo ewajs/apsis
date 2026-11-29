@@ -38,14 +38,12 @@ the displayed instant, the card says so instead of guessing.
 the loaded years change; the component only formats. On a desktop it sits top left, all
 of it showing; on a phone it sits above the time dock, short, with the blurb and links
 behind "Más sobre la misión". Its × clears the selection (the ring, the bold label, the card) but leaves the 3D
-camera where it is, still centred on what you were looking at (ADR 0019); its fold button (˄) tucks it into a pill with the name,
-the close-up toggle and the ×, out of the way of what it describes, keeping the
-selection. Above the name, a way **one level up** (`up`, worked out by `upFrom` in `main.ts`): a
+camera where it is, still centred on what you were looking at (ADR 0019); its fold button (˄) tucks it into a pill with the name
+and the ×, out of the way of what it describes, keeping the selection. Above the name, a way **one level up** (`up`, worked out by `upFrom` in `main.ts`): a
 moon's or a satellite's planet, an orbiter's while its track covers the instant ("‹
 Júpiter" on Io's card selects Jupiter), and "Sistema solar" for a planet, a small body or
 a spacecraft in cruise, which clears the selection and takes both views back to their
-overview (the `overview` event). The Sun's card has none. Going close up folds it by itself, so the spacecraft is in plain view; a tap
-on the name opens it again.
+overview (the `overview` event). The Sun's card has none.
 
 ## Where selection lives
 
@@ -137,10 +135,13 @@ motion. Each frame of the flight (`#fly`), eased in and out (smoothstep):
   flight from Juno to the ISS looked at empty space for most of the way, 200,000 km
   off the station with the camera 50,000 km from it, and the station leapt in at the
   end.
-- **The direction** stays for a planet or the Sun. A spacecraft has no size to frame,
-  so the camera stands outside it, at 1.5 times its distance from the Sun, tilted 32°
-  above the ecliptic and looking in: the neighbourhood ADR 0005 asks for, the inner
-  planets behind Psyche, the outer system behind Voyager.
+- **The direction** stays for a planet or the Sun. A spacecraft with a model goes
+  **straight to it** (step 9.4): 2.2 model-lengths from it, on its sunlit side, the
+  model in view ([models.md](models.md)); pinching out (or the wheel, or the tool
+  column's −) shows its neighbourhood, and "up" on the card goes to its planet or the
+  solar system. One without a model has no size to frame, so the camera stands outside
+  it, at 1.5 times its distance from the Sun, tilted 32° above the ecliptic and looking
+  in: the neighbourhood ADR 0005 asks for.
 - **The turn:** the world turns from how it stood to the frame of the new focus and its
   parent ([scene.md](scene.md), ADR 0019), so the view arrives level, with the parent
   where it will stay. The direction above is worked out in space and put into that

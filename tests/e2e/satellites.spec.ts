@@ -28,7 +28,7 @@ test('keeps Earth in place while following the ISS at a day a second', async ({
   page,
   request,
 }, testInfo) => {
-  test.setTimeout(60_000);
+  test.setTimeout(120_000);
   // Two days before the data's epoch, paused: then playing for a few seconds stays within
   // the days it holds (`SATELLITE_DAYS`).
   const index = (await (await request.get('./data/index.json')).json()) as {
@@ -39,10 +39,13 @@ test('keeps Earth in place while following the ISS at a day a second', async ({
   const backend = ['phone', 'desktop'].includes(testInfo.project.name) ? '&backend=webgl2' : '';
   await page.goto(`./?view=3d&focus=iss&t=${t}${backend}`);
   await expect(page.locator('canvas[data-backend]')).toBeVisible({ timeout: 20_000 });
-  // The card folded out of the way (on a phone it covers the tool column), then out to
-  // where Earth is small beside the station, so its label sits right by it.
+  // The card folded out of the way (on a phone it covers the tool column), then out from
+  // the station's model (step 9.4) to where Earth is small beside it, so its label sits
+  // right by it: about 130,000 km, nineteen halvings from 240 m.
   await page.getByRole('button', { name: /Fold the card|Plegar la ficha/ }).click();
-  for (let i = 0; i < 2; i++) await page.getByRole('button', { name: /Zoom out|Alejar/ }).click();
+  for (let i = 0; i < 19; i++) {
+    await page.getByRole('button', { name: /Zoom out|Alejar/ }).click();
+  }
   const earth = page.locator('[data-label="earth"]');
   await expect(earth).toHaveCSS('visibility', 'visible', { timeout: 20_000 });
 

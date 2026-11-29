@@ -153,8 +153,6 @@ void shapesLoading.then((loaded) => {
  */
 let gallery: Awaited<ReturnType<typeof loadGallery>> | undefined;
 let galleryLoading: Promise<void> | undefined;
-/** Whether the 3D camera is close up to the selected spacecraft's model. */
-let closeUp = false;
 
 /**
  * Which AR viewer this phone has (ADR 0014): Quick Look on an iPhone or iPad (Safari
@@ -402,7 +400,6 @@ function select(id: string | null, move: 'fly' | 'jump' | 'stay' = 'fly') {
   }
   selected = id;
   if (id) centred = id;
-  closeUp = false;
   app.selected = map.selected = id;
   scene?.select(id, move === 'fly');
   showCard();
@@ -474,7 +471,6 @@ function showCard() {
     computed,
     instantMs: time.playback.instantMs,
     model,
-    closeUp,
     ar: model && arOffer(model.id, name, arSizes(model.lengthM, 'spacecraft'), arSizeNotes(model)),
   };
 }
@@ -521,22 +517,10 @@ function upFrom(
 app.addEventListener('overview', () => {
   select(null);
   centred = null;
-  closeUp = false;
   scene?.home(app.view === 'scene');
   map.goHome();
   showCard();
   writeAddress(time.playback);
-});
-
-// The card's close-up: dive to the model in 3D (from the map, 3D opens first), or back out.
-app.addEventListener('close-up', (event) => {
-  const on = (event as CustomEvent<boolean>).detail;
-  void (async () => {
-    if (on && app.view !== 'scene') await showView('scene');
-    closeUp = on;
-    scene?.closeUp(on);
-    showCard();
-  })();
 });
 
 /** The picker's list, in the language showing now. */
@@ -568,7 +552,6 @@ app.addEventListener('view-home', () => {
   }
   scene?.home();
   centred = null;
-  closeUp = false;
   showCard();
   writeAddress(time.playback);
 });
@@ -773,9 +756,6 @@ function fillScene() {
   // The card may have been closed before 3D first showed: the camera still centres there.
   if (centred && centred !== selected) scene.select(centred, false);
   scene.select(selected, false);
-  // A close-up asked for before the data arrived (from the map, right at start-up) stays:
-  // selecting the focus again would back out of it.
-  if (closeUp) scene.closeUp(true);
   scene.trueScale = trueScale.scene;
   showTime(time.playback);
 }
@@ -859,7 +839,6 @@ function considerUpdate() {
     visible: document.visibilityState === 'visible',
     busy:
       pointersDown.size > 0 ||
-      closeUp ||
       inAr ||
       arHandedOff ||
       (app.view === 'scene' && scene?.flying === true),

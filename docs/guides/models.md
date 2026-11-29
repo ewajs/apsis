@@ -239,7 +239,7 @@ Reference photos go in `.cache/references/<id>/`, never committed (they aren't o
 - **Pose:** `defaultAttitude` points +Z at Earth and rolls the model so the Sun lies in
   its x–z plane (or, with `pointing: sun`, +Z at the Sun with Earth across); the scene
   turns that into a rotation (ecliptic to scene axes).
-- **Close-up:** the card's button calls `closeUp(true)`: a flight to 2.2 model-lengths on
-  the sunlit side. From the map, 3D opens first. While a model fills the view the
+- **Close-up:** selecting a spacecraft with a model flies straight to it (step 9.4; until
+  then a separate button on the card): 2.2 model-lengths away, on the sunlit side. While a model fills the view the
   canvas carries `data-model="<id>"`, and the spacecraft's label steps aside, as do
   orbit lines and trails: from 50 m away they would cross the sky as stray lines.

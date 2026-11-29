@@ -56,8 +56,6 @@ export const templates = {
   'card-planet': 'Planet',
   'card-active': 'Under way',
   'card-ended': 'Ended',
-  'card-close-up': 'See it up close',
-  'card-close-up-out': 'Back to its neighbourhood',
   'ar-offline': 'Offline: this model isn’t saved on this phone yet.',
   'app-updated': str`Apsis has been updated · v${0}`,
   'card-shape': '3D shape:',

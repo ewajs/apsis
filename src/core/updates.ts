@@ -20,7 +20,7 @@ export type UpdateMoment = {
   visible: boolean;
   /**
    * Whether a reload would interrupt something the address can't bring back: a finger or
-   * the mouse held down (a drag, the time slider), a camera flight, a close-up, AR.
+   * the mouse held down (a drag, the time slider), a camera flight, AR.
    */
   busy: boolean;
   /** Whether time is playing faster than the clock: the visitor is watching it move. */
