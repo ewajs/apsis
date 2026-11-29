@@ -149,8 +149,8 @@ The owner's priority: models and AR first, and they should look stunning (up to 
 - [x] **7.2 Moons.** The Moon, Io, Europa, Ganymede, Callisto, Titan, Enceladus.
 - [x] **7.3 Small bodies.** Pluto, Ceres, Vesta, 67P, Arrokoth, Psyche, Didymos; real
       shapes where a free shape model exists. Done as spheres; real shapes for Phobos,
-      Vesta, 67P and Arrokoth since v0.7.4 and Deimos since v0.7.5 (published models);
-      Psyche and Didymos still spheres.
+      Vesta, 67P and Arrokoth since v0.7.4, Deimos since v0.7.5 and Didymos since v0.8.0
+      (published models); Psyche an approximate shape of ours since v0.8.0.
 - [x] **7.4 Orbiters from daily elements.** Osculating elements once a day from
       Horizons, propagated in between (tiny data; disclosed as computed): Juno's
       perijoves, Cassini's Grand Finale, BepiColombo at Mercury, Dawn, Rosetta at 67P.
@@ -178,7 +178,6 @@ The owner's priority: models and AR first, and they should look stunning (up to 
       in the card's story and a full-screen viewer (ADR 0017). The 21 missions first
       (all but Tiangong and Hope, which have no freely licensed pictures); 8.1's new
       missions as they land (OSIRIS-REx, DART, Voyager 2, the Pioneers, Ulysses, MESSENGER, JUICE, Lucy, Solar Orbiter, NEAR Shoemaker and Stardust; not Hayabusa2, Akatsuki or Hera).
-- [ ] **8.2 Coming up.** A list of upcoming events across missions (flybys, arrivals).
 - [x] **8.3 The January archive, automatic.** A scheduled job opens the archive PR.
 - [x] **8.4 Updates while open.** A new version waits for a safe moment, then the page
       reloads where it was and says so; a missing lazy file reloads once (ADR 0018).
@@ -187,26 +186,101 @@ The owner's priority: models and AR first, and they should look stunning (up to 
       going back is explicit (home, a parent on the card); a tap on empty space does
       nothing.
 
-## M9 — Hardening (v0.9.0)
+## M9 — Objects (v0.9.0)
 
-- [ ] **9.1 Budgets in CI.** Bundle size; a frame-rate floor in software rendering.
-- [ ] **9.2 Accessibility audit** in the browser tests (axe).
-- [ ] **9.3 Link previews** per mission, generated at build.
-- [ ] **9.4 Offline and failure states,** made solid.
-- [ ] **9.5 About the data:** Horizons, computed orbits, model credits, in the app.
+Contract first, on the Sun and planets; then moons, small bodies and spacecraft.
 
-## M10 — Stories (v1.0.0)
+- [ ] **9.1 One data model for everything Apsis shows.** TypeScript interfaces with a
+      hierarchy: `SpaceObjectBase<R>` → `NaturalBody<R>` → `Star`, `Planet`, `Moon`,
+      `SmallBody`, and `Spacecraft<R>`. `R` is how an object refers to another: an
+      `ObjectId` in YAML, the object itself in memory. A linked catalogue built once at
+      load, so `io.around` is Jupiter and `jupiter.satellites` its moons; the generated
+      look, shapes, models and gallery joined by id. `npm run coverage` lists what's
+      missing. The Sun and planets first.
+- [ ] **9.2 One card for every object:** facts, photos, links (Wikipedia in Spanish and
+      English among them), up and down the hierarchy.
+- [ ] **9.3 AR for every object at 1 m:** planets as globes with their maps, irregular
+      bodies with their shapes; real size only for spacecraft up to about 30 m.
+- [ ] **9.4 A spacecraft, straight to it:** selecting one goes to the spacecraft itself,
+      with no separate close-up step.
+- [ ] **9.5 Moons, small bodies and spacecraft** move onto the model, in that order.
 
-- [ ] **10.1 Guided tours as data:** time, camera and captions, shareable links.
-- [ ] **10.2 The first tours:** Voyager's Grand Tour, Cassini's 13 years, Rosetta's
+## M10 — World and time (v0.10.0)
+
+- [ ] **10.1 3D is the only view.** A top-down (zenithal) camera preset replaces the
+      2D/3D toggle; the 2D map stays, code kept, only as a fallback where 3D can't start.
+- [ ] **10.2 A slimmer tool column** on the right; zoom by gestures on phones.
+- [ ] **10.3 Speed as a logarithmic slider** with detents: pause in the middle, reverse
+      to the left; real time, 1 min/s, 1 h/s, 1 day/s, 1 week/s, 1 month/s, 1 year/s.
+      Play starts at a rate suited to the focus.
+- [ ] **10.4 The date by events** rather than a slider: what's coming up ("Próximamente":
+      flybys, arrivals across missions) and milestones. To design with the owner.
+- [ ] **10.5 The future.** Each mission's planned trajectory from Horizons as far as it
+      goes, marked "plan de vuelo, puede cambiar"; then a two-body projection up to 10
+      years ahead, dashed, "posición proyectada, sin maniobras". Ended spacecraft that
+      still fly (the Pioneers, Ulysses, Dawn at Ceres) projected; destroyed or landed
+      ones gone (`afterData: 'coasts' | 'gone'`).
+
+## M11 — Polish (v0.11.0)
+
+- [ ] **11.1 Look and feel:** subtler animated transitions and expansions, better use of
+      the screen, the card and the gallery viewer.
+- [ ] **11.2 Part labels on spacecraft models** in close-up: HTML labels anchored to
+      points per model.
+- [ ] **11.3 The 2D map's label order.**
+- [ ] **11.4 A user guide** in VitePress (or similar), educational: how Apsis works and
+      how it was made (data sources, methods, models, AR).
+
+## M12 — Hardening (v0.12.0)
+
+- [ ] **12.1 Budgets in CI.** Bundle size; a frame-rate floor in software rendering.
+- [ ] **12.2 Accessibility audit** in the browser tests (axe).
+- [ ] **12.3 Link previews** per mission, generated at build.
+- [ ] **12.4 Offline and failure states,** made solid.
+- [ ] **12.5 About the data:** Horizons, computed orbits, model credits, in the app.
+- [ ] **12.6 Moons only near their planet:** 27 moons add about 430 KB gzipped per
+      year shown on a first visit.
+
+## M13 — Stories (v1.0.0)
+
+- [ ] **13.1 Guided tours as data:** time, camera and captions, shareable links.
+- [ ] **13.2 The first tours:** Voyager's Grand Tour, Cassini's 13 years, Rosetta's
       chase, New Horizons at Pluto.
-- [ ] **10.3 1.0.**
+- [ ] **13.3 1.0.**
 
 ## Later, not planned
 
 SPICE for missions Horizons lacks; a link to fly a trajectory in gravitas.
 
+Low priority:
+
+- A third fixed AR size, "on the table" (30–40 cm).
+- Android WebXR AR for spacecraft, with live scale and labels.
+- The remaining irregular-moon shapes: Amalthea, Proteus, Nix and Hydra (scripts ready
+  on the local branch `wip/moon-shapes-rest`).
+
 ## Releases
+
+### v0.8.0 — Todos / Everyone (2026-11-29)
+
+36 missions, 27 moons, real shapes and pictures for each mission.
+
+- 15 more missions, 36 in all: Voyager 2, Pioneer 10 and 11, Ulysses, MESSENGER,
+  OSIRIS-REx/APEX, Hayabusa2, DART, Hera, JUICE, Lucy, Solar Orbiter, Akatsuki, NEAR
+  Shoemaker and Stardust, each fact-checked; the archive back to 1972.
+- 16 more moons (Saturn's other seven, Amalthea, Uranus's five, Proteus, Nix, Hydra), and
+  Bennu, Ryugu and Apophis.
+- Real shapes for Didymos, Bennu (with its map), Ryugu, Apophis, Hyperion and Phoebe;
+  an approximate one of ours for Psyche.
+- Spacecraft models: NASA's, ESA's from its SPICE service (JUICE among them), and ours in
+  Blender (Hope, Tiangong, Hayabusa2, Akatsuki, Solar Orbiter, Lucy, DART, Hera,
+  BepiColombo, Psyche).
+- A photo gallery for each mission, with credit, licence and caption.
+- The 3D camera turns with the focus and its parent; calmer navigation: closing the card
+  keeps the view, home flies 3D back to the Sun, the card goes one level up, a pinch
+  never selects.
+- Apsis updates itself while open, at a safe moment.
+- Fixes: no jump to the Sun, no duplicated models, no double-tap page zoom.
 
 ### v0.7.5 — ESA's Mars Express and TGO (2026-11-28)
 
