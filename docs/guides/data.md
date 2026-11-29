@@ -81,6 +81,15 @@ live data (measured 2026-11-29).
 counting as measured: from there on, its card says "Plan de vuelo: puede cambiar". Plans
 change after every manoeuvre, which is why future years are never archived.
 
+### Spacecraft that fly on after their data
+
+After the fetch, `coastsOf` (`scripts/data/coasts.ts`) finds each spacecraft with
+`afterData: coasts` whose data ends inside the span, takes its last sample and the body
+whose gravity rules there, and writes where it was left into its index entry: `coast: {
+center, epoch, state }` (ADR 0022). The browser carries it on from there by two-body
+motion ([orbits.md](orbits.md)); the run lists each one ("coasts on around ceres after
+its data").
+
 ## Reading a Horizons answer
 
 Horizons answers JSON with a `signature` (the API version; we accept 1.x), and either
@@ -104,7 +113,7 @@ into a `HorizonsError` carrying the message.
 ## The files
 
 ```text
-public/data/index.json                    { format: 4, fetchedAt, span, planFrom, bodies: [{ id, horizonsId, kind, years: [{ year, archived }], track? }] }
+public/data/index.json                    { format: 4, fetchedAt, span, planFrom, bodies: [{ id, horizonsId, kind, years: [{ year, archived }], track?, satellite?, coast? }] }
 public/data/live/<body>/<year>.json       { format, body, horizonsId, year, samples: [[t, x, y, z, vx, vy, vz], …] }
 public/data/archive/<body>/<year>.json    the same, for a whole past year
 public/data/…/<body>/<year>.track.json    { format, body, center, year, samples: [[t, a, e, i, Ω, ω, M, n], …] }

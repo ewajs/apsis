@@ -111,22 +111,6 @@ export function periapsisTimes(samples: readonly ElementSample[]): number[] {
   return times.sort((a, b) => a - b);
 }
 
-/** The Sun's gravitational parameter, GM, in km³/s² (JPL's DE440). */
-export const SUN_MU = 132_712_440_041.279;
-
-/**
- * How long one round takes on the two-body orbit a body at `r` (km) moving at `v` (km/s)
- * is on around a centre of gravitational parameter `mu` (km³/s²), in seconds; `null` on an
- * escape (a hyperbola: Voyager leaving the Sun), which never comes round.
- * @example orbitalPeriod([KM_PER_AU, 0, 0], [0, 29.78, 0], SUN_MU) // ≈ a year
- */
-export function orbitalPeriod(r: Vector3, v: Vector3, mu: number): number | null {
-  const speed2 = v[0] ** 2 + v[1] ** 2 + v[2] ** 2;
-  // Vis-viva: v² = μ (2/r − 1/a).
-  const a = 1 / (2 / Math.hypot(...r) - speed2 / mu);
-  return a > 0 ? 2 * Math.PI * Math.sqrt(a ** 3 / mu) : null;
-}
-
 /**
  * The ellipse a body at `r` (km) moving at `v` (km/s) is on, around a centre of
  * gravitational parameter `mu` (km³/s²), as of `epoch`: the elements of its two-body

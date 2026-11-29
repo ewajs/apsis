@@ -16,11 +16,17 @@ import '@fontsource-variable/inter';
 import '@fontsource-variable/space-grotesk';
 import './ui/styles.css';
 import { localized, pickLocale, setLocale, type Locale } from './i18n/localization.ts';
-import { findObject, linkCatalogue, type Objects, type SpaceObject } from './core/objects.ts';
+import {
+  findObject,
+  linkCatalogue,
+  type Objects,
+  type Positions,
+  type SpaceObject,
+} from './core/objects.ts';
 import { COLORS, RING_TEXTURES, TEXTURES } from './core/looks.ts';
 import { ROTATION } from './core/rotation.ts';
 import { SPEEDS, type Playback, type Speed } from './core/playback.ts';
-import { parseInstant, tdbSecondsFromUtcMs } from './core/time.ts';
+import { parseInstant, tdbSecondsFromUtcMs, utcMsFromTdbSeconds } from './core/time.ts';
 import { TimeController } from './time/controller.ts';
 import {
   ChunkStore,
@@ -32,19 +38,21 @@ import {
   type Catalogue,
 } from './data/load.ts';
 import { instantWithData } from './core/catalogue.ts';
-import { cardView } from './core/card.ts';
+import { cardView, type CardView } from './core/card.ts';
 import { earthOrbitFacts, factsAt } from './core/facts.ts';
 import {
+  coastingAtTime,
   positionAt,
   SATELLITE_DAYS,
   trackOffset,
   trackSampleAt,
   velocityAt,
 } from './core/positions.ts';
-import { elementsFromState, orbitalPeriod, sampleOrbit, SUN_MU } from './core/elements.ts';
+import { elementsFromState, sampleOrbit } from './core/elements.ts';
+import { GM, orbitalPeriod, type Coast } from './core/two-body.ts';
 import { suggestedRate } from './core/speed.ts';
 import { EARTH_MU, gpEpochMs } from './core/earth-orbit.ts';
-import { subtract } from './core/math.ts';
+import { subtract, type Vector3 } from './core/math.ts';
 import {
   arFile,
   arSizes,
@@ -399,8 +407,13 @@ function select(id: string | null, move: 'fly' | 'jump' | 'stay' = 'fly') {
       time.seek(epochMs);
     }
   } else if (positions && 'coverage' in positions) {
+    // One that coasts on after its data (ADR 0022) is there after it too: only before
+    // launch does time go to it.
+    const coasts = data?.index.bodies.some((body) => body.id === id && body.coast);
     const instant = instantWithData(positions.coverage, time.playback.instantMs);
-    if (instant !== time.playback.instantMs) time.seek(instant);
+    if (instant !== time.playback.instantMs && !(coasts && instant < time.playback.instantMs)) {
+      time.seek(instant);
+    }
   }
   selected = id;
   if (id) centred = id;
@@ -443,11 +456,9 @@ function showCard() {
     position: at && velocity ? factsAt(at, velocity, earth) : null,
     computed,
     // Past `planFrom`, a mission's positions are its flight plan (ADR 0022).
-    ...(object.kind === 'spacecraft' &&
-      'coverage' in object.mission.positions &&
-      time.playback.instantMs >= Date.parse(`${data.index.planFrom}T00:00Z`) && {
-        estimate: 'plan' as const,
-      }),
+    ...(object.kind === 'spacecraft' && {
+      estimate: estimate(object.id, object.mission.positions, tdb),
+    }),
     ...(satellite && {
       aroundEarth: {
         facts:
@@ -624,7 +635,7 @@ function periodOf(id: string, tdb: number): number | null {
   // Mean motion, in degrees a second.
   if (sample) return 360 / sample[7];
   const [at, velocity] = [positionAt(id, tdb, world), velocityAt(id, tdb, world)];
-  return at && velocity ? orbitalPeriod(at, velocity, SUN_MU) : null;
+  return at && velocity ? orbitalPeriod(at, velocity, GM.sun) : null;
 }
 app.addEventListener('time-pause', () => time.pause());
 app.addEventListener('time-seek', (event) => time.seek((event as CustomEvent<number>).detail));
@@ -698,17 +709,56 @@ function names(): Record<string, string> {
 
 /**
  * A tracked body's ellipse at an instant, to draw (from its track); for a moon, also its
- * planet. A small body's centre is the Sun: no parent.
+ * planet. A small body's centre is the Sun: no parent. A spacecraft that coasts on around
+ * the same planet after its data (ADR 0022) keeps its last ellipse from there.
  */
-function trackExtras(id: string, center: string) {
+function trackExtras(id: string, center: string, coast?: Coast) {
+  const coasting = coast?.center === center ? coastExtras(coast).localOrbit : undefined;
   return {
     parent: center === 'sun' ? undefined : center,
     localOrbit: (t: number) => {
       const chunks = store!.world.get(id)?.track?.chunks;
       const sample = chunks ? trackSampleAt(chunks, t) : null;
-      return sample ? sampleOrbit(sample) : null;
+      return sample ? sampleOrbit(sample) : (coasting?.(t) ?? null);
     },
   };
+}
+
+/**
+ * A coasting spacecraft (ADR 0022), for the scene: from when, and around a planet (or
+ * Ceres) on an ellipse, that ellipse, to draw instead of a trail. Out in the open, or on a
+ * hyperbola (JUICE past Jupiter, without the burn that would capture it), its trail.
+ */
+function coastExtras(coast: Coast) {
+  const [x, y, z, vx, vy, vz] = coast.state;
+  const [r, v]: [Vector3, Vector3] = [
+    [x, y, z],
+    [vx, vy, vz],
+  ];
+  const mu = GM[coast.center];
+  const ellipse =
+    coast.center !== 'sun' && orbitalPeriod(r, v, mu) !== null
+      ? elementsFromState(r, v, mu, coast.epoch)
+      : null;
+  return {
+    coastsFrom: coast.epoch,
+    ...(ellipse && {
+      parent: coast.center,
+      localOrbit: (t: number) => (t > coast.epoch ? ellipse : null),
+    }),
+  };
+}
+
+/**
+ * What kind of guess a spacecraft's position at `tdb` is, if it is one (ADR 0022): a
+ * two-body projection past its data, or its flight plan past `planFrom`.
+ */
+function estimate(id: string, positions: Positions, tdb: number): CardView['estimate'] {
+  if (!('coverage' in positions) || !store || !data) return undefined;
+  if (coastingAtTime(id, tdb, store.world)) return 'projection';
+  return utcMsFromTdbSeconds(tdb) >= Date.parse(`${data.index.planFrom}T00:00Z`)
+    ? 'plan'
+    : undefined;
 }
 
 /**
@@ -751,7 +801,8 @@ function fillScene() {
         // One way to place everything: a track where there is one, else states (ADR 0015).
         place: (t: number) => positionAt(body.id, t, store!.world),
         color: COLORS[body.id],
-        ...(body.track && trackExtras(body.id, body.track.center)),
+        ...(body.coast && coastExtras(body.coast)),
+        ...(body.track && trackExtras(body.id, body.track.center, body.coast)),
         ...(body.satellite && satelliteExtras(body.id)),
       };
     }),

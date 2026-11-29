@@ -92,6 +92,12 @@ export type SceneBody = {
   framedByParent?: boolean | undefined;
   /** A colour for a body without a texture map (a comet, a small asteroid). */
   color?: string | undefined;
+  /**
+   * From this instant (TDB seconds) on, a spacecraft's positions are a two-body projection
+   * from its last data (ADR 0022): its trail comes from `place`, and it and its orbit are
+   * dashed.
+   */
+  coastsFrom?: number | undefined;
 };
 
 /**
@@ -192,6 +198,8 @@ const PAIR_STEP_S = 60;
 const TAP_SLOP_PX = 8;
 /** Points per orbit line. */
 const ORBIT_POINTS = 360;
+/** A projected path's dashes and gaps, in px on screen (ADR 0022). */
+const DASH_PX = 7;
 /** A little light on the night sides, so planets don't vanish against space. */
 const AMBIENT_INTENSITY = 0.06;
 const SUN_INTENSITY = 2.5;
@@ -612,6 +620,32 @@ export class SolarScene {
     return ring;
   }
 
+  /**
+   * Draws a line solid, or dashed where it's a projection, each dash `DASH_PX` across at
+   * `distanceKm` from the camera. A dashed material needs each point's distance along the
+   * line, which `computeLineDistances` writes once its points are placed.
+   */
+  #dash(line: THREE.Line, dashed: boolean, distanceKm: number): void {
+    const solid = line.userData.solid as THREE.Material | undefined;
+    if (!dashed) {
+      if (solid) line.material = solid;
+      return;
+    }
+    if (!solid) {
+      const plain = line.material as THREE.LineBasicMaterial;
+      line.userData.solid = plain;
+      line.userData.dashed = new THREE.LineDashedMaterial({
+        color: plain.color,
+        transparent: true,
+        opacity: plain.opacity,
+      });
+    }
+    const material = line.userData.dashed as THREE.LineDashedMaterial;
+    material.dashSize = material.gapSize =
+      DASH_PX * unitsPerPixel(distanceKm, FOV_DEG, this.#height);
+    line.material = material;
+  }
+
   #remove({ mesh, orbit, trail }: Drawn): void {
     for (const child of mesh.children) {
       if (!(child instanceof THREE.Mesh)) continue;
@@ -626,7 +660,9 @@ export class SolarScene {
     for (const line of [orbit, trail]) {
       if (!line) continue;
       line.geometry.dispose();
-      (line.material as THREE.Material).dispose();
+      for (const material of [line.material, line.userData.solid, line.userData.dashed]) {
+        (material as THREE.Material | undefined)?.dispose();
+      }
       line.removeFromParent();
     }
   }
@@ -716,7 +752,14 @@ export class SolarScene {
       if (redrawLines && orbit && center && ellipse) {
         this.#placeOrbit(orbit, ellipse, at, origin, center);
       }
-      if (redrawLines && trail) this.#placeTrail(trail, body.chunks, origin);
+      if (redrawLines && trail) this.#placeTrail(trail, body, origin);
+      // A projection, not data (ADR 0022): its trail or orbit is dashed.
+      const coasting = body.coastsFrom !== undefined && this.#time > body.coastsFrom;
+      for (const line of [orbit, trail]) {
+        if (!line || (!coasting && !line.userData.solid)) continue;
+        this.#dash(line, coasting, distance);
+        if (coasting && redrawLines) line.computeLineDistances();
+      }
     }
     this.#hideCrowdedMoons();
     this.#sunLight.position.copy(this.#sun.mesh.position);
@@ -1145,12 +1188,30 @@ export class SolarScene {
   }
 
   /** A spacecraft's last `TRAIL_DAYS`, relative to the focus. */
-  #placeTrail(line: THREE.Line, chunks: ReadonlyMap<number, Chunk>, origin: Vector3): void {
+  #placeTrail(line: THREE.Line, body: SceneBody, origin: Vector3): void {
     const vertices = line.geometry.getAttribute('position') as THREE.BufferAttribute;
-    const points = trailPoints(chunks, this.#time);
+    const points =
+      body.coastsFrom !== undefined && this.#time > body.coastsFrom
+        ? this.#coastTrail(body, body.coastsFrom)
+        : trailPoints(body.chunks, this.#time);
     points.forEach((point, i) => vertices.setXYZ(i, ...toScene(subtract(point, origin))));
     vertices.needsUpdate = true;
     line.geometry.setDrawRange(0, points.length);
+  }
+
+  /**
+   * A coasting spacecraft's last `TRAIL_DAYS`, from its projection: a point a day back to
+   * where its data ended, and the instant shown.
+   */
+  #coastTrail(body: SceneBody, from: number): Vector3[] {
+    const times: number[] = [];
+    for (let days = TRAIL_DAYS - 1; days > 0; days--) {
+      const t = this.#time - days * 86_400;
+      if (t > from) times.push(t);
+    }
+    return [Math.max(from, this.#time - TRAIL_DAYS * 86_400), ...times, this.#time]
+      .map((t) => this.#positionOf(body, t))
+      .filter((point): point is Vector3 => point !== null);
   }
 
   #resize(): void {

@@ -134,9 +134,13 @@ export class ObjectCard extends LitElement {
       }
       ${view.satellite ? this.#satelliteNote(view.satellite) : nothing}
       ${
-        view.estimate === 'plan'
+        view.estimate
           ? html`<p class="note estimate">
-              ${msg('Plan de vuelo: puede cambiar.', { id: 'card-plan' })}
+              ${
+                view.estimate === 'plan'
+                  ? msg('Plan de vuelo: puede cambiar.', { id: 'card-plan' })
+                  : msg('Posición proyectada, sin maniobras.', { id: 'card-projection' })
+              }
             </p>`
           : nothing
       }
@@ -408,7 +412,10 @@ export class ObjectCard extends LitElement {
       <a href=${shape.source} target="_blank" rel="noopener">${shape.credit}</a> · ${licence}`;
   }
 
-  /** The folded card: a pill with the name (tap to unfold) and ×. */
+  /**
+   * The folded card: a pill with the name (tap to unfold) and ×; and, for a position that
+   * isn't measured (ADR 0022), a word saying what it is, since the note is folded away.
+   */
   #pill(view: CardView, close: string) {
     const unfold = msg('Abrir la ficha', { id: 'card-unfold' });
     return html`<div class="glass pill folded">
@@ -420,6 +427,17 @@ export class ObjectCard extends LitElement {
       >
         <span class="visually-hidden">${unfold}:</span>
         <span>${view.name}</span>
+        ${
+          view.estimate
+            ? html`<small class="estimate"
+                >${
+                  view.estimate === 'plan'
+                    ? msg('plan', { id: 'card-plan-short' })
+                    : msg('proyectada', { id: 'card-projection-short' })
+                }</small
+              >`
+            : nothing
+        }
         ${icons.unfold()}
       </button>
       <button

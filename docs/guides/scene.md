@@ -164,6 +164,15 @@ days (`trailPoints` in `core/trails.ts`, the same function the 2D map uses), dra
 line relative to the focus and recomputed only when the time or the focus changes,
 like the orbits.
 
+Past the end of a spacecraft's data, where it coasts on by two-body motion (ADR 0022,
+`coastsFrom` on its `SceneBody`), its trail is worked out from its projected positions, a
+point a day, and drawn **dashed**; one coasting round a planet shows its last ellipse
+instead, dashed too. Dashes are lengths in space, so each frame `#dash` sets them to
+`DASH_PX` on screen at the spacecraft's distance (`unitsPerPixel`), and
+`computeLineDistances` measures the line whenever it's redrawn. The solid and dashed
+materials are kept on the line (`userData`) and swapped as time crosses the end of the
+data.
+
 Up close the trails show their limits: with one sample a day, Juno's trail around
 Jupiter is a jagged polygon, and Juno itself whips out of a close-up frame. That's the
 interpolation finding of step 1.3; the close-ups (M7) fix it with Jupiter-centred orbits

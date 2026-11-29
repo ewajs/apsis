@@ -29,6 +29,7 @@ import { ARCHIVE_DIR, archivedYears } from './archive-files.ts';
 import { allBodies, PLANETS, TRACK_ONLY } from './bodies.ts';
 import { readObjects, readSpacecraft } from './objects.ts';
 import { fetchSatellite } from './celestrak.ts';
+import { coastsOf } from './coasts.ts';
 import { fetchTrack, fetchWithEncounters } from './horizons-client.ts';
 
 /**
@@ -137,6 +138,14 @@ try {
     const satellite = await fetchSatellite(mission.positions.celestrak, id);
     console.log(`  ${id.padEnd(20)} CelesTrak elements of ${satellite.EPOCH}`);
     index.bodies.push({ id, kind: 'spacecraft', years: [], satellite });
+  }
+  // The spacecraft that fly on after their data: where each was left (ADR 0022).
+  const coasts = coastsOf(spacecraft, index, new Map(files));
+  for (const body of index.bodies) {
+    const coast = coasts.get(body.id);
+    if (!coast) continue;
+    body.coast = coast;
+    console.log(`  ${body.id.padEnd(20)} coasts on around ${coast.center} after its data`);
   }
 } catch (error) {
   console.error(`\nData fetch failed: ${error instanceof Error ? error.message : error}`);

@@ -1,7 +1,8 @@
 /**
  * Where any body is, from whatever data it has (ADR 0015): its track of orbital
  * elements around a parent when there's one for that instant, added to the parent's
- * position; otherwise its heliocentric states. Pure: data in, km out.
+ * position; otherwise its heliocentric states; past the end of a spacecraft's data, its
+ * two-body coast (ADR 0022). Pure: data in, km out.
  */
 import { position, yearOf, type Chunk, type TrackChunk } from './ephemeris.ts';
 import { positionFromSamples, type ElementSample } from './elements.ts';
@@ -9,6 +10,7 @@ import { stateFromChunks } from './interpolate.ts';
 import { gpEpochMs, satellitePosition, type GpElements } from './earth-orbit.ts';
 import { add, scale, subtract, type Vector3 } from './math.ts';
 import { utcMsFromTdbSeconds } from './time.ts';
+import { coastOffset, type Coast } from './two-body.ts';
 
 /** A body's loaded data: heliocentric states by year, and its track, if it has one. */
 export type BodyData = {
@@ -16,6 +18,8 @@ export type BodyData = {
   track?: { center: string; chunks: ReadonlyMap<number, TrackChunk> } | undefined;
   /** A satellite around Earth: its CelesTrak elements (ADR 0016). */
   satellite?: GpElements | undefined;
+  /** A spacecraft that flies on after its data: where it was left (ADR 0022). */
+  coast?: Coast | undefined;
 };
 
 /** How far from its data's epoch a satellite is shown: its error grows by the day. */
@@ -79,7 +83,29 @@ export function positionAt(id: string, t: number, world: World): Vector3 | null 
     if (offset && parent) return add(parent, offset);
   }
   const state = stateFromChunks(body.states, t);
-  return state ? position(state) : null;
+  if (state) return position(state);
+  return body.coast ? coastingAt(body.coast, t, world) : null;
+}
+
+/**
+ * Where a coasting spacecraft is at `t`: its centre's position plus how far its two-body
+ * orbit has taken it (ADR 0022); `null` before its data ends, or without its centre.
+ */
+function coastingAt(coast: Coast, t: number, world: World): Vector3 | null {
+  const offset = coastOffset(coast, t);
+  const centre = offset ? positionAt(coast.center, t, world) : null;
+  return offset && centre ? add(centre, offset) : null;
+}
+
+/**
+ * Whether body `id`'s position at `t` is its two-body coast (ADR 0022), not data: past
+ * the end of its data, with nothing loaded covering the instant.
+ */
+export function coastingAtTime(id: string, t: number, world: World): boolean {
+  const body = world.get(id);
+  return (
+    body?.coast !== undefined && t > body.coast.epoch && stateFromChunks(body.states, t) === null
+  );
 }
 
 /**

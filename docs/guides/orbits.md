@@ -1,6 +1,7 @@
 # Planet orbits
 
-How the map draws each planet's whole orbit from seven numbers. Code:
+How the map draws each planet's whole orbit from seven numbers, and (at the end) how a
+spacecraft is carried on past its data by two-body motion. Code:
 `src/core/orbits.ts`, `src/core/orbit-file.ts`, `scripts/data/orbits.ts`. Decision:
 ADR 0010.
 
@@ -58,3 +59,40 @@ On the map, each orbit is 240 points projected like everything else, so the log 
 bends the ellipses too: the inner orbits get room, and Neptune's is still a closed
 loop. A browser test checks that every planet marker sits on its drawn orbit (within
 1.5 px).
+
+## Two-body motion: carrying a spacecraft on
+
+Past the end of its data, a spacecraft that still flies (`afterData: coasts`) is carried on
+by the gravity of one body alone (ADR 0022). Code: `src/core/two-body.ts`,
+`scripts/data/coasts.ts`, `coastingAt` in `src/core/positions.ts`.
+
+**Which body.** Each body's gravity rules over the Sun's out to its _sphere of
+influence_, `d · (μ / μ☉)^(2/5)` for a body `d` from the Sun with gravitational parameter
+`μ` (GM): about 925,000 km for Earth, 577,000 km for Mars, 48 million km for Jupiter,
+77,000 km for Ceres. The data script takes the spacecraft's last sample and the
+candidates' positions then (`GM` lists them), and picks the smallest sphere it's in, or
+the Sun (`coastFrom`). It stores the spacecraft's state relative to that body:
+
+```text
+coast: { center: 'ceres', epoch: 594_302_400, state: [x, y, z, vx, vy, vz] }
+```
+
+**Where later.** `propagateState(r, v, μ, Δt)` solves Kepler's problem with the
+_universal variable_ χ (Vallado's algorithm), which covers ellipses, parabolas and
+hyperbolas with one equation:
+
+```text
+√μ Δt = χ³ c₃(ψ) + (r·v / √μ) χ² c₂(ψ) + r₀ χ (1 − ψ c₃(ψ)),     ψ = χ² / a
+```
+
+`c₂` and `c₃` are the Stumpff functions: cosines for an ellipse (ψ > 0), hyperbolic
+cosines for a hyperbola (ψ < 0). Newton's method finds χ in a few steps, and the
+Lagrange coefficients `f`, `g`, `ḟ`, `ġ` give the new state as a mix of the old position
+and velocity: `r = f r₀ + g v₀`. On an ellipse, whole periods are taken off Δt first, so
+ten years of a two-hour Mars orbit cost one step. The tests check it against Kepler's
+equation on a long ellipse and on a hyperbola, and that energy and angular momentum
+(what two-body motion keeps) hold over ten years.
+
+The position is then the centre's own (from its data) plus that offset. Nothing else
+pulls: no manoeuvres, no other planet, no planet's flattening, which is what the card
+says ("sin maniobras").

@@ -195,6 +195,19 @@ test('reaches ten years ahead, and says a mission’s future is its flight plan'
   await expect(card.getByText(/Flight plan|Plan de vuelo/)).toBeVisible();
 });
 
+test('carries a spacecraft that still flies on past its data, and says so', async ({ page }) => {
+  // Pioneer 10's data ends in 2003; today it coasts on, projected (ADR 0022).
+  await page.goto('./?view=2d&t=2026-11-23T12:00Z&focus=pioneer-10');
+  const card = page.locator('object-card');
+  await expect(card.getByText(/Projected position|Posición proyectada/)).toBeVisible();
+  await expect(card.getByText(/From the Sun|Distancia al Sol/)).toBeVisible();
+  // Picking it doesn't take time back to its data.
+  await expect(page).toHaveURL(/t=2026-11-23T12(%3A|:)00Z/);
+  // One that's gone (Cassini, into Saturn) takes time back to its last day instead.
+  await page.goto('./?view=2d&t=2026-11-23T12:00Z&focus=cassini');
+  await expect(page).toHaveURL(/t=2017-09-1/);
+});
+
 test('keeps the time dock still while the date changes', async ({ page }) => {
   await page.goto('./?view=2d&t=2026-11-23T20:32Z');
   await expect(page.locator('solar-map [data-body="earth"]')).toBeAttached();
