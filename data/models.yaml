@@ -6,9 +6,9 @@
 # - `blender: true` builds ours in Blender, from scripts/models/blender/<id>.py; the card
 #   says so.
 # - `lengthM` is the real largest dimension; the model is scaled to it.
-# - `labels` names parts in close-up (step 11.2): each a part, in kebab case, and the point
-#   its label is pinned to, in the built model's body frame (metres, centred). preview.html
-#   draws them; docs/guides/models.md says how to find them.
+# - `labels` names parts in close-up (step 11.2): each a part from the app's list
+#   (src/ui/parts.ts) and the point its label is pinned to, in the built model's body frame
+#   (metres, centred). preview.html draws them; docs/guides/models.md says how to find them.
 
 - id: bepicolombo
   blender: true

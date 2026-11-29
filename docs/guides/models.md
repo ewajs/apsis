@@ -247,20 +247,51 @@ Reference photos go in `.cache/references/<id>/`, never committed (they aren't o
 
 ## Part labels
 
-In a close-up, the model will name its main parts (step 11.2, its scene and words in the
-next pull request): a dot on each part and a button with its name, which opens a short
-note on what it does on that mission. Juno, Cassini, both Voyagers, James Webb and the ISS
-have them so far; `npm run coverage` lists the rest as missing "part labels".
+In a close-up, the model names its main parts (step 11.2), as model-viewer's hotspots do:
+a dot on the part and, beside it, a button with its name ("Antena de alta ganancia"); a
+tap opens a short note on what that part does on that mission, and Escape or a tap
+elsewhere closes it. Juno, Cassini, both Voyagers, James Webb and the ISS have them so
+far; `npm run coverage` lists the rest as missing "part labels".
+
+![Juno's parts on a phone, the antenna's note open](part-labels-phone.png)
 
 **Where they're pinned.** Each model's `labels` in `data/models.yaml` (twins share theirs
-with a YAML alias, `&voyager` and `*voyager`): a part and a point in the built model's
-body frame, metres from its centre. The pipeline copies them into `index.json`, where
-`parseModelIndex` checks each part is named once and each point lies within the model. To
-find a point, open the preview: it draws the labels as white dots, named, and
-`&from=0,0,-1;1,1,1` adds the sides you ask for. Pin a thin part (a wing, a boom's tip) in
-its middle and a bulky one on its outer side, or at its centre if it's thinner than the
-scene's hiding margin (the ISS's modules). Then try it in the app, from a few sides.
+with a YAML alias, `&voyager` and `*voyager`): a part from the shared list and a point in
+the built model's body frame, metres from its centre. The pipeline copies them into
+`index.json`, where `parseModelIndex` checks each part is named once and each point lies
+within the model. To find a point, open the preview: it draws the labels as white dots,
+named, and `&from=0,0,-1;1,1,1` adds the sides you ask for. Pin a thin part (a wing, a
+boom's tip) in its middle and a bulky one on its outer side, or at its centre if it's
+thinner than the hiding margin below (the ISS's modules). Then try it in the app, from a
+few sides.
 
 For our Blender models the plan is for each script to mark the points as it builds the
 parts (empties named `label:<part>`, read by the pipeline); none has labels yet, so that
 reading isn't written.
+
+**What they say.** `src/ui/parts.ts`: each part's name, shared (`part-<part>` in
+`en.ts`), and a note per spacecraft and part (`part-note-<id>-<part>`; the Voyagers share
+theirs). `tests/parts.test.ts` checks every labelled part has both; a part without them
+isn't shown. `main.ts` hands them to the scene (`setPartTexts`), again after a language
+change.
+
+**In the scene** (`#partsOnScreen` in `solar-scene.ts`, `LabelLayer`):
+
+- **When:** while the selected spacecraft's model is drawn, spans at least a quarter of
+  the view's narrow side (`PARTS_MIN_SHARE`) and the camera isn't flying in.
+- **Turning with the model:** each pin is carried through the model's pose and the
+  world's turn, then projected to the screen like any body.
+- **Hidden behind the model:** a ray (three's `Raycaster`) from the camera to the pin; if
+  it meets the model more than 4% of its length before the pin (`PART_HIDDEN_MARGIN`),
+  something stands in front and the label hides. The margin lets a pin sit inside its own
+  part: the ray meets the part's skin just before the pin. Rays against a mesh test its
+  triangles one by one, and the ISS has 195,000: a ray per part per frame took 7 ms, so
+  the scene casts at most one a frame, for each part in turn, and none while the camera
+  stays put relative to the model. A label may lag a few frames behind a turn.
+- **Placed:** the part labels go first, through the same `placeLabels` as the names, inside
+  the room the floating controls leave and off the tool column; the bodies' names then
+  keep off them. A part whose label finds no room hides with its dot.
+- **Accessible:** the names' layer is `aria-hidden` (the canvas describes the view); the
+  parts are in a layer of their own, real buttons a keyboard and a screen reader reach,
+  each opening its note as a native popover (`popovertarget`), which brings Escape and the
+  tap elsewhere for free. Styles in `styles.css`, from the tokens.

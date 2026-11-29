@@ -225,8 +225,9 @@ Contract first, on the Sun and planets; then moons, small bodies and spacecraft.
 
 - [ ] **11.1 Look and feel:** subtler animated transitions and expansions, better use of
       the screen, the card and the gallery viewer.
-- [ ] **11.2 Part labels on spacecraft models** in close-up: HTML labels anchored to
-      points per model.
+- [x] **11.2 Part labels on spacecraft models** in close-up: HTML labels anchored to
+      points per model. Juno, Cassini, the Voyagers, James Webb and the ISS first; the
+      rest as `npm run coverage` lists them.
 - [ ] **11.3 The 2D map's label order.**
 - [ ] **11.4 A user guide** in VitePress (or similar), educational: how Apsis works and
       how it was made (data sources, methods, models, AR).

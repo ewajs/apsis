@@ -54,6 +54,17 @@ export class CraftModels {
     return this.#entries.get(id)?.pointing ?? 'earth';
   }
 
+  /**
+   * The parts named on a spacecraft's model (step 11.2), each where it's pinned in the
+   * model's own frame, in km like the model; none if none.
+   */
+  labels(id: string): { part: string; at: THREE.Vector3 }[] {
+    return (this.#entries.get(id)?.labels ?? []).map(({ part, at }) => ({
+      part,
+      at: new THREE.Vector3(...at).multiplyScalar(KM_PER_M),
+    }));
+  }
+
   /** A spacecraft's size in km, if it has a model. */
   lengthKm(id: string): number | undefined {
     const entry = this.#entries.get(id);
