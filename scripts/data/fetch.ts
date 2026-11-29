@@ -5,8 +5,9 @@
  *   1 January and 60 days ago, to 60 days ahead, skipping years already archived;
  * - `archive/<body>/<year>.json`: copied from the committed `data/archive/`;
  * - `index.json` (every body's years, and where each is, and the satellites' orbital
- *   data from CelesTrak, ADR 0016), `catalogue.json` (validated) and `orbits.json` (from
- *   `data/orbits.json`, validated).
+ *   data from CelesTrak, ADR 0016), `catalogue.json` (validated), `objects.json` (every
+ *   `data/objects/*.yaml`, validated, ADR 0020) and `orbits.json` (from `data/orbits.json`,
+ *   validated).
  *
  * The output is generated, never committed. Any failure exits non-zero, so a build
  * never ships partial data.
@@ -27,6 +28,7 @@ import {
 import { ARCHIVE_DIR, archivedYears } from './archive-files.ts';
 import { allBodies, PLANETS, TRACK_ONLY } from './bodies.ts';
 import { readCatalogue } from './catalogue.ts';
+import { readObjects } from './objects.ts';
 import { fetchSatellite } from './celestrak.ts';
 import { fetchTrack, fetchWithEncounters } from './horizons-client.ts';
 
@@ -42,13 +44,13 @@ const isoDate = (ms: number) => new Date(ms).toISOString().slice(0, 10);
 const orbits: unknown = JSON.parse(
   readFileSync(new URL('../../data/orbits.json', import.meta.url), 'utf8'),
 );
-const missions = (() => {
+const { missions, objects } = (() => {
   try {
     assertOrbitFile(
       orbits,
       PLANETS.map((planet) => planet.id),
     );
-    return readCatalogue();
+    return { missions: readCatalogue(), objects: readObjects() };
   } catch (error) {
     console.error(error instanceof Error ? error.message : error);
     process.exit(1);
@@ -142,6 +144,7 @@ for (const [file, content] of [
   ...files,
   ['index.json', index] as const,
   ['catalogue.json', missions] as const,
+  ['objects.json', objects] as const,
   ['orbits.json', orbits] as const,
 ]) {
   const url = new URL(file, output);
@@ -153,5 +156,5 @@ const archivedCount = index.bodies.reduce(
   0,
 );
 console.log(
-  `Wrote ${files.length} live chunks, ${archivedCount} archived, index.json, catalogue.json and orbits.json to public/data/`,
+  `Wrote ${files.length} live chunks, ${archivedCount} archived, index.json, catalogue.json, objects.json and orbits.json to public/data/`,
 );

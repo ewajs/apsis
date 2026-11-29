@@ -1,0 +1,21 @@
+# The Sun (ADR 0020, docs/guides/objects.md). Facts: NASA's Sun Fact Sheet,
+# https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html
+
+- id: sun
+  kind: star
+  name: { es: Sol, en: Sun }
+  blurb:
+    es: Nuestra estrella, una esfera de gas caliente que guarda casi toda la masa del sistema solar. Su luz tarda poco más de ocho minutos en llegar a la Tierra.
+    en: Our star, a sphere of hot gas holding almost all the mass in the solar system. Its light takes just over eight minutes to reach Earth.
+  size: { radiusKm: 695700 }
+  facts:
+    - label: { es: Gira sobre sí mismo en, en: Turns once in }
+      value: { es: '25,4 días (a 16° de latitud)', en: 25.4 days (at latitude 16°) }
+    - label: { es: Temperatura de la superficie, en: Surface temperature }
+      value: { es: 5.772 K (unos 5.500 °C), en: '5,772 K (about 5,500 °C)' }
+    - label: { es: Tipo de estrella, en: Type of star }
+      value: { es: Enana amarilla (G2 V), en: Yellow dwarf (G2 V) }
+  links:
+    - { url: 'https://es.wikipedia.org/wiki/Sol', lang: es }
+    - { url: 'https://en.wikipedia.org/wiki/Sun', lang: en }
+    - { url: 'https://science.nasa.gov/sun/' }

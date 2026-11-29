@@ -22,13 +22,13 @@ export type PickerEntry = {
 /**
  * The picker's list, in the language showing now: missions under way, then ended ones,
  * each in catalogue order, then the Sun and the planets.
- * @param planets The planets' ids, from the Sun outwards.
+ * @param planets The Sun and the planets, outwards, with their names.
  * @param moons The moons and the planet each circles; listed after their planet.
  * @param small Dwarf planets, asteroids and comets, in a group of their own.
  */
 export function pickerEntries(
   missions: readonly Mission[],
-  planets: readonly string[],
+  planets: readonly { id: string; name: string }[],
   moons: readonly { id: string; parent: string }[] = [],
   small: readonly string[] = [],
 ) {
@@ -44,10 +44,9 @@ export function pickerEntries(
     };
   });
   // Each planet followed by its moons.
-  for (const id of ['sun', ...planets]) {
-    entries.push({ id, name: bodyName(id), group: 'planets', detail: '' });
+  for (const { id, name: parent } of planets) {
+    entries.push({ id, name: parent, group: 'planets', detail: '' });
     for (const moon of moons.filter((entry) => entry.parent === id)) {
-      const parent = bodyName(id);
       entries.push({
         id: moon.id,
         name: bodyName(moon.id),

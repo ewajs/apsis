@@ -1,21 +1,15 @@
-/** The names of the Sun and the planets in the current language. */
+/**
+ * The names of the moons and small bodies in the current language, until they move onto
+ * the objects (step 9.5); the Sun's and the planets' come from `data/objects/` already.
+ */
 import { msg } from '@lit/localize';
 
 /**
- * The Sun's or a planet's name, in the language showing now; any other id comes back
- * as it is (spacecraft names come from the catalogue and aren't translated).
+ * A moon's or a small body's name, in the language showing now; any other id comes back
+ * as it is.
  */
 export function bodyName(id: string): string {
   const names: Record<string, () => string> = {
-    sun: () => msg('Sol', { id: 'sun' }),
-    mercury: () => msg('Mercurio', { id: 'planet-mercury' }),
-    venus: () => msg('Venus', { id: 'planet-venus' }),
-    earth: () => msg('Tierra', { id: 'planet-earth' }),
-    mars: () => msg('Marte', { id: 'planet-mars' }),
-    jupiter: () => msg('Júpiter', { id: 'planet-jupiter' }),
-    saturn: () => msg('Saturno', { id: 'planet-saturn' }),
-    uranus: () => msg('Urano', { id: 'planet-uranus' }),
-    neptune: () => msg('Neptuno', { id: 'planet-neptune' }),
     moon: () => msg('Luna', { id: 'moon-moon' }),
     io: () => msg('Ío', { id: 'moon-io' }),
     europa: () => msg('Europa', { id: 'moon-europa' }),

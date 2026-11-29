@@ -190,13 +190,13 @@ The owner's priority: models and AR first, and they should look stunning (up to 
 
 Contract first, on the Sun and planets; then moons, small bodies and spacecraft.
 
-- [ ] **9.1 One data model for everything Apsis shows.** TypeScript interfaces with a
-      hierarchy: `SpaceObjectBase<R>` → `NaturalBody<R>` → `Star`, `Planet`, `Moon`,
-      `SmallBody`, and `Spacecraft<R>`. `R` is how an object refers to another: an
-      `ObjectId` in YAML, the object itself in memory. A linked catalogue built once at
-      load, so `io.around` is Jupiter and `jupiter.satellites` its moons; the generated
-      look, shapes, models and gallery joined by id. `npm run coverage` lists what's
-      missing. The Sun and planets first.
+- [~] **9.1 One data model for everything Apsis shows.** TypeScript interfaces with a
+  hierarchy: `SpaceObjectBase<R>` → `NaturalBody<R>` → `Star`, `Planet`, `Moon`,
+  `SmallBody`, and `Spacecraft<R>`. `R` is how an object refers to another: an
+  `ObjectId` in YAML, the object itself in memory. A linked catalogue built once at
+  load, so `io.around` is Jupiter and `jupiter.satellites` its moons; the generated
+  look, shapes, models and gallery joined by id. `npm run coverage` lists what's
+  missing. The Sun and planets first.
 - [ ] **9.2 One card for every object:** facts, photos, links (Wikipedia in Spanish and
       English among them), up and down the hierarchy.
 - [ ] **9.3 AR for every object at 1 m:** planets as globes with their maps, irregular

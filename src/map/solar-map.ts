@@ -14,7 +14,6 @@ import { trailPoints } from '../core/trails.ts';
 import { orbitPath, orbitPathThrough, type OrbitalElements } from '../core/orbits.ts';
 import { KM_PER_AU } from '../core/units.ts';
 import type { Vector3 } from '../core/math.ts';
-import { bodyName } from '../i18n/bodies.ts';
 import { currentLocale } from '../i18n/localization.ts';
 import { placeLabels, type LabelRequest } from '../core/labels.ts';
 import { pickAt, type ScreenMark } from '../core/pick.ts';
@@ -34,8 +33,6 @@ import {
 export type MapBody = {
   id: string;
   kind: BodyKind;
-  /** Shown next to the marker; planets get theirs from `bodyName`. */
-  name: string;
   chunks: ReadonlyMap<number, Chunk>;
   /** The years it has data for: outside them (before launch, after the end) it's simply absent. */
   years: readonly number[];
@@ -82,8 +79,8 @@ const ZOOM_STEP = 2;
  * planets and their orbits, spacecraft and their trails at one instant
  * (docs/guides/map.md).
  *
- * Properties: `bodies` (what to draw), `time` (TDB seconds since J2000), `status`,
- * `scale` (log or true distances; changing it shows the whole map again), `selected`
+ * Properties: `bodies` (what to draw), `names` (each body's, by id, and the Sun's),
+ * `time` (TDB seconds since J2000), `status`, `scale` (log or true distances; changing it shows the whole map again), `selected`
  * (ringed, its label placed first; `centreOnSelection` brings it to the middle). The map
  * fits in the room the floating controls leave (`--hud-*`).
  *
@@ -96,6 +93,8 @@ const ZOOM_STEP = 2;
 export class SolarMap extends LitElement {
   /** What to draw: planets first, then spacecraft, in catalogue order. */
   @property({ attribute: false }) bodies: MapBody[] = [];
+  /** Every body's name in the language showing, by id; the Sun's too. */
+  @property({ attribute: false }) names: Readonly<Record<string, string>> = {};
   /** The instant shown, in TDB seconds since J2000. */
   @property({ type: Number }) time = 0;
   /** Whether the data has arrived. */
@@ -439,7 +438,7 @@ export class SolarMap extends LitElement {
               svg`<polyline class="trail" points=${this.#trail(body, toPx)}></polyline>`,
           )}
         <circle class="sun" cx=${sun.x} cy=${sun.y} r=${SUN_RADIUS}>
-          <title>${bodyName('sun')}</title>
+          <title>${this.names.sun}</title>
         </circle>
         ${markers.map(
           ({ body, x, y, radius }) => svg`<g data-body=${body.id}>
@@ -604,7 +603,7 @@ export class SolarMap extends LitElement {
   }
 
   #label(body: MapBody): string {
-    return body.kind === 'spacecraft' ? body.name : bodyName(body.id);
+    return this.names[body.id] ?? body.id;
   }
 
   /** A spacecraft's trail (`trailPoints`), projected like everything else. */

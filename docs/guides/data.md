@@ -10,6 +10,7 @@ time), 0011 (archive and loading).
 | Data                                 | Where                                    | Written by             | How often                          | In git |
 | ------------------------------------ | ---------------------------------------- | ---------------------- | ---------------------------------- | ------ |
 | Catalogue (`data/catalogue.yaml`)    | repository                               | a person, in a PR      | when facts change                  | yes    |
+| Objects (`data/objects/*.yaml`)      | repository                               | a person, in a PR      | when facts change                  | yes    |
 | Planet orbits (`data/orbits.json`)   | repository                               | `npm run data:orbits`  | once; again only to move the epoch | yes    |
 | Live positions (this year, +60 days) | `public/data/live/` → the deploy         | `npm run data`, in CI  | every build: each push and daily   | no     |
 | Archive (complete past years)        | `data/archive/` → `public/data/archive/` | `npm run data:archive` | once per file, never edited        | yes    |
@@ -48,8 +49,8 @@ Archive → Run workflow**, with an optional year. Two things about its token:
 
 `npm run data` (and CI, before every build, including the daily scheduled one):
 
-1. reads and validates `data/catalogue.yaml` (`parseCatalogue`); any problem stops the
-   run with the full list;
+1. reads and validates `data/catalogue.yaml` (`parseCatalogue`) and `data/objects/`
+   (`parseObjects`); any problem stops the run with the full list;
 2. takes the live window: from 1 January (or 60 days back, if earlier) to 60 days ahead,
    at a 1-day step, clipped to each spacecraft's coverage and skipping years already
    archived; around each `encounter: true` milestone, hourly for 3 days either side
@@ -61,7 +62,8 @@ Archive → Run workflow**, with an optional year. Two things about its token:
 5. splits each body's samples into calendar-year chunks (`chunkByYear`);
 6. only if every body succeeded, replaces `public/data/` with the live chunks, a copy
    of `data/archive/`, `index.json`, `catalogue.json` (the validated catalogue, for the
-   browser) and `orbits.json` (the committed planet orbits, validated, ADR 0010). Vite
+   browser), `objects.json` (every `data/objects/*.yaml`, validated: see
+   [objects.md](objects.md)) and `orbits.json` (the committed planet orbits, validated, ADR 0010). Vite
    copies `public/` into the build, so the app finds them under `/apsis/data/`.
 
 A failure anywhere exits non-zero with Horizons' own message, leaves the previous

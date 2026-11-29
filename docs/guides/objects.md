@@ -1,0 +1,84 @@
+# Objects
+
+Everything Apsis shows is an **object**: the Sun, the planets, and (from step 9.5)
+moons, small bodies and spacecraft. Code: `src/core/objects.ts` (the types, the
+validator, the linking), `data/objects/*.yaml` (the objects), `scripts/data/objects.ts`
+(reads them), `src/data/load.ts` (loads them), `src/main.ts` (links them). Decision: ADR 0020.
+
+## From YAML to a graph
+
+```
+data/objects/*.yaml ─► parseObjects ─► objects.json ─► parseObjects ─► linkCatalogue ─► SpaceObject
+   (by hand)         (npm run data)                    (in the browser)  (+ look, pictures)
+```
+
+1. **Written** as `ObjectRecord`s, one file per group, references by id:
+
+   ```yaml
+   - id: jupiter
+     kind: planet
+     around: sun
+     name: { es: Júpiter, en: Jupiter }
+     size: { radiusKm: 69911 }
+   ```
+
+2. **Checked** by `parseObjects`, all files together, so a moon in `moons.yaml` can go
+   around a planet in `planets.yaml`. It collects every problem before throwing, each
+   with its place ("io: around is "jupyter", which is no object's id").
+3. **Written out** by `npm run data` as `public/data/objects.json`, beside
+   `catalogue.json`; loaded with it by `loadCatalogue` and checked again.
+4. **Linked** by `linkCatalogue(records, generated)`: `jupiter.around` is now the Sun
+   itself, `sun.satellites` lists the planets, and each object's `look` (texture,
+   colour, shape, model) and `gallery` are joined by id. `main.ts` links again when
+   the models' or shapes' index arrives.
+
+## Two TypeScript ideas the model leans on
+
+**A type parameter for references.** Every interface takes `R`, the type of a
+reference to another object:
+
+```ts
+interface Moon<R> extends NaturalBody<R> { kind: 'moon'; around: R }
+type ObjectRecord = AnyObject<ObjectId>; // around: 'jupiter'
+type SpaceObject = … AnyObject<SpaceObject> … // around: the Jupiter object
+```
+
+One definition gives both shapes, so the YAML's and the app's can't drift apart.
+
+**A branded id.** `ObjectId` is a `string` with a made-up property TypeScript tracks
+but JavaScript never sees:
+
+```ts
+type ObjectId = string & { readonly __brand: 'ObjectId' };
+```
+
+A plain string isn't one, so `objects.get('jupyter')` doesn't type-check. Only
+`parseObjects` makes them (with a cast, after checking); ids from outside, like `?focus=`
+in the address, go through `findObject(objects, id)`.
+
+## Up and down, at an instant
+
+What something circles can change: Juno cruised around the Sun, then orbits Jupiter
+from 6 July 2016. So the time-dependent relations are functions of an instant (UTC ms):
+
+- `aroundAt(object, t)`: a natural body's `around`, always; a spacecraft's planet while
+  one of its `mission.orbits` covers `t`, else what it's fixed to (Earth, for the ISS),
+  else nothing (in cruise).
+- `satellitesAt(object, t)`: its `satellites` whose `aroundAt` is it.
+
+## Adding or changing an object
+
+1. Edit the group's file in `data/objects/`. Text in Spanish (Rioplatense, voseo) and
+   English. Facts are written text (`value: { es: 9 h 56 min, en: 9 h 56 min }`), from one
+   official source per file, named in its header; a PR that changes them links it.
+2. Links: Wikipedia in each language (`lang: es`, `lang: en`) and the agency's page
+   (no `lang`: both).
+3. `npm test` checks the files (`scripts/data/objects.test.ts`); `npm run data` builds
+   them, with the rest of the data.
+
+## Where things still live
+
+Until step 9.5, only the Sun and the planets are objects. Moons' and small bodies' names
+are in `src/i18n/bodies.ts` and their radii in `src/core/bodies.ts`; missions are in
+`data/catalogue.yaml` (ADR 0009); textures and colours in `main.ts`; Horizons ids, for
+every body, in `scripts/data/bodies.ts`.
