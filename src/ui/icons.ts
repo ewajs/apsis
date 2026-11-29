@@ -41,6 +41,13 @@ export const icons = {
     icon(
       svg`<path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"></path><path d="m12 7 4.5 2.5v5L12 17l-4.5-2.5v-5zM12 12l4.5-2.5M12 12v5M12 12 7.5 9.5"></path>`,
     ),
+  /** A tick: a setting that's on. */
+  check: () => icon(svg`<path d="m5 12.5 4.5 4.5L19 7.5"></path>`),
+  /** Three dots: more tools, in a menu. */
+  more: () =>
+    icon(
+      svg`<circle cx="5.5" cy="12" r="1.3" fill="currentColor"></circle><circle cx="12" cy="12" r="1.3" fill="currentColor"></circle><circle cx="18.5" cy="12" r="1.3" fill="currentColor"></circle>`,
+    ),
   /** A rising curve: the scale, log or true. */
   scale: () => icon(svg`<path d="M4 19c4-1 7-4 9-8s4-6 7-7"></path><path d="M4 4v15h16"></path>`),
 };

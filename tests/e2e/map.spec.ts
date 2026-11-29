@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
+import { chooseTool, zoomBy } from './tools.ts';
 
 // These tests use the data `npm run data` wrote locally (public/data, copied into the build).
 const index = JSON.parse(
@@ -44,9 +45,9 @@ test('puts Earth where Horizons says it is', async ({ page, request }) => {
 test('switches between log and true distances, and says which', async ({ page }) => {
   await page.goto('./?view=2d');
   await expect(page.locator('solar-map [data-body="earth"]')).toBeAttached();
-  await page.getByRole('button', { name: 'Ver distancias reales' }).click();
+  await chooseTool(page, 'Distancias reales');
   await expect(page.getByRole('status')).toHaveText('Distancias reales');
-  await page.getByRole('button', { name: 'Ver escala logarítmica' }).click();
+  await chooseTool(page, 'Distancias reales');
   await expect(page.getByRole('status')).toHaveText('Distancias en escala logarítmica');
 });
 
@@ -139,15 +140,13 @@ test.describe('moving around the map', () => {
     await expect(page.locator('solar-map [data-body="earth"]')).toBeAttached();
   });
 
-  test('zooms with the buttons, moves with a drag, and goes back to all of it', async ({
-    page,
-  }) => {
+  test('zooms, moves with a drag, and goes back to all of it', async ({ page }) => {
     const home = page.getByRole('button', { name: 'Ver todo el mapa' });
     await expect(home).toBeDisabled();
     const start = await earthFromSun(page);
-    await page.getByRole('button', { name: 'Acercar' }).click();
-    await page.getByRole('button', { name: 'Acercar' }).click();
-    await page.getByRole('button', { name: 'Alejar' }).click();
+    await zoomBy(page, 2);
+    await zoomBy(page, 2);
+    await zoomBy(page, 0.5);
     await expect.poll(() => earthFromSun(page)).toBeCloseTo(start * 2, 0);
     await expect(home).toBeEnabled();
 
@@ -168,8 +167,8 @@ test.describe('moving around the map', () => {
     await expect(home).toBeDisabled();
 
     // Log and true distances put everything elsewhere: switching shows the whole map.
-    await page.getByRole('button', { name: 'Acercar' }).click();
-    await page.getByRole('button', { name: 'Ver distancias reales' }).click();
+    await zoomBy(page, 2);
+    await chooseTool(page, 'Distancias reales');
     await expect(home).toBeDisabled();
   });
 

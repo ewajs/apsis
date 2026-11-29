@@ -44,8 +44,8 @@ are small and precise; far away they're large and imprecise, but far away is als
 on screen. `frames.test.ts` shows the difference: over a km lost near Neptune with
 absolute positions, under a centimetre with relative ones. The camera orbits the focus
 at the origin, which is why panning is off: a drag turns, the wheel or a pinch zooms
-(three.js's `OrbitControls`), and the tool column's + and − call `zoomBy`, which moves
-the camera within the same limits. Its home button calls `home`: a flight back to the
+(three.js's `OrbitControls`), and the tool column's + and − (with a mouse; a phone
+pinches) call `zoomBy`, which moves the camera within the same limits. Its home button calls `home`: a flight back to the
 Sun, to where the camera started.
 
 ## From above
@@ -206,8 +206,9 @@ the image, so it's artwork, not a star catalogue, and the guide says so.
 
 ## Scale
 
-The note and button at the bottom (`ui/scale-switch.ts`, shared with the map) switch
-the 3D view between planets enlarged to their minimum on-screen size and true sizes,
+"Tamaños reales", in the tool column's menu (`ui/view-tools.ts`, shared with the map,
+where it's "Distancias reales"), switches the 3D view between planets enlarged to their
+minimum on-screen size and true sizes,
 where they shrink below a pixel and only their names show where they are. Spacecraft
 keep their markers either way. Each view remembers its own setting.
 

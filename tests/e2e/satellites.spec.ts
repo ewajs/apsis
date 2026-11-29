@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { zoomBy } from './tools.ts';
 
 test.use({ locale: 'es-AR' });
 
@@ -43,9 +44,7 @@ test('keeps Earth in place while following the ISS at a day a second', async ({
   // then out from the station's model (step 9.4) to where Earth is small beside it, so its
   // label sits right by it: about 130,000 km, nineteen halvings from 240 m.
   await expect(page.getByRole('button', { name: /Open the card|Abrir la ficha/ })).toBeVisible();
-  for (let i = 0; i < 19; i++) {
-    await page.getByRole('button', { name: /Zoom out|Alejar/ }).click();
-  }
+  await zoomBy(page, 2 ** -19);
   const earth = page.locator('[data-label="earth"]');
   await expect(earth).toHaveCSS('visibility', 'visible', { timeout: 20_000 });
 

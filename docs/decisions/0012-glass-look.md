@@ -5,7 +5,9 @@
   Implemented from step 4.0a. Amended 2026-11-23 (4.1): the picker's pill joins the
   top row, and on phones it takes the name's place (kept for screen readers). Amended
   2026-11-29 (10.1, ADR 0021): the view switch is gone; the tool column gains the top
-  view.
+  view. Amended 2026-11-29 (10.2): the tool column moves to the top right, under the
+  header; zoom buttons only with a mouse or trackpad (a touch screen pinches); the scale
+  and the AR tabletop go into a menu under "⋯".
 - Date: 2026-11-23
 
 ## Decision
