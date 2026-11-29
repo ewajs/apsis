@@ -131,6 +131,12 @@ export class InfoPanel extends LitElement {
           )}
         </li>
         <li>
+          ${msg(
+            'Imágenes de las misiones: NASA, sin copyright; ESA, CC BY-SA 3.0 IGO; ESA/Webb y ESA/Hubble, CC BY 4.0. Cada una dice de dónde sale.',
+            { id: 'credit-gallery' },
+          )}
+        </li>
+        <li>
           ${msg('Texturas: Solar System Scope, CC BY 4.0, a partir de datos de la NASA.', {
             id: 'credit-textures',
           })}

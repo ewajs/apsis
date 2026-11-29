@@ -170,6 +170,11 @@ The owner's priority: models and AR first, and they should look stunning (up to 
 - [ ] **8.1 The catalogue to about 30 missions,** each fact-checked with sources:
       Voyager 2, Pioneer 10 and 11, Ulysses, MESSENGER, JUICE, Lucy, Hera, Solar Orbiter,
       Hayabusa2, OSIRIS-REx/APEX and more. Parallel research, one PR per few entries.
+- [~] **8.1b Mission pictures.** Three or four per mission (the spacecraft, its clean
+  room, its launch, its most famous picture), with credit, licence and a caption,
+  in the card's story and a full-screen viewer (ADR 0017). The 21 missions first
+  (all but Tiangong and Hope, which have no freely licensed pictures); 8.1's new
+  missions once they land.
 - [ ] **8.2 Coming up.** A list of upcoming events across missions (flybys, arrivals).
 - [ ] **8.3 The January archive, automatic.** A scheduled job opens the archive PR.
 

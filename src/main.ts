@@ -20,7 +20,14 @@ import { bodyName } from './i18n/bodies.ts';
 import { SPEEDS, type Playback, type Speed } from './core/playback.ts';
 import { parseInstant, tdbSecondsFromUtcMs } from './core/time.ts';
 import { TimeController } from './time/controller.ts';
-import { ChunkStore, loadCatalogue, loadModels, loadShapes, type Catalogue } from './data/load.ts';
+import {
+  ChunkStore,
+  loadCatalogue,
+  loadGallery,
+  loadModels,
+  loadShapes,
+  type Catalogue,
+} from './data/load.ts';
 import { instantWithData } from './core/catalogue.ts';
 import { earthOrbitFacts, factsAt } from './core/facts.ts';
 import {
@@ -127,6 +134,12 @@ void shapesLoading.then((loaded) => {
   shapes = loaded;
   showCard();
 });
+/**
+ * The missions' pictures (ADR 0017): the index is fetched the first time a mission's card
+ * shows, the pictures themselves only when the card's story does.
+ */
+let gallery: Awaited<ReturnType<typeof loadGallery>> | undefined;
+let galleryLoading: Promise<void> | undefined;
 /** Whether the 3D camera is close up to the selected spacecraft's model. */
 let closeUp = false;
 
@@ -379,13 +392,21 @@ function showCard() {
   const name = names()[selected] ?? selected;
   const model = models.find((entry) => entry.id === selected);
   if (model) prepareAr(model);
+  const mission = data.missions.find((m) => m.id === selected);
+  if (mission && !galleryLoading) {
+    galleryLoading = loadGallery(`${import.meta.env.BASE_URL}gallery/`).then((loaded) => {
+      gallery = loaded;
+      showCard();
+    });
+  }
   const earth = positionAt('earth', tdb, world);
   const earthVelocity = velocityAt('earth', tdb, world);
   app.card = {
     id: selected,
     kind,
     name,
-    mission: data.missions.find((mission) => mission.id === selected),
+    mission,
+    gallery: gallery?.get(selected),
     facts: at && velocity ? factsAt(at, velocity, earth) : null,
     aroundEarth: entry?.satellite && {
       facts:

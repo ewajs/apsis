@@ -1,0 +1,1018 @@
+{
+  "version": 1,
+  "missions": {
+    "juno": [
+      {
+        "file": "juno/7ac9fd7f16.webp",
+        "thumb": "juno/7ac9fd7f16-thumb.webp",
+        "width": 1600,
+        "height": 900,
+        "credit": "NASA/JPL-Caltech",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/PIA20704",
+        "caption": {
+          "es": "Juno sobre Júpiter, con sus tres paneles solares desplegados (ilustración).",
+          "en": "Juno over Jupiter, its three solar arrays unfolded (artist's concept)."
+        }
+      },
+      {
+        "file": "juno/7a4003c9a5.webp",
+        "thumb": "juno/7a4003c9a5-thumb.webp",
+        "width": 1600,
+        "height": 1067,
+        "credit": "NASA/Jack Pfaller",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/KSC-2011-3835",
+        "caption": {
+          "es": "Prueba de iluminación de los paneles solares de Juno en un cuarto limpio de Florida, mayo de 2011.",
+          "en": "Lighting test of Juno's solar arrays in a Florida clean room, May 2011."
+        }
+      },
+      {
+        "file": "juno/63598ee57e.webp",
+        "thumb": "juno/63598ee57e-thumb.webp",
+        "width": 1600,
+        "height": 1002,
+        "credit": "NASA/Bill Ingalls",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/201108050007HQ",
+        "caption": {
+          "es": "Despega el Atlas V con Juno desde Cabo Cañaveral, el 5 de agosto de 2011.",
+          "en": "An Atlas V lifts off with Juno from Cape Canaveral, 5 August 2011."
+        }
+      },
+      {
+        "file": "juno/11adfafcba.webp",
+        "thumb": "juno/11adfafcba-thumb.webp",
+        "width": 1600,
+        "height": 1600,
+        "credit": "NASA/JPL-Caltech/SwRI/MSSS",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/PIA21380",
+        "caption": {
+          "es": "El polo sur de Júpiter y sus ciclones, vistos por JunoCam el 2 de febrero de 2017.",
+          "en": "Jupiter's south pole and its cyclones, seen by JunoCam on 2 February 2017."
+        }
+      }
+    ],
+    "europa-clipper": [
+      {
+        "file": "europa-clipper/9fb20fb94b.webp",
+        "thumb": "europa-clipper/9fb20fb94b-thumb.webp",
+        "width": 1600,
+        "height": 900,
+        "credit": "NASA/JPL-Caltech",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/PIA26442",
+        "caption": {
+          "es": "Europa Clipper ante Júpiter y Europa, la luna que va a estudiar (ilustración).",
+          "en": "Europa Clipper with Jupiter and Europa, the moon it will study (artist's concept)."
+        }
+      },
+      {
+        "file": "europa-clipper/c2be23afb8.webp",
+        "thumb": "europa-clipper/c2be23afb8-thumb.webp",
+        "width": 1600,
+        "height": 1199,
+        "credit": "NASA/JPL-Caltech",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/PIA25957",
+        "caption": {
+          "es": "Su antena de alta ganancia, de 3 m, recién instalada en el JPL, 2023.",
+          "en": "Its 3 m high-gain antenna, just installed at JPL, 2023."
+        }
+      },
+      {
+        "file": "europa-clipper/0217e9b031.webp",
+        "thumb": "europa-clipper/0217e9b031-thumb.webp",
+        "width": 1600,
+        "height": 1067,
+        "credit": "NASA/Frank Michaux",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/PIA26066",
+        "caption": {
+          "es": "Prueba de un panel solar en el Centro Espacial Kennedy: cada ala mide unos 14 m, 2024.",
+          "en": "Testing a solar array at Kennedy Space Center: each wing is about 14 m long, 2024."
+        }
+      },
+      {
+        "file": "europa-clipper/451128b645.webp",
+        "thumb": "europa-clipper/451128b645-thumb.webp",
+        "width": 1600,
+        "height": 1067,
+        "credit": "NASA/Kim Shiflett",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/KSC-20241014-PH-KLS01_0060",
+        "caption": {
+          "es": "Despega el Falcon Heavy con Europa Clipper desde el Centro Espacial Kennedy, el 14 de octubre de 2024.",
+          "en": "A Falcon Heavy lifts off with Europa Clipper from Kennedy Space Center, 14 October 2024."
+        }
+      }
+    ],
+    "psyche": [
+      {
+        "file": "psyche/9f7327a234.webp",
+        "thumb": "psyche/9f7327a234-thumb.webp",
+        "width": 1600,
+        "height": 900,
+        "credit": "NASA/JPL-Caltech/ASU",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/PIA23875",
+        "caption": {
+          "es": "La nave Psyche, con sus paneles solares en cruz (ilustración).",
+          "en": "The Psyche spacecraft, with its cross-shaped solar arrays (artist's concept)."
+        }
+      },
+      {
+        "file": "psyche/8b7fb70404.webp",
+        "thumb": "psyche/8b7fb70404-thumb.webp",
+        "width": 1600,
+        "height": 1067,
+        "credit": "NASA/JPL-Caltech",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/PIA25135",
+        "caption": {
+          "es": "Uno de sus paneles solares, desplegado en una prueba en el JPL, 2022.",
+          "en": "One of its solar arrays, unfolded in a test at JPL, 2022."
+        }
+      },
+      {
+        "file": "psyche/ee522bdfbb.webp",
+        "thumb": "psyche/ee522bdfbb-thumb.webp",
+        "width": 1600,
+        "height": 1067,
+        "credit": "NASA/Frank Michaux",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/KSC-20230626-PH-FMX01_0087",
+        "caption": {
+          "es": "Psyche en un cuarto limpio de Florida, antes del lanzamiento, junio de 2023.",
+          "en": "Psyche in a Florida clean room before launch, June 2023."
+        }
+      },
+      {
+        "file": "psyche/e9393e7675.webp",
+        "thumb": "psyche/e9393e7675-thumb.webp",
+        "width": 1600,
+        "height": 1067,
+        "credit": "NASA/Aubrey Gemignani",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/NHQ202310130003",
+        "caption": {
+          "es": "Despega el Falcon Heavy con Psyche desde el Centro Espacial Kennedy, el 13 de octubre de 2023.",
+          "en": "A Falcon Heavy lifts off with Psyche from Kennedy Space Center, 13 October 2023."
+        }
+      }
+    ],
+    "parker-solar-probe": [
+      {
+        "file": "parker-solar-probe/9f4a20aa3c.webp",
+        "thumb": "parker-solar-probe/9f4a20aa3c-thumb.webp",
+        "width": 1600,
+        "height": 1067,
+        "credit": "NASA/Kim Shiflett",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/KSC-20180419-PH_KLS01_0047",
+        "caption": {
+          "es": "Parker en un cuarto limpio de Florida, durante una prueba de sus antenas, abril de 2018.",
+          "en": "Parker in a Florida clean room during a test of its antennas, April 2018."
+        }
+      },
+      {
+        "file": "parker-solar-probe/0a150c4d79.webp",
+        "thumb": "parker-solar-probe/0a150c4d79-thumb.webp",
+        "width": 1067,
+        "height": 1600,
+        "credit": "NASA/Glenn Benson",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/KSC-20180627-PH_GEB01_0043",
+        "caption": {
+          "es": "Su escudo térmico, de 2,4 m, a punto de montarse en la nave, junio de 2018.",
+          "en": "Its 2.4 m heat shield about to be fitted to the spacecraft, June 2018."
+        }
+      },
+      {
+        "file": "parker-solar-probe/00eac6c920.webp",
+        "thumb": "parker-solar-probe/00eac6c920-thumb.webp",
+        "width": 1600,
+        "height": 1217,
+        "credit": "NASA/Bill Ingalls",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/NHQ201808120017",
+        "caption": {
+          "es": "Despega el Delta IV Heavy con Parker antes del amanecer del 12 de agosto de 2018.",
+          "en": "A Delta IV Heavy lifts off with Parker before dawn on 12 August 2018."
+        }
+      },
+      {
+        "file": "parker-solar-probe/ea5ca1d94f.webp",
+        "thumb": "parker-solar-probe/ea5ca1d94f-thumb.webp",
+        "width": 1600,
+        "height": 1273,
+        "credit": "NASA/Bill Ingalls",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/NHQ201808120010",
+        "caption": {
+          "es": "La estela del lanzamiento sobre Cabo Cañaveral, en una foto de exposición larga.",
+          "en": "The launch's trail over Cape Canaveral, in a long exposure."
+        }
+      }
+    ],
+    "voyager-1": [
+      {
+        "file": "voyager-1/2e3fe4f0bf.webp",
+        "thumb": "voyager-1/2e3fe4f0bf-thumb.webp",
+        "width": 1600,
+        "height": 1323,
+        "credit": "NASA/JPL",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/PIA04495",
+        "caption": {
+          "es": "Una Voyager, con su antena de 3,7 m apuntada a la Tierra (ilustración).",
+          "en": "A Voyager spacecraft, its 3.7 m antenna pointed at Earth (artist's concept)."
+        }
+      },
+      {
+        "file": "voyager-1/f605bf3717.webp",
+        "thumb": "voyager-1/f605bf3717-thumb.webp",
+        "width": 1273,
+        "height": 1600,
+        "credit": "NASA/JPL-Caltech/KSC",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/PIA21747",
+        "caption": {
+          "es": "Despega el Titan IIIE con Voyager 1 desde Cabo Cañaveral, el 5 de septiembre de 1977.",
+          "en": "A Titan IIIE lifts off with Voyager 1 from Cape Canaveral, 5 September 1977."
+        }
+      },
+      {
+        "file": "voyager-1/aaf5f74805.webp",
+        "thumb": "voyager-1/aaf5f74805-thumb.webp",
+        "width": 1471,
+        "height": 1238,
+        "credit": "NASA/JPL",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/PIA00065",
+        "caption": {
+          "es": "La Gran Mancha Roja de Júpiter, fotografiada por Voyager 1 en 1979.",
+          "en": "Jupiter's Great Red Spot, photographed by Voyager 1 in 1979."
+        }
+      },
+      {
+        "file": "voyager-1/c6b1768245.webp",
+        "thumb": "voyager-1/c6b1768245-thumb.webp",
+        "width": 1600,
+        "height": 1583,
+        "credit": "NASA/JPL-Caltech",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/PIA23645",
+        "caption": {
+          "es": "El «punto azul pálido»: la Tierra a 6000 millones de km, el 14 de febrero de 1990 (procesada de nuevo en 2020).",
+          "en": "The 'Pale Blue Dot': Earth from 6 billion km on 14 February 1990 (reprocessed in 2020)."
+        }
+      }
+    ],
+    "new-horizons": [
+      {
+        "file": "new-horizons/815af799ed.webp",
+        "thumb": "new-horizons/815af799ed-thumb.webp",
+        "width": 1600,
+        "height": 1600,
+        "credit": "NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/PIA10075",
+        "caption": {
+          "es": "New Horizons ante Plutón y Caronte (ilustración).",
+          "en": "New Horizons at Pluto and Charon (artist's concept)."
+        }
+      },
+      {
+        "file": "new-horizons/843cd76151.webp",
+        "thumb": "new-horizons/843cd76151-thumb.webp",
+        "width": 1043,
+        "height": 1600,
+        "credit": "NASA/KSC",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/KSC-06pd0102",
+        "caption": {
+          "es": "Despega el Atlas V con New Horizons desde Cabo Cañaveral, el 19 de enero de 2006.",
+          "en": "An Atlas V lifts off with New Horizons from Cape Canaveral, 19 January 2006."
+        }
+      },
+      {
+        "file": "new-horizons/2108633d98.webp",
+        "thumb": "new-horizons/2108633d98-thumb.webp",
+        "width": 1600,
+        "height": 1600,
+        "credit": "NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/PIA19952",
+        "caption": {
+          "es": "Plutón en colores realzados, con el «corazón» de Tombaugh Regio, julio de 2015.",
+          "en": "Pluto in enhanced colour, with the 'heart' of Tombaugh Regio, July 2015."
+        }
+      },
+      {
+        "file": "new-horizons/b2d61bd8db.webp",
+        "thumb": "new-horizons/b2d61bd8db-thumb.webp",
+        "width": 1600,
+        "height": 684,
+        "credit": "NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/PIA19948",
+        "caption": {
+          "es": "Montañas, llanuras heladas y capas de bruma de Plutón a contraluz, 15 minutos después del máximo acercamiento.",
+          "en": "Pluto's mountains, icy plains and layers of haze, backlit, 15 minutes after closest approach."
+        }
+      }
+    ],
+    "bepicolombo": [
+      {
+        "file": "bepicolombo/ab198e8164.webp",
+        "thumb": "bepicolombo/ab198e8164-thumb.webp",
+        "width": 1600,
+        "height": 899,
+        "credit": "ESA/ATG Europe",
+        "licence": "CC BY-SA 3.0 IGO",
+        "source": "https://www.esa.int/media/about-us/directorates/science/bepicolombo/bepicolombo-entering-orbit-around-mercury-artist-impression",
+        "caption": {
+          "es": "BepiColombo entra en órbita de Mercurio (ilustración).",
+          "en": "BepiColombo entering orbit around Mercury (artist's impression)."
+        }
+      },
+      {
+        "file": "bepicolombo/5ca08ce93b.webp",
+        "thumb": "bepicolombo/5ca08ce93b-thumb.webp",
+        "width": 1600,
+        "height": 1066,
+        "credit": "ESA–C. Carreau",
+        "licence": "CC BY-SA 3.0 IGO",
+        "source": "https://www.esa.int/media/bepicolombo-stack-en-201511",
+        "caption": {
+          "es": "Los tres módulos apilados en el centro de pruebas de la ESA, julio de 2017; el cono de la derecha protege a Mio.",
+          "en": "The three modules stacked at ESA's test centre, July 2017; the cone on the right shields Mio."
+        }
+      },
+      {
+        "file": "bepicolombo/c15523b13d.webp",
+        "thumb": "bepicolombo/c15523b13d-thumb.webp",
+        "width": 1024,
+        "height": 1024,
+        "credit": "ESA/BepiColombo/MTM",
+        "licence": "CC BY-SA 3.0 IGO",
+        "source": "https://www.esa.int/media/bepicolombo-meets-mercury",
+        "caption": {
+          "es": "Mercurio desde una cámara de la propia nave, en su primer sobrevuelo, el 1 de octubre de 2021.",
+          "en": "Mercury from one of the spacecraft's own cameras on its first flyby, 1 October 2021."
+        }
+      },
+      {
+        "file": "bepicolombo/6d31c9c3f6.webp",
+        "thumb": "bepicolombo/6d31c9c3f6-thumb.webp",
+        "width": 1600,
+        "height": 1600,
+        "credit": "ESA/BepiColombo/MTM",
+        "licence": "CC BY-SA 3.0 IGO",
+        "source": "https://www.esa.int/media/bepicolombo-hugs-mercury",
+        "caption": {
+          "es": "Mercurio junto a la nave en el tercer sobrevuelo, el 19 de junio de 2023.",
+          "en": "Mercury beside the spacecraft on the third flyby, 19 June 2023."
+        }
+      }
+    ],
+    "jwst": [
+      {
+        "file": "jwst/229c43bcd1.webp",
+        "thumb": "jwst/229c43bcd1-thumb.webp",
+        "width": 1600,
+        "height": 1245,
+        "credit": "NASA-GSFC, Adriana M. Gutierrez (CI Lab)",
+        "licence": "CC BY 4.0",
+        "source": "https://esawebb.org/images/ann2204a/",
+        "caption": {
+          "es": "Webb desplegado: el espejo de 6,5 m sobre un parasol del tamaño de una cancha de tenis (ilustración).",
+          "en": "Webb fully deployed: its 6.5 m mirror above a sunshield the size of a tennis court (artist's impression)."
+        }
+      },
+      {
+        "file": "jwst/fb379bad4a.webp",
+        "thumb": "jwst/fb379bad4a-thumb.webp",
+        "width": 1600,
+        "height": 1199,
+        "credit": "NASA/Chris Gunn",
+        "licence": "CC BY 4.0",
+        "source": "https://esawebb.org/images/Webb_Northrop_Grumman_a/",
+        "caption": {
+          "es": "Webb con el parasol y el espejo desplegados, en el cuarto limpio de Northrop Grumman, California.",
+          "en": "Webb with its sunshield and mirror deployed in Northrop Grumman's clean room, California."
+        }
+      },
+      {
+        "file": "jwst/10b3921745.webp",
+        "thumb": "jwst/10b3921745-thumb.webp",
+        "width": 1280,
+        "height": 1600,
+        "credit": "NASA/Chris Gunn",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/NHQ202112250022",
+        "caption": {
+          "es": "Despega el Ariane 5 con Webb desde Kourou, Guayana Francesa, el 25 de diciembre de 2021.",
+          "en": "An Ariane 5 lifts off with Webb from Kourou, French Guiana, 25 December 2021."
+        }
+      },
+      {
+        "file": "jwst/5cd9573a7f.webp",
+        "thumb": "jwst/5cd9573a7f-thumb.webp",
+        "width": 1600,
+        "height": 927,
+        "credit": "NASA, ESA, CSA, and STScI",
+        "licence": "CC BY 4.0",
+        "source": "https://esawebb.org/images/weic2205a/",
+        "caption": {
+          "es": "Los «acantilados cósmicos» de la nebulosa de Carina, una de las primeras imágenes de Webb, julio de 2022.",
+          "en": "The 'Cosmic Cliffs' of the Carina Nebula, one of Webb's first images, July 2022."
+        }
+      }
+    ],
+    "iss": [
+      {
+        "file": "iss/2d557c3c58.webp",
+        "thumb": "iss/2d557c3c58-thumb.webp",
+        "width": 1600,
+        "height": 1600,
+        "credit": "NASA",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/sts088-703-019",
+        "caption": {
+          "es": "El comienzo de la estación: Zarya y Unity, los dos primeros módulos, unidos en diciembre de 1998.",
+          "en": "Where the station began: Zarya and Unity, its first two modules, joined in December 1998."
+        }
+      },
+      {
+        "file": "iss/aff3db0a14.webp",
+        "thumb": "iss/aff3db0a14-thumb.webp",
+        "width": 1600,
+        "height": 1063,
+        "credit": "NASA",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/s134e010593",
+        "caption": {
+          "es": "La estación vista desde el transbordador Endeavour al alejarse, mayo de 2011.",
+          "en": "The station seen from the departing Space Shuttle Endeavour, May 2011."
+        }
+      },
+      {
+        "file": "iss/18b477b322.webp",
+        "thumb": "iss/18b477b322-thumb.webp",
+        "width": 1600,
+        "height": 1067,
+        "credit": "NASA",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/iss066e081311",
+        "caption": {
+          "es": "La estación desde la cápsula Crew Dragon, sobre la Tierra, noviembre de 2021.",
+          "en": "The station from a Crew Dragon capsule, above Earth, November 2021."
+        }
+      },
+      {
+        "file": "iss/542e714ce3.webp",
+        "thumb": "iss/542e714ce3-thumb.webp",
+        "width": 1600,
+        "height": 1063,
+        "credit": "NASA",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/s134e011413",
+        "caption": {
+          "es": "La estación a contraluz, con el Sol entre sus paneles solares, 2011.",
+          "en": "The station against the light, the Sun between its solar arrays, 2011."
+        }
+      }
+    ],
+    "hubble": [
+      {
+        "file": "hubble/4de7752198.webp",
+        "thumb": "hubble/4de7752198-thumb.webp",
+        "width": 1600,
+        "height": 1267,
+        "credit": "NASA",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/S90-44867",
+        "caption": {
+          "es": "Despega el transbordador Discovery con Hubble, el 24 de abril de 1990.",
+          "en": "Space Shuttle Discovery lifts off with Hubble, 24 April 1990."
+        }
+      },
+      {
+        "file": "hubble/0de4ddb191.webp",
+        "thumb": "hubble/0de4ddb191-thumb.webp",
+        "width": 1600,
+        "height": 1065,
+        "credit": "NASA",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/s31-10-019",
+        "caption": {
+          "es": "Hubble, en el brazo robótico de Discovery, antes de quedar libre en órbita, abril de 1990.",
+          "en": "Hubble on Discovery's robotic arm before its release into orbit, April 1990."
+        }
+      },
+      {
+        "file": "hubble/22807b584f.webp",
+        "thumb": "hubble/22807b584f-thumb.webp",
+        "width": 1600,
+        "height": 1063,
+        "credit": "NASA",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/s125e012033",
+        "caption": {
+          "es": "Hubble tras su último servicio, recién liberado desde Atlantis, mayo de 2009.",
+          "en": "Hubble after its last servicing, just released from Atlantis, May 2009."
+        }
+      },
+      {
+        "file": "hubble/aef5639f4e.webp",
+        "thumb": "hubble/aef5639f4e-thumb.webp",
+        "width": 1534,
+        "height": 1600,
+        "credit": "NASA, ESA/Hubble and the Hubble Heritage Team",
+        "licence": "CC BY 4.0",
+        "source": "https://esahubble.org/images/heic1501a/",
+        "caption": {
+          "es": "Los «pilares de la creación», en la nebulosa del Águila, en la versión de 2014.",
+          "en": "The 'Pillars of Creation' in the Eagle Nebula, in the 2014 version."
+        }
+      }
+    ],
+    "mro": [
+      {
+        "file": "mro/b8ca133ee4.webp",
+        "thumb": "mro/b8ca133ee4-thumb.webp",
+        "width": 1600,
+        "height": 1235,
+        "credit": "NASA/JPL",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/PIA04916",
+        "caption": {
+          "es": "MRO sobre Marte, con su antena de 3 m (ilustración).",
+          "en": "MRO over Mars, with its 3 m antenna (artist's concept)."
+        }
+      },
+      {
+        "file": "mro/4348db262c.webp",
+        "thumb": "mro/4348db262c-thumb.webp",
+        "width": 1600,
+        "height": 1064,
+        "credit": "NASA/KSC",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/05pd0859",
+        "caption": {
+          "es": "MRO en un cuarto limpio de Florida, antes del lanzamiento, mayo de 2005.",
+          "en": "MRO in a Florida clean room before launch, May 2005."
+        }
+      },
+      {
+        "file": "mro/66239963f3.webp",
+        "thumb": "mro/66239963f3-thumb.webp",
+        "width": 1162,
+        "height": 1600,
+        "credit": "NASA/JPL/KSC/Lockheed Martin Space Systems",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/PIA04143",
+        "caption": {
+          "es": "Despega el Atlas V con MRO desde Cabo Cañaveral, el 12 de agosto de 2005.",
+          "en": "An Atlas V lifts off with MRO from Cape Canaveral, 12 August 2005."
+        }
+      },
+      {
+        "file": "mro/32959a0bad.webp",
+        "thumb": "mro/32959a0bad-thumb.webp",
+        "width": 1600,
+        "height": 1565,
+        "credit": "NASA/JPL-Caltech/University of Arizona",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/PIA10368",
+        "caption": {
+          "es": "Fobos, la luna de Marte, a 6800 km de la cámara HiRISE de MRO, 2008.",
+          "en": "Phobos, Mars's moon, from 6,800 km by MRO's HiRISE camera, 2008."
+        }
+      }
+    ],
+    "maven": [
+      {
+        "file": "maven/f7d033d51e.webp",
+        "thumb": "maven/f7d033d51e-thumb.webp",
+        "width": 1600,
+        "height": 972,
+        "credit": "NASA/GSFC",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/PIA17487",
+        "caption": {
+          "es": "MAVEN sobre Marte (ilustración).",
+          "en": "MAVEN over Mars (artist's concept)."
+        }
+      },
+      {
+        "file": "maven/323b1890f9.webp",
+        "thumb": "maven/323b1890f9-thumb.webp",
+        "width": 1600,
+        "height": 1107,
+        "credit": "NASA/Tim Jacobs",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/KSC-2013-3205",
+        "caption": {
+          "es": "Ingenieros revisan MAVEN en el Centro Espacial Kennedy, 2013.",
+          "en": "Engineers check MAVEN at Kennedy Space Center, 2013."
+        }
+      },
+      {
+        "file": "maven/d9c23cd297.webp",
+        "thumb": "maven/d9c23cd297-thumb.webp",
+        "width": 1600,
+        "height": 1066,
+        "credit": "NASA/Bill Ingalls",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/201311180003HQ",
+        "caption": {
+          "es": "Despega el Atlas V con MAVEN desde Cabo Cañaveral, el 18 de noviembre de 2013.",
+          "en": "An Atlas V lifts off with MAVEN from Cape Canaveral, 18 November 2013."
+        }
+      },
+      {
+        "file": "maven/b5b2be7a42.webp",
+        "thumb": "maven/b5b2be7a42-thumb.webp",
+        "width": 1600,
+        "height": 1600,
+        "credit": "NASA/University of Colorado/LASP",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/PIA26304",
+        "caption": {
+          "es": "Auroras en el lado nocturno de Marte (en violeta) durante la tormenta solar de mayo de 2024, vistas por MAVEN.",
+          "en": "Auroras on Mars's night side (in purple) during the solar storm of May 2024, seen by MAVEN."
+        }
+      }
+    ],
+    "mars-express": [
+      {
+        "file": "mars-express/553943e514.webp",
+        "thumb": "mars-express/553943e514-thumb.webp",
+        "width": 1600,
+        "height": 1067,
+        "credit": "Spacecraft image credit: ESA/ATG medialab; Mars: ESA/DLR/FU Berlin",
+        "licence": "CC BY-SA 3.0 IGO",
+        "source": "https://www.esa.int/media/mars-express-en-209341",
+        "caption": {
+          "es": "Mars Express sobre Marte (ilustración).",
+          "en": "Mars Express over Mars (artist's impression)."
+        }
+      },
+      {
+        "file": "mars-express/a0447e6401.webp",
+        "thumb": "mars-express/a0447e6401-thumb.webp",
+        "width": 1600,
+        "height": 900,
+        "credit": "ESA/DLR/FU Berlin",
+        "licence": "CC BY-SA 3.0 IGO",
+        "source": "https://www.esa.int/media/perspective-view-of-korolev-crater",
+        "caption": {
+          "es": "El cráter Korolev, lleno de hielo, en perspectiva, a partir de la cámara HRSC de Mars Express.",
+          "en": "Korolev crater, filled with ice, in perspective, from Mars Express's HRSC camera."
+        }
+      },
+      {
+        "file": "mars-express/016b400d1e.webp",
+        "thumb": "mars-express/016b400d1e-thumb.webp",
+        "width": 1600,
+        "height": 900,
+        "credit": "ESA/DLR/FU Berlin/G. Michael",
+        "licence": "CC BY-SA 3.0 IGO",
+        "source": "https://www.esa.int/media/the-red-planet-in-natural-colour",
+        "caption": {
+          "es": "Marte en colores naturales sobre los Valles Marineris, un mosaico de 20 años de HRSC, 2023.",
+          "en": "Mars in natural colour above Valles Marineris, a mosaic of 20 years of HRSC, 2023."
+        }
+      },
+      {
+        "file": "mars-express/ae52628870.webp",
+        "thumb": "mars-express/ae52628870-thumb.webp",
+        "width": 856,
+        "height": 1600,
+        "credit": "ESA/DLR/FU Berlin (G. Neukum)",
+        "licence": "CC BY-SA 3.0 IGO",
+        "source": "https://www.esa.int/media/mars-express-hrsc-image-of-phobos-taken-on-7-march-2010",
+        "caption": {
+          "es": "Fobos, fotografiado por Mars Express el 7 de marzo de 2010.",
+          "en": "Phobos, photographed by Mars Express on 7 March 2010."
+        }
+      }
+    ],
+    "exomars-tgo": [
+      {
+        "file": "exomars-tgo/f7b79450b0.webp",
+        "thumb": "exomars-tgo/f7b79450b0-thumb.webp",
+        "width": 1600,
+        "height": 901,
+        "credit": "ESA/ATG medialab",
+        "licence": "CC BY-SA 3.0 IGO",
+        "source": "https://www.esa.int/media/exomars-2016-tgo-enters-orbit-en-375960",
+        "caption": {
+          "es": "TGO frena para entrar en órbita de Marte, en octubre de 2016 (ilustración).",
+          "en": "TGO braking into orbit around Mars, October 2016 (artist's impression)."
+        }
+      },
+      {
+        "file": "exomars-tgo/8d298e88f9.webp",
+        "thumb": "exomars-tgo/8d298e88f9-thumb.webp",
+        "width": 1131,
+        "height": 1600,
+        "credit": "ESA/Roscosmos/CaSSIS",
+        "licence": "CC BY-SA 3.0 IGO",
+        "source": "https://www.esa.int/media/at-the-rim-of-a-crater",
+        "caption": {
+          "es": "La pared de un cráter al norte de la cuenca Hellas, en los colores de la cámara CaSSIS, 2021.",
+          "en": "A crater wall north of the Hellas basin, in the CaSSIS camera's colours, 2021."
+        }
+      },
+      {
+        "file": "exomars-tgo/a4d5c0fe97.webp",
+        "thumb": "exomars-tgo/a4d5c0fe97-thumb.webp",
+        "width": 1600,
+        "height": 502,
+        "credit": "ESA/Roscosmos/CaSSIS",
+        "licence": "CC BY-SA 3.0 IGO",
+        "source": "https://www.esa.int/media/ice-filled-crater",
+        "caption": {
+          "es": "Un cráter de 7 km con hielo, en el norte de Marte, a primera hora de la mañana, octubre de 2019.",
+          "en": "A 7 km crater holding ice in Mars's far north, early in the morning, October 2019."
+        }
+      }
+    ],
+    "mars-odyssey": [
+      {
+        "file": "mars-odyssey/8c28b1c055.webp",
+        "thumb": "mars-odyssey/8c28b1c055-thumb.webp",
+        "width": 1600,
+        "height": 1301,
+        "credit": "NASA/JPL",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/PIA04244",
+        "caption": {
+          "es": "Mars Odyssey sobre Marte (ilustración).",
+          "en": "Mars Odyssey over Mars (artist's concept)."
+        }
+      },
+      {
+        "file": "mars-odyssey/0c41c4524e.webp",
+        "thumb": "mars-odyssey/0c41c4524e-thumb.webp",
+        "width": 1054,
+        "height": 1600,
+        "credit": "NASA/KSC",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/KSC01pp0600",
+        "caption": {
+          "es": "Mars Odyssey en preparación en el Centro Espacial Kennedy, 2001.",
+          "en": "Mars Odyssey being prepared at Kennedy Space Center, 2001."
+        }
+      },
+      {
+        "file": "mars-odyssey/52dfb2e9d7.webp",
+        "thumb": "mars-odyssey/52dfb2e9d7-thumb.webp",
+        "width": 1034,
+        "height": 1600,
+        "credit": "NASA/KSC",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/KSC-01pp0743",
+        "caption": {
+          "es": "Despega el Delta II con Mars Odyssey desde Cabo Cañaveral, el 7 de abril de 2001.",
+          "en": "A Delta II lifts off with Mars Odyssey from Cape Canaveral, 7 April 2001."
+        }
+      },
+      {
+        "file": "mars-odyssey/138596f9de.webp",
+        "thumb": "mars-odyssey/138596f9de-thumb.webp",
+        "width": 1600,
+        "height": 410,
+        "credit": "NASA/JPL-Caltech/ASU",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/PIA26203",
+        "caption": {
+          "es": "El horizonte de Marte por la cámara THEMIS, como ven el de la Tierra desde la estación espacial, 2023.",
+          "en": "Mars's horizon by the THEMIS camera, the way astronauts see Earth's from the space station, 2023."
+        }
+      }
+    ],
+    "cassini": [
+      {
+        "file": "cassini/0ab4d75b49.webp",
+        "thumb": "cassini/0ab4d75b49-thumb.webp",
+        "width": 1600,
+        "height": 1067,
+        "credit": "NASA/JPL",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/PIA03883",
+        "caption": {
+          "es": "Cassini al llegar a Saturno, en 2004 (ilustración).",
+          "en": "Cassini arriving at Saturn in 2004 (artist's concept)."
+        }
+      },
+      {
+        "file": "cassini/852b6a151d.webp",
+        "thumb": "cassini/852b6a151d-thumb.webp",
+        "width": 1485,
+        "height": 1457,
+        "credit": "NASA/JPL",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/PIA04603",
+        "caption": {
+          "es": "Cassini en una sala de armado del JPL.",
+          "en": "Cassini in an assembly room at JPL."
+        }
+      },
+      {
+        "file": "cassini/81aa0ac306.webp",
+        "thumb": "cassini/81aa0ac306-thumb.webp",
+        "width": 1067,
+        "height": 1600,
+        "credit": "NASA/JPL/KSC",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/PIA01050",
+        "caption": {
+          "es": "Despega el Titan IVB con Cassini y Huygens, el 15 de octubre de 1997.",
+          "en": "A Titan IVB lifts off with Cassini and Huygens, 15 October 1997."
+        }
+      },
+      {
+        "file": "cassini/ad28071f60.webp",
+        "thumb": "cassini/ad28071f60-thumb.webp",
+        "width": 1600,
+        "height": 622,
+        "credit": "NASA/JPL-Caltech/SSI",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/PIA17172",
+        "caption": {
+          "es": "«El día que la Tierra sonrió»: Saturno a contraluz el 19 de julio de 2013; la Tierra es el punto azul abajo a la derecha.",
+          "en": "'The Day the Earth Smiled': Saturn backlit on 19 July 2013; Earth is the blue dot at lower right."
+        }
+      }
+    ],
+    "galileo": [
+      {
+        "file": "galileo/8f2439ffeb.webp",
+        "thumb": "galileo/8f2439ffeb-thumb.webp",
+        "width": 1600,
+        "height": 1286,
+        "credit": "NASA",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/PIA18176",
+        "caption": {
+          "es": "Galileo frente a Ío y Júpiter (ilustración).",
+          "en": "Galileo at Io and Jupiter (artist's concept)."
+        }
+      },
+      {
+        "file": "galileo/8977ecb431.webp",
+        "thumb": "galileo/8977ecb431-thumb.webp",
+        "width": 1600,
+        "height": 1600,
+        "credit": "NASA",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/s34-s-025",
+        "caption": {
+          "es": "Despega el transbordador Atlantis con Galileo, el 18 de octubre de 1989.",
+          "en": "Space Shuttle Atlantis lifts off with Galileo, 18 October 1989."
+        }
+      },
+      {
+        "file": "galileo/889143088e.webp",
+        "thumb": "galileo/889143088e-thumb.webp",
+        "width": 1588,
+        "height": 1600,
+        "credit": "NASA",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/s34-71-000ak",
+        "caption": {
+          "es": "Galileo, sobre su etapa impulsora, sale de la bodega de Atlantis en órbita.",
+          "en": "Galileo, on its booster stage, rises from Atlantis's payload bay in orbit."
+        }
+      },
+      {
+        "file": "galileo/304b0f7398.webp",
+        "thumb": "galileo/304b0f7398-thumb.webp",
+        "width": 1600,
+        "height": 1183,
+        "credit": "NASA/JPL-Caltech/SETI Institute",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/PIA19048",
+        "caption": {
+          "es": "Europa, la luna helada de Júpiter, en un mosaico de Galileo procesado de nuevo en 2014.",
+          "en": "Europa, Jupiter's icy moon, in a Galileo mosaic reprocessed in 2014."
+        }
+      }
+    ],
+    "rosetta": [
+      {
+        "file": "rosetta/72f96fab82.webp",
+        "thumb": "rosetta/72f96fab82-thumb.webp",
+        "width": 1600,
+        "height": 901,
+        "credit": "ESA/ATG medialab",
+        "licence": "CC BY-SA 3.0 IGO",
+        "source": "https://www.esa.int/media/philae-separation-en-375373",
+        "caption": {
+          "es": "Rosetta suelta a Philae sobre el cometa, en noviembre de 2014 (ilustración).",
+          "en": "Rosetta releasing Philae over the comet, November 2014 (artist's impression)."
+        }
+      },
+      {
+        "file": "rosetta/a3d5980392.webp",
+        "thumb": "rosetta/a3d5980392-thumb.webp",
+        "width": 1600,
+        "height": 901,
+        "credit": "ESA/ATG medialab",
+        "licence": "CC BY-SA 3.0 IGO",
+        "source": "https://www.esa.int/media/philae-touchdown-en-375379",
+        "caption": {
+          "es": "Philae posado en el cometa (ilustración).",
+          "en": "Philae on the comet's surface (artist's impression)."
+        }
+      },
+      {
+        "file": "rosetta/0d9d648389.webp",
+        "thumb": "rosetta/0d9d648389-thumb.webp",
+        "width": 1024,
+        "height": 1024,
+        "credit": "ESA/Rosetta/Navcam",
+        "licence": "CC BY-SA 3.0 IGO",
+        "source": "https://www.esa.int/media/rosetta-s-comet",
+        "caption": {
+          "es": "El cometa 67P/Churyumov–Gerasimenko a 63 km, por la cámara de navegación de Rosetta, agosto de 2014.",
+          "en": "Comet 67P/Churyumov–Gerasimenko from 63 km, by Rosetta's navigation camera, August 2014."
+        }
+      },
+      {
+        "file": "rosetta/554f069694.webp",
+        "thumb": "rosetta/554f069694-thumb.webp",
+        "width": 1024,
+        "height": 1024,
+        "credit": "ESA/Rosetta/NavCam",
+        "licence": "CC BY-SA 3.0 IGO",
+        "source": "https://www.esa.int/media/comet-cliffs",
+        "caption": {
+          "es": "Acantilados del cometa 67P, por la cámara de navegación de Rosetta.",
+          "en": "Cliffs on comet 67P, by Rosetta's navigation camera."
+        }
+      }
+    ],
+    "dawn": [
+      {
+        "file": "dawn/f2a1185fc2.webp",
+        "thumb": "dawn/f2a1185fc2-thumb.webp",
+        "width": 1600,
+        "height": 1004,
+        "credit": "NASA/JPL-Caltech",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/PIA14125",
+        "caption": {
+          "es": "Dawn rumbo a Vesta, con su motor iónico encendido (ilustración).",
+          "en": "Dawn on its way to Vesta, its ion engine firing (artist's concept)."
+        }
+      },
+      {
+        "file": "dawn/9e9f08291c.webp",
+        "thumb": "dawn/9e9f08291c-thumb.webp",
+        "width": 1600,
+        "height": 1064,
+        "credit": "NASA/Jack Pfaller",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/KSC-07pd1255",
+        "caption": {
+          "es": "Dawn en un cuarto limpio de Florida, antes del lanzamiento, 2007.",
+          "en": "Dawn in a Florida clean room before launch, 2007."
+        }
+      },
+      {
+        "file": "dawn/0ef7ddb0a6.webp",
+        "thumb": "dawn/0ef7ddb0a6-thumb.webp",
+        "width": 1050,
+        "height": 1600,
+        "credit": "NASA/Tony Gray",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/KSC-07PD-2590",
+        "caption": {
+          "es": "Despega el Delta II con Dawn desde Cabo Cañaveral, el 27 de septiembre de 2007.",
+          "en": "A Delta II lifts off with Dawn from Cape Canaveral, 27 September 2007."
+        }
+      },
+      {
+        "file": "dawn/d8c390f379.webp",
+        "thumb": "dawn/d8c390f379-thumb.webp",
+        "width": 1024,
+        "height": 1024,
+        "credit": "NASA/JPL-Caltech/UCLA/MPS/DLR/IDA",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/PIA21079",
+        "caption": {
+          "es": "Ceres en color, vista por Dawn.",
+          "en": "Ceres in colour, seen by Dawn."
+        }
+      }
+    ]
+  }
+}

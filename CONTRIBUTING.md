@@ -48,6 +48,7 @@ version `0.N.0` in `package.json` and a short release note in PLAN.md.
 | `npm run data:archive`                    | Archive whole past years (`-- --year 2025`; see the data guide) |
 | `npm run e2e`                             | Build, then the browser tests on a phone and a desktop          |
 | `npm run icons`                           | Redraw the icon and render its PNGs into `public/`              |
+| `npm run gallery`                         | Rebuild the mission pictures in `public/gallery/` (ADR 0017)    |
 
 Before the first `npm run e2e`, install the browsers (`npx playwright install chromium
 webkit`) and fetch data (`npm run data`): the map tests use what's in `public/data/`.

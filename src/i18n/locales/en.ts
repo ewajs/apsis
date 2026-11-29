@@ -133,4 +133,12 @@ export const templates = {
   'credit-models':
     'Spacecraft 3D models: NASA, without copyright; Mars Express, TGO and JUICE, from ESA’s SPICE service (CC BY-NC 3.0 IGO), with Apsis materials; BepiColombo and Psyche, simplified, made for Apsis. Each card says where its own comes from.',
   'info-code': 'Open source',
+  'card-gallery': 'Pictures',
+  'viewer-label': "The mission's pictures",
+  'viewer-count': str`${0} of ${1}`,
+  'viewer-previous': 'Previous picture',
+  'viewer-next': 'Next picture',
+  'viewer-credit': 'Credit:',
+  'credit-gallery':
+    'Mission pictures: NASA, no copyright; ESA, CC BY-SA 3.0 IGO; ESA/Webb and ESA/Hubble, CC BY 4.0. Each one says where it comes from.',
 };

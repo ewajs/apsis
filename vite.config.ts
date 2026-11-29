@@ -88,6 +88,20 @@ export default defineConfig({
               expiration: { maxEntries: 6, maxAgeSeconds: 30 * 24 * 3600 },
             },
           },
+          // The missions' pictures (ADR 0017): never precached; each kept once seen, for
+          // offline. Their names change when the picture does, so the cache never needs
+          // asking again; the oldest go past 200 (about 25 MB). The index is small and
+          // refreshed in the background.
+          {
+            urlPattern: /\/gallery\/.+\.webp$/,
+            handler: 'CacheFirst',
+            options: { cacheName: 'apsis-gallery', expiration: { maxEntries: 200 } },
+          },
+          {
+            urlPattern: /\/gallery\/index\.json$/,
+            handler: 'StaleWhileRevalidate',
+            options: { cacheName: 'apsis-gallery-index' },
+          },
           // Spacecraft models (ADR 0013): a few MB each, so never precached; kept once
           // seen, for offline close-ups, and refreshed in the background.
           {

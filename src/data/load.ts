@@ -18,6 +18,7 @@ import {
 import type { World } from '../core/positions.ts';
 import { parseModelIndex, type ModelEntry } from '../core/models.ts';
 import { parseShapeIndex, type ShapeEntry } from '../core/shapes.ts';
+import { parseGalleryIndex, type GalleryImage } from '../core/gallery.ts';
 import { assertOrbitFile, type OrbitFile } from '../core/orbit-file.ts';
 
 /** What's known before any positions load. */
@@ -167,5 +168,29 @@ export async function loadShapes(base: string): Promise<ShapeEntry[]> {
   } catch (error) {
     console.error(error);
     return [];
+  }
+}
+
+/**
+ * The missions' pictures (`npm run gallery`, ADR 0017), from the gallery folder `base`,
+ * by mission id, with `file` and `thumb` made full URLs. None if the index can't be read:
+ * the cards show no pictures.
+ */
+export async function loadGallery(base: string): Promise<Map<string, GalleryImage[]>> {
+  try {
+    const { missions } = parseGalleryIndex(await getJson<unknown>(`${base}index.json`));
+    return new Map(
+      Object.entries(missions).map(([id, images]) => [
+        id,
+        images.map((image) => ({
+          ...image,
+          file: `${base}${image.file}`,
+          thumb: `${base}${image.thumb}`,
+        })),
+      ]),
+    );
+  } catch (error) {
+    console.error(error);
+    return new Map();
   }
 }

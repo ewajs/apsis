@@ -1,0 +1,176 @@
+# Gallery credits
+
+Written by `npm run gallery` from `data/gallery.yaml`; do not edit by hand. Each picture
+is its source's original, resized and converted to WebP (an adaptation; those under
+CC BY-SA 3.0 IGO are shared here under the same licence). NASA images carry no
+copyright; NASA is credited as the source.
+
+## juno
+
+| File                   | Credit                     | Licence       | Source                                                                                                                                           |
+| ---------------------- | -------------------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `juno/7ac9fd7f16.webp` | NASA/JPL-Caltech           | Public domain | [page](https://images.nasa.gov/details/PIA20704), [original](https://images-assets.nasa.gov/image/PIA20704/PIA20704~orig.jpg)                    |
+| `juno/7a4003c9a5.webp` | NASA/Jack Pfaller          | Public domain | [page](https://images.nasa.gov/details/KSC-2011-3835), [original](https://images-assets.nasa.gov/image/KSC-2011-3835/KSC-2011-3835~orig.jpg)     |
+| `juno/63598ee57e.webp` | NASA/Bill Ingalls          | Public domain | [page](https://images.nasa.gov/details/201108050007HQ), [original](https://images-assets.nasa.gov/image/201108050007HQ/201108050007HQ~large.jpg) |
+| `juno/11adfafcba.webp` | NASA/JPL-Caltech/SwRI/MSSS | Public domain | [page](https://images.nasa.gov/details/PIA21380), [original](https://images-assets.nasa.gov/image/PIA21380/PIA21380~orig.jpg)                    |
+
+## europa-clipper
+
+| File                             | Credit             | Licence       | Source                                                                                                                                                                              |
+| -------------------------------- | ------------------ | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `europa-clipper/9fb20fb94b.webp` | NASA/JPL-Caltech   | Public domain | [page](https://images.nasa.gov/details/PIA26442), [original](https://images-assets.nasa.gov/image/PIA26442/PIA26442~orig.jpg)                                                       |
+| `europa-clipper/c2be23afb8.webp` | NASA/JPL-Caltech   | Public domain | [page](https://images.nasa.gov/details/PIA25957), [original](https://images-assets.nasa.gov/image/PIA25957/PIA25957~orig.jpg)                                                       |
+| `europa-clipper/0217e9b031.webp` | NASA/Frank Michaux | Public domain | [page](https://images.nasa.gov/details/PIA26066), [original](https://images-assets.nasa.gov/image/PIA26066/PIA26066~orig.jpg)                                                       |
+| `europa-clipper/451128b645.webp` | NASA/Kim Shiflett  | Public domain | [page](https://images.nasa.gov/details/KSC-20241014-PH-KLS01_0060), [original](https://images-assets.nasa.gov/image/KSC-20241014-PH-KLS01_0060/KSC-20241014-PH-KLS01_0060~orig.JPG) |
+
+## psyche
+
+| File                     | Credit                | Licence       | Source                                                                                                                                                                              |
+| ------------------------ | --------------------- | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `psyche/9f7327a234.webp` | NASA/JPL-Caltech/ASU  | Public domain | [page](https://images.nasa.gov/details/PIA23875), [original](https://images-assets.nasa.gov/image/PIA23875/PIA23875~orig.jpg)                                                       |
+| `psyche/8b7fb70404.webp` | NASA/JPL-Caltech      | Public domain | [page](https://images.nasa.gov/details/PIA25135), [original](https://images-assets.nasa.gov/image/PIA25135/PIA25135~orig.jpg)                                                       |
+| `psyche/ee522bdfbb.webp` | NASA/Frank Michaux    | Public domain | [page](https://images.nasa.gov/details/KSC-20230626-PH-FMX01_0087), [original](https://images-assets.nasa.gov/image/KSC-20230626-PH-FMX01_0087/KSC-20230626-PH-FMX01_0087~orig.JPG) |
+| `psyche/e9393e7675.webp` | NASA/Aubrey Gemignani | Public domain | [page](https://images.nasa.gov/details/NHQ202310130003), [original](https://images-assets.nasa.gov/image/NHQ202310130003/NHQ202310130003~orig.jpg)                                  |
+
+## parker-solar-probe
+
+| File                                 | Credit            | Licence       | Source                                                                                                                                                                              |
+| ------------------------------------ | ----------------- | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `parker-solar-probe/9f4a20aa3c.webp` | NASA/Kim Shiflett | Public domain | [page](https://images.nasa.gov/details/KSC-20180419-PH_KLS01_0047), [original](https://images-assets.nasa.gov/image/KSC-20180419-PH_KLS01_0047/KSC-20180419-PH_KLS01_0047~orig.JPG) |
+| `parker-solar-probe/0a150c4d79.webp` | NASA/Glenn Benson | Public domain | [page](https://images.nasa.gov/details/KSC-20180627-PH_GEB01_0043), [original](https://images-assets.nasa.gov/image/KSC-20180627-PH_GEB01_0043/KSC-20180627-PH_GEB01_0043~orig.JPG) |
+| `parker-solar-probe/00eac6c920.webp` | NASA/Bill Ingalls | Public domain | [page](https://images.nasa.gov/details/NHQ201808120017), [original](https://images-assets.nasa.gov/image/NHQ201808120017/NHQ201808120017~large.jpg)                                 |
+| `parker-solar-probe/ea5ca1d94f.webp` | NASA/Bill Ingalls | Public domain | [page](https://images.nasa.gov/details/NHQ201808120010), [original](https://images-assets.nasa.gov/image/NHQ201808120010/NHQ201808120010~large.jpg)                                 |
+
+## voyager-1
+
+| File                        | Credit               | Licence       | Source                                                                                                                        |
+| --------------------------- | -------------------- | ------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `voyager-1/2e3fe4f0bf.webp` | NASA/JPL             | Public domain | [page](https://images.nasa.gov/details/PIA04495), [original](https://images-assets.nasa.gov/image/PIA04495/PIA04495~orig.jpg) |
+| `voyager-1/f605bf3717.webp` | NASA/JPL-Caltech/KSC | Public domain | [page](https://images.nasa.gov/details/PIA21747), [original](https://images-assets.nasa.gov/image/PIA21747/PIA21747~orig.jpg) |
+| `voyager-1/aaf5f74805.webp` | NASA/JPL             | Public domain | [page](https://images.nasa.gov/details/PIA00065), [original](https://images-assets.nasa.gov/image/PIA00065/PIA00065~orig.jpg) |
+| `voyager-1/c6b1768245.webp` | NASA/JPL-Caltech     | Public domain | [page](https://images.nasa.gov/details/PIA23645), [original](https://images-assets.nasa.gov/image/PIA23645/PIA23645~orig.jpg) |
+
+## new-horizons
+
+| File                           | Credit                                                                                | Licence       | Source                                                                                                                                    |
+| ------------------------------ | ------------------------------------------------------------------------------------- | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `new-horizons/815af799ed.webp` | NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute | Public domain | [page](https://images.nasa.gov/details/PIA10075), [original](https://images-assets.nasa.gov/image/PIA10075/PIA10075~orig.jpg)             |
+| `new-horizons/843cd76151.webp` | NASA/KSC                                                                              | Public domain | [page](https://images.nasa.gov/details/KSC-06pd0102), [original](https://images-assets.nasa.gov/image/KSC-06pd0102/KSC-06pd0102~orig.jpg) |
+| `new-horizons/2108633d98.webp` | NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute | Public domain | [page](https://images.nasa.gov/details/PIA19952), [original](https://images-assets.nasa.gov/image/PIA19952/PIA19952~orig.jpg)             |
+| `new-horizons/b2d61bd8db.webp` | NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute | Public domain | [page](https://images.nasa.gov/details/PIA19948), [original](https://images-assets.nasa.gov/image/PIA19948/PIA19948~orig.jpg)             |
+
+## bepicolombo
+
+| File                          | Credit              | Licence          | Source                                                                                                                                                                                                                                                       |
+| ----------------------------- | ------------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `bepicolombo/ab198e8164.webp` | ESA/ATG Europe      | CC BY-SA 3.0 IGO | [page](https://www.esa.int/media/about-us/directorates/science/bepicolombo/bepicolombo-entering-orbit-around-mercury-artist-impression), [original](https://media.esa.int/global/public/common/image/2026/11/bepicolombo-mercury-orbit-insertion-020.jpg?dl) |
+| `bepicolombo/5ca08ce93b.webp` | ESA–C. Carreau      | CC BY-SA 3.0 IGO | [page](https://www.esa.int/media/bepicolombo-stack-en-201511), [original](https://media.esa.int/legacy/web/images/esa_multimedia/images/2017/04/bepicolombo_stack2/17052738-2-eng-GB/BepiColombo_stack.jpg?dl)                                               |
+| `bepicolombo/c15523b13d.webp` | ESA/BepiColombo/MTM | CC BY-SA 3.0 IGO | [page](https://www.esa.int/media/bepicolombo-meets-mercury), [original](https://media.esa.int/legacy/web/images/esa_multimedia/images/2021/10/bepicolombo_meets_mercury/23493061-1-eng-GB/BepiColombo_meets_Mercury.png?dl)                                  |
+| `bepicolombo/6d31c9c3f6.webp` | ESA/BepiColombo/MTM | CC BY-SA 3.0 IGO | [page](https://www.esa.int/media/bepicolombo-hugs-mercury), [original](https://media.esa.int/legacy/web/images/esa_multimedia/images/2023/06/bepicolombo_hugs_mercury/24939493-1-eng-GB/BepiColombo_hugs_Mercury.png?dl)                                     |
+
+## jwst
+
+| File                   | Credit                                   | Licence       | Source                                                                                                                                                      |
+| ---------------------- | ---------------------------------------- | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `jwst/229c43bcd1.webp` | NASA-GSFC, Adriana M. Gutierrez (CI Lab) | CC BY 4.0     | [page](https://esawebb.org/images/ann2204a/), [original](https://cdn.esawebb.org/archives/images/large/ann2204a.jpg)                                        |
+| `jwst/fb379bad4a.webp` | NASA/Chris Gunn                          | CC BY 4.0     | [page](https://esawebb.org/images/Webb_Northrop_Grumman_a/), [original](https://cdn.esawebb.org/archives/images/publicationjpg/Webb_Northrop_Grumman_a.jpg) |
+| `jwst/10b3921745.webp` | NASA/Chris Gunn                          | Public domain | [page](https://images.nasa.gov/details/NHQ202112250022), [original](https://images-assets.nasa.gov/image/NHQ202112250022/NHQ202112250022~orig.jpg)          |
+| `jwst/5cd9573a7f.webp` | NASA, ESA, CSA, and STScI                | CC BY 4.0     | [page](https://esawebb.org/images/weic2205a/), [original](https://cdn.esawebb.org/archives/images/publicationjpg/weic2205a.jpg)                             |
+
+## iss
+
+| File                  | Credit | Licence       | Source                                                                                                                                          |
+| --------------------- | ------ | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `iss/2d557c3c58.webp` | NASA   | Public domain | [page](https://images.nasa.gov/details/sts088-703-019), [original](https://images-assets.nasa.gov/image/sts088-703-019/sts088-703-019~orig.jpg) |
+| `iss/aff3db0a14.webp` | NASA   | Public domain | [page](https://images.nasa.gov/details/s134e010593), [original](https://images-assets.nasa.gov/image/s134e010593/s134e010593~orig.jpg)          |
+| `iss/18b477b322.webp` | NASA   | Public domain | [page](https://images.nasa.gov/details/iss066e081311), [original](https://images-assets.nasa.gov/image/iss066e081311/iss066e081311~orig.jpg)    |
+| `iss/542e714ce3.webp` | NASA   | Public domain | [page](https://images.nasa.gov/details/s134e011413), [original](https://images-assets.nasa.gov/image/s134e011413/s134e011413~orig.jpg)          |
+
+## hubble
+
+| File                     | Credit                                        | Licence       | Source                                                                                                                                 |
+| ------------------------ | --------------------------------------------- | ------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `hubble/4de7752198.webp` | NASA                                          | Public domain | [page](https://images.nasa.gov/details/S90-44867), [original](https://images-assets.nasa.gov/image/S90-44867/S90-44867~orig.jpg)       |
+| `hubble/0de4ddb191.webp` | NASA                                          | Public domain | [page](https://images.nasa.gov/details/s31-10-019), [original](https://images-assets.nasa.gov/image/s31-10-019/s31-10-019~orig.jpg)    |
+| `hubble/22807b584f.webp` | NASA                                          | Public domain | [page](https://images.nasa.gov/details/s125e012033), [original](https://images-assets.nasa.gov/image/s125e012033/s125e012033~orig.jpg) |
+| `hubble/aef5639f4e.webp` | NASA, ESA/Hubble and the Hubble Heritage Team | CC BY 4.0     | [page](https://esahubble.org/images/heic1501a/), [original](https://cdn.esahubble.org/archives/images/publicationjpg/heic1501a.jpg)    |
+
+## mro
+
+| File                  | Credit                                     | Licence       | Source                                                                                                                        |
+| --------------------- | ------------------------------------------ | ------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `mro/b8ca133ee4.webp` | NASA/JPL                                   | Public domain | [page](https://images.nasa.gov/details/PIA04916), [original](https://images-assets.nasa.gov/image/PIA04916/PIA04916~orig.jpg) |
+| `mro/4348db262c.webp` | NASA/KSC                                   | Public domain | [page](https://images.nasa.gov/details/05pd0859), [original](https://images-assets.nasa.gov/image/05pd0859/05pd0859~orig.jpg) |
+| `mro/66239963f3.webp` | NASA/JPL/KSC/Lockheed Martin Space Systems | Public domain | [page](https://images.nasa.gov/details/PIA04143), [original](https://images-assets.nasa.gov/image/PIA04143/PIA04143~orig.jpg) |
+| `mro/32959a0bad.webp` | NASA/JPL-Caltech/University of Arizona     | Public domain | [page](https://images.nasa.gov/details/PIA10368), [original](https://images-assets.nasa.gov/image/PIA10368/PIA10368~orig.jpg) |
+
+## maven
+
+| File                    | Credit                           | Licence       | Source                                                                                                                                           |
+| ----------------------- | -------------------------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `maven/f7d033d51e.webp` | NASA/GSFC                        | Public domain | [page](https://images.nasa.gov/details/PIA17487), [original](https://images-assets.nasa.gov/image/PIA17487/PIA17487~orig.jpg)                    |
+| `maven/323b1890f9.webp` | NASA/Tim Jacobs                  | Public domain | [page](https://images.nasa.gov/details/KSC-2013-3205), [original](https://images-assets.nasa.gov/image/KSC-2013-3205/KSC-2013-3205~orig.jpg)     |
+| `maven/d9c23cd297.webp` | NASA/Bill Ingalls                | Public domain | [page](https://images.nasa.gov/details/201311180003HQ), [original](https://images-assets.nasa.gov/image/201311180003HQ/201311180003HQ~large.jpg) |
+| `maven/b5b2be7a42.webp` | NASA/University of Colorado/LASP | Public domain | [page](https://images.nasa.gov/details/PIA26304), [original](https://images-assets.nasa.gov/image/PIA26304/PIA26304~orig.jpg)                    |
+
+## mars-express
+
+| File                           | Credit                                                             | Licence          | Source                                                                                                                                                                                                                                                                                                                |
+| ------------------------------ | ------------------------------------------------------------------ | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `mars-express/553943e514.webp` | Spacecraft image credit: ESA/ATG medialab; Mars: ESA/DLR/FU Berlin | CC BY-SA 3.0 IGO | [page](https://www.esa.int/media/mars-express-en-209341), [original](https://media.esa.int/legacy/web/images/esa_multimedia/images/2018/04/mars_express/17447281-1-eng-GB/Mars_Express.jpg?dl)                                                                                                                        |
+| `mars-express/a0447e6401.webp` | ESA/DLR/FU Berlin                                                  | CC BY-SA 3.0 IGO | [page](https://www.esa.int/media/perspective-view-of-korolev-crater), [original](https://media.esa.int/legacy/web/images/esa_multimedia/images/2018/12/perspective_view_of_korolev_crater/18938178-1-eng-GB/Perspective_view_of_Korolev_crater.jpg?dl)                                                                |
+| `mars-express/016b400d1e.webp` | ESA/DLR/FU Berlin/G. Michael                                       | CC BY-SA 3.0 IGO | [page](https://www.esa.int/media/the-red-planet-in-natural-colour), [original](https://media.esa.int/legacy/web/images/esa_multimedia/images/2023/05/the_red_planet_in_natural_colour/24894506-1-eng-GB/The_Red_Planet_in_natural_colour.jpg?dl)                                                                      |
+| `mars-express/ae52628870.webp` | ESA/DLR/FU Berlin (G. Neukum)                                      | CC BY-SA 3.0 IGO | [page](https://www.esa.int/media/mars-express-hrsc-image-of-phobos-taken-on-7-march-2010), [original](https://media.esa.int/legacy/web/images/esa_multimedia/images/2010/03/mars_express_hrsc_image_of_phobos_taken_on_7_march_2010/10254169-2-eng-GB/Mars_Express_HRSC_image_of_Phobos_taken_on_7_March_2010.jpg?dl) |
+
+## exomars-tgo
+
+| File                          | Credit               | Licence          | Source                                                                                                                                                                                                                                            |
+| ----------------------------- | -------------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `exomars-tgo/f7b79450b0.webp` | ESA/ATG medialab     | CC BY-SA 3.0 IGO | [page](https://www.esa.int/media/exomars-2016-tgo-enters-orbit-en-375960), [original](https://media.esa.int/legacy/web/images/esa_multimedia/images/2016/02/exomars_2016_tgo_enters_orbit/15822083-1-eng-GB/ExoMars_2016_TGO_enters_orbit.jpg?dl) |
+| `exomars-tgo/8d298e88f9.webp` | ESA/Roscosmos/CaSSIS | CC BY-SA 3.0 IGO | [page](https://www.esa.int/media/at-the-rim-of-a-crater), [original](https://media.esa.int/legacy/web/images/esa_multimedia/images/2021/02/at_the_rim_of_a_crater/23141530-1-eng-GB/At_the_rim_of_a_crater.png?dl)                                |
+| `exomars-tgo/a4d5c0fe97.webp` | ESA/Roscosmos/CaSSIS | CC BY-SA 3.0 IGO | [page](https://www.esa.int/media/ice-filled-crater), [original](https://media.esa.int/legacy/web/images/esa_multimedia/images/2019/12/ice-filled_crater/21533921-1-eng-GB/Ice-filled_crater.jpg?dl)                                               |
+
+## mars-odyssey
+
+| File                           | Credit               | Licence       | Source                                                                                                                                    |
+| ------------------------------ | -------------------- | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `mars-odyssey/8c28b1c055.webp` | NASA/JPL             | Public domain | [page](https://images.nasa.gov/details/PIA04244), [original](https://images-assets.nasa.gov/image/PIA04244/PIA04244~orig.jpg)             |
+| `mars-odyssey/0c41c4524e.webp` | NASA/KSC             | Public domain | [page](https://images.nasa.gov/details/KSC01pp0600), [original](https://images-assets.nasa.gov/image/KSC01pp0600/KSC01pp0600~orig.JPG)    |
+| `mars-odyssey/52dfb2e9d7.webp` | NASA/KSC             | Public domain | [page](https://images.nasa.gov/details/KSC-01pp0743), [original](https://images-assets.nasa.gov/image/KSC-01pp0743/KSC-01pp0743~orig.JPG) |
+| `mars-odyssey/138596f9de.webp` | NASA/JPL-Caltech/ASU | Public domain | [page](https://images.nasa.gov/details/PIA26203), [original](https://images-assets.nasa.gov/image/PIA26203/PIA26203~orig.jpg)             |
+
+## cassini
+
+| File                      | Credit               | Licence       | Source                                                                                                                        |
+| ------------------------- | -------------------- | ------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `cassini/0ab4d75b49.webp` | NASA/JPL             | Public domain | [page](https://images.nasa.gov/details/PIA03883), [original](https://images-assets.nasa.gov/image/PIA03883/PIA03883~orig.jpg) |
+| `cassini/852b6a151d.webp` | NASA/JPL             | Public domain | [page](https://images.nasa.gov/details/PIA04603), [original](https://images-assets.nasa.gov/image/PIA04603/PIA04603~orig.jpg) |
+| `cassini/81aa0ac306.webp` | NASA/JPL/KSC         | Public domain | [page](https://images.nasa.gov/details/PIA01050), [original](https://images-assets.nasa.gov/image/PIA01050/PIA01050~orig.jpg) |
+| `cassini/ad28071f60.webp` | NASA/JPL-Caltech/SSI | Public domain | [page](https://images.nasa.gov/details/PIA17172), [original](https://images-assets.nasa.gov/image/PIA17172/PIA17172~orig.jpg) |
+
+## galileo
+
+| File                      | Credit                          | Licence       | Source                                                                                                                                    |
+| ------------------------- | ------------------------------- | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `galileo/8f2439ffeb.webp` | NASA                            | Public domain | [page](https://images.nasa.gov/details/PIA18176), [original](https://images-assets.nasa.gov/image/PIA18176/PIA18176~orig.jpg)             |
+| `galileo/8977ecb431.webp` | NASA                            | Public domain | [page](https://images.nasa.gov/details/s34-s-025), [original](https://images-assets.nasa.gov/image/s34-s-025/s34-s-025~orig.jpg)          |
+| `galileo/889143088e.webp` | NASA                            | Public domain | [page](https://images.nasa.gov/details/s34-71-000ak), [original](https://images-assets.nasa.gov/image/s34-71-000ak/s34-71-000ak~orig.jpg) |
+| `galileo/304b0f7398.webp` | NASA/JPL-Caltech/SETI Institute | Public domain | [page](https://images.nasa.gov/details/PIA19048), [original](https://images-assets.nasa.gov/image/PIA19048/PIA19048~orig.jpg)             |
+
+## rosetta
+
+| File                      | Credit             | Licence          | Source                                                                                                                                                                                                        |
+| ------------------------- | ------------------ | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `rosetta/72f96fab82.webp` | ESA/ATG medialab   | CC BY-SA 3.0 IGO | [page](https://www.esa.int/media/philae-separation-en-375373), [original](https://media.esa.int/legacy/web/images/esa_multimedia/images/2014/02/philae_separation/14277274-1-eng-GB/Philae_separation.jpg?dl) |
+| `rosetta/a3d5980392.webp` | ESA/ATG medialab   | CC BY-SA 3.0 IGO | [page](https://www.esa.int/media/philae-touchdown-en-375379), [original](https://media.esa.int/legacy/web/images/esa_multimedia/images/2014/02/philae_touchdown/14277344-1-eng-GB/Philae_touchdown.jpg?dl)    |
+| `rosetta/0d9d648389.webp` | ESA/Rosetta/Navcam | CC BY-SA 3.0 IGO | [page](https://www.esa.int/media/rosetta-s-comet), [original](https://media.esa.int/legacy/web/images/esa_multimedia/images/2015/09/rosetta_s_comet/15624734-1-eng-GB/Rosetta_s_comet.jpg?dl)                 |
+| `rosetta/554f069694.webp` | ESA/Rosetta/NavCam | CC BY-SA 3.0 IGO | [page](https://www.esa.int/media/comet-cliffs), [original](https://media.esa.int/legacy/web/images/esa_multimedia/images/2016/07/comet_cliffs/16066186-1-eng-GB/Comet_cliffs.jpg?dl)                          |
+
+## dawn
+
+| File                   | Credit                            | Licence       | Source                                                                                                                                       |
+| ---------------------- | --------------------------------- | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `dawn/f2a1185fc2.webp` | NASA/JPL-Caltech                  | Public domain | [page](https://images.nasa.gov/details/PIA14125), [original](https://images-assets.nasa.gov/image/PIA14125/PIA14125~orig.jpg)                |
+| `dawn/9e9f08291c.webp` | NASA/Jack Pfaller                 | Public domain | [page](https://images.nasa.gov/details/KSC-07pd1255), [original](https://images-assets.nasa.gov/image/KSC-07pd1255/KSC-07pd1255~orig.jpg)    |
+| `dawn/0ef7ddb0a6.webp` | NASA/Tony Gray                    | Public domain | [page](https://images.nasa.gov/details/KSC-07PD-2590), [original](https://images-assets.nasa.gov/image/KSC-07PD-2590/KSC-07PD-2590~orig.jpg) |
+| `dawn/d8c390f379.webp` | NASA/JPL-Caltech/UCLA/MPS/DLR/IDA | Public domain | [page](https://images.nasa.gov/details/PIA21079), [original](https://images-assets.nasa.gov/image/PIA21079/PIA21079~orig.jpg)                |
