@@ -452,6 +452,7 @@ function showCard() {
       epochMs: gpEpochMs(entry.satellite),
     },
     parent: entry?.track && kind === 'moon' ? names()[entry.track.center] : undefined,
+    up: upFrom(kind, entry, computed),
     computed,
     instantMs: time.playback.instantMs,
     model,
@@ -466,6 +467,36 @@ function showCard() {
           : undefined,
   };
 }
+
+/**
+ * One level up from the selection (ADR 0019): a satellite's Earth, a moon's planet, an
+ * orbiter's while its track covers the instant; the solar system for the rest; none for
+ * the Sun.
+ */
+function upFrom(
+  kind: string,
+  entry: Catalogue['index']['bodies'][number] | undefined,
+  computed: boolean,
+): { id: string; name: string } | 'solar-system' | undefined {
+  if (kind === 'sun') return undefined;
+  const parent = entry?.satellite
+    ? 'earth'
+    : entry?.track && entry.track.center !== 'sun' && (kind === 'moon' || computed)
+      ? entry.track.center
+      : undefined;
+  return parent ? { id: parent, name: names()[parent] ?? parent } : 'solar-system';
+}
+
+// The card's "Sistema solar": nothing selected, both views back to their overview.
+app.addEventListener('overview', () => {
+  select(null);
+  centred = null;
+  closeUp = false;
+  scene?.home(app.view === 'scene');
+  map.goHome();
+  showCard();
+  writeAddress(time.playback);
+});
 
 // The card's close-up: dive to the model in 3D (from the map, 3D opens first), or back out.
 app.addEventListener('close-up', (event) => {

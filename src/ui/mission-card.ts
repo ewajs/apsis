@@ -29,6 +29,11 @@ export type Card = {
   facts: Facts | null;
   /** For a moon: its planet's name. */
   parent?: string | undefined;
+  /**
+   * One level up (ADR 0019): the body it circles now (a moon's or a satellite's planet, an
+   * orbiter's while it's there), or the whole solar system; none for the Sun.
+   */
+  up?: { id: string; name: string } | 'solar-system' | undefined;
   /** Whether the position is computed from daily orbital elements (ADR 0015). */
   computed?: boolean | undefined;
   /**
@@ -69,7 +74,8 @@ export type Card = {
  *
  * Properties: `card` (see `Card`).
  * Events: `body-select` with `null` when closed (closing clears the selection; the 3D
- * camera stays where it is);
+ * camera stays where it is), or with the parent's id one level up; `overview` one level
+ * up from a planet (the whole solar system, ADR 0019);
  * `close-up` (detail: whether to go close up to the model, or back out); `ar-view`
  * (detail: the size, `room` or `real`: show the model in Quick Look; Scene Viewer's
  * are links that open it themselves, and fire it too, so the shell knows AR has the
@@ -122,6 +128,23 @@ export class MissionCard extends LitElement {
         margin: 4px 0 2px;
         font: 600 1.15rem var(--font-display);
         letter-spacing: 0.02em;
+      }
+      .up {
+        display: inline-flex;
+        align-items: center;
+        gap: 2px;
+        min-height: 44px;
+        margin: -10px 0 -10px -12px;
+        padding: 0 10px 0 4px;
+        border: 0;
+        background: none;
+        color: var(--color-muted);
+        font: inherit;
+        font-size: 0.82rem;
+        cursor: pointer;
+      }
+      .up:hover {
+        color: var(--color-text);
       }
       .about {
         margin: 0;
@@ -389,6 +412,7 @@ export class MissionCard extends LitElement {
     return html`<article class="glass" aria-labelledby="name">
       <header>
         <div>
+          ${card.up ? this.#up(card.up) : nothing}
           <h2 id="name">${card.name}</h2>
           <p class="about">${this.#about(card)}</p>
         </div>
@@ -682,6 +706,29 @@ export class MissionCard extends LitElement {
     this.dispatchEvent(
       new CustomEvent<boolean>('close-up', { detail: on, bubbles: true, composed: true }),
     );
+  }
+
+  /** The way one level up: a button with the parent's name, or the solar system's. */
+  #up(up: NonNullable<Card['up']>) {
+    const name = up === 'solar-system' ? msg('Sistema solar', { id: 'card-up-system' }) : up.name;
+    const go = () =>
+      this.dispatchEvent(
+        up === 'solar-system'
+          ? new CustomEvent<null>('overview', { detail: null, bubbles: true, composed: true })
+          : new CustomEvent<string>('body-select', {
+              detail: up.id,
+              bubbles: true,
+              composed: true,
+            }),
+      );
+    return html`<button
+      type="button"
+      class="up"
+      title=${msg(str`Subir a ${name}`, { id: 'card-up' })}
+      @click=${go}
+    >
+      ${icons.previous()}<span>${name}</span>
+    </button>`;
   }
 
   #close() {

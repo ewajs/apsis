@@ -70,3 +70,16 @@ test('swaps Phobos’s sphere for its real shape up close', async ({ page }, tes
   await expect(page.locator('mission-card')).toContainText('Forma 3D: R. W. Gaskell');
   expect(errors).toEqual([]);
 });
+
+test('goes one level up from a moon to its planet, then to the solar system', async ({ page }) => {
+  await page.goto('./?t=2026-11-28T12:00Z&focus=io');
+  const card = page.locator('mission-card');
+  await expect(card.getByRole('heading', { name: 'Ío' })).toBeVisible();
+  await card.getByRole('button', { name: 'Júpiter' }).click();
+  await expect(page).toHaveURL(/focus=jupiter/);
+  await expect(card.getByRole('heading', { name: 'Júpiter' })).toBeVisible();
+  // A planet's level up is the whole solar system: nothing selected, the overview.
+  await card.getByRole('button', { name: 'Sistema solar' }).click();
+  await expect(card).toHaveCount(0);
+  await expect(page).not.toHaveURL(/focus=/);
+});

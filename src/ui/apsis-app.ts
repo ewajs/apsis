@@ -28,7 +28,7 @@ import type { PickerEntry } from './body-picker.ts';
  * map or the 3D scene); `trueScale` and `mapAtHome`
  * (for the tool column); `fetchedAt` and `version` (for the info panel); `notice`, a short message
  * for the visitor, if any; `playback` and `timeRange`, for the time dock.
- * Events: `body-select` from the picker and the card; `locale-change`, `view-change`, `tabletop`, `zoom-by`, `view-home` and
+ * Events: `body-select` from the picker and the card, `overview` from the card; `locale-change`, `view-change`, `tabletop`, `zoom-by`, `view-home` and
  * `true-scale-change` bubble up from the switches and tools, and `time-play`, `time-pause`, `time-seek` and `time-live` from
  * the time dock.
  */

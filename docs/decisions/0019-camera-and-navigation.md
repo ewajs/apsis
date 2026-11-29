@@ -64,6 +64,8 @@ Until v0.7.5 "nothing selected" meant "the camera on the Sun": the card's ×, th
   link opens. A closed card comes back on a reload: one parameter, not two, for a state
   that matters little.
 - **The selection's label always shows,** even over its planet's disc.
+- **One level up, on the card:** the planet a moon, a satellite or an orbiter circles, or
+  "Sistema solar" (the overview, nothing selected) for the rest.
 
 ## Consequences
 
