@@ -1,7 +1,8 @@
 # No trailing slash: in a worktree it's a symlink, which `node_modules/` would miss.
 node_modules
 dist/
-coverage/
+# Only the root: `coverage/` would also hide scripts/coverage/.
+/coverage/
 .vite/
 *.tsbuildinfo
 test-results/
