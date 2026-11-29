@@ -5,7 +5,8 @@
  * (the edges, ADR 0001).
  *
  * Address parameters, for links and tests: `t=2026-12-03T16:15Z` (show that instant,
- * paused), `play=day|week|month` (play at that speed, `-day` backwards), `focus=juno`
+ * paused), `play=day` (play at a named speed: `minute`, `hour`, `day`, `week`, `month`, `year`;
+ * `-day` backwards), `focus=juno`
  * (what the 3D camera centres on, and what's selected when the page opens; ADR 0019),
  * `view=2d` (the 2D map instead of 3D: the fallback, on purpose), `backend=webgl2` (force
  * the 3D fallback). The address follows the first three as they change, and keeps
@@ -40,7 +41,8 @@ import {
   trackSampleAt,
   velocityAt,
 } from './core/positions.ts';
-import { elementsFromState, sampleOrbit } from './core/elements.ts';
+import { elementsFromState, orbitalPeriod, sampleOrbit, SUN_MU } from './core/elements.ts';
+import { suggestedRate } from './core/speed.ts';
 import { EARTH_MU, gpEpochMs } from './core/earth-orbit.ts';
 import { subtract } from './core/math.ts';
 import {
@@ -585,7 +587,39 @@ function loadYearsFor(playback: Playback) {
 }
 
 // The time bar's intents.
-app.addEventListener('time-play', (event) => time.play((event as CustomEvent<number>).detail));
+// Play from the button (`null`) starts at the speed suited to what's in view; the speed
+// slider's own rates are taken as they come. Neither changes a speed already running.
+app.addEventListener('time-play', (event) => {
+  time.play((event as CustomEvent<number | null>).detail ?? startRate());
+});
+
+/**
+ * The speed play starts at (step 10.3): one round of what the camera centres on about its
+ * parent in about ten seconds (`suggestedRate`). At the overview, Mercury's round: a week
+ * a second.
+ */
+function startRate(): number {
+  const id = centred && centred !== 'sun' ? centred : 'mercury';
+  return suggestedRate(periodOf(id, tdbSecondsFromUtcMs(time.playback.instantMs)));
+}
+
+/**
+ * How long `id` takes to go round its parent at `tdb`, in seconds: a satellite's from its
+ * CelesTrak data, a moon's or an orbiter's from its track's mean motion, anything else's
+ * from its two-body orbit around the Sun. `null` without data, or on an escape.
+ */
+function periodOf(id: string, tdb: number): number | null {
+  const world = store?.world;
+  if (!world) return null;
+  const satellite = data?.index.bodies.find((body) => body.id === id)?.satellite;
+  if (satellite) return 86_400 / satellite.MEAN_MOTION;
+  const track = world.get(id)?.track;
+  const sample = track ? trackSampleAt(track.chunks, tdb) : null;
+  // Mean motion, in degrees a second.
+  if (sample) return 360 / sample[7];
+  const [at, velocity] = [positionAt(id, tdb, world), velocityAt(id, tdb, world)];
+  return at && velocity ? orbitalPeriod(at, velocity, SUN_MU) : null;
+}
 app.addEventListener('time-pause', () => time.pause());
 app.addEventListener('time-seek', (event) => time.seek((event as CustomEvent<number>).detail));
 app.addEventListener('time-live', () => time.goLive());
@@ -942,7 +976,7 @@ try {
     startMs: Date.UTC(firstYear, 0, 1),
     endMs: Date.parse(`${data.index.span.stop}T00:00Z`) - 120_000,
   };
-  // `?play=day` (or week, month; `-day` backwards) starts playing from the link.
+  // `?play=day` (or another named speed; `-day` backwards) starts playing from the link.
   const play = params.get('play');
   const speed = play?.replace(/^-/, '') as Speed | undefined;
   if (speed && speed in SPEEDS) time.play((play!.startsWith('-') ? -1 : 1) * SPEEDS[speed]);

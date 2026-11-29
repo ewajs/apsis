@@ -83,20 +83,37 @@ test.describe('the time bar', () => {
     await expect.poll(() => addressTime(page.url())).toBeNull();
   });
 
-  test('plays backwards at a backwards pace', async ({ page }) => {
+  test('plays backwards when the speed slider goes left of the pause', async ({ page }) => {
     await page.goto('./?view=2d&t=2026-11-20T00:00Z');
     await expect(page.locator('solar-map [data-body="earth"]')).toBeAttached();
     const start = addressTime(page.url())!;
-    // Speed and direction are one menu: "← 1 week/s".
-    await bar(page)
-      .getByRole('combobox', { name: /Speed|Velocidad/ })
-      .selectOption('-week');
-    await bar(page)
-      .getByRole('button', { name: /^(Play|Reproducir)$/ })
-      .click();
+    // From the pause, detent by detent: ← real time, ← 1 min/s, ← 1 h/s, ← 1 day/s, ← 1 week/s.
+    const speed = bar(page).getByRole('slider', { name: /^(Speed|Velocidad)$/ });
+    for (let i = 0; i < 5; i++) await speed.press('ArrowLeft');
+    await expect(bar(page).locator('.rate')).toHaveText(/^← (1 week\/s|1 semana\/s)$/);
     await expect
       .poll(() => start - addressTime(page.url())!, { timeout: 10_000 })
       .toBeGreaterThan(5 * DAY_MS);
+    // Back to the middle: paused.
+    for (let i = 0; i < 5; i++) await speed.press('ArrowRight');
+    await expect(bar(page).getByRole('button', { name: /^(Play|Reproducir)$/ })).toBeVisible();
+  });
+
+  test('starts playing at a speed suited to what’s in view', async ({ page }) => {
+    // The overview: Mercury goes round in about 13 s at a week a second.
+    await page.goto('./?view=2d&t=2026-11-20T00:00Z');
+    await expect(page.locator('solar-map [data-body="earth"]')).toBeAttached();
+    const play = bar(page).getByRole('button', { name: /^(Play|Reproducir)$/ });
+    await play.click();
+    await expect(bar(page).locator('.rate')).toHaveText(/^(1 week\/s|1 semana\/s)$/);
+    await bar(page)
+      .getByRole('button', { name: /^(Pause|Pausar)$/ })
+      .click();
+    // Io: 42 hours round Jupiter, so an hour a second.
+    await page.goto('./?view=2d&t=2026-11-20T00:00Z&focus=io');
+    await expect(page.locator('object-card')).toBeVisible();
+    await play.click();
+    await expect(bar(page).locator('.rate')).toHaveText(/^(1 h\/s)$/);
   });
 
   test('jumps to the date the slider is dragged to', async ({ page }) => {
@@ -161,10 +178,12 @@ test('keeps the time dock still while the date changes', async ({ page }) => {
   const now = dock.getByRole('button', { name: /^(Now|Ahora)$/ });
   const positions: number[] = [];
   for (const t of ['1977-01-01T00:00Z', '1988-09-08T08:08Z', '2026-11-23T20:32Z']) {
-    await dock.getByRole('slider').evaluate((input: HTMLInputElement, value) => {
-      input.value = String(Date.parse(value));
-      input.dispatchEvent(new Event('input', { bubbles: true }));
-    }, t);
+    await dock
+      .getByRole('slider', { name: /Date shown|Fecha mostrada/ })
+      .evaluate((input: HTMLInputElement, value) => {
+        input.value = String(Date.parse(value));
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+      }, t);
     positions.push((await now.boundingBox())!.x);
   }
   expect(new Set(positions).size).toBe(1);

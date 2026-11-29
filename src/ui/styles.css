@@ -69,6 +69,13 @@ body {
   }
 }
 
+/* Below 760 px the time dock gives the speed slider a row of its own. */
+@media (max-width: 759.98px) {
+  :root {
+    --hud-bottom: 136px;
+  }
+}
+
 /* On narrow screens the map uses the full width; the tool column floats over its edge. */
 @media (max-width: 600px) {
   :root {

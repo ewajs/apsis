@@ -4,6 +4,7 @@ import {
   formatDuration,
   formatInstant,
   formatLooseDate,
+  formatRate,
   formatSpeed,
 } from './format.ts';
 
@@ -43,5 +44,28 @@ describe('the card’s numbers', () => {
     expect(formatLooseDate('2016-07-05', 'en')).toBe('Jul 5, 2016');
     expect(formatLooseDate('2026-12', 'es-AR')).toBe('dic 2026');
     expect(formatLooseDate('2029', 'en')).toBe('2029');
+  });
+});
+
+describe('formatRate', () => {
+  it('writes the speed slider’s detents', () => {
+    const rates = [60, 3_600, 86_400, 7 * 86_400, (365.25 / 12) * 86_400, 365.25 * 86_400];
+    expect(rates.map((rate) => formatRate(rate, 'es-AR'))).toEqual([
+      '1 min/s',
+      '1 h/s',
+      '1 día/s',
+      '1 semana/s',
+      '1 mes/s',
+      '1 año/s',
+    ]);
+    expect(formatRate(-86_400, 'en')).toBe('1 day/s');
+    expect(formatRate(365.25 * 86_400, 'en')).toBe('1 year/s');
+  });
+
+  it('writes the speeds between in the largest unit they reach', () => {
+    expect(formatRate(3.5 * 7 * 86_400, 'es-AR')).toBe('3,5 semanas/s');
+    expect(formatRate(5 * 3_600, 'en')).toBe('5 h/s');
+    expect(formatRate(12, 'es-AR')).toBe('12 s/s');
+    expect(formatRate(2.4 * 365.25 * 86_400, 'en')).toBe('2.4 years/s');
   });
 });

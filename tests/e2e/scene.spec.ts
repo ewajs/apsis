@@ -34,12 +34,25 @@ const PIXELS_MS = 20_000;
 // a minute; a real failure still fails, only later.
 test.describe.configure({ timeout: 60_000 });
 
-/** How many pixels near the middle of the canvas look like `kind`. */
+/**
+ * Where the focus is drawn, in CSS px: the middle of the room the floating controls leave
+ * (`--hud-top` and `--hud-bottom`), as the scene centres it.
+ */
+async function viewMiddle(page: Page): Promise<{ x: number; y: number }> {
+  const box = (await page.locator('canvas[data-backend]').boundingBox())!;
+  const shift = await page.evaluate(() => {
+    const style = getComputedStyle(document.documentElement);
+    const hud = (edge: string) => parseFloat(style.getPropertyValue(`--hud-${edge}`)) || 0;
+    return Math.round((hud('bottom') - hud('top')) / 2);
+  });
+  return { x: box.x + box.width / 2, y: box.y + box.height / 2 - shift };
+}
+
+/** How many pixels near the middle of the view look like `kind`. */
 async function countMiddlePixels(page: Page, kind: 'sun' | 'neptune'): Promise<number> {
-  const canvas = page.locator('canvas[data-backend]');
-  const box = (await canvas.boundingBox())!;
+  const middle = await viewMiddle(page);
   const png = await page.screenshot({
-    clip: { x: box.x + box.width / 2 - 30, y: box.y + box.height / 2 - 30, width: 60, height: 60 },
+    clip: { x: middle.x - 30, y: middle.y - 30, width: 60, height: 60 },
   });
   return page.evaluate(
     async ({ data, kind }) => {
@@ -108,8 +121,8 @@ test('flies to what you pick, and picks what you tap', async ({ page }, testInfo
   await page.goto(sceneAddress(testInfo.project.name));
   await expect(page.locator('canvas[data-backend]')).toBeVisible({ timeout: 20_000 });
   // The Sun sits in the middle at first: tapping there selects it.
-  const canvas = (await page.locator('canvas[data-backend]').boundingBox())!;
-  await page.mouse.click(canvas.x + canvas.width / 2, canvas.y + canvas.height / 2);
+  const middle = await viewMiddle(page);
+  await page.mouse.click(middle.x, middle.y);
   await expect(page).toHaveURL(/focus=sun/);
 
   await page.getByRole('button', { name: /Find another|Buscar otro/ }).click();
@@ -388,7 +401,7 @@ function satelliteEpoch(id: string): number {
 async function seek(page: Page, instantMs: number) {
   await page
     .locator('time-slider')
-    .getByRole('slider')
+    .getByRole('slider', { name: /Date shown|Fecha mostrada/ })
     .evaluate((input: HTMLInputElement, value) => {
       input.value = String(value);
       input.dispatchEvent(new Event('input', { bubbles: true }));

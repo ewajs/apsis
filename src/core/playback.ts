@@ -4,13 +4,20 @@
  * docs/guides/time.md.
  */
 
-/** Simulated seconds per real second, for the agreed speeds. */
+/**
+ * Simulated seconds per real second, for the named speeds: the speed slider's detents
+ * (`core/speed.ts`), and `?play=` in the address.
+ */
 export const SPEEDS = {
   realTime: 1,
+  minute: 60,
+  hour: 3_600,
   day: 86_400,
   week: 7 * 86_400,
   /** A mean month: a year's 365.25 days in twelve. */
   month: (365.25 / 12) * 86_400,
+  /** A Julian year, 365.25 days. */
+  year: 365.25 * 86_400,
 } as const;
 
 /** A named speed. */

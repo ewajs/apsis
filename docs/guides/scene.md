@@ -43,7 +43,9 @@ each body's position in 64-bit JavaScript numbers, subtracts the focus's positio
 are small and precise; far away they're large and imprecise, but far away is also tiny
 on screen. `frames.test.ts` shows the difference: over a km lost near Neptune with
 absolute positions, under a centimetre with relative ones. The camera orbits the focus
-at the origin, which is why panning is off: a drag turns, the wheel or a pinch zooms
+at the origin, which is why panning is off (and the origin is drawn in the middle of the
+room the floating controls leave, `--hud-top` to `--hud-bottom`, through the camera's
+`setViewOffset`: on a phone the time dock is taller than the header): a drag turns, the wheel or a pinch zooms
 (three.js's `OrbitControls`), and the tool column's + and − (with a mouse; a phone
 pinches) call `zoomBy`, which moves the camera within the same limits. Its home button calls `home`: a flight back to the
 Sun, to where the camera started.

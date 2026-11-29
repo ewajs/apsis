@@ -121,6 +121,9 @@ year>`) run in January; nothing breaks while it waits.
    Coverage stops at the mission's end, even where Horizons predicts on (Dawn still
    orbits Ceres, to 2043): an ended mission is drawn while it worked.
 4. **Slider speeds:** real time, 1 day, 1 week and 1 month per second.
+   (Amended in step 10.3: a logarithmic speed slider, pause in the middle and backwards
+   to the left, with detents at real time, 1 minute, 1 hour, 1 day, 1 week, 1 month and
+   1 year per second; play starts at a speed suited to the focus. See the time guide.)
 
 Loading stays **one file per body per year**: the index lists each body's years, the
 browser fetches the year shown (plus the previous one while a trail reaches back

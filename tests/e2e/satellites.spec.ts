@@ -48,7 +48,9 @@ test('keeps Earth in place while following the ISS at a day a second', async ({
   const earth = page.locator('[data-label="earth"]');
   await expect(earth).toHaveCSS('visibility', 'visible', { timeout: 20_000 });
 
-  await page.getByRole('button', { name: /^(Play|Reproducir)$/ }).click();
+  // A day a second: from the pause, real time, a minute, an hour, a day.
+  const speed = page.getByRole('slider', { name: /^(Speed|Velocidad)$/ });
+  for (let i = 0; i < 4; i++) await speed.press('ArrowRight');
   // Eight times over three seconds the station goes round Earth about 45 times: were the
   // camera fixed to the stars, Earth would be somewhere else round it each time, a
   // hundred px across. Turning with the pair, it stays put. Its label may still step to
