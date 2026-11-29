@@ -66,5 +66,6 @@ resizing and cropping a thumbnail are changes) and **Hera** (all but one of ESA'
 pictures are under its standard licence). ExoMars TGO has three: ESA's launch and clean-room photos are under its
 standard licence. Rosetta, BepiColombo and Mars Express have no launch photo for the same
 reason; their galleries are artist's impressions and their own pictures. OSIRIS-REx's capsule
-recovery photos are left out (people are their subject). Pioneer 11 has three: NASA's
+recovery photos are left out (people are their subject). Solar Orbiter has three (ESA's artist's
+impressions of it are under its standard licence; its own Sun is CC BY-SA). Pioneer 11 has three: NASA's
 library has no Saturn picture of its own that we found.

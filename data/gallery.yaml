@@ -771,3 +771,86 @@ messenger:
     caption:
       es: 'Mercurio en colores realzados, que muestran de qué está hecha su superficie.'
       en: 'Mercury in enhanced colour, which shows what its surface is made of.'
+
+juice:
+  - page: https://www.esa.int/media/juice-s-magnetometer-boom
+    url: 'https://media.esa.int/legacy/web/images/esa_multimedia/images/2019/03/juice_s_magnetometer_boom/19307247-1-eng-GB/Juice_s_magnetometer_boom.jpg?dl'
+    credit: ESA–G. Porter
+    licence: CC BY-SA 3.0 IGO
+    caption:
+      es: 'Prueba del brazo de 10,5 m que aleja el magnetómetro de la nave, 2019.'
+      en: 'Testing the 10.5 m boom that holds the magnetometer away from the spacecraft, 2019.'
+  - page: https://www.esa.int/media/juice-leaves-earth-en-263104
+    url: 'https://media.esa.int/legacy/web/images/esa_multimedia/images/2023/04/juice_leaves_earth/24834688-6-eng-GB/Juice_leaves_Earth.png?dl'
+    credit: ESA/Juice/JMC
+    licence: CC BY-SA 3.0 IGO
+    caption:
+      es: 'La Tierra desde una cámara de Juice, poco después del lanzamiento del 14 de abril de 2023.'
+      en: "Earth from one of Juice's cameras, shortly after launch on 14 April 2023."
+  - page: https://www.esa.int/media/juice-snaps-moon-en-route-to-earth
+    url: 'https://media.esa.int/legacy/web/images/esa_multimedia/images/2024/08/juice_snaps_moon_en_route_to_earth/26280877-1-eng-GB/Juice_snaps_Moon_en_route_to_Earth.png?dl'
+    credit: ESA/Juice/JMC
+    licence: CC BY-SA 3.0 IGO
+    caption:
+      es: 'La Luna junto a la nave, en el primer sobrevuelo doble Luna-Tierra de la historia, agosto de 2024.'
+      en: 'The Moon beside the spacecraft on the first-ever lunar-Earth flyby, August 2024.'
+  - page: https://www.esa.int/media/juice-images-earth-during-lunar-earth-flyby
+    url: 'https://media.esa.int/legacy/web/images/esa_multimedia/images/2024/08/juice_images_earth_during_lunar-earth_flyby/26281354-2-eng-GB/Juice_images_Earth_during_lunar-Earth_flyby.png?dl'
+    credit: ESA/Juice/JMC
+    licence: CC BY-SA 3.0 IGO
+    caption:
+      es: 'La Tierra en el mismo sobrevuelo, al día siguiente.'
+      en: 'Earth on the same flyby, a day later.'
+
+lucy:
+  - page: https://images.nasa.gov/details/KSC-20210819-PH-GEB01_0105
+    url: 'https://images-assets.nasa.gov/image/KSC-20210819-PH-GEB01_0105/KSC-20210819-PH-GEB01_0105~orig.jpg'
+    credit: NASA/Glenn Benson
+    licence: Public domain
+    caption:
+      es: 'Prueba de uno de los dos paneles solares de Lucy, cada uno de más de 7 m, en Florida, 2021.'
+      en: "Testing one of Lucy's two solar arrays, each over 7 m across, in Florida, 2021."
+  - page: https://images.nasa.gov/details/KSC-20210806-PH-KLS01_0033
+    url: 'https://images-assets.nasa.gov/image/KSC-20210806-PH-KLS01_0033/KSC-20210806-PH-KLS01_0033~orig.jpg'
+    credit: NASA/Kim Shiflett
+    licence: Public domain
+    caption:
+      es: 'La antena de alta ganancia baja para instalarse en la nave, agosto de 2021.'
+      en: 'The high-gain antenna being lowered onto the spacecraft, August 2021.'
+  - page: https://images.nasa.gov/details/NHQ202110160002
+    url: 'https://images-assets.nasa.gov/image/NHQ202110160002/NHQ202110160002~large.jpg'
+    credit: NASA/Bill Ingalls
+    licence: Public domain
+    caption:
+      es: 'Despega el Atlas V con Lucy desde Cabo Cañaveral, el 16 de octubre de 2021.'
+      en: 'An Atlas V lifts off with Lucy from Cape Canaveral, 16 October 2021.'
+  - page: https://science.nasa.gov/missions/lucy/nasas-lucy-surprises-again-observes-1st-ever-contact-binary-orbiting-asteroid
+    url: 'https://science.nasa.gov/wp-content/uploads/2023/11/dinkinesh-family-portrait-2.png'
+    credit: NASA/Goddard/SwRI/Johns Hopkins APL
+    licence: Public domain
+    caption:
+      es: 'El asteroide Dinkinesh y su luna Selam, dos rocas pegadas, al alejarse Lucy, 1 de noviembre de 2023.'
+      en: 'Asteroid Dinkinesh and its moon Selam, two rocks stuck together, as Lucy flew away, 1 November 2023.'
+
+solar-orbiter:
+  - page: https://images.nasa.gov/details/KSC-20200120-PH-JBS01_0029
+    url: 'https://images-assets.nasa.gov/image/KSC-20200120-PH-JBS01_0029/KSC-20200120-PH-JBS01_0029~orig.JPG'
+    credit: NASA/Ben Smegelsky
+    licence: Public domain
+    caption:
+      es: 'Solar Orbiter a punto de encapsularse en la cofia, en Florida, enero de 2020.'
+      en: 'Solar Orbiter about to be enclosed in the fairing, in Florida, January 2020.'
+  - page: https://images.nasa.gov/details/KSC-20200209-PH-AWG03_0008
+    url: 'https://images-assets.nasa.gov/image/KSC-20200209-PH-AWG03_0008/KSC-20200209-PH-AWG03_0008~orig.jpg'
+    credit: NASA/Tony Gray and Tim Terry
+    licence: Public domain
+    caption:
+      es: 'Despega el Atlas V con Solar Orbiter desde Cabo Cañaveral, el 10 de febrero de 2020 (hora UTC).'
+      en: 'An Atlas V lifts off with Solar Orbiter from Cape Canaveral, 10 February 2020 (UTC).'
+  - page: https://www.esa.int/media/solar-orbiter-s-widest-high-res-view-of-the-sun
+    url: 'https://media.esa.int/legacy/web/images/esa_multimedia/images/2025/04/solar_orbiter_s_widest_high-res_view_of_the_sun/26672644-4-eng-GB/Solar_Orbiter_s_widest_high-res_view_of_the_Sun.jpg?dl'
+    credit: 'ESA & NASA/Solar Orbiter/EUI Team, E. Kraaikamp (ROB)'
+    licence: CC BY-SA 3.0 IGO
+    caption:
+      es: 'El Sol entero en ultravioleta extremo, el mosaico más detallado de Solar Orbiter, 2025.'
+      en: "The whole Sun in extreme ultraviolet, Solar Orbiter's most detailed mosaic, 2025."
