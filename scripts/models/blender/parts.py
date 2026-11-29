@@ -164,16 +164,18 @@ def cells_map(name, across, down, colour, gap_colour, finger_colour, seed=5, px=
     image = np.zeros((height, width, 4), np.float32)
     image[..., 3] = 1
     image[..., :3] = gap_colour
-    gap = max(2, px // 20)
+    gap = max(1, px // 48)
     y, x = np.mgrid[0:px, 0:px]
     for row in range(down):
         for column in range(across):
             shade = 1 + rng.normal(0, 0.06)
             cell = np.broadcast_to(np.array(colour) * shade, (px, px, 3)).copy()
-            fingers = (x % (px // 8) == 0) & (y > gap) & (y < px - gap)
-            cell[fingers] = cell[fingers] * 0.6 + np.array(finger_colour) * 0.4
-            busbar = (np.abs(y - px * 0.08) < 1.5) | (np.abs(y - px * 0.92) < 1.5)
-            cell[busbar] = finger_colour
+            # Fine fingers and the two busbars, faint: from a few metres away a cell
+            # reads as its colour, not as its wiring.
+            fingers = (x % (px // 6) == 0) & (y > gap) & (y < px - gap)
+            cell[fingers] = cell[fingers] * 0.85 + np.array(finger_colour) * 0.15
+            busbar = (np.abs(y - px * 0.08) < 1) | (np.abs(y - px * 0.92) < 1)
+            cell[busbar] = cell[busbar] * 0.5 + np.array(finger_colour) * 0.5
             block = cell[gap : px - gap, gap : px - gap]
             image[row * px + gap : (row + 1) * px - gap, column * px + gap : (column + 1) * px - gap, :3] = block
     return _save_image(name, image, "sRGB")
@@ -287,7 +289,8 @@ def cells_material(name="cells", colour="#1b2c5c", gap="#9aa0a8", finger="#b9c0c
     """
     tile = (cell[0] * across, cell[1] * down)
     if name not in _MATERIALS:
-        to_rgb = lambda c: _srgb(c)[:3]
+        # The image stores sRGB values as written; Blender linearises them when it reads.
+        to_rgb = lambda c: [(int(c.lstrip("#"), 16) >> shift & 255) / 255 for shift in (16, 8, 0)]
         image = cells_map(name, across, down, to_rgb(colour), to_rgb(gap), to_rgb(finger), seed)
         # Glass over silicon: a dielectric's faint reflection, the blue underneath.
         _MATERIALS[name] = _principled(name, colour, metallic=0.0, roughness=0.24, base=image)
