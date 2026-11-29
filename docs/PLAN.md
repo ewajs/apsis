@@ -173,11 +173,11 @@ The owner's priority: models and AR first, and they should look stunning (up to 
       Done: 15 missions (36 in all), Bennu, Ryugu and Apophis, 16 more moons, and the
       archive back to 1972 for the Pioneers. Giotto, Mariner 10, Magellan and Viking 1
       have no trajectory in Horizons.
-- [~] **8.1b Mission pictures.** Three or four per mission (the spacecraft, its clean
-  room, its launch, its most famous picture), with credit, licence and a caption,
-  in the card's story and a full-screen viewer (ADR 0017). The 21 missions first
-  (all but Tiangong and Hope, which have no freely licensed pictures); 8.1's new
-  missions as they land (OSIRIS-REx, DART, Voyager 2, the Pioneers, Ulysses, MESSENGER, JUICE, Lucy and Solar Orbiter; not Hayabusa2, Akatsuki or Hera).
+- [x] **8.1b Mission pictures.** Three or four per mission (the spacecraft, its clean
+      room, its launch, its most famous picture), with credit, licence and a caption,
+      in the card's story and a full-screen viewer (ADR 0017). The 21 missions first
+      (all but Tiangong and Hope, which have no freely licensed pictures); 8.1's new
+      missions as they land (OSIRIS-REx, DART, Voyager 2, the Pioneers, Ulysses, MESSENGER, JUICE, Lucy, Solar Orbiter, NEAR Shoemaker and Stardust; not Hayabusa2, Akatsuki or Hera).
 - [ ] **8.2 Coming up.** A list of upcoming events across missions (flybys, arrivals).
 - [ ] **8.3 The January archive, automatic.** A scheduled job opens the archive PR.
 - [x] **8.4 Updates while open.** A new version waits for a safe moment, then the page

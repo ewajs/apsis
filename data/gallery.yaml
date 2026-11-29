@@ -854,3 +854,63 @@ solar-orbiter:
     caption:
       es: 'El Sol entero en ultravioleta extremo, el mosaico más detallado de Solar Orbiter, 2025.'
       en: "The whole Sun in extreme ultraviolet, Solar Orbiter's most detailed mosaic, 2025."
+
+near-shoemaker:
+  - page: https://images.nasa.gov/details/PIA18177
+    url: 'https://images-assets.nasa.gov/image/PIA18177/PIA18177~orig.jpg'
+    credit: NASA
+    licence: Public domain
+    caption:
+      es: NEAR Shoemaker llega al asteroide Eros (ilustración).
+      en: "NEAR Shoemaker arriving at asteroid Eros (artist's concept)."
+  - page: https://images.nasa.gov/details/9701593
+    url: 'https://images-assets.nasa.gov/image/9701593/9701593~orig.jpg'
+    credit: NASA
+    licence: Public domain
+    caption:
+      es: 'NEAR en preparación en Florida antes del lanzamiento, 1996.'
+      en: 'NEAR being prepared in Florida before launch, 1996.'
+  - page: https://images.nasa.gov/details/9701595
+    url: 'https://images-assets.nasa.gov/image/9701595/9701595~orig.jpg'
+    credit: NASA
+    licence: Public domain
+    caption:
+      es: 'Despega el Delta II con NEAR desde Cabo Cañaveral, el 17 de febrero de 1996.'
+      en: 'A Delta II lifts off with NEAR from Cape Canaveral, 17 February 1996.'
+  - page: https://images.nasa.gov/details/PIA02467
+    url: 'https://images-assets.nasa.gov/image/PIA02467/PIA02467~orig.jpg'
+    credit: NASA/JPL/JHUAPL
+    licence: Public domain
+    caption:
+      es: 'Eros entero, de 33 km de largo, en el primer mosaico desde su órbita, febrero de 2000.'
+      en: 'The whole of Eros, 33 km long, in the first mosaic from orbit, February 2000.'
+
+stardust:
+  - page: https://images.nasa.gov/details/PIA03183
+    url: 'https://images-assets.nasa.gov/image/PIA03183/PIA03183~orig.jpg'
+    credit: NASA/JPL
+    licence: Public domain
+    caption:
+      es: Stardust atraviesa la coma del cometa Wild 2 (ilustración).
+      en: "Stardust flying through comet Wild 2's coma (artist's concept)."
+  - page: https://images.nasa.gov/details/KSC-99pc0136
+    url: 'https://images-assets.nasa.gov/image/KSC-99pc0136/KSC-99pc0136~orig.jpg'
+    credit: NASA/KSC
+    licence: Public domain
+    caption:
+      es: 'Stardust en la plataforma de lanzamiento, al quitarle la cubierta protectora, febrero de 1999.'
+      en: 'Stardust on the launch pad as its protective canister comes off, February 1999.'
+  - page: https://images.nasa.gov/details/KSC-99pc0158
+    url: 'https://images-assets.nasa.gov/image/KSC-99pc0158/KSC-99pc0158~orig.jpg'
+    credit: NASA/KSC
+    licence: Public domain
+    caption:
+      es: 'Despega el Delta II con Stardust desde Cabo Cañaveral, el 7 de febrero de 1999.'
+      en: 'A Delta II lifts off with Stardust from Cape Canaveral, 7 February 1999.'
+  - page: https://images.nasa.gov/details/PIA05004
+    url: 'https://images-assets.nasa.gov/image/PIA05004/PIA05004~orig.jpg'
+    credit: NASA/JPL-Caltech
+    licence: Public domain
+    caption:
+      es: 'El núcleo del cometa Wild 2, de unos 5 km, en el sobrevuelo del 2 de enero de 2004.'
+      en: 'The nucleus of comet Wild 2, about 5 km across, on the flyby of 2 January 2004.'

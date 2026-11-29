@@ -1514,6 +1514,114 @@
           "en": "The whole Sun in extreme ultraviolet, Solar Orbiter's most detailed mosaic, 2025."
         }
       }
+    ],
+    "near-shoemaker": [
+      {
+        "file": "near-shoemaker/ae917d21d1.webp",
+        "thumb": "near-shoemaker/ae917d21d1-thumb.webp",
+        "width": 1600,
+        "height": 1214,
+        "credit": "NASA",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/PIA18177",
+        "caption": {
+          "es": "NEAR Shoemaker llega al asteroide Eros (ilustración).",
+          "en": "NEAR Shoemaker arriving at asteroid Eros (artist's concept)."
+        }
+      },
+      {
+        "file": "near-shoemaker/2093502a4e.webp",
+        "thumb": "near-shoemaker/2093502a4e-thumb.webp",
+        "width": 694,
+        "height": 1000,
+        "credit": "NASA",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/9701593",
+        "caption": {
+          "es": "NEAR en preparación en Florida antes del lanzamiento, 1996.",
+          "en": "NEAR being prepared in Florida before launch, 1996."
+        }
+      },
+      {
+        "file": "near-shoemaker/292c242699.webp",
+        "thumb": "near-shoemaker/292c242699-thumb.webp",
+        "width": 792,
+        "height": 1000,
+        "credit": "NASA",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/9701595",
+        "caption": {
+          "es": "Despega el Delta II con NEAR desde Cabo Cañaveral, el 17 de febrero de 1996.",
+          "en": "A Delta II lifts off with NEAR from Cape Canaveral, 17 February 1996."
+        }
+      },
+      {
+        "file": "near-shoemaker/a83ef56c10.webp",
+        "thumb": "near-shoemaker/a83ef56c10-thumb.webp",
+        "width": 1024,
+        "height": 691,
+        "credit": "NASA/JPL/JHUAPL",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/PIA02467",
+        "caption": {
+          "es": "Eros entero, de 33 km de largo, en el primer mosaico desde su órbita, febrero de 2000.",
+          "en": "The whole of Eros, 33 km long, in the first mosaic from orbit, February 2000."
+        }
+      }
+    ],
+    "stardust": [
+      {
+        "file": "stardust/e5cc23d0b4.webp",
+        "thumb": "stardust/e5cc23d0b4-thumb.webp",
+        "width": 1280,
+        "height": 1600,
+        "credit": "NASA/JPL",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/PIA03183",
+        "caption": {
+          "es": "Stardust atraviesa la coma del cometa Wild 2 (ilustración).",
+          "en": "Stardust flying through comet Wild 2's coma (artist's concept)."
+        }
+      },
+      {
+        "file": "stardust/47c922394e.webp",
+        "thumb": "stardust/47c922394e-thumb.webp",
+        "width": 1089,
+        "height": 1600,
+        "credit": "NASA/KSC",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/KSC-99pc0136",
+        "caption": {
+          "es": "Stardust en la plataforma de lanzamiento, al quitarle la cubierta protectora, febrero de 1999.",
+          "en": "Stardust on the launch pad as its protective canister comes off, February 1999."
+        }
+      },
+      {
+        "file": "stardust/2284cd76f2.webp",
+        "thumb": "stardust/2284cd76f2-thumb.webp",
+        "width": 1061,
+        "height": 1600,
+        "credit": "NASA/KSC",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/KSC-99pc0158",
+        "caption": {
+          "es": "Despega el Delta II con Stardust desde Cabo Cañaveral, el 7 de febrero de 1999.",
+          "en": "A Delta II lifts off with Stardust from Cape Canaveral, 7 February 1999."
+        }
+      },
+      {
+        "file": "stardust/ad80ee227f.webp",
+        "thumb": "stardust/ad80ee227f-thumb.webp",
+        "width": 1467,
+        "height": 1600,
+        "credit": "NASA/JPL-Caltech",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/PIA05004",
+        "caption": {
+          "es": "El núcleo del cometa Wild 2, de unos 5 km, en el sobrevuelo del 2 de enero de 2004.",
+          "en": "The nucleus of comet Wild 2, about 5 km across, on the flyby of 2 January 2004."
+        }
+      }
     ]
   }
 }
