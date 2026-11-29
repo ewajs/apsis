@@ -200,7 +200,7 @@ Contract first, on the Sun and planets; then moons, small bodies and spacecraft.
 - [x] **9.2 One card for every object:** facts, photos, links (Wikipedia in Spanish and
       English among them), up and down the hierarchy.
 - [x] **9.3 AR for every object at 1 m:** planets as globes with their maps, irregular
-      bodies with their shapes; real size only for spacecraft up to about 30 m.
+      bodies with their shapes; real size only for spacecraft up to 35 m.
 - [x] **9.4 A spacecraft, straight to it:** selecting one goes to the spacecraft itself,
       with no separate close-up step.
 - [x] **9.5 Moons, small bodies and spacecraft** move onto the model, in that order.
@@ -260,6 +260,19 @@ Low priority:
   on the local branch `wip/moon-shapes-rest`).
 
 ## Releases
+
+### v0.9.0 — Objetos / Objects (2026-11-29)
+
+One card for everything Apsis shows.
+
+- One card for every object: the Sun, the planets, 27 moons, 10 small bodies and 36
+  spacecraft, with facts, pictures (about 108 new), links to Wikipedia and the agencies,
+  and the way up and down the hierarchy (a moon to its planet, a planet to its moons).
+- AR at 1 m for every natural body: planets as globes with their maps, Saturn with its
+  rings, irregular bodies in their shapes. "Tamaño real" only for spacecraft up to 35 m.
+- Selecting a spacecraft goes straight to its model, the card folded out of its way.
+- Underneath, one data model for every object, and `npm run coverage` listing what each
+  still lacks.
 
 ### v0.8.0 — Todos / Everyone (2026-11-29)
 
