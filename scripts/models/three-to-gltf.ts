@@ -1,7 +1,7 @@
 /**
  * Turns a three.js object (meshes with standard materials) into a glTF document, in
  * Node: three's own exporter needs a browser (FileReader), gltf-transform doesn't. Used
- * for our own models, built in code from three's geometries (docs/guides/models.md).
+ * for models put together from parts, ESA's SPICE shapes (docs/guides/models.md).
  */
 import { Document, type Material, type Node as GltfNode } from '@gltf-transform/core';
 import * as THREE from 'three';

@@ -8,13 +8,12 @@ Code: `scripts/models/` (the pipeline), `data/models.yaml` (what to build),
 ## Building them
 
 `npm run models` (or `-- --id juno` for one) reads `data/models.yaml`. Each entry is
-either a model from elsewhere (`url`, `page`, `credit`, `licence`) or ours: `blender: true`,
-built in Blender by `scripts/models/blender/<id>.py` (see "Our own"), or `own: true`, built
-in code by `scripts/models/own/<id>.ts`. For each one it:
+either a model from elsewhere (`url`, `page`, `credit`, `licence`; or `parts`, see below)
+or ours, `blender: true`, built in Blender by `scripts/models/blender/<id>.py` (see "Our
+own"). For each one it:
 
-1. **loads it:** downloads it once into `.cache/models/`, runs our Blender script headless
-   (it writes a GLB already in the body frame), or runs our builder and turns its three.js
-   objects into a glTF document (`three-to-gltf.ts`; three's own exporter needs a browser);
+1. **loads it:** downloads it once into `.cache/models/`, or runs our Blender script
+   headless (it writes a GLB already in the body frame);
 2. **puts it in the body frame:** turned by the entry's `rotate` (degrees about x, y, z)
    so +Z runs along the high-gain antenna and +Y along the solar arrays, centred, and
    scaled so its largest dimension is `lengthM`;
@@ -24,7 +23,7 @@ in code by `scripts/models/own/<id>.ts`. For each one it:
    checks.
 
 The outputs are committed. To add a spacecraft: find a free model (or write a builder
-from `own/parts.ts`), add its entry, run the script, and check it:
+in Blender), add its entry, run the script, and check it:
 
 - **Its axes:** with `npm run dev`, open `/apsis/scripts/models/preview.html?id=<id>`. It
   shows the built model from four sides with the body frame's axes (+X red, +Y green,
@@ -36,7 +35,7 @@ from `own/parts.ts`), add its entry, run the script, and check it:
   at the 1 m copy from a standing person's eye before committing.
 - **Its colours:** a source with placeholder colours (Galileo's "black" bus is blue)
   takes ours, by material name: `materials: { 'bus:black': black }`, any material in
-  `own/parts.ts`. Its texture, if any, goes.
+  `materials.ts`. Its texture, if any, goes.
 - **Its look in the app,** close up, under the Sun.
 
 A part that would dwarf the rest is left out with `keep`, a box in the file's units: only
@@ -81,7 +80,8 @@ permission (ADR 0013).
 ESA's kernel shapes come in pieces without materials (`parts` in `data/models.yaml`):
 each part downloaded, placed where it sits on the spacecraft (wings come in their own
 frames), clipped if needed (Mars Express's 40 m MARSIS booms would dwarf everything) and
-given one of our materials (`own/parts.ts`: gold blanket, solar cells, white), with
+given one of our materials (`materials.ts`: gold blanket, solar cells, white), turned into
+a glTF document (`three-to-gltf.ts`; three's own exporter needs a browser), with
 edges over 30° kept sharp.
 
 Where each part sits comes from the mission's other kernels: its turn from the frames
@@ -95,11 +95,11 @@ its magnetometer boom deployed, away from it.
 | -------------- | --------------------------------------------------------------- | ------------------------------- | ------ |
 | Juno           | science.nasa.gov 3D model                                       | NASA VTAD                       | 0.9 MB |
 | Europa Clipper | science.nasa.gov 3D model, simplified to 35%                    | NASA VTAD                       | 4.4 MB |
-| Psyche         | ours (no clean free source)                                     | Apsis                           | small  |
+| Psyche         | ours, in Blender (no clean free source)                         | Apsis                           | 0.3 MB |
 | Parker         | science.nasa.gov 3D model                                       | NASA VTAD                       | 0.7 MB |
 | Voyager 1      | science.nasa.gov 3D model                                       | NASA VTAD                       | 0.4 MB |
 | New Horizons   | science.nasa.gov 3D model                                       | NASA VTAD                       | 0.3 MB |
-| BepiColombo    | ours (ESA's terms don't allow it)                               | Apsis                           | small  |
+| BepiColombo    | ours, in Blender (ESA's terms don't allow it)                   | Apsis                           | 0.4 MB |
 | James Webb     | nasa/NASA-3D-Resources, model B                                 | NASA/Christopher R. Meaney      | 1.4 MB |
 | Cassini        | science.nasa.gov 3D model                                       | NASA VTAD                       | 0.6 MB |
 | Galileo        | nasa/NASA-3D-Resources, recoloured                              | NASA/JPL/Solar System Simulator | 0.2 MB |
@@ -214,24 +214,16 @@ Reference photos go in `.cache/references/<id>/`, never committed (they aren't o
   antenna on +Z, DRACO on +X (the way it flew into Dimorphos) and the ion engine on −X.
 - **Hera** is a box in gold blanket with its 1.13 m dish on +Z, the instruments on +X,
   and two wings of three panels on V yokes.
-
-### In code
-
-`own/parts.ts` has the pieces: a bus quilted in blanket (`blanketBox`: gold, silver, or the
-white ceramic of spacecraft that fly near the Sun, in slightly puffed pillows with dark
-seams, so a hard light shades them softly), solar panels of real cells (tiles with gaps,
-which catch the light the way a flat panel can't; optionally every few columns a mirror,
-or all mirrors) and wings of them on a yoke, a parabolic dish with its feed and rim,
-struts, cans, engine bells and Hall thrusters. Materials are physically based
-(metalness, roughness), tuned for one hard light, the Sun. Builders stay short; a model
-is a few dozen parts, and its comment names where its sizes come from.
-
-- **Psyche** stands upright along X (instrument deck at +X, thrusters at −X), its 2 m
-  dish on +Z and its two cross-shaped wings of five panels along ±Y.
+- **Psyche** stands upright along X (instrument deck at +X, the Hall thrusters at −X) in
+  silver blanket, its 2 m dish under a silver cover on +Z, its two cross-shaped wings of
+  five violet panels on long V yokes along ±Y.
 - **BepiColombo** is the Mercury Planetary Orbiter with Mio in its sunshield (MOSIF), as
-  it flies between orbit insertion and the orbiters' separation. Its radiator faces −X:
-  the default pose keeps the Sun on the +X side, so the radiator stays in shade, as the
-  real one must.
+  it flies between orbit insertion and the orbiters' separation, in white high-temperature
+  blanket. Its radiator, behind its slanted slats, faces −X: the default pose keeps the
+  Sun on the +X side, so the radiator stays in shade, as the real one must. Its wing is
+  part mirrors, turned obliquely to the Sun.
+
+(BepiColombo and Psyche were first built in code, with three.js; Blender replaced that.)
 
 ## In the 3D view
 

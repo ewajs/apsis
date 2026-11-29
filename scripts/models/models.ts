@@ -2,8 +2,8 @@
  * Builds the spacecraft models (ADR 0013, docs/guides/models.md): `npm run models`.
  *
  * Reads `data/models.yaml`; for each spacecraft, takes a free model from its source
- * (downloaded once into `.cache/models/`) or builds our own (in code,
- * `scripts/models/own/<id>.ts`, or in Blender, `scripts/models/blender/<id>.py`); brings it into the shared body frame (metres, centred,
+ * (downloaded once into `.cache/models/`) or builds our own in Blender
+ * (`scripts/models/blender/<id>.py`); brings it into the shared body frame (metres, centred,
  * +Z along the high-gain antenna, +Y along the solar arrays) at its real size;
  * compresses it; and writes `public/models/<id>.glb` and `public/models/index.json`, with
  * the AR files beside each AR copy (`ar-variants.ts`).
@@ -43,7 +43,7 @@ import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 import { format, resolveConfig } from 'prettier';
 import { parse } from 'yaml';
 import { parseModelIndex, type ModelEntry } from '../../src/core/models.ts';
-import { materials } from './own/parts.ts';
+import { materials } from './materials.ts';
 import { writeArVariants } from './ar-variants.ts';
 import { parseObj } from './shape-uv.ts';
 import { threeToDocument } from './three-to-gltf.ts';
@@ -67,8 +67,6 @@ type Recipe = {
   keep?: Box;
   /** Turns, in degrees about x, then y, then z, that bring it into the body frame. */
   rotate?: [number, number, number];
-  /** Our own: built by `scripts/models/own/<id>.ts`. */
-  own?: boolean;
   /**
    * Our own, built in Blender by `scripts/models/blender/<id>.py`, run headless: it
    * writes a GLB in the body frame, which the rest of the pipeline takes as it would a
@@ -88,7 +86,7 @@ type Recipe = {
     keep?: Box;
   }[];
   /**
-   * Source materials (by name) to replace with ours from `own/parts.ts`, where a model
+   * Source materials (by name) to replace with ours from `materials.ts`, where a model
    * comes with placeholder colours: `{ 'bus:black': black }`.
    */
   materials?: Record<string, keyof typeof materials>;
@@ -183,7 +181,7 @@ for (const recipe of recipes) {
     lengthM: recipe.lengthM,
     credit: recipe.credit,
     licence: recipe.licence,
-    ours: recipe.own === true || recipe.blender === true,
+    ours: recipe.blender === true,
     ...(recipe.page && { source: recipe.page }),
     ...(recipe.pointing && { pointing: recipe.pointing }),
   };
@@ -213,14 +211,8 @@ writeFileSync(
 );
 console.log(`Wrote ${index.models.length} model(s) to ${OUT}/`);
 
-/** The model as found: downloaded (once), or built by our own code. */
+/** The model as found: downloaded (once), built in Blender, or put together from parts. */
 async function load(recipe: Recipe): Promise<Document> {
-  if (recipe.own) {
-    const { build } = (await import(`./own/${recipe.id}.ts`)) as {
-      build: () => import('three').Object3D;
-    };
-    return threeToDocument(build());
-  }
   if (recipe.blender) {
     const out = `${CACHE}/${recipe.id}-blender.glb`;
     execFileSync(
@@ -240,7 +232,7 @@ async function load(recipe: Recipe): Promise<Document> {
     return io.read(out);
   }
   if (recipe.parts) return threeToDocument(await fromParts(recipe.id, recipe.parts));
-  if (!recipe.url) throw new Error(`${recipe.id}: needs a url, parts, or own: true`);
+  if (!recipe.url) throw new Error(`${recipe.id}: needs a url, parts, or blender: true`);
   const cached = `${CACHE}/${recipe.id}.glb`;
   if (!existsSync(cached)) {
     const response = await fetch(recipe.url);

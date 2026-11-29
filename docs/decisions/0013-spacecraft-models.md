@@ -9,8 +9,8 @@
 
 - **Sources, in order:** NASA's own models (science.nasa.gov 3D resources and the
   `nasa/NASA-3D-Resources` repository: "free and without copyright", NASA credited as
-  the source); otherwise **our own**, built in code from simple parts and labelled
-  "simplified, made for Apsis" on the card. Every model's credit and licence travel with
+  the source); otherwise **our own**, built in Blender from simple parts (at first in
+  code) and labelled "simplified, made for Apsis" on the card. Every model's credit and licence travel with
   it (`public/models/index.json`) and show on the card.
 - **ESA's SPICE kernels, used** (amended 2026-11-28, v0.7.5, the owner's call): their
   shapes are CC BY-NC 3.0 IGO, which a free, non-commercial app meets with credit. The
