@@ -113,12 +113,18 @@ test('switches between the map and the 3D view', async ({ page }, testInfo) => {
   await expect(page.locator('canvas[data-backend]')).toBeHidden();
 });
 
-test('stays on the map, and says why, when 3D can’t start', async ({ page }) => {
-  // The 3D code fails to load, as on a device or network that can't get it.
-  await page.route(/solar-scene.*\.js$/, (route) => route.abort());
-  await page.goto('./?t=2026-11-23T12:00Z&view=3d');
-  await expect(page.getByRole('status')).toContainText(/vista 3D|3D view/);
-  await expect(page.locator('solar-map')).toBeVisible();
+test.describe('without the 3D code', () => {
+  // The failure makes the page reload once (ADR 0018), and the reloaded page could
+  // otherwise get the code from the service worker's precache.
+  test.use({ serviceWorkers: 'block' });
+
+  test('stays on the map, and says why, when 3D can’t start', async ({ page }) => {
+    // The 3D code fails to load, as on a device or network that can't get it.
+    await page.route(/solar-scene.*\.js$/, (route) => route.abort());
+    await page.goto('./?t=2026-11-23T12:00Z&view=3d');
+    await expect(page.getByRole('status')).toContainText(/vista 3D|3D view/);
+    await expect(page.locator('solar-map')).toBeVisible();
+  });
 });
 
 test.describe('in a Spanish browser', () => {

@@ -63,7 +63,8 @@ sample whatever the TDB/UTC offset). Years load as the instant needs them (see
 While the instant isn't "now", `?t=2026-12-03T16:15Z` in the address follows it (at
 most twice a second while playing, minute precision), so any moment can be shared or
 reloaded; following now, `t` disappears. `?play=day` (or `week`, `month`; `-day`
-backwards) starts playing from the link.
+backwards) starts playing from the link, and is there while it plays at one of those
+speeds, so a reload (an update's, ADR 0018) carries on playing.
 
 ## The time dock
 

@@ -94,16 +94,41 @@ each is shown in its own language, so a visitor finds theirs whatever is showing
 
 - `manifest.webmanifest`: name, colours and icons, which make the app installable;
 - `sw.js`: a service worker that precaches the app shell (HTML, JS, CSS, icons);
-- `registerSW.js`: registers it.
+- the code that registers it, which `main.ts` imports (`virtual:pwa-register`).
 
 The service worker answers the shell's requests from its cache, so the app opens
-offline after the first visit. With `registerType: 'autoUpdate'`, a new deployment
-installs in the background and takes over on the next launch (ADR 0007). Data will
-be cached separately, at runtime, so the daily data refresh doesn't count as an
-update.
+offline after the first visit. Data is cached separately, at runtime, so the daily
+data refresh doesn't count as an update (ADR 0007).
 
-The browser tests check both: the manifest and its icons load, and the app opens with
-the network off.
+### Updates while open
+
+A new deployment installs in the background and **waits** (`registerType: 'prompt'`):
+the open page keeps the old worker, whose precache still has every file the old code
+may load later (the 3D view's, say). `main.ts` then does three things
+([ADR 0018](../decisions/0018-updates-while-open.md)):
+
+1. **Asks for a new version** every 30 minutes and whenever the page comes back on
+   screen (`registration.update()`).
+2. **Waits for a safe moment**, which `updateNow` in `core/updates.ts` decides from what
+   `main.ts` saw: the page has just come back on screen and nobody has touched it, or a
+   minute has gone by without input while time isn't playing at speed; never during a
+   drag, a camera flight, a close-up or AR. It checks every five seconds while a
+   version waits, and on every return.
+3. **Lets it take over and reloads** (`applyUpdate()`, then the worker's
+   `controllerchange`). The address already says where the visitor was (`t`, `play`,
+   `view`, `focus`), so the reload comes back there, and a flag in `sessionStorage`
+   makes the new page say "Apsis se actualizó · v…" once.
+
+If a lazy file is missing anyway (`vite:preloadError`), the page reloads once. Apsis
+reloads itself at most once per tab every ten minutes (`reloadAllowed`), so neither can
+loop.
+
+To try an update by hand: build, serve with `npm run preview`, open the page, build
+again with another version in `package.json`, and wait a minute, or switch tabs and
+back.
+
+The browser tests check the manifest and its icons load, the app opens with the network
+off, the notice after an update's reload, and the one reload when the 3D code is gone.
 
 ## The icon
 

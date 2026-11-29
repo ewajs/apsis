@@ -76,6 +76,8 @@ export default [
             allow('app', elements('core', 'data', 'scene', 'map', 'ui', 'i18n', 'time')),
             // Self-hosted typefaces: their CSS and font files only.
             allow('app', packages('@fontsource-variable/*')),
+            // vite-plugin-pwa's registration, for updates while open (ADR 0018).
+            allow('app', packages('virtual:pwa-register')),
             // The data scripts share core's types and pure parsers, and run on Node.
             allow('scripts', elements('scripts', 'core')),
             allow('scripts', nodeBuiltins),

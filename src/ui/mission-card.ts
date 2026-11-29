@@ -71,7 +71,8 @@ export type Card = {
  * Events: `body-select` with `null` when closed (closing clears the selection);
  * `close-up` (detail: whether to go close up to the model, or back out); `ar-view`
  * (detail: the size, `room` or `real`: show the model in Quick Look; Scene Viewer's
- * are plain links).
+ * are links that open it themselves, and fire it too, so the shell knows AR has the
+ * screen).
  */
 @customElement('mission-card')
 export class MissionCard extends LitElement {
@@ -555,22 +556,14 @@ export class MissionCard extends LitElement {
     return html`<div class="actions">
       ${sizes.map(([size, label]) => {
         const content = html`<span>${label}</span><small>${notes[size]}</small>`;
+        const view = () =>
+          this.dispatchEvent(
+            new CustomEvent<ArSize>('ar-view', { detail: size, bubbles: true, composed: true }),
+          );
+        // Scene Viewer's link opens it by itself; the event only says AR has the screen.
         return ar.viewer === 'scene-viewer'
-          ? html`<a class="close-up ar" href=${ar.href[size]}>${content}</a>`
-          : html`<button
-              type="button"
-              class="close-up ar"
-              @click=${() =>
-                this.dispatchEvent(
-                  new CustomEvent<ArSize>('ar-view', {
-                    detail: size,
-                    bubbles: true,
-                    composed: true,
-                  }),
-                )}
-            >
-              ${content}
-            </button>`;
+          ? html`<a class="close-up ar" href=${ar.href[size]} @click=${view}>${content}</a>`
+          : html`<button type="button" class="close-up ar" @click=${view}>${content}</button>`;
       })}
     </div>`;
   }

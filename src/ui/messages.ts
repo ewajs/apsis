@@ -60,3 +60,7 @@ export function arSizeNotes(model: ModelEntry): Record<ArSize, string> {
 /** When an AR file isn't on the phone and there's no connection to fetch it. */
 export const arOffline = (): string =>
   msg('Sin conexión: este modelo todavía no está guardado en el teléfono.', { id: 'ar-offline' });
+
+/** After the app has reloaded itself into a new version (ADR 0018), with that version. */
+export const appUpdated = (version: string): string =>
+  msg(str`Apsis se actualizó · v${version}`, { id: 'app-updated' });
