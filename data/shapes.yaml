@@ -83,3 +83,18 @@
   credit: Apsis, after Shepard et al. 2021
   licence: MIT
   triangles: 200000
+
+- id: hyperion
+  # P. C. Thomas's shape from Cassini's images, as the PDS Small Bodies Node serves it.
+  url: https://sbn.psi.edu/pds/shape-models/files/SATURN_SMALL_MOONS/hyperion_30k_plt.tab.obj
+  page: https://sbn.psi.edu/pds/shape-models/
+  credit: P. C. Thomas (Cassini), NASA Planetary Data System
+  licence: Public domain
+  triangles: 200000
+
+- id: phoebe
+  url: https://sbn.psi.edu/pds/shape-models/files/phoebe/phoebe_ver512q.tab.obj
+  page: https://sbn.psi.edu/pds/resource/phoebeshape.html
+  credit: R. W. Gaskell (Cassini), NASA Planetary Data System
+  licence: Public domain
+  triangles: 200000

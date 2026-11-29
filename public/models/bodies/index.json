@@ -71,6 +71,20 @@
       "licence": "MIT",
       "source": "https://doi.org/10.3847/PSJ/abfdba",
       "ours": true
+    },
+    {
+      "id": "hyperion",
+      "file": "hyperion.glb",
+      "credit": "P. C. Thomas (Cassini), NASA Planetary Data System",
+      "licence": "Public domain",
+      "source": "https://sbn.psi.edu/pds/shape-models/"
+    },
+    {
+      "id": "phoebe",
+      "file": "phoebe.glb",
+      "credit": "R. W. Gaskell (Cassini), NASA Planetary Data System",
+      "licence": "Public domain",
+      "source": "https://sbn.psi.edu/pds/resource/phoebeshape.html"
     }
   ]
 }

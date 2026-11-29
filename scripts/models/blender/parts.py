@@ -303,7 +303,7 @@ def cells_material(name="cells", colour="#1b2c5c", gap="#9aa0a8", finger="#b9c0c
 BLANKET_TILE_M = 0.7
 
 
-def _object(name, bm, materials, sharp_deg=35):
+def mesh_object(name, bm, materials, sharp_deg=35):
     """An object from a bmesh: its materials, smooth shading with sharp edges kept."""
     mesh = bpy.data.meshes.new(name)
     bm.to_mesh(mesh)
@@ -355,7 +355,7 @@ def box(size, material, at=(0, 0, 0), rotate=(0, 0, 0), bevel=0.01, parent=None,
         bmesh.ops.bevel(bm, geom=bm.edges[:], offset=min(bevel, min(size) / 3), segments=2,
                         profile=0.5, affect="EDGES")
     _box_uv(bm)
-    return place(_object(name, bm, [material]), at, rotate, parent)
+    return place(mesh_object(name, bm, [material]), at, rotate, parent)
 
 
 def prism(sides, radius, height, material, at=(0, 0, 0), rotate=(0, 0, 0), parent=None,
@@ -372,7 +372,7 @@ def prism(sides, radius, height, material, at=(0, 0, 0), rotate=(0, 0, 0), paren
         bmesh.ops.bevel(bm, geom=bm.edges[:], offset=bevel, segments=2, profile=0.5,
                         affect="EDGES")
     _box_uv(bm)
-    return place(_object(name, bm, [material], sharp_deg=50), at, rotate, parent)
+    return place(mesh_object(name, bm, [material], sharp_deg=50), at, rotate, parent)
 
 
 def cylinder(diameter, length, material, at=(0, 0, 0), rotate=(0, 0, 0), parent=None,
@@ -383,7 +383,7 @@ def cylinder(diameter, length, material, at=(0, 0, 0), rotate=(0, 0, 0), parent=
                           radius2=(top_diameter if top_diameter is not None else diameter) / 2,
                           depth=length, matrix=Matrix.Translation((0, 0, length / 2)))
     _box_uv(bm)
-    return place(_object(name, bm, [material]), at, rotate, parent)
+    return place(mesh_object(name, bm, [material]), at, rotate, parent)
 
 
 def sphere(diameter, material, at=(0, 0, 0), parent=None, name="sphere", segments=32):
@@ -392,7 +392,7 @@ def sphere(diameter, material, at=(0, 0, 0), parent=None, name="sphere", segment
     bmesh.ops.create_uvsphere(bm, u_segments=segments, v_segments=segments // 2,
                               radius=diameter / 2)
     _box_uv(bm)
-    return place(_object(name, bm, [material], sharp_deg=80), at, (0, 0, 0), parent)
+    return place(mesh_object(name, bm, [material], sharp_deg=80), at, (0, 0, 0), parent)
 
 
 def strut(start, end, diameter, material=None, parent=None, name="strut"):
@@ -435,7 +435,7 @@ def lathe(profile, materials_by_segment, at=(0, 0, 0), rotate=(0, 0, 0), parent=
     bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-6)
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     _box_uv(bm)
-    return place(_object(name, bm, material_list, sharp_deg), at, rotate, parent)
+    return place(mesh_object(name, bm, material_list, sharp_deg), at, rotate, parent)
 
 
 def dish(diameter, depth, front, back=None, rim=0.025, at=(0, 0, 0), rotate=(0, 0, 0),
@@ -540,7 +540,7 @@ def blanket(base, material, pillow=0.7, puff=0.035, seam=0.01, seed=1, name="bla
         bpy.data.meshes.remove(core_mesh)
     base.free()
     _box_uv(out)
-    obj = _object(name, out, [material, mat("seam")], sharp_deg=60)
+    obj = mesh_object(name, out, [material, mat("seam")], sharp_deg=60)
     return place(obj, at, rotate, parent)
 
 
@@ -695,7 +695,7 @@ def solar_panel(width, length, cells, at=(0, 0, 0), rotate=(0, 0, 0), parent=Non
             co = loop.vert.co
             loop[uv].uv = ((co.x - x0) / tile[0], (co.y - y0) / tile[1])
     materials = [back or mat("panel-back"), material, mat("mirror")]
-    obj = _object(name, bm, materials, sharp_deg=30)
+    obj = mesh_object(name, bm, materials, sharp_deg=30)
     return place(obj, at, rotate, parent)
 
 

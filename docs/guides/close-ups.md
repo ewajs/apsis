@@ -131,7 +131,8 @@ satellites out.
 
 ## Real shapes
 
-Phobos, Deimos, Vesta, Didymos, Bennu, Ryugu, Apophis, comet 67P and Arrokoth aren't round.
+Phobos, Deimos, Hyperion, Phoebe, Vesta, Didymos, Bennu, Ryugu, Apophis, comet 67P and
+Arrokoth aren't round.
 Up close they take the shape models their missions published, and Psyche an approximate
 one of ours, built by `npm run shapes` from `data/shapes.yaml` into
 `public/models/bodies/` (with an index the app reads, `core/shapes.ts`):
@@ -148,6 +149,8 @@ one of ours, built by `npm run shapes` from `data/shapes.yaml` into
 | Ryugu    | Hayabusa2 (SfM), Watanabe et al. 2019       | ISAS/JAXA, DARTS                             | ISAS Data Policy | 197 k         |
 | Apophis  | JPL radar shape, PDS Small Bodies Node      | NASA/JPL-Caltech, NASA PDS                   | Public domain    | 4 k           |
 | Psyche   | ours, approximate (Shepard et al. 2021)     | Apsis                                        | MIT              | 82 k          |
+| Hyperion | Thomas (Cassini), PDS Small Bodies Node     | P. C. Thomas, NASA PDS                       | Public domain    | 29 k          |
+| Phoebe   | Gaskell (Cassini), PDS Small Bodies Node    | R. W. Gaskell, NASA PDS                      | Public domain    | 3.1 M → 200 k |
 
 The script simplifies each to at most 200,000 triangles (Meshopt), divides by the body's
 mean radius and turns it into the frame of three's unit sphere, with the sphere's own

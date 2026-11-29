@@ -26,8 +26,8 @@ from mathutils import Vector
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from parts import (  # noqa: E402
-    _object, baffle, blanket, box, box_shape, cells_material, cylinder, dish, export, group,
-    lathe, mat, material, nozzle, place, reset, strut,
+    baffle, blanket, box, box_shape, cells_material, cylinder, dish, export, group,
+    lathe, mat, material, mesh_object, nozzle, place, reset, strut,
 )
 
 BUS = (1.9, 1.22, 1.3)
@@ -68,7 +68,7 @@ def ultraflex(radius, gores, cells, at=(0, 0, 0), rotate=(0, 0, 0), name="ultraf
     front = bm.faces.new([bm.verts.new(v.co + Vector((0, 0, 0.002))) for v in ring])
     front.material_index = 0
     substrate = material("ultraflex-substrate", "#b48a2c", metallic=0.7, roughness=0.4)
-    place(_object(name, bm, [substrate, material_cells], sharp_deg=20), parent=root)
+    place(mesh_object(name, bm, [substrate, material_cells], sharp_deg=20), parent=root)
     # The ribs, and the hub.
     for k in range(gores):
         a = 2 * math.pi * k / gores
