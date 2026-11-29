@@ -740,3 +740,58 @@ def flexible_wing(width, length, cells, at=(0, 0, 0), rotate=(0, 0, 0), parent=N
     cylinder(mast, length, mat("aluminium"), rotate=(-90, 0, 0), parent=root, segments=12)
     box((width + 0.05, 0.08, 0.05), mat("aluminium"), at=(0, length, 0), parent=root)
     return root
+
+
+# --- Small bodies -----------------------------------------------------------------------
+
+
+def rock(semi_axes_km, craters=(), lumps=0.06, seed=1, subdivisions=7):
+    """
+    An approximate small body (for one with no published shape): an ellipsoid of the
+    given semi-axes in km (x towards longitude 0, z north), made lumpy with smooth noise
+    a `lumps` fraction of its size, and dented by `craters`: (longitude°, latitude°,
+    radius°, depth as a fraction of the body's mean radius), each a bowl with a raised
+    rim. Returns the bmesh.
+    """
+    a, b, c = semi_axes_km
+    mean = (a * b * c) ** (1 / 3)
+    bm = bmesh.new()
+    bmesh.ops.create_icosphere(bm, subdivisions=subdivisions, radius=1.0)
+    rng = random.Random(seed)
+    offset = Vector((rng.random() * 100, rng.random() * 100, rng.random() * 100))
+    centres = []
+    for lon, lat, radius_deg, depth in craters:
+        lo, la = math.radians(lon), math.radians(lat)
+        centres.append((Vector((math.cos(la) * math.cos(lo), math.cos(la) * math.sin(lo), math.sin(la))),
+                        math.radians(radius_deg), depth))
+    for v in bm.verts:
+        direction = v.co.normalized()
+        # Two octaves of lumps and a finer roughness, as fractions of the size.
+        bump = (noise.noise(direction * 1.6 + offset) * lumps
+                + noise.noise(direction * 4.0 + offset) * lumps * 0.35
+                + noise.noise(direction * 12.0 + offset) * lumps * 0.08)
+        for centre, radius, depth in centres:
+            angle = direction.angle(centre)
+            t = angle / radius
+            if t < 1:
+                bump -= depth * (1 - t * t)
+            elif t < 1.6:
+                bump += depth * 0.18 * math.sin(math.pi * (t - 1) / 0.6)
+        point = Vector((direction.x * a, direction.y * b, direction.z * c))
+        v.co = point + direction * (bump * mean)
+    bm.normal_update()
+    return bm
+
+
+def export_obj(bm, path=None):
+    """Writes a bmesh as a Wavefront OBJ (vertices and triangles), its units as they are."""
+    path = path or out_path()
+    bmesh.ops.triangulate(bm, faces=bm.faces[:])
+    bm.verts.index_update()
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    with open(path, "w") as out:
+        for v in bm.verts:
+            out.write(f"v {v.co.x:.4f} {v.co.y:.4f} {v.co.z:.4f}\n")
+        for f in bm.faces:
+            out.write("f " + " ".join(str(v.index + 1) for v in f.verts) + "\n")
+    print(f"apsis: wrote {path}")

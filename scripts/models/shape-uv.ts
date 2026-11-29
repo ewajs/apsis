@@ -130,3 +130,65 @@ export function parseObj(text: string): Mesh {
   }
   return { positions: new Float32Array(positions), indices: new Uint32Array(indices) };
 }
+
+/**
+ * Reads a shape given as radii on a latitude–longitude grid (P. Stooke's models in the
+ * PDS): one `longitude latitude radius` per line, in degrees and km, every few degrees,
+ * the 360° column repeating 0°. Makes a vertex at each grid point (one at each pole)
+ * and two triangles per cell, facing out, in the body's frame (x towards longitude 0,
+ * y towards 90° east, z north). With `west`, longitudes count westward, as Stooke's
+ * satellites have them.
+ */
+export function parseRadiusGrid(text: string, { west }: { west: boolean }): Mesh {
+  const radii = new Map<string, number>();
+  const lons = new Set<number>();
+  const lats = new Set<number>();
+  for (const line of text.split('\n')) {
+    const fields = line.trim().split(/\s+/).map(Number);
+    if (fields.length !== 3 || fields.some(Number.isNaN)) continue;
+    const [lon, lat, radius] = fields as [number, number, number];
+    // East longitudes, 0 to 360.
+    const east = (((west ? -lon : lon) % 360) + 360) % 360;
+    lons.add(east);
+    lats.add(lat);
+    radii.set(`${east} ${lat}`, radius);
+  }
+  const lonList = [...lons].sort((a, b) => a - b);
+  const latList = [...lats].sort((a, b) => a - b).filter((lat) => Math.abs(lat) < 90);
+  const positions: number[] = [];
+  const indices: number[] = [];
+  const at = (lon: number, lat: number, radius: number) => {
+    const [l, b] = [(lon * Math.PI) / 180, (lat * Math.PI) / 180];
+    positions.push(
+      radius * Math.cos(b) * Math.cos(l),
+      radius * Math.cos(b) * Math.sin(l),
+      radius * Math.sin(b),
+    );
+    return positions.length / 3 - 1;
+  };
+  const radius = (lon: number, lat: number) => {
+    const r = radii.get(`${lon} ${lat}`);
+    if (r === undefined) throw new Error(`radius grid: no radius at ${lon}°, ${lat}°`);
+    return r;
+  };
+  const mean = (lat: number) =>
+    lonList.reduce((sum, lon) => sum + (radii.get(`${lon} ${lat}`) ?? 0), 0) / lonList.length;
+  const rows = latList.map((lat) => lonList.map((lon) => at(lon, lat, radius(lon, lat))));
+  const south = at(0, -90, mean(-90));
+  const north = at(0, 90, mean(90));
+  const n = lonList.length;
+  // Counter-clockwise seen from outside: east is to the right, north up.
+  for (let j = 0; j + 1 < rows.length; j++) {
+    for (let i = 0; i < n; i++) {
+      const [a, b] = [rows[j]![i]!, rows[j]![(i + 1) % n]!];
+      const [c, d] = [rows[j + 1]![(i + 1) % n]!, rows[j + 1]![i]!];
+      indices.push(a, b, c, a, c, d);
+    }
+  }
+  for (let i = 0; i < n; i++) {
+    const [first, last] = [rows[0]!, rows[rows.length - 1]!];
+    indices.push(south, first[(i + 1) % n]!, first[i]!);
+    indices.push(north, last[i]!, last[(i + 1) % n]!);
+  }
+  return { positions: new Float32Array(positions), indices: new Uint32Array(indices) };
+}

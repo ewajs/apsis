@@ -128,8 +128,9 @@ satellites out.
 
 ## Real shapes
 
-Phobos, Deimos, Vesta, Didymos, Bennu, Ryugu, Apophis, comet 67P and Arrokoth aren't round. Up close they take the shape models
-their missions published, built by `npm run shapes` from `data/shapes.yaml` into
+Phobos, Deimos, Vesta, Didymos, Bennu, Ryugu, Apophis, comet 67P and Arrokoth aren't round.
+Up close they take the shape models their missions published, and Psyche an approximate
+one of ours, built by `npm run shapes` from `data/shapes.yaml` into
 `public/models/bodies/` (with an index the app reads, `core/shapes.ts`):
 
 | Body     | Shape model                                 | Credit                                       | Licence          | Triangles     |
@@ -143,6 +144,7 @@ their missions published, built by `npm run shapes` from `data/shapes.yaml` into
 | Bennu    | OSIRIS-REx (SPC), PDS Small Bodies Node     | NASA/Goddard/U. of Arizona, NASA PDS         | Public domain    | 197 k         |
 | Ryugu    | Hayabusa2 (SfM), Watanabe et al. 2019       | ISAS/JAXA, DARTS                             | ISAS Data Policy | 197 k         |
 | Apophis  | JPL radar shape, PDS Small Bodies Node      | NASA/JPL-Caltech, NASA PDS                   | Public domain    | 4 k           |
+| Psyche   | ours, approximate (Shepard et al. 2021)     | Apsis                                        | MIT              | 82 k          |
 
 The script simplifies each to at most 200,000 triangles (Meshopt), divides by the body's
 mean radius and turns it into the frame of three's unit sphere, with the sphere's own
@@ -153,9 +155,21 @@ moon. It does so once the body is at its true size and at least 16 px across
 (`#showShape`, `scene/body-shapes.ts`); each file is 0.04–1.7 MB. The card credits the
 shape ("Forma 3D: …").
 
-Psyche has no published model: a sphere for now, ours later. Apophis's archive sits behind a
-browser check, so its OBJ was downloaded by hand into `.cache/shapes/apophis.obj` before
-`npm run shapes -- --id apophis`. Ryugu's comes from JAXA's DARTS, under the ISAS data
-policy (free use, ISAS/JAXA credited). Dimorphos's model sits beside
+A shape comes one of three ways (`data/shapes.yaml`):
+
+- **Downloaded** from its `url`, once, into `.cache/shapes/<id>.obj` (or `.tab`).
+- **Put there by hand**, under that name, where the archive turns scripts away (the PDS
+  Small Bodies Node's `sbnarchive` sits behind a browser check): the script stops and
+  says where to put it if it's missing. Apophis's OBJ came that way. Besides OBJ the
+  script reads P. Stooke's radius grids (`.tab`: `longitude latitude radius` every 5°;
+  `parseRadiusGrid`), whose `longitudes` count east or west.
+- **Ours, approximate** (`blender: true`), where no shape was published: a Blender script
+  (`scripts/models/blender/<id>.py`) builds an ellipsoid of the body's published
+  dimensions, lumpy, dented where its images show basins and craters (`rock` in
+  `blender/parts.py`), and writes it as OBJ in km. The card says so ("Forma 3D
+  aproximada, hecha para Apsis"); `page` names the work its dimensions come from.
+
+Psyche's is ours until NASA's Psyche maps it (2029). Ryugu's comes from JAXA's DARTS,
+under the ISAS data policy (free use, ISAS/JAXA credited). Dimorphos's model sits beside
 Didymos's in Hera's kernels (`g_00243mm_spc_obj_dimo_0000n00000_v004.obj`), for when the moon
 is a body of its own.

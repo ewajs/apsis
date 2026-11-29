@@ -63,6 +63,14 @@
       "credit": "NASA/JPL-Caltech (radar shape, Brozović et al.), NASA Planetary Data System",
       "licence": "Public domain",
       "source": "https://sbn.psi.edu/pds/resource/apophis_shape.html"
+    },
+    {
+      "id": "psyche-asteroid",
+      "file": "psyche-asteroid.glb",
+      "credit": "Apsis, after Shepard et al. 2021",
+      "licence": "MIT",
+      "source": "https://doi.org/10.3847/PSJ/abfdba",
+      "ours": true
     }
   ]
 }

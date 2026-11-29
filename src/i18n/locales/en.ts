@@ -84,6 +84,7 @@ export const templates = {
   'card-close-up-out': 'Back to its neighbourhood',
   'ar-offline': 'Offline: this model isn’t saved on this phone yet.',
   'card-shape': '3D shape:',
+  'card-shape-ours': 'Approximate 3D shape, made for Apsis.',
   'card-ar-real': 'Real size (AR)',
   'ar-room-note': str`${0} m · scale 1:${1}`,
   'ar-real-note': str`${0} × ${1} m, ${2} m tall`,

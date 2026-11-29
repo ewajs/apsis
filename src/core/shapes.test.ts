@@ -15,6 +15,14 @@ describe('parseShapeIndex', () => {
     expect(parseShapeIndex(index)).toEqual(index);
   });
 
+  it('accepts our own, approximate shapes, and refuses an `ours` that isn’t true or false', () => {
+    const ours = { ...phobos, id: 'nix', file: 'nix.glb', ours: true };
+    expect(parseShapeIndex({ version: 1, shapes: [ours] }).shapes[0]!.ours).toBe(true);
+    expect(() => parseShapeIndex({ version: 1, shapes: [{ ...ours, ours: 'yes' }] })).toThrow(
+      /shapes\[0\]\.ours must be true or false/,
+    );
+  });
+
   it('lists every problem, and refuses another shape of file', () => {
     expect(() => parseShapeIndex({ version: 1, shapes: [{ ...phobos, credit: '' }, 3] })).toThrow(
       /shapes\[0\]\.credit is missing\n {2}shapes\[1\] is not an object/,
