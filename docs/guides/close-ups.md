@@ -74,6 +74,11 @@ orbit insertion. Their two-hour orbits get no hourly periapsis samples (only orb
 longer than two days do): a dozen extra requests a day for each, while their daily
 elements are already close. Tianwen-1 is left out: Horizons has only its cruise.
 
+Around Mercury and Venus (8.1): MESSENGER from 19 March 2011 until it struck Mercury on
+30 April 2015 (12-hour, then 8-hour orbits: no periapsis samples), and Akatsuki from
+8 December 2015 until its last tracking on 26 April 2024 (orbits of about ten days, so
+hourly elements around each periapsis).
+
 Dawn (Vesta, Ceres) and Rosetta (67P) are deferred: Horizons gives no orbital elements
 around small bodies ("required masses not defined").
 

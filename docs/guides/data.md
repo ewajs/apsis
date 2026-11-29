@@ -140,32 +140,35 @@ Coverage is what Horizons had on that date; predicted spans grow as missions upd
 them. Status was checked against agency sources only for the missions in the
 catalogue; the rest are checked when they join it, one pull request each.
 
-| Mission            | ID     | Coverage in Horizons    | Status                                                              |
-| ------------------ | ------ | ----------------------- | ------------------------------------------------------------------- |
-| Cassini            | `-82`  | 1997-10-15 → 2017-09-15 | ended, in the catalogue (3.5)                                       |
-| Galileo            | `-77`  | 1989-10-19 → 2003-09-30 | ended 2003-09-21, in the catalogue (4.4)                            |
-| Rosetta            | `-226` | 2004-03-02 → 2016-10-05 | ended 2016-09-30, in the catalogue (4.4)                            |
-| Dawn               | `-203` | 2007-09-27 → 2043-10-30 | ended 2018-11-01, in the catalogue (4.4); drawn until then          |
-| BepiColombo        | `-121` | 2018-10-20 → 2027-04-11 | active, in Mercury orbit since 2026-11-21, in the catalogue (4.3)   |
-| Hera               | `-91`  | 2024-10-07 → 2027-01-13 | active, at Didymos since 2026-11-04, in the catalogue (8.1)         |
-| OSIRIS-REx / APEX  | `-64`  | 2016-09-08 → 2030-03-22 | active, on to Apophis, in the catalogue (8.1)                       |
-| Hayabusa2          | `-37`  | 2014-12-03 → 2027-02-19 | active, on to 1998 KY26, in the catalogue (8.1)                     |
-| DART               | `-135` | 2021-11-24 → 2099-01-01 | ended 2022-09-26 (impact), in the catalogue (8.1); at Didymos after |
-| JUICE              | `-28`  | 2023-04-14 → 2031-07-21 | to check                                                            |
-| Europa Clipper     | `-159` | 2024-10-14 → 2034-09-03 | active, in the catalogue                                            |
-| Psyche             | `-255` | 2023-10-13 → 2029-02-24 | active, in the catalogue                                            |
-| Juno               | `-61`  | 2011-08-05 → 2028-09-02 | active, in the catalogue                                            |
-| Lucy               | `-49`  | 2021-10-16 → 2033-03-13 | to check                                                            |
-| Parker Solar Probe | `-96`  | 2018-08-12 → 2030-01-01 | active, in the catalogue                                            |
-| Solar Orbiter      | `-144` | 2020-02-10 → 2030-11-20 | to check                                                            |
-| New Horizons       | `-98`  | 2006-01-19 → 2050-01-01 | active, in the catalogue (4.3)                                      |
-| James Webb (JWST)  | `-170` | 2021-12-25 → 2031-11-16 | active, in the catalogue (4.3)                                      |
-| Voyager 1          | `-31`  | 1977-09-05 → 2100-01-01 | active, in the catalogue                                            |
-| Voyager 2          | `-32`  | 1977-08-20 → 2100-01-01 | active, in the catalogue (8.1)                                      |
-| Pioneer 10         | `-23`  | 1972-03-03 → 2050-01-01 | last signal 2003-01-23, in the catalogue (8.1); drawn until then    |
-| Pioneer 11         | `-24`  | 1973-04-06 → 2050-01-01 | contact lost 1995-09-30, in the catalogue (8.1); drawn until then   |
-| MMX                | `-239` | 2026-10-19 → 2026-12-21 | launched Oct 2026; short span                                       |
-| Tianwen-2          | none   | not in Horizons         | joins with `horizons: null`                                         |
+| Mission            | ID     | Coverage in Horizons    | Status                                                                                                     |
+| ------------------ | ------ | ----------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Cassini            | `-82`  | 1997-10-15 → 2017-09-15 | ended, in the catalogue (3.5)                                                                              |
+| Galileo            | `-77`  | 1989-10-19 → 2003-09-30 | ended 2003-09-21, in the catalogue (4.4)                                                                   |
+| Rosetta            | `-226` | 2004-03-02 → 2016-10-05 | ended 2016-09-30, in the catalogue (4.4)                                                                   |
+| Dawn               | `-203` | 2007-09-27 → 2043-10-30 | ended 2018-11-01, in the catalogue (4.4); drawn until then                                                 |
+| BepiColombo        | `-121` | 2018-10-20 → 2027-04-11 | active, in Mercury orbit since 2026-11-21, in the catalogue (4.3)                                          |
+| Hera               | `-91`  | 2024-10-07 → 2027-01-13 | active, at Didymos since 2026-11-04, in the catalogue (8.1)                                                |
+| OSIRIS-REx / APEX  | `-64`  | 2016-09-08 → 2030-03-22 | active, on to Apophis, in the catalogue (8.1)                                                              |
+| Hayabusa2          | `-37`  | 2014-12-03 → 2027-02-19 | active, on to 1998 KY26, in the catalogue (8.1)                                                            |
+| DART               | `-135` | 2021-11-24 → 2099-01-01 | ended 2022-09-26 (impact), in the catalogue (8.1); at Didymos after                                        |
+| JUICE              | `-28`  | 2023-04-14 → 2031-07-21 | to check                                                                                                   |
+| Europa Clipper     | `-159` | 2024-10-14 → 2034-09-03 | active, in the catalogue                                                                                   |
+| Psyche             | `-255` | 2023-10-13 → 2029-02-24 | active, in the catalogue                                                                                   |
+| Juno               | `-61`  | 2011-08-05 → 2028-09-02 | active, in the catalogue                                                                                   |
+| Lucy               | `-49`  | 2021-10-16 → 2033-03-13 | to check                                                                                                   |
+| Parker Solar Probe | `-96`  | 2018-08-12 → 2030-01-01 | active, in the catalogue                                                                                   |
+| Solar Orbiter      | `-144` | 2020-02-10 → 2030-11-20 | to check                                                                                                   |
+| New Horizons       | `-98`  | 2006-01-19 → 2050-01-01 | active, in the catalogue (4.3)                                                                             |
+| James Webb (JWST)  | `-170` | 2021-12-25 → 2031-11-16 | active, in the catalogue (4.3)                                                                             |
+| Voyager 1          | `-31`  | 1977-09-05 → 2100-01-01 | active, in the catalogue                                                                                   |
+| Voyager 2          | `-32`  | 1977-08-20 → 2100-01-01 | active, in the catalogue (8.1)                                                                             |
+| Pioneer 10         | `-23`  | 1972-03-03 → 2050-01-01 | last signal 2003-01-23, in the catalogue (8.1); drawn until then                                           |
+| Pioneer 11         | `-24`  | 1973-04-06 → 2050-01-01 | contact lost 1995-09-30, in the catalogue (8.1); drawn until then                                          |
+| Ulysses            | `-55`  | 1990-10-06 → 2050-01-01 | ended 2009-06-30, in the catalogue (8.1); drawn until then                                                 |
+| MESSENGER          | `-236` | 2004-08-03 → 2015-05-01 | ended 2015-04-30 (impact), in the catalogue (8.1)                                                          |
+| Akatsuki           | `-5`   | 2010-05-21 → 2025-08-24 | contact lost April 2024, ended 2025-09-18; in the catalogue (8.1), drawn to the last tracking (2024-04-26) |
+| MMX                | `-239` | 2026-10-19 → 2026-12-21 | launched Oct 2026; short span                                                                              |
+| Tianwen-2          | none   | not in Horizons         | joins with `horizons: null`                                                                                |
 
 Notes:
 

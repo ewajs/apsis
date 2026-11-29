@@ -2,12 +2,14 @@ import { describe, expect, it } from 'vitest';
 import earth from '../../tests/fixtures/horizons/earth-new-year.json';
 import {
   assertValidSamples,
+  beyondItsSpan,
   chunkByYear,
   chunkPath,
   CHUNK_FORMAT,
   mergeSamples,
   tdbSecondsFromJulianDate,
   yearOf,
+  type Chunk,
   type Sample,
 } from './ephemeris.ts';
 import { parseVectors } from './horizons.ts';
@@ -55,6 +57,35 @@ describe('assertValidSamples', () => {
     expect(() => assertValidSamples([at(0)], 'one')).toThrow(/need at least 2/);
     expect(() => assertValidSamples([at(DAY), at(DAY)], 'same')).toThrow(/not later/);
     expect(() => assertValidSamples([at(0), [DAY, NaN, 0, 0, 0, 0, 0]], 'nan')).toThrow(/finite/);
+  });
+});
+
+describe('beyondItsSpan', () => {
+  const chunk = (year: number, from: number, to: number): Chunk => ({
+    format: CHUNK_FORMAT,
+    body: 'probe',
+    horizonsId: '-1',
+    year,
+    samples: [at(from), at(to)],
+  });
+  // Launched on day 100 of the first year, ended on day 50 of the last.
+  const chunks = new Map([
+    [1, chunk(1, 100 * DAY, 400 * DAY)],
+    [3, chunk(3, 730 * DAY, 780 * DAY)],
+  ]);
+
+  it('is true before the first sample and after the last', () => {
+    expect(beyondItsSpan(chunks, [1, 2, 3], 50 * DAY)).toBe(true);
+    expect(beyondItsSpan(chunks, [1, 2, 3], 800 * DAY)).toBe(true);
+  });
+
+  it('is false in between, where a missing position is a real gap', () => {
+    expect(beyondItsSpan(chunks, [1, 2, 3], 200 * DAY)).toBe(false);
+    expect(beyondItsSpan(chunks, [1, 2, 3], 760 * DAY)).toBe(false);
+  });
+
+  it("can't tell while the first or last year isn't loaded", () => {
+    expect(beyondItsSpan(new Map(), [1, 2, 3], 50 * DAY)).toBe(false);
   });
 });
 

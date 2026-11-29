@@ -955,3 +955,134 @@
     es: 'La primera nave en visitar Saturno, en 1979: descubrió el anillo F y abrió el camino a las Voyager. Antes había pasado por Júpiter más cerca que su gemela, la Pioneer 10. Lleva la misma placa, para quien la encuentre.'
     en: 'The first spacecraft to visit Saturn, in 1979: it found the F ring and paved the way for the Voyagers. Before that it passed closer to Jupiter than its twin, Pioneer 10. It carries the same plaque, for whoever finds it.'
   links: [https://science.nasa.gov/mission/pioneer-11/]
+
+- id: ulysses
+  name: Ulysses
+  agency: ESA / NASA
+  launch: 1990-10-06
+  target: { es: los polos del Sol, en: the Sun's poles }
+  status: ended
+  horizons: '-55'
+  # Horizons runs to 2050; past the end of the mission that is a prediction.
+  coverage: { from: 1990-10-07, to: 2009-06-30 }
+  milestones:
+    - {
+        date: 1992-02-08,
+        encounter: true,
+        es: 'Pasa por Júpiter, que lo saca del plano de los planetas',
+        en: "Swings past Jupiter, which flings it out of the planets' plane",
+      }
+    - {
+        date: 1994-09,
+        es: Es la primera nave en pasar sobre el polo sur del Sol,
+        en: Becomes the first spacecraft to pass over the Sun's south pole,
+      }
+    - { date: 1995-07, es: Pasa sobre el polo norte del Sol, en: Passes over the Sun's north pole }
+    - {
+        date: 2000-11,
+        es: 'Vuelve sobre el polo sur, con el Sol en plena actividad',
+        en: 'Back over the south pole, with the Sun at its most active',
+      }
+    - { date: 2009-06-30, es: Termina la misión, en: The mission ends }
+  blurb:
+    es: La única nave que voló sobre los polos del Sol. Júpiter la sacó del plano de los planetas y durante casi 19 años dio vueltas al Sol de polo a polo, con el Sol en calma y en plena actividad.
+    en: The only spacecraft to have flown over the Sun's poles. Jupiter flung it out of the planets' plane, and for almost 19 years it circled the Sun from pole to pole, with the Sun both quiet and at its most active.
+  links: [https://www.esa.int/Science_Exploration/Space_Science/Ulysses_overview]
+
+- id: messenger
+  name: MESSENGER
+  agency: NASA
+  launch: 2004-08-03
+  target: { es: Mercurio, en: Mercury }
+  status: ended
+  horizons: '-236'
+  coverage: { from: 2004-08-04, to: 2015-04-30 }
+  orbiting: { body: mercury, from: 2011-03-19, to: 2015-04-30 }
+  milestones:
+    - {
+        date: 2005-08-02,
+        encounter: true,
+        es: Pasa por la Tierra para tomar impulso,
+        en: Swings past Earth for a boost,
+      }
+    - {
+        date: 2006-10-24,
+        encounter: true,
+        es: Pasa por Venus para frenar,
+        en: Swings past Venus to slow down,
+      }
+    - {
+        date: 2007-06-05,
+        encounter: true,
+        es: Pasa otra vez por Venus,
+        en: Swings past Venus again,
+      }
+    - {
+        date: 2008-01-14,
+        encounter: true,
+        es: Primera pasada por Mercurio,
+        en: First Mercury flyby,
+      }
+    - {
+        date: 2008-10-06,
+        encounter: true,
+        es: Segunda pasada por Mercurio,
+        en: Second Mercury flyby,
+      }
+    - {
+        date: 2009-09-29,
+        encounter: true,
+        es: Tercera pasada por Mercurio,
+        en: Third Mercury flyby,
+      }
+    - {
+        date: 2011-03-18,
+        encounter: true,
+        es: Es la primera nave en entrar en órbita de Mercurio,
+        en: Becomes the first spacecraft to orbit Mercury,
+      }
+    - {
+        date: 2012-11-29,
+        es: Confirma hielo de agua en cráteres de los polos que nunca ven el Sol,
+        en: Confirms water ice in polar craters that never see the Sun,
+      }
+    - {
+        date: 2015-04-30,
+        es: Se queda sin combustible y cae sobre Mercurio,
+        en: 'Runs out of fuel and crashes into Mercury',
+      }
+  blurb:
+    es: La primera nave en orbitar Mercurio. Tardó casi siete años en llegar, pasando por la Tierra, Venus y el mismo Mercurio para frenar; lo mapeó entero y encontró hielo en los cráteres de sus polos, a pesar de ser el planeta más cercano al Sol.
+    en: The first spacecraft to orbit Mercury. It took almost seven years to get there, swinging past Earth, Venus and Mercury itself to slow down; it mapped the whole planet and found ice in its polar craters, though it is the planet closest to the Sun.
+  links: [https://science.nasa.gov/mission/messenger/]
+
+- id: akatsuki
+  name: Akatsuki
+  agency: JAXA
+  launch: 2010-05-20
+  target: { es: Venus, en: Venus }
+  status: ended
+  horizons: '-5'
+  # Horizons runs to 2025-08-24, but past the last tracking (contact was lost in April
+  # 2024) that is a prediction.
+  coverage: { from: 2010-05-22, to: 2024-04-26 }
+  orbiting: { body: venus, from: 2015-12-08, to: 2024-04-26 }
+  milestones:
+    - {
+        date: 2010-12-07,
+        encounter: true,
+        es: 'Le falla el motor al frenar y pasa de largo por Venus',
+        en: 'Its engine fails as it brakes, and it flies past Venus',
+      }
+    - {
+        date: 2015-12-07,
+        encounter: true,
+        es: 'Cinco años después, entra en órbita de Venus en un segundo intento',
+        en: 'Five years later, enters orbit around Venus at a second attempt',
+      }
+    - { date: 2024-04, es: Se pierde el contacto, en: Contact is lost }
+    - { date: 2025-09-18, es: JAXA da por terminada la misión, en: JAXA declares the mission over }
+  blurb:
+    es: 'Estudió el clima de Venus: sus nubes de ácido sulfúrico y los vientos que dan la vuelta al planeta 60 veces más rápido de lo que el planeta gira. Llegó en un segundo intento, cinco años después de pasar de largo, frenando con sus propulsores chicos.'
+    en: "Studied Venus's weather: its sulphuric acid clouds and the winds that circle the planet 60 times faster than the planet turns. It got there at a second attempt, five years after flying past, braking with its small thrusters."
+  links: [https://global.jaxa.jp/projects/sas/planet_c/]
