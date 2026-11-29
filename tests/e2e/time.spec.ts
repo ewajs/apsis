@@ -171,6 +171,30 @@ test('goes back to Cassini at Saturn and Voyager 1 at Jupiter', async ({ page })
   await expect(page.locator('solar-map [data-body="cassini"]')).toHaveCount(0);
 });
 
+test('reaches ten years ahead, and says a mission’s future is its flight plan', async ({
+  page,
+}) => {
+  await page.goto('./?view=2d&focus=europa-clipper');
+  const card = page.locator('object-card');
+  await expect(card).toBeVisible();
+  // Now: measured, no note.
+  await expect(card.getByText(/Flight plan|Plan de vuelo/)).toHaveCount(0);
+  const date = page.locator('time-slider').getByRole('slider', { name: /Date shown|Fecha/ });
+  // Enabled once the data, and so its span, has arrived.
+  await expect(date).toBeEnabled();
+  const end = Number(await date.getAttribute('max'));
+  expect(end - Date.now()).toBeGreaterThan(9.9 * 365 * DAY_MS);
+  // At Jupiter in 2031: its plan, said so.
+  await date.evaluate(
+    (input: HTMLInputElement, value) => {
+      input.value = String(value);
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    },
+    Date.UTC(2031, 0, 1),
+  );
+  await expect(card.getByText(/Flight plan|Plan de vuelo/)).toBeVisible();
+});
+
 test('keeps the time dock still while the date changes', async ({ page }) => {
   await page.goto('./?view=2d&t=2026-11-23T20:32Z');
   await expect(page.locator('solar-map [data-body="earth"]')).toBeAttached();

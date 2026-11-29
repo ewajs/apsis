@@ -25,10 +25,12 @@ export function position(sample: Sample): Vector3 {
 /**
  * Version of the index format. 2 since the archive (ADR 0011): each year says whether
  * it's archived or live. 3 since the close-ups (ADR 0015): a body may have a track of
- * orbital elements around a parent, and moons have only that. Each file type versions
- * its own shape: a state chunk is still format 2, a track chunk 1.
+ * orbital elements around a parent, and moons have only that. 4 since the future (ADR
+ * 0022): the span reaches 10 years ahead, and `planFrom` says where the flight plans
+ * begin. Each file type versions its own shape: a state chunk is still format 2, a track
+ * chunk 1.
  */
-export const DATA_FORMAT = 3;
+export const DATA_FORMAT = 4;
 /** Version of a state chunk's format (unchanged since the archive, ADR 0011). */
 export const CHUNK_FORMAT = 2;
 /** Version of a track chunk's format (ADR 0015). */
@@ -71,8 +73,13 @@ export type DataIndex = {
   format: typeof DATA_FORMAT;
   /** When the live data was fetched, ISO 8601 UTC. */
   fetchedAt: string;
-  /** The span of the live data, as calendar dates (TDB). */
+  /** The span of the live data, as calendar dates (TDB): to 10 years ahead (ADR 0022). */
   span: { start: string; stop: string };
+  /**
+   * From this date (TDB) on, a spacecraft's positions are its flight plan, which may still
+   * change: 60 days after the data was fetched (ADR 0022).
+   */
+  planFrom: string;
   bodies: {
     id: string;
     /** Its Horizons ID; a satellite from CelesTrak has none. */

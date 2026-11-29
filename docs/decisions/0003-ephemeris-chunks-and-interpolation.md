@@ -1,7 +1,8 @@
 # 0003. Ephemeris chunks and interpolation
 
 - Status: Accepted; the format and interpolation in M1, the archive and loading on
-  demand in M3.
+  demand in M3. Amended 2026-11-29 (ADR 0022): the live window reaches 10 years ahead,
+  a spacecraft's flight plan past 60 days.
 - Date: 2026-11-22
 
 ## Decision
@@ -29,7 +30,7 @@ repeats the first sample of the next year, so interpolation never needs two file
 - _Live_: chunks that may still change (active missions, whose predicted
   trajectories are revised after each manoeuvre). The build fetches them fresh and
   they are not committed. In M1 the live window is 60 days either side of the build
-  date, at a 1-day step.
+  date, at a 1-day step; since step 10.5, to 10 years ahead (ADR 0022).
 - _Archived_: chunks that will never change (an ended mission's whole trajectory,
   planets for past years). They are fetched once by a manual script, committed under
   `data/archive/`, and copied into the build as they are.

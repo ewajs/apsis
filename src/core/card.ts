@@ -66,6 +66,11 @@ export type CardView = {
   live: LiveRow[] | null;
   /** Whether that position is computed from daily orbital elements (ADR 0015). */
   computed: boolean;
+  /**
+   * When that position isn't the spacecraft's measured path (ADR 0022): its `plan`, which
+   * may still change.
+   */
+  estimate?: 'plan';
   /** What a small body is. */
   class?: SmallBodyClass;
   /** An irregular body's real shape, for its credit. */
@@ -105,8 +110,9 @@ const GROUPS: readonly ObjectKind[] = ['planet', 'moon', 'small', 'spacecraft'];
 /**
  * The card for `object` at `instantMs` (UTC ms), in `lang`.
  * @param context `position`: its distances and speed now (`factsAt`), or `null` with no
- *   position; `computed`: whether that comes from daily orbital elements; `aroundEarth`:
- *   a satellite's orbit, which its numbers then come from.
+ *   position; `computed`: whether that comes from daily orbital elements; `estimate`: what
+ *   kind of guess the position is, if it is one; `aroundEarth`: a satellite's orbit, which
+ *   its numbers then come from.
  * @example cardView(jupiter, Date.UTC(2026, 10, 29), { lang: 'es', position })
  *   // { name: 'Júpiter', up: 'solar-system', down: [{ kind: 'moon', … }, …], … }
  */
@@ -117,10 +123,11 @@ export function cardView(
     lang: Lang;
     position: Facts | null;
     computed?: boolean;
+    estimate?: CardView['estimate'];
     aroundEarth?: AroundEarth;
   },
 ): CardView {
-  const { lang, position, computed = false, aroundEarth } = context;
+  const { lang, position, computed = false, estimate, aroundEarth } = context;
   const parent = aroundAt(object, instantMs);
   const natural = object.kind !== 'spacecraft' ? object : undefined;
   const view: CardView = {
@@ -129,6 +136,7 @@ export function cardView(
     name: object.name[lang],
     live: aroundEarth ? earthRows(aroundEarth) : position && liveRows(object, position),
     computed: computed && position !== null,
+    ...(estimate && position && { estimate }),
     facts: (natural?.facts ?? []).map(({ label, value }) => ({
       label: label[lang],
       value: value[lang],

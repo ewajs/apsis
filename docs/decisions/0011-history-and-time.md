@@ -1,6 +1,8 @@
 # 0011. Every mission's history, and moving through time
 
 - Status: Accepted 2026-11-23, with the owner's answers below; implementation in M3.
+  Amended 2026-11-29 (ADR 0022): the live part runs to 10 years ahead, and so does the
+  slider.
 - Builds on ADR 0003 (chunks), 0007 (caching) and 0008 (delivery).
 
 ## Goal
@@ -22,7 +24,8 @@ launch ──────────── archive: whole past years, committed
   Ended missions (Cassini) are archived whole when they join the catalogue.
 - **Live:** from 1 January of the current year to 60 days ahead, fetched on every build
   (weekly, ADR 0008), exactly as today but starting at the year's start instead of 60
-  days back. It's never committed.
+  days back. It's never committed. (Since step 10.5, to 10 years ahead: every body's
+  ephemeris and each mission's flight plan, ADR 0022.)
 - **The year rolls over once a year:** in January, `npm run data:archive -- --year 2026`
   fetches last year whole and commits it (a small PR). Until it's done, nothing
   breaks: the live window still covers the last 60 days.

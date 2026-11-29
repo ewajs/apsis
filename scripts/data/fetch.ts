@@ -2,7 +2,8 @@
  * Builds the data folder the app loads (ADR 0002, 0003, 0009, 0010, 0011):
  *
  * - `live/<body>/<year>.json`: fetched from JPL Horizons now, from the earlier of
- *   1 January and 60 days ago, to 60 days ahead, skipping years already archived;
+ *   1 January and 60 days ago, to 10 years ahead (clipped to each spacecraft's coverage:
+ *   beyond 60 days, its flight plan), skipping years already archived;
  * - `archive/<body>/<year>.json`: copied from the committed `data/archive/`;
  * - `index.json` (every body's years, and where each is, and the satellites' orbital
  *   data from CelesTrak, ADR 0016), `objects.json` (every `data/objects/*.yaml`,
@@ -30,8 +31,13 @@ import { readObjects, readSpacecraft } from './objects.ts';
 import { fetchSatellite } from './celestrak.ts';
 import { fetchTrack, fetchWithEncounters } from './horizons-client.ts';
 
-/** Days of data ahead of today (and at least behind): how long the site stays right. */
+/**
+ * Days of data behind today at least, and ahead of it before a spacecraft's positions
+ * count as its flight plan (ADR 0022): how long the site stays right without a build.
+ */
 const LIVE_WINDOW_DAYS = 60;
+/** Years ahead the timeline reaches: planets, moons and every mission's plan (ADR 0022). */
+const FUTURE_YEARS = 10;
 /** The step for every body; encounters get hourly samples around them. */
 const STEP = '1d';
 
@@ -61,13 +67,16 @@ const thisYear = new Date(now).getUTCFullYear();
 // From 1 January, or 60 days back if that's earlier (in January, before last year is
 // archived, the last two months are still there).
 const start = isoDate(Math.min(Date.UTC(thisYear, 0, 1), now - LIVE_WINDOW_DAYS * DAY_MS));
-const stop = isoDate(now + LIVE_WINDOW_DAYS * DAY_MS);
+const today = new Date(now);
+const stop = isoDate(Date.UTC(thisYear + FUTURE_YEARS, today.getUTCMonth(), today.getUTCDate()));
+const planFrom = isoDate(now + LIVE_WINDOW_DAYS * DAY_MS);
 console.log(`Fetching ${bodies.length} bodies from Horizons, ${start} to ${stop}, step ${STEP}`);
 
 const index: DataIndex = {
   format: DATA_FORMAT,
   fetchedAt: new Date(now).toISOString(),
   span: { start, stop },
+  planFrom,
   bodies: [],
 };
 const files: [string, unknown][] = [];

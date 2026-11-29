@@ -39,6 +39,7 @@ export const templates = {
   'card-light-time': 'A signal from Earth takes',
   'card-speed': 'Speed relative to the Sun',
   'card-no-position': 'No position for this date.',
+  'card-plan': 'Flight plan: it may change.',
   'card-last': 'Last milestone',
   'card-next': 'Next milestone',
   'card-more-object': str`More about ${0}`,

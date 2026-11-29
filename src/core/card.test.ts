@@ -156,6 +156,16 @@ describe('cardView', () => {
     );
   });
 
+  it('says when a position is a flight plan, only when there is one', () => {
+    expect(cardView(get('juno'), now, { lang: 'es', position, estimate: 'plan' }).estimate).toBe(
+      'plan',
+    );
+    expect(cardView(get('juno'), now, { lang: 'es', position }).estimate).toBeUndefined();
+    expect(
+      cardView(get('juno'), now, { lang: 'es', position: null, estimate: 'plan' }).estimate,
+    ).toBeUndefined();
+  });
+
   it("tells a spacecraft's mission, its milestones around the instant, and goes up", () => {
     const juno = cardView(get('juno'), now, { lang: 'es', position });
     expect(juno.mission).toEqual({

@@ -11,14 +11,14 @@ installable web app (PWA) in Spanish (Argentina) and English, hosted on GitHub P
 An _apsis_ is one of the two extreme points of an orbit: the closest and the
 farthest from the body it goes around.
 
-**Status:** v0.9.0. Where 36 missions are and have been, from 1972 to two months
-ahead, in a 3D solar system, from any angle or from straight above; search for any object or tap it, from the Sun
+**Status:** v0.9.0. Where 36 missions are, have been and plan to go, from 1972 to ten
+years ahead, in a 3D solar system, from any angle or from straight above; search for any object or tap it, from the Sun
 to a spacecraft, read its card and look through its pictures, go straight to a spacecraft's
 model, and on a phone see any planet, moon, small body or spacecraft in your room, or the
 whole solar system on your table, in AR. Close up: orbiters on their orbits around Jupiter, Saturn, Mercury,
 Venus and Mars, 27 moons, dwarf planets, asteroids and a comet, many in their real shapes,
 and the ISS, Hubble and Tiangong around Earth; the 3D camera turns with what you look at.
-Next: time by events, and the future. [The plan](docs/PLAN.md) lists the milestones, and
+Next: time by events. [The plan](docs/PLAN.md) lists the milestones, and
 [the decisions](docs/decisions/README.md) explain the design.
 [Open it](https://ewajs.github.io/apsis/).
 
