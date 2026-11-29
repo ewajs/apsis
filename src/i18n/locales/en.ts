@@ -6,7 +6,7 @@ export const templates = {
   tagline: 'Where are they now?',
   'credit-horizons': 'Positions: JPL Horizons, NASA/JPL-Caltech.',
   'credit-shapes':
-    'Shapes of Phobos, Deimos, Vesta, Didymos, comet 67P and Arrokoth: models published by NASA (PDS) and ESA (Rosetta and its SPICE service). Each card says where its own comes from.',
+    'Shapes of Phobos, Deimos, Vesta, Didymos, Bennu, Ryugu, Apophis, comet 67P and Arrokoth: models published by NASA (PDS), ESA (Rosetta and its SPICE service) and JAXA (Hayabusa2). Each card says where its own comes from.',
   'credit-celestrak': 'Satellites around Earth: orbital data from CelesTrak, computed in Apsis.',
   'data-date': str`Data as of ${0}`,
   sun: 'Sun',

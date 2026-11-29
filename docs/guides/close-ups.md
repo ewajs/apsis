@@ -89,8 +89,8 @@ apparition. Moons and small bodies have only a track: the scripts fetch no helio
 states for them (`TRACK_ONLY`).
 
 They're drawn at least 5 px across, with their orbits around the Sun (fainter on the
-map), Pluto, Ceres and Vesta with their maps, the rest in a plain rock colour. Vesta,
-Didymos, 67P and Arrokoth, like Phobos, take their real shapes up close (below). The picker lists them in a group of their own, and each
+map), Pluto, Ceres, Vesta and Bennu with their maps, the rest in a plain rock colour. Vesta,
+Didymos, Bennu, Ryugu, Apophis, 67P and Arrokoth, like Phobos, take their real shapes up close (below). The picker lists them in a group of their own, and each
 card says what it is ("Planeta enano", "Cometa"…).
 
 ## The moons
@@ -123,7 +123,7 @@ satellites out.
 
 ## Real shapes
 
-Phobos, Deimos, Vesta, Didymos, comet 67P and Arrokoth aren't round. Up close they take the shape models
+Phobos, Deimos, Vesta, Didymos, Bennu, Ryugu, Apophis, comet 67P and Arrokoth aren't round. Up close they take the shape models
 their missions published, built by `npm run shapes` from `data/shapes.yaml` into
 `public/models/bodies/` (with an index the app reads, `core/shapes.ts`):
 
@@ -135,6 +135,9 @@ their missions published, built by `npm run shapes` from `data/shapes.yaml` into
 | 67P      | Rosetta OSIRIS SHAP2, PDS Small Bodies Node | ESA/Rosetta/MPS for OSIRIS Team (…/DASP/IDA) | CC BY-SA 3.0 IGO | 1.3 M → 200 k |
 | Arrokoth | New Horizons, Porter et al. 2024, PDS       | NASA/JHUAPL/SwRI, NASA PDS                   | Public domain    | 41 k          |
 | Didymos  | DART (SPC), among Hera's SPICE kernels      | NASA/JHUAPL (DART); ESA SPICE Service, Hera  | CC BY-NC 3.0 IGO | 3.1 M → 200 k |
+| Bennu    | OSIRIS-REx (SPC), PDS Small Bodies Node     | NASA/Goddard/U. of Arizona, NASA PDS         | Public domain    | 197 k         |
+| Ryugu    | Hayabusa2 (SfM), Watanabe et al. 2019       | ISAS/JAXA, DARTS                             | ISAS Data Policy | 197 k         |
+| Apophis  | JPL radar shape, PDS Small Bodies Node      | NASA/JPL-Caltech, NASA PDS                   | Public domain    | 4 k           |
 
 The script simplifies each to at most 200,000 triangles (Meshopt), divides by the body's
 mean radius and turns it into the frame of three's unit sphere, with the sphere's own
@@ -145,7 +148,9 @@ moon. It does so once the body is at its true size and at least 16 px across
 (`#showShape`, `scene/body-shapes.ts`); each file is 0.04–1.7 MB. The card credits the
 shape ("Forma 3D: …").
 
-Psyche has no published model: a sphere for now, ours later; Bennu, Ryugu and Apophis
-are spheres until theirs arrive. Dimorphos's model sits beside
+Psyche has no published model: a sphere for now, ours later. Apophis's archive sits behind a
+browser check, so its OBJ was downloaded by hand into `.cache/shapes/apophis.obj` before
+`npm run shapes -- --id apophis`. Ryugu's comes from JAXA's DARTS, under the ISAS data
+policy (free use, ISAS/JAXA credited). Dimorphos's model sits beside
 Didymos's in Hera's kernels (`g_00243mm_spc_obj_dimo_0000n00000_v004.obj`), for when the moon
 is a body of its own.

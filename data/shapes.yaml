@@ -47,3 +47,28 @@
   credit: NASA/JHUAPL (DART); ESA SPICE Service and the Hera team, converted by Apsis
   licence: CC BY-NC 3.0 IGO
   triangles: 200000
+
+- id: bennu
+  # OSIRIS-REx's global shape (SPC), as the PDS Small Bodies Node serves it as OBJ.
+  url: https://sbn.psi.edu/pds/shape-models/files/bennu/orex/bennu.orex.obj
+  page: https://naif.jpl.nasa.gov/pub/naif/pds/pds4/orex/
+  credit: NASA/Goddard/University of Arizona (OSIRIS-REx), NASA Planetary Data System
+  licence: Public domain
+  triangles: 200000
+
+- id: ryugu
+  # Hayabusa2's structure-from-motion shape, the 200 k-face version of Watanabe et al. 2019.
+  url: https://data.darts.isas.jaxa.jp/pub/hayabusa2/paper/Watanabe_2019/SHAPE_SFM_200k_v20180804.obj
+  page: https://data.darts.isas.jaxa.jp/pub/hayabusa2/paper/Watanabe_2019/README.html
+  credit: ISAS/JAXA (Hayabusa2), Watanabe et al. 2019, DARTS at ISAS/JAXA
+  licence: ISAS Data Policy (free use, credit ISAS/JAXA)
+  triangles: 200000
+
+- id: apophis
+  # The radar shape (JPL). Its archive sits behind a browser check: downloaded by hand into
+  # .cache/shapes/apophis.obj.
+  url: https://sbnarchive.psi.edu/pds4/non_mission/gbo.ast-apophis.jpl.radar.shape_model_v1.0/data/apophis_v233s7.obj
+  page: https://sbn.psi.edu/pds/resource/apophis_shape.html
+  credit: NASA/JPL-Caltech (radar shape, Brozović et al.), NASA Planetary Data System
+  licence: Public domain
+  triangles: 200000

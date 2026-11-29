@@ -42,6 +42,27 @@
       "credit": "NASA/JHUAPL (DART); ESA SPICE Service and the Hera team, converted by Apsis",
       "licence": "CC BY-NC 3.0 IGO",
       "source": "https://www.cosmos.esa.int/web/spice/operational-kernels"
+    },
+    {
+      "id": "bennu",
+      "file": "bennu.glb",
+      "credit": "NASA/Goddard/University of Arizona (OSIRIS-REx), NASA Planetary Data System",
+      "licence": "Public domain",
+      "source": "https://naif.jpl.nasa.gov/pub/naif/pds/pds4/orex/"
+    },
+    {
+      "id": "ryugu",
+      "file": "ryugu.glb",
+      "credit": "ISAS/JAXA (Hayabusa2), Watanabe et al. 2019, DARTS at ISAS/JAXA",
+      "licence": "ISAS Data Policy (free use, credit ISAS/JAXA)",
+      "source": "https://data.darts.isas.jaxa.jp/pub/hayabusa2/paper/Watanabe_2019/README.html"
+    },
+    {
+      "id": "apophis",
+      "file": "apophis.glb",
+      "credit": "NASA/JPL-Caltech (radar shape, Brozović et al.), NASA Planetary Data System",
+      "licence": "Public domain",
+      "source": "https://sbn.psi.edu/pds/resource/apophis_shape.html"
     }
   ]
 }
