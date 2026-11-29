@@ -59,7 +59,7 @@ export async function writeArVariants(ids: readonly string[]): Promise<Map<strin
 }
 
 /** Converts AR GLB files (names in the AR folder) to USDZ beside them, in one browser. */
-async function convertToUsdz(files: readonly string[]): Promise<void> {
+export async function convertToUsdz(files: readonly string[]): Promise<void> {
   const browser = await chromium.launch();
   try {
     const page = await browser.newPage();
@@ -121,7 +121,7 @@ const PAGE = `<!doctype html>
  * Rewrites USDZ files with binary layers (`usdz_binary.py`), with the locked usd-core:
  * uv makes `scripts/models/.venv` the first time.
  */
-function toBinaryUsd(files: readonly string[]): void {
+export function toBinaryUsd(files: readonly string[]): void {
   execFileSync(
     'uv',
     [

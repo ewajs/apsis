@@ -28,6 +28,7 @@
     "models": "node scripts/models/models.ts",
     "models:ar": "node scripts/models/models-ar.ts",
     "shapes": "node scripts/models/shapes.ts",
+    "globes": "node scripts/models/globes.ts",
     "coverage": "node scripts/coverage/coverage.ts"
   },
   "devDependencies": {

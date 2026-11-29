@@ -9,8 +9,53 @@
  */
 export type ArSize = 'room' | 'real';
 
-/** How long a spacecraft is in its `room` size, in metres. */
+/** How long a spacecraft or a body is in its `room` size, in metres. */
 export const ROOM_LENGTH_M = 1;
+
+/**
+ * The longest spacecraft offered at its real size: beyond it (Tiangong, the ISS) a model
+ * outgrows any room, so only the 1 m size is offered.
+ */
+export const REAL_SIZE_MAX_M = 35;
+
+/**
+ * The AR sizes a thing is offered in: a spacecraft up to `REAL_SIZE_MAX_M` long in both,
+ * anything bigger (and every natural body) at 1 m only.
+ * @example arSizes(20, 'spacecraft') // ['room', 'real']
+ */
+export function arSizes(lengthM: number, kind: 'spacecraft' | 'body'): ArSize[] {
+  return kind === 'spacecraft' && lengthM <= REAL_SIZE_MAX_M ? ['room', 'real'] : ['room'];
+}
+
+/**
+ * How this phone shows AR (ADR 0014), for a card: links that open Android's Scene Viewer
+ * (by size), or buttons for Quick Look on an iPhone, opened from the page.
+ */
+export type ArOffer = { sizes: ArSize[] } & (
+  { viewer: 'scene-viewer'; href: Partial<Record<ArSize, string>> } | { viewer: 'quick-look' }
+);
+
+/** The natural bodies' AR copies (`npm run globes`): each one's real longest dimension. */
+export type BodyArIndex = { version: 1; bodies: { id: string; lengthM: number }[] };
+
+/** Checks a parsed `models/ar/bodies.json` and returns it typed; throws if it isn't one. */
+export function parseBodyArIndex(data: unknown): BodyArIndex {
+  const ok =
+    typeof data === 'object' &&
+    data !== null &&
+    (data as BodyArIndex).version === 1 &&
+    Array.isArray((data as BodyArIndex).bodies) &&
+    (data as BodyArIndex).bodies.every(
+      (body) =>
+        typeof body?.id === 'string' &&
+        typeof body.lengthM === 'number' &&
+        Number.isFinite(body.lengthM) &&
+        body.lengthM > 0,
+    );
+  if (!ok)
+    throw new Error('models/ar/bodies.json: needs { version: 1, bodies: [{ id, lengthM }] }');
+  return data as BodyArIndex;
+}
 
 /**
  * A model's AR file, relative to the AR folder (`models/ar/`): GLB for Android's Scene
@@ -22,11 +67,14 @@ export function arFile(id: string, size: ArSize, format: 'glb' | 'usdz'): string
 }
 
 /**
- * The scale of the `room` size, as the n of "1:n", for a spacecraft `lengthM` long.
+ * The scale of the `room` size, as the n of "1:n", for something `lengthM` long: whole for
+ * a spacecraft, three significant digits from a thousand up (a planet's is a round figure).
  * @example roomScale(109) // 109
+ * @example roomScale(273_549_998) // 274_000_000
  */
 export function roomScale(lengthM: number): number {
-  return Math.max(1, Math.round(lengthM / ROOM_LENGTH_M));
+  const n = lengthM / ROOM_LENGTH_M;
+  return n < 1000 ? Math.max(1, Math.round(n)) : Number(n.toPrecision(3));
 }
 
 /**

@@ -45,17 +45,24 @@ export const closeLabel = (): string => msg('Cerrar', { id: 'close' });
  * size's scale ("1 m · escala 1:109"), the real size's dimensions ("109 × 73 m, 20 m de
  * alto"), so nobody is surprised by a 109 m station in the living room.
  */
-export function arSizeNotes(model: ModelEntry): Record<ArSize, string> {
+export function arSizeNotes(
+  model: Pick<ModelEntry, 'lengthM' | 'dimensionsM'>,
+): Record<ArSize, string> {
   const locale = currentLocale();
   const m = (metres: number) => formatMetres(metres, locale);
   const [across, up, deep] = model.dimensionsM;
-  const room = m(ROOM_LENGTH_M);
-  const scale = roomScale(model.lengthM);
   const [long, wide, tall] = [m(Math.max(across, deep)), m(Math.min(across, deep)), m(up)];
   return {
-    room: msg(str`${room} m · escala 1:${scale}`, { id: 'ar-room-note' }),
+    room: arRoomNote(model.lengthM),
     real: msg(str`${long} × ${wide} m, ${tall} m de alto`, { id: 'ar-real-note' }),
   };
+}
+
+/** What to expect of the 1 m size of something `lengthM` long: "1 m · escala 1:20". */
+export function arRoomNote(lengthM: number): string {
+  const room = formatMetres(ROOM_LENGTH_M, currentLocale());
+  const scale = new Intl.NumberFormat(currentLocale()).format(roomScale(lengthM));
+  return msg(str`${room} m · escala 1:${scale}`, { id: 'ar-room-note' });
 }
 
 /** When an AR file isn't on the phone and there's no connection to fetch it. */

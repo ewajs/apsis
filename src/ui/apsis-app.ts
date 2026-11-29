@@ -16,7 +16,7 @@ import './body-picker.ts';
 import './mission-card.ts';
 import type { Card } from './mission-card.ts';
 import './object-card.ts';
-import type { CardView } from '../core/card.ts';
+import type { ObjectCardData } from './object-card.ts';
 import type { PickerEntry } from './body-picker.ts';
 
 /**
@@ -49,7 +49,7 @@ export class ApsisApp extends LitElement {
   /** The selection's card, if it's a mission, a moon or a small body (until step 9.5). */
   @property({ attribute: false }) card: Card | undefined;
   /** The selection's card, if it's an object: the Sun or a planet, for now. */
-  @property({ attribute: false }) objectCard: CardView | undefined;
+  @property({ attribute: false }) objectCard: ObjectCardData | undefined;
   /** Which view is showing. */
   @property() view: View = 'map';
   /** Whether the view showing is at true scale. */
@@ -229,7 +229,7 @@ export class ApsisApp extends LitElement {
         ?tabletop=${this.tabletop}
       ></view-tools>
       ${this.card ? html`<mission-card .card=${this.card}></mission-card>` : nothing}
-      ${this.objectCard ? html`<object-card .view=${this.objectCard}></object-card>` : nothing}
+      ${this.objectCard ? html`<object-card .card=${this.objectCard}></object-card>` : nothing}
       <time-slider
         class="glass dock"
         .playback=${this.playback}

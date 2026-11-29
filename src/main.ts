@@ -24,6 +24,7 @@ import {
   ChunkStore,
   loadCatalogue,
   loadGallery,
+  loadBodyAr,
   loadModels,
   loadShapes,
   type Catalogue,
@@ -41,7 +42,14 @@ import {
 import { elementsFromState, sampleOrbit } from './core/elements.ts';
 import { EARTH_MU, gpEpochMs } from './core/earth-orbit.ts';
 import { subtract } from './core/math.ts';
-import { arFile, quickLookHref, sceneViewerUrl, type ArSize } from './core/ar.ts';
+import {
+  arFile,
+  arSizes,
+  quickLookHref,
+  sceneViewerUrl,
+  type ArOffer,
+  type ArSize,
+} from './core/ar.ts';
 import { stateFromChunks } from './core/interpolate.ts';
 import { pickerEntries } from './ui/body-picker.ts';
 import { registerSW } from 'virtual:pwa-register';
@@ -52,6 +60,7 @@ import type { SolarScene } from './scene/solar-scene.ts';
 import {
   appUpdated,
   arOffline,
+  arRoomNote,
   arSizeNotes,
   closeLabel,
   scaleNote,
@@ -61,7 +70,6 @@ import {
   smallBodyClass,
 } from './ui/messages.ts';
 import { openInQuickLook } from './scene/quick-look.ts';
-import type { ModelEntry } from './core/models.ts';
 import { trailPoints } from './core/trails.ts';
 import type { TableBody } from './scene/tabletop.ts';
 import type { View } from './ui/view-switch.ts';
@@ -98,6 +106,7 @@ function relink() {
     colors: COLORS,
     models,
     shapes,
+    ar: bodyAr,
     ...(gallery && { gallery }),
   });
 }
@@ -117,6 +126,13 @@ function ringsOf(id: string) {
 const modelsBase = `${import.meta.env.BASE_URL}models/`;
 const modelsLoading = loadModels(modelsBase);
 let models: Awaited<typeof modelsLoading> = [];
+/** The natural bodies' 1 m AR copies, by id (`npm run globes`): their real longest side. */
+let bodyAr = new Map<string, number>();
+void loadBodyAr(modelsBase).then((loaded) => {
+  bodyAr = loaded;
+  relink();
+  showCard();
+});
 void modelsLoading.then((loaded) => {
   models = loaded;
   relink();
@@ -235,21 +251,21 @@ app.addEventListener('tabletop', () => {
 });
 
 /**
- * On an iPhone, the selected spacecraft's 1 m USDZ, fetched as soon as its card shows so
- * "En tu casa (RA)" opens at once (ADR 0014): whose it is, and the file as a blob URL
- * once it has arrived. One spacecraft at a time. The service worker keeps the last few
- * for offline. (On Android, Scene Viewer fetches files itself: nothing to get ready.)
+ * On an iPhone, the selection's 1 m USDZ, fetched as soon as its card shows so "En tu casa
+ * (RA)" opens at once (ADR 0014): whose it is, and the file as a blob URL once it has
+ * arrived. One at a time. The service worker keeps the last few for offline. (On Android,
+ * Scene Viewer fetches files itself: nothing to get ready.)
  */
 let arReady: { id: string; href?: string } | undefined;
 
-/** Starts fetching a spacecraft's 1 m USDZ, unless it's already the one getting ready. */
-function prepareAr(model: ModelEntry) {
-  if (arViewer !== 'quick-look' || arReady?.id === model.id) return;
+/** Starts fetching a 1 m USDZ (a spacecraft's or a body's), unless it's already on its way. */
+function prepareAr(id: string) {
+  if (arViewer !== 'quick-look' || arReady?.id === id) return;
   if (arReady?.href) URL.revokeObjectURL(arReady.href);
-  const ready: { id: string; href?: string } = { id: model.id };
+  const ready: { id: string; href?: string } = { id };
   arReady = ready;
   // A failure (offline, and not kept) leaves it unready: a tap says so, or downloads it.
-  void fetch(arUrl(arFile(model.id, 'room', 'usdz')))
+  void fetch(arUrl(arFile(id, 'room', 'usdz')))
     .then((response) => (response.ok ? response.blob() : null))
     .then((blob) => {
       if (!blob || arReady !== ready) return;
@@ -258,17 +274,32 @@ function prepareAr(model: ModelEntry) {
     .catch(() => undefined);
 }
 
-/** Scene Viewer's links for a spacecraft's two AR sizes, titled with its name and size. */
-function sceneViewerHrefs(model: ModelEntry, name: string): Record<ArSize, string> {
-  const notes = arSizeNotes(model);
-  const href = (size: ArSize) =>
-    sceneViewerUrl(
-      arUrl(arFile(model.id, size, 'glb')),
-      `${name} · ${notes[size]}`,
-      location.href,
+/**
+ * How this phone can show something in AR, in the sizes it's offered in (`arSizes`), with
+ * what to expect of each: Scene Viewer's links, titled with the name and that, or Quick
+ * Look's buttons. None without a viewer.
+ */
+function arOffer(
+  id: string,
+  name: string,
+  sizes: ArSize[],
+  notes: Partial<Record<ArSize, string>>,
+): ArOffer | undefined {
+  if (!arViewer) return undefined;
+  prepareAr(id);
+  if (arViewer === 'quick-look') return { viewer: 'quick-look', sizes };
+  const href = Object.fromEntries(
+    sizes.map((size) => [
       size,
-    );
-  return { room: href('room'), real: href('real') };
+      sceneViewerUrl(
+        arUrl(arFile(id, size, 'glb')),
+        `${name} · ${notes[size]}`,
+        location.href,
+        size,
+      ),
+    ]),
+  );
+  return { viewer: 'scene-viewer', sizes, href };
 }
 
 /** A spacecraft's AR file, as an absolute URL (AR viewers fetch it themselves). */
@@ -279,8 +310,8 @@ function arUrl(file: string): string {
 // The card's "En tu casa" on an iPhone: the AR copy, converted to USDZ, in Quick Look.
 // (On Android, the card's link has already opened Scene Viewer.)
 app.addEventListener('ar-view', (event) => {
-  const model = models.find((entry) => entry.id === selected);
-  if (!model) return;
+  if (!selected) return;
+  const id = selected;
   const size = (event as CustomEvent<ArSize>).detail;
   if (arViewer !== 'quick-look') {
     arHandedOff = true;
@@ -288,14 +319,14 @@ app.addEventListener('ar-view', (event) => {
   }
   // Straight from the tap, nothing awaited, so Safari still counts it as the visitor's:
   // the 1 m file if it has arrived, else the file's address for Quick Look to download.
-  if (size === 'room' && arReady?.id === model.id && arReady.href) {
+  if (size === 'room' && arReady?.id === id && arReady.href) {
     arHandedOff = true;
     openInQuickLook(arReady.href);
   } else if (!navigator.onLine) {
     say(arOffline());
   } else {
     arHandedOff = true;
-    openInQuickLook(quickLookHref(arUrl(arFile(model.id, size, 'usdz')), size));
+    openInQuickLook(quickLookHref(arUrl(arFile(id, size, 'usdz')), size));
   }
 });
 let store: ChunkStore | undefined;
@@ -406,12 +437,16 @@ function showCard() {
   const object = findObject(objects, selected);
   if (object) {
     app.card = undefined;
-    app.objectCard = cardView(object, time.playback.instantMs, {
+    const view = cardView(object, time.playback.instantMs, {
       lang: app.locale === 'en' ? 'en' : 'es',
       position: at && velocity ? factsAt(at, velocity, earth) : null,
       computed,
       unmodelled: unmodelled(),
     });
+    app.objectCard = {
+      view,
+      ar: view.ar && arOffer(view.id, view.name, ['room'], { room: arRoomNote(view.ar.lengthM) }),
+    };
     return;
   }
   app.objectCard = undefined;
@@ -420,7 +455,6 @@ function showCard() {
   if (!mission) return;
   const name = names()[selected] ?? selected;
   const model = models.find((entry) => entry.id === selected);
-  if (model) prepareAr(model);
   const earthVelocity = velocityAt('earth', tdb, world);
   app.card = {
     id: selected,
@@ -441,13 +475,7 @@ function showCard() {
     instantMs: time.playback.instantMs,
     model,
     closeUp,
-    ar: !model
-      ? undefined
-      : arViewer === 'scene-viewer'
-        ? { viewer: 'scene-viewer', href: sceneViewerHrefs(model, name) }
-        : arViewer === 'quick-look'
-          ? { viewer: 'quick-look' }
-          : undefined,
+    ar: model && arOffer(model.id, name, arSizes(model.lengthM, 'spacecraft'), arSizeNotes(model)),
   };
 }
 

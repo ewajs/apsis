@@ -1,6 +1,7 @@
 import { LitElement, css, html, nothing } from 'lit';
 import { customElement, property, query, state } from 'lit/decorators.js';
 import { msg, str, updateWhenLocaleChanges } from '@lit/localize';
+import type { ArOffer } from '../core/ar.ts';
 import type { CardGroup, CardView, LiveRow } from '../core/card.ts';
 import type { GalleryImage } from '../core/gallery.ts';
 import type { ObjectKind } from '../core/objects.ts';
@@ -10,7 +11,8 @@ import { cardStyles } from './card-styles.ts';
 import { formatDistance, formatDuration, formatLooseDate, formatSpeed } from './format.ts';
 import { glass } from './glass.ts';
 import { icons } from './icons.ts';
-import { smallBodyClass } from './messages.ts';
+import { arActions } from './ar-actions.ts';
+import { arRoomNote, smallBodyClass } from './messages.ts';
 import type { ImageViewer } from './image-viewer.ts';
 import './image-viewer.ts';
 
@@ -21,16 +23,17 @@ import './image-viewer.ts';
  * left on wide screens; above the time dock on phones, short, with the rest behind
  * "More" (its thumbnails load only once that opens). A thumbnail opens `image-viewer`.
  *
- * Properties: `view` (see `CardView`).
+ * Properties: `card`: its `view` (see `CardView`) and `ar`, how this phone can show a
+ * natural body in AR at 1 m (ADR 0014), if it can.
  * Events: `body-select` with `null` when closed (closing clears the selection; the 3D
  * camera stays where it is), with the parent's id one level up, or with the id of
  * something that circles it; `overview` one level up from a planet (the whole solar
- * system, ADR 0019).
+ * system, ADR 0019); `ar-view` (detail: `room`) from the AR button.
  */
 @customElement('object-card')
 export class ObjectCard extends LitElement {
-  /** What to show. */
-  @property({ attribute: false }) view: CardView | undefined;
+  /** What to show: the card, and how this phone can show it in AR (at 1 m), if it can. */
+  @property({ attribute: false }) card: ObjectCardData | undefined;
   /** Whether a phone shows the rest of the card too. */
   @state() private expanded = false;
   /** Whether the card is folded into a pill (name, unfold, ×); the selection stays. */
@@ -79,18 +82,18 @@ export class ObjectCard extends LitElement {
   ];
 
   override willUpdate(changed: Map<PropertyKey, unknown>) {
-    if (!changed.has('view')) return;
-    const before = changed.get('view') as CardView | undefined;
+    if (!changed.has('card')) return;
+    const before = changed.get('card') as ObjectCardData | undefined;
     // Each new selection opens whole, with the rest folded on a phone.
-    if (before?.id !== this.view?.id) {
+    if (before?.view.id !== this.card?.view.id) {
       this.expanded = false;
       this.folded = false;
     }
   }
 
   override render() {
-    const view = this.view;
-    if (!view) return nothing;
+    if (!this.card) return nothing;
+    const { view, ar } = this.card;
     const close = msg('Quitar la selección', { id: 'picker-clear' });
     const fold = msg('Plegar la ficha', { id: 'card-fold' });
     if (this.folded) return this.#pill(view, close);
@@ -136,6 +139,7 @@ export class ObjectCard extends LitElement {
             </p>`
           : nothing
       }
+      ${ar && view.ar ? arActions(this, ar, { room: arRoomNote(view.ar.lengthM) }) : nothing}
       <button
         type="button"
         class="more"
@@ -359,6 +363,9 @@ export class ObjectCard extends LitElement {
     );
   }
 }
+
+/** What the object card shows: the card, and how this phone can show it in AR. */
+export type ObjectCardData = { view: CardView; ar?: ArOffer | undefined };
 
 declare global {
   interface HTMLElementTagNameMap {

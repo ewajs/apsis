@@ -17,6 +17,7 @@ import {
 } from '../core/ephemeris.ts';
 import type { World } from '../core/positions.ts';
 import { parseObjects, type ObjectRecord } from '../core/objects.ts';
+import { parseBodyArIndex } from '../core/ar.ts';
 import { parseModelIndex, type ModelEntry } from '../core/models.ts';
 import { parseShapeIndex, type ShapeEntry } from '../core/shapes.ts';
 import { parseGalleryIndex, type GalleryImage } from '../core/gallery.ts';
@@ -198,6 +199,20 @@ export async function loadGallery(base: string): Promise<Map<string, GalleryImag
         })),
       ]),
     );
+  } catch (error) {
+    console.error(error);
+    return new Map();
+  }
+}
+
+/**
+ * The natural bodies' AR copies (`npm run globes`, `models/ar/bodies.json`): each one's
+ * real longest dimension, by id. None if the index can't be read: no AR for them.
+ */
+export async function loadBodyAr(base: string): Promise<Map<string, number>> {
+  try {
+    const { bodies } = parseBodyArIndex(await getJson<unknown>(`${base}ar/bodies.json`));
+    return new Map(bodies.map((body) => [body.id, body.lengthM]));
   } catch (error) {
     console.error(error);
     return new Map();
