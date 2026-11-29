@@ -37,7 +37,11 @@ of it showing; on a phone it sits above the time dock, short, with the blurb and
 behind "Más sobre la misión". Its × clears the selection (the ring, the bold label, the card) but leaves the 3D
 camera where it is, still centred on what you were looking at (ADR 0019); its fold button (˄) tucks it into a pill with the name,
 the close-up toggle and the ×, out of the way of what it describes, keeping the
-selection. Going close up folds it by itself, so the spacecraft is in plain view; a tap
+selection. Above the name, a way **one level up** (`up`, worked out by `upFrom` in `main.ts`): a
+moon's or a satellite's planet, an orbiter's while its track covers the instant ("‹
+Júpiter" on Io's card selects Jupiter), and "Sistema solar" for a planet, a small body or
+a spacecraft in cruise, which clears the selection and takes both views back to their
+overview (the `overview` event). The Sun's card has none. Going close up folds it by itself, so the spacecraft is in plain view; a tap
 on the name opens it again.
 
 ## Where selection lives

@@ -108,6 +108,8 @@ export const templates = {
   'ar-real-note': str`${0} × ${1} m, ${2} m tall`,
   'card-ar': 'In your room (AR)',
   'card-moon-of': str`Moon of ${0}`,
+  'card-up': str`Up to ${0}`,
+  'card-up-system': 'Solar system',
   'card-computed': 'Position computed from daily orbital elements from JPL Horizons.',
   'card-altitude': 'Height above Earth',
   'card-speed-earth': 'Speed relative to Earth',
