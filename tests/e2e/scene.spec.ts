@@ -294,6 +294,39 @@ test('opens a close-up asked for before the spacecraft’s data has arrived', as
   });
 });
 
+test.describe('with its data held back', () => {
+  // Requests a service worker makes don't reach page.route: without one, they all do.
+  test.use({ serviceWorkers: 'block' });
+
+  test('frames a spacecraft’s neighbourhood when 3D starts before its data', async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name === 'webgpu', 'Start-up is the same on every backend');
+    // The positions come in only once 3D has started and drawn for a moment. Until v0.7.5
+    // the flight to Juno was worked out from the Sun's position meanwhile, and the camera
+    // ended up 0.05 AU above Juno, with nothing of the solar system in view.
+    let release = () => {};
+    const released = new Promise<void>((resolve) => (release = resolve));
+    await page.route(/\/data\/(live|archive)\//, async (route) => {
+      await released;
+      await route.continue();
+    });
+    await page.goto(sceneAddress(testInfo.project.name, '&focus=juno'));
+    await expect(page.locator('canvas[data-backend]')).toBeVisible({ timeout: 20_000 });
+    // Software WebGL takes a while over its first frames.
+    await page.waitForTimeout(3_000);
+    release();
+    // Once its position is in and the camera has got there (the card's numbers say it has)…
+    await expect(page.locator('mission-card')).toContainText(/From the Sun|Distancia al Sol/, {
+      timeout: 20_000,
+    });
+    await expect(page.locator('[data-label="juno"]')).toHaveCSS('visibility', 'visible');
+    await page.waitForTimeout(1_000);
+    // …it sees Juno from outside its distance from the Sun, looking in: the Sun is in view.
+    await expect(page.locator('[data-label="sun"]')).toHaveCSS('visibility', 'visible');
+  });
+});
+
 test('draws the Milky Way behind everything', async ({ page }, testInfo) => {
   await page.goto(sceneAddress(testInfo.project.name));
   await expect(page.locator('canvas[data-backend]')).toBeVisible({ timeout: 20_000 });
