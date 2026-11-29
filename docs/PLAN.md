@@ -177,6 +177,8 @@ The owner's priority: models and AR first, and they should look stunning (up to 
   missions as they land (OSIRIS-REx, DART, Voyager 2 and the Pioneers so far; not Hayabusa2 or Hera).
 - [ ] **8.2 Coming up.** A list of upcoming events across missions (flybys, arrivals).
 - [ ] **8.3 The January archive, automatic.** A scheduled job opens the archive PR.
+- [x] **8.4 Updates while open.** A new version waits for a safe moment, then the page
+      reloads where it was and says so; a missing lazy file reloads once (ADR 0018).
 
 ## M9 — Hardening (v0.9.0)
 

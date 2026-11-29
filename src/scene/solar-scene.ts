@@ -328,6 +328,11 @@ export class SolarScene {
     return backend.isWebGPUBackend ? 'webgpu' : 'webgl2';
   }
 
+  /** Whether the camera is flying: to the focus, or into or out of a close-up. */
+  get flying(): boolean {
+    return this.#flight !== undefined;
+  }
+
   /** The bodies to draw, replacing any before. The Sun is always there. */
   setBodies(
     bodies: readonly SceneBody[],

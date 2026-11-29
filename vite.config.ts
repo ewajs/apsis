@@ -19,10 +19,11 @@ export default defineConfig({
   },
   plugins: [
     // Installable and offline (ADR 0007). The precache is the app shell only; data will
-    // be cached at runtime, so daily data deploys don't count as app updates.
+    // be cached at runtime, so daily data deploys don't count as app updates. A new
+    // version waits until main.ts lets it take over, at a safe moment (ADR 0018).
     VitePWA({
-      registerType: 'autoUpdate',
-      injectRegister: 'auto',
+      registerType: 'prompt',
+      injectRegister: false,
       includeAssets: ['favicon.svg', 'icon.svg', 'icons/apple-touch-icon.png'],
       manifest: {
         id: base,
@@ -49,6 +50,9 @@ export default defineConfig({
         ],
       },
       workbox: {
+        // A first visit's page comes under the worker once it's installed, as before, so
+        // its later requests (the 3D view's code) are answered from the precache.
+        clientsClaim: true,
         // The app shell and the planet textures (about 4 MB, ADR 0007).
         // Fonts: only the Latin files (Spanish and English need nothing else).
         globPatterns: [

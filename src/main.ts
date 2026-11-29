@@ -5,10 +5,10 @@
  * preferences are touched only here (the edges, ADR 0001).
  *
  * Address parameters, for links and tests: `t=2026-12-03T16:15Z` (show that instant,
- * paused; the address follows the instant as it moves), `play=day|week|month` (play
- * at that speed, `-day` backwards), `view=3d` (start in 3D), `focus=juno` (what's
- * selected: the map rings it, the 3D camera orbits it; the address follows the
- * selection), `backend=webgl2` (force the 3D fallback).
+ * paused), `play=day|week|month` (play at that speed, `-day` backwards), `view=3d`
+ * (start in 3D), `focus=juno` (what's selected: the map rings it, the 3D camera orbits
+ * it), `backend=webgl2` (force the 3D fallback). The address follows the first four as
+ * they change, so a reload comes back to the same place (an update's, ADR 0018).
  */
 import '@fontsource-variable/inter';
 import '@fontsource-variable/space-grotesk';
@@ -43,10 +43,13 @@ import { subtract } from './core/math.ts';
 import { arFile, quickLookHref, sceneViewerUrl, type ArSize } from './core/ar.ts';
 import { stateFromChunks } from './core/interpolate.ts';
 import { pickerEntries } from './ui/body-picker.ts';
+import { registerSW } from 'virtual:pwa-register';
+import { reloadAllowed, UPDATE_CHECK_MS, updateNow } from './core/updates.ts';
 import { yearsToLoad } from './core/loading.ts';
 import type { MapBody } from './map/solar-map.ts';
 import type { SolarScene } from './scene/solar-scene.ts';
 import {
+  appUpdated,
   arOffline,
   arSizeNotes,
   closeLabel,
@@ -222,16 +225,22 @@ app.addEventListener('tabletop', () => {
     );
     if (arViewer === 'quick-look') {
       const { openObjectInQuickLook } = await import('./scene/ar-export.ts');
+      arHandedOff = true;
       await openObjectInQuickLook(table);
     } else {
       // The 3D view pauses while AR has the screen.
       scene?.stop();
       const { showInAr } = await import('./scene/tabletop-xr.ts');
+      inAr = true;
       await showInAr(table, closeLabel(), () => {
+        inAr = false;
         if (app.view === 'scene') scene?.start();
       });
     }
-  })().catch((error: unknown) => console.error(error));
+  })().catch((error: unknown) => {
+    inAr = false;
+    console.error(error);
+  });
 });
 
 /**
@@ -277,17 +286,24 @@ function arUrl(file: string): string {
 }
 
 // The card's "En tu casa" on an iPhone: the AR copy, converted to USDZ, in Quick Look.
+// (On Android, the card's link has already opened Scene Viewer.)
 app.addEventListener('ar-view', (event) => {
   const model = models.find((entry) => entry.id === selected);
   if (!model) return;
   const size = (event as CustomEvent<ArSize>).detail;
+  if (arViewer !== 'quick-look') {
+    arHandedOff = true;
+    return;
+  }
   // Straight from the tap, nothing awaited, so Safari still counts it as the visitor's:
   // the 1 m file if it has arrived, else the file's address for Quick Look to download.
   if (size === 'room' && arReady?.id === model.id && arReady.href) {
+    arHandedOff = true;
     openInQuickLook(arReady.href);
   } else if (!navigator.onLine) {
     say(arOffline());
   } else {
+    arHandedOff = true;
     openInQuickLook(quickLookHref(arUrl(arFile(model.id, size, 'usdz')), size));
   }
 });
@@ -362,10 +378,7 @@ function select(id: string | null, move: 'fly' | 'jump' | 'stay' = 'fly') {
   scene?.select(id, move === 'fly');
   showCard();
   if (id && move !== 'stay') map.centreOnSelection();
-  const address = new URL(location.href);
-  if (id) address.searchParams.set('focus', id);
-  else address.searchParams.delete('focus');
-  history.replaceState(null, '', address);
+  writeAddress(time.playback);
 }
 app.addEventListener('body-select', (event) => {
   // The picker's events reach here retargeted to the shell; the map's come from the map.
@@ -474,7 +487,7 @@ map.addEventListener('map-view-change', (event) => {
 const time = new TimeController(parseInstant(params.get('t')), showTime);
 let addressWrittenAt = 0;
 
-/** Hands the instant to both views, and keeps `?t=` in the address bar in step. */
+/** Hands the instant to both views, and keeps the address bar in step. */
 function showTime(playback: Playback) {
   const tdb = tdbSecondsFromUtcMs(playback.instantMs);
   map.time = tdb;
@@ -482,12 +495,32 @@ function showTime(playback: Playback) {
   app.playback = playback;
   showCard();
   loadYearsFor(playback);
-  const now = performance.now();
-  if (playback.rate !== 0 && !playback.live && now - addressWrittenAt < ADDRESS_EVERY_MS) return;
-  addressWrittenAt = now;
+  if (playback.rate !== 0 && !playback.live) {
+    if (performance.now() - addressWrittenAt < ADDRESS_EVERY_MS) return;
+  }
+  writeAddress(playback);
+}
+
+/**
+ * Writes what's showing into the address bar, so a reload (an update's, ADR 0018) or a
+ * shared link comes back to it: `t` (unless following now), `play` while playing at a
+ * named speed, `view=3d` and `focus`.
+ */
+function writeAddress(playback: Playback) {
+  addressWrittenAt = performance.now();
   const address = new URL(location.href);
-  if (playback.live) address.searchParams.delete('t');
-  else address.searchParams.set('t', new Date(playback.instantMs).toISOString().slice(0, 16) + 'Z');
+  const set = (name: string, value: string | undefined) =>
+    value ? address.searchParams.set(name, value) : address.searchParams.delete(name);
+  const speed = playback.live
+    ? undefined
+    : Object.entries(SPEEDS).find(([, rate]) => rate === Math.abs(playback.rate))?.[0];
+  set(
+    't',
+    playback.live ? undefined : new Date(playback.instantMs).toISOString().slice(0, 16) + 'Z',
+  );
+  set('play', speed && `${playback.rate < 0 ? '-' : ''}${speed}`);
+  set('view', app.view === 'scene' ? '3d' : undefined);
+  set('focus', selected ?? undefined);
   history.replaceState(null, '', address);
 }
 showTime(time.playback);
@@ -524,13 +557,15 @@ async function showView(view: View, notice = '') {
   app.notice = notice;
   map.hidden = view !== 'map';
   sceneView.hidden = view !== 'scene';
+  writeAddress(time.playback);
   if (view === 'map') {
     scene?.stop();
     return;
   }
   const started = await startScene();
   if (!started) {
-    await showView('map', sceneFailed());
+    // Unless the page is reloading for the missing code (below): it will try again.
+    if (!reloading) await showView('map', sceneFailed());
     return;
   }
   started.start();
@@ -654,9 +689,185 @@ function fillScene() {
   showTime(time.playback);
 }
 
+// Updates while open (ADR 0018, docs/guides/ui-shell.md). A new version's service worker
+// waits; it takes over at a safe moment, then the page reloads into it, back where it
+// was (the address holds it all) and saying so.
+/** sessionStorage: when this tab last reloaded itself (`reloadAllowed`'s cap). */
+const RELOADED_KEY = 'apsis.reloaded-at';
+/** sessionStorage: set just before an update's reload, so the new page says so. */
+const UPDATED_KEY = 'apsis.updated';
+/** While an update waits, how often the page asks whether this is a safe moment, in ms. */
+const UPDATE_POLL_MS = 5_000;
+/**
+ * The update, if there is one: `waiting` (downloaded, the old version still runs),
+ * `activating` (asked to take over), `ready` (it has: the page runs old code until it
+ * reloads; also when another tab let it take over).
+ */
+let update: 'none' | 'waiting' | 'activating' | 'ready' = 'none';
+let updateTimer: ReturnType<typeof setInterval> | undefined;
+let registration: ServiceWorkerRegistration | undefined;
+/** Fingers and mouse buttons down now, by pointer id: a drag under way. */
+const pointersDown = new Set<number>();
+let lastInputAt = performance.now();
+/** Whether the page came back on screen and nobody has touched it since. */
+let returnedUntouched = false;
+/** Whether the WebXR tabletop is showing. */
+let inAr = false;
+/**
+ * Whether Quick Look or Scene Viewer has been handed the screen: from the tap until the
+ * visitor is back (the page shows again or is touched). Coming back from one doesn't count
+ * as a safe moment: idle time counts from there instead.
+ */
+let arHandedOff = false;
+/** Whether the page is reloading itself: what fails meanwhile needn't say so. */
+let reloading = false;
+
+const applyUpdate = registerSW({
+  onNeedRefresh() {
+    update = 'waiting';
+    watchUpdate();
+  },
+  // Given, so that Workbox doesn't reload by itself; the listener below handles it.
+  onNeedReload: tookOver,
+  onRegisteredSW(_url, registered) {
+    registration = registered;
+    setInterval(checkForUpdate, UPDATE_CHECK_MS);
+  },
+});
+// The new version has taken over: this page asked it to, or another tab did. Workbox
+// misses it on a page that opened before any worker (a first visit), hence our own.
+navigator.serviceWorker?.addEventListener('controllerchange', tookOver);
+
+/** The new worker is in charge; the page reloads at a safe moment. */
+function tookOver() {
+  // A first visit's worker taking charge of the page: nothing new.
+  if (update === 'none') return;
+  update = 'ready';
+  watchUpdate();
+}
+
+/** Asks the server whether there's a new version, when it can (on screen and online). */
+function checkForUpdate() {
+  if (!registration || registration.installing || document.visibilityState !== 'visible') return;
+  if (!navigator.onLine) return;
+  // A failed check (a flaky connection) is harmless: the next one tries again.
+  registration.update().catch(() => undefined);
+}
+
+/** Starts looking for a safe moment for the update, and tries now. */
+function watchUpdate() {
+  updateTimer ??= setInterval(considerUpdate, UPDATE_POLL_MS);
+  considerUpdate();
+}
+
+/** Applies the update if this is a safe moment (`updateNow`) and the reload cap allows. */
+function considerUpdate() {
+  if (update === 'none' || update === 'activating') return;
+  const ready = updateNow({
+    pending: true,
+    visible: document.visibilityState === 'visible',
+    busy:
+      pointersDown.size > 0 ||
+      closeUp ||
+      inAr ||
+      arHandedOff ||
+      (app.view === 'scene' && scene?.flying === true),
+    playing: !time.playback.live && time.playback.rate !== 0,
+    idleMs: performance.now() - lastInputAt,
+    returned: returnedUntouched,
+  });
+  if (!ready || !reloadAllowed(lastReload(), Date.now())) return;
+  if (update === 'ready') {
+    reloadPage(true);
+  } else {
+    // The new worker takes over; `tookOver` follows, still in this safe moment.
+    update = 'activating';
+    void applyUpdate();
+  }
+}
+
+/** When this tab last reloaded itself, if it did and storage says so. */
+function lastReload(): number | null {
+  try {
+    return Number(sessionStorage.getItem(RELOADED_KEY)) || null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Reloads the page where it is: the address first catches up with what's showing.
+ * @param updated Whether it's an update's reload: the new page then says so.
+ */
+function reloadPage(updated: boolean) {
+  reloading = true;
+  writeAddress(time.playback);
+  try {
+    sessionStorage.setItem(RELOADED_KEY, String(Date.now()));
+    if (updated) sessionStorage.setItem(UPDATED_KEY, '1');
+  } catch {
+    // Storage blocked: the reload still goes ahead, without the cap or the notice.
+  }
+  location.reload();
+}
+
+/** Whether this page comes from an update's reload (then forgets it: it says so once). */
+function justUpdated(): boolean {
+  try {
+    const updated = sessionStorage.getItem(UPDATED_KEY) !== null;
+    sessionStorage.removeItem(UPDATED_KEY);
+    return updated;
+  } catch {
+    return false;
+  }
+}
+
+function touched() {
+  lastInputAt = performance.now();
+  returnedUntouched = false;
+  arHandedOff = false;
+}
+const passive = { capture: true, passive: true };
+addEventListener(
+  'pointerdown',
+  (event) => {
+    touched();
+    pointersDown.add(event.pointerId);
+  },
+  passive,
+);
+for (const type of ['pointerup', 'pointercancel'] as const) {
+  addEventListener(type, (event) => pointersDown.delete(event.pointerId), passive);
+}
+for (const type of ['pointermove', 'wheel', 'keydown'] as const) {
+  addEventListener(type, touched, passive);
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState !== 'visible') {
+    pointersDown.clear();
+    return;
+  }
+  // Back on screen: the safest moment, unless it's back from an AR viewer.
+  returnedUntouched = !arHandedOff;
+  arHandedOff = false;
+  lastInputAt = performance.now();
+  checkForUpdate();
+  considerUpdate();
+});
+
+// The safety net: a lazy file (the 3D view's code) that's gone from the server means the
+// page runs an old version; one reload brings the new one. The cap stops a loop: a second
+// failure soon after fails as before (the map, and why).
+addEventListener('vite:preloadError', (event) => {
+  if (!reloadAllowed(lastReload(), Date.now())) return;
+  event.preventDefault();
+  reloadPage(false);
+});
+
 await showLocale(pickLocale(localStorage.getItem(LOCALE_KEY), navigator.languages));
 document.body.replaceChildren(app);
 if (params.get('view') === '3d') void showView('scene');
+if (justUpdated()) say(appUpdated(__APP_VERSION__));
 
 try {
   const base = `${import.meta.env.BASE_URL}data/`;
