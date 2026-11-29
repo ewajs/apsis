@@ -50,6 +50,7 @@ version `0.N.0` in `package.json` and a short release note in PLAN.md.
 | `npm run icons`                           | Redraw the icon and render its PNGs into `public/`              |
 | `npm run gallery`                         | Rebuild the mission pictures in `public/gallery/` (ADR 0017)    |
 | `npm run coverage`                        | What each object still lacks: model, map, pictures, links       |
+| `npm run globes`                          | Build every natural body's 1 m AR copy (ADR 0014)               |
 
 Before the first `npm run e2e`, install the browsers (`npx playwright install chromium
 webkit`) and fetch data (`npm run data`): the map tests use what's in `public/data/`.

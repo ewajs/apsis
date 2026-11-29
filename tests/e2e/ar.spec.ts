@@ -84,6 +84,32 @@ test('says so when an AR file isn’t on the phone and there’s no connection',
   await expect(page.locator('a[rel="ar"]')).toHaveCount(0);
 });
 
+test('offers a planet and an irregular body at 1 m, never at real size', async ({
+  page,
+  request,
+}) => {
+  const body = page.locator('object-card');
+  for (const [id, title] of [
+    ['saturn', /^Saturn · 1 m · scale 1:274,000,000$/],
+    ['bennu', /^Bennu · 1 m · scale 1:563$/],
+  ] as const) {
+    await page.goto(`./?t=2026-11-23T12:00Z&focus=${id}&ar=scene-viewer`);
+    const link = body.getByRole('link', { name: /^In your room \(AR\)/ });
+    const href = (await link.getAttribute('href'))!;
+    const params = new URLSearchParams(href.slice(href.indexOf('?') + 1, href.indexOf('#')));
+    expect(params.get('file')).toMatch(new RegExp(`/models/ar/${id}-1m\\.glb$`));
+    expect(params.get('title')).toMatch(title);
+    expect((await request.get(params.get('file')!)).ok()).toBe(true);
+    await expect(body.getByText('Real size (AR)')).toHaveCount(0);
+  }
+});
+
+test('offers the ISS at 1 m only: at real size it would outgrow any room', async ({ page }) => {
+  await page.goto('./?t=2026-11-23T12:00Z&focus=iss&ar=scene-viewer');
+  await expect(card(page).getByRole('link', { name: /^In your room \(AR\)/ })).toBeVisible();
+  await expect(card(page).getByText('Real size (AR)')).toHaveCount(0);
+});
+
 test('offers no AR where there’s no AR viewer', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop', 'A desktop browser has none');
   await page.goto('./?t=2026-11-23T12:00Z&focus=juno');

@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { arFile, quickLookHref, roomScale, sceneViewerUrl } from './ar.ts';
+import {
+  arFile,
+  arSizes,
+  parseBodyArIndex,
+  quickLookHref,
+  roomScale,
+  sceneViewerUrl,
+} from './ar.ts';
 
 const query = (url: string) =>
   Object.fromEntries(
@@ -52,6 +59,9 @@ describe('roomScale', () => {
     expect(roomScale(109)).toBe(109);
     expect(roomScale(5.7)).toBe(6);
     expect(roomScale(0.4)).toBe(1);
+    // A planet's, to three significant digits.
+    expect(roomScale(273_549_998)).toBe(274_000_000);
+    expect(roomScale(1234.5)).toBe(1230);
   });
 });
 
@@ -61,5 +71,21 @@ describe('quickLookHref', () => {
       'https://x/iss.usdz#allowsContentScaling=0',
     );
     expect(quickLookHref('https://x/iss-1m.usdz', 'room')).toBe('https://x/iss-1m.usdz');
+  });
+});
+
+describe('arSizes', () => {
+  it('offers real size only to spacecraft that fit a room', () => {
+    expect(arSizes(20, 'spacecraft')).toEqual(['room', 'real']);
+    expect(arSizes(109, 'spacecraft')).toEqual(['room']);
+    expect(arSizes(1000, 'body')).toEqual(['room']);
+  });
+});
+
+describe('parseBodyArIndex', () => {
+  it('takes the index, and refuses anything else', () => {
+    const index = { version: 1, bodies: [{ id: 'bennu', lengthM: 490 }] };
+    expect(parseBodyArIndex(index)).toBe(index);
+    expect(() => parseBodyArIndex({ version: 1, bodies: [{ id: 'bennu' }] })).toThrow();
   });
 });

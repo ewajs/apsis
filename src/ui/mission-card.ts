@@ -3,13 +3,14 @@ import { customElement, property, query, state } from 'lit/decorators.js';
 import { msg, str, updateWhenLocaleChanges } from '@lit/localize';
 import { milestonesAround, type Milestone, type Mission } from '../core/catalogue.ts';
 import type { EarthOrbitFacts, Facts } from '../core/facts.ts';
-import type { ArSize } from '../core/ar.ts';
+import type { ArOffer } from '../core/ar.ts';
 import type { GalleryImage } from '../core/gallery.ts';
 import type { ModelEntry } from '../core/models.ts';
 import { lightTimeSeconds } from '../core/units.ts';
 import { currentLocale, localized } from '../i18n/localization.ts';
 import { formatDistance, formatDuration, formatLooseDate, formatSpeed } from './format.ts';
 import { cardStyles } from './card-styles.ts';
+import { arActions } from './ar-actions.ts';
 import { glass } from './glass.ts';
 import { arSizeNotes } from './messages.ts';
 import { icons } from './icons.ts';
@@ -54,12 +55,10 @@ export type Card = {
   /** Whether the 3D view is close up to the model. */
   closeUp: boolean;
   /**
-   * How this phone shows the model in AR (its own viewer, ADR 0014), in two sizes (1 m,
-   * and real): links that open Android's Scene Viewer, or buttons for Quick Look on an
-   * iPhone (opened from the page); none elsewhere.
+   * How this phone shows the model in AR (its own viewer, ADR 0014): at 1 m, and at real
+   * size up to `REAL_SIZE_MAX_M`; none where there's no viewer.
    */
-  ar?:
-    { viewer: 'scene-viewer'; href: Record<ArSize, string> } | { viewer: 'quick-look' } | undefined;
+  ar?: ArOffer | undefined;
 };
 
 /**
@@ -226,7 +225,7 @@ export class MissionCard extends LitElement {
                   }
                 </button>
               </div>
-              ${card.ar ? this.#arActions(card.model, card.ar) : nothing}`
+              ${card.ar ? arActions(this, card.ar, arSizeNotes(card.model)) : nothing}`
           : nothing
       }
       ${
@@ -309,31 +308,6 @@ export class MissionCard extends LitElement {
             )
       }
     </p>`;
-  }
-
-  /**
-   * The two AR sizes, each with what to expect: the room size's scale, the real size's
-   * dimensions.
-   */
-  #arActions(model: ModelEntry, ar: NonNullable<Card['ar']>) {
-    const notes = arSizeNotes(model);
-    const sizes: [ArSize, string][] = [
-      ['room', msg('En tu casa (RA)', { id: 'card-ar' })],
-      ['real', msg('Tamaño real (RA)', { id: 'card-ar-real' })],
-    ];
-    return html`<div class="actions">
-      ${sizes.map(([size, label]) => {
-        const content = html`<span>${label}</span><small>${notes[size]}</small>`;
-        const view = () =>
-          this.dispatchEvent(
-            new CustomEvent<ArSize>('ar-view', { detail: size, bubbles: true, composed: true }),
-          );
-        // Scene Viewer's link opens it by itself; the event only says AR has the screen.
-        return ar.viewer === 'scene-viewer'
-          ? html`<a class="close-up ar" href=${ar.href[size]} @click=${view}>${content}</a>`
-          : html`<button type="button" class="close-up ar" @click=${view}>${content}</button>`;
-      })}
-    </div>`;
   }
 
   /** The line under the name: the agency, the target and how it stands. */

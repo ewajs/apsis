@@ -3,8 +3,11 @@
 Two ways to bring Apsis into the room (ADR 0014), both through the phone's own AR:
 
 - **A spacecraft,** from its card, in two sizes: "En tu casa (RA)", 1 m along its
-  longest side (resizable), and "Tamaño real (RA)", locked at its true size. Under each,
-  the card says what to expect: the scale, or the dimensions.
+  longest side (resizable), and "Tamaño real (RA)", locked at its true size, for those up
+  to 35 m (`REAL_SIZE_MAX_M`, `arSizes`: not Tiangong or the ISS). Under each, the card
+  says what to expect: the scale, or the dimensions.
+- **The Sun, a planet, a moon or a small body,** from its card, at 1 m only: "En tu casa
+  (RA)", with its scale ("1 m · escala 1:274.000.000" for Saturn, rings included).
 - **The solar system on a table,** from the tool column: the planets, their orbits and
   every spacecraft as they are at the shown instant, about 1.2 m across.
 
@@ -42,6 +45,26 @@ fetched when the card shows (`prepareAr` in `main.ts`) and opened from a blob on
 has arrived; the service worker keeps the last six (`apsis-ar`, `vite.config.ts`).
 Offline with nothing kept, the tap shows a notice instead (`arOffline`).
 
+## A natural body
+
+`npm run globes` (`scripts/models/globes.ts`) builds every natural object's 1 m copy
+ahead, `ar/<id>-1m.glb` and `ar/<id>-1m.usdz`, and `ar/bodies.json` with each one's real
+longest side. three.js builds each one in a headless Chromium, as the 3D view draws it:
+
+- a `SphereGeometry` with the body's map, scaled to 1024 px (north along +y, the scene's
+  frame; [rotation.md](rotation.md));
+- Saturn with its rings (the same ring geometry and alpha map), leaning 26.7° as it does on
+  its orbit, so the rings show; 1 m is then the rings' width;
+- an irregular body's real shape (`public/models/bodies/`), decompressed and simplified to
+  40,000 triangles (`AR_TRIANGLES`), with its map where it has one;
+- a plain colour where there's no map; the Sun lit by its own map.
+
+It's scaled to 1 m along its longest side, stood on the floor and exported with three's
+`GLTFExporter`; the USDZ files are made as a spacecraft's (`convertToUsdz`, then binary).
+The app reads `bodies.json` (`loadBodyAr`), `linkCatalogue` joins it to the objects as
+`look.ar`, and the object card offers the 1 m size through the same `arActions` as the
+mission card (`ui/ar-actions.ts`).
+
 ## The tabletop
 
 `core/tabletop.ts` lays it out, pure and tested: distances from the Sun on the 2D map's
@@ -64,5 +87,6 @@ has no lines), spacecraft as beads with their last 30 days as threads, and a dar
 
 Nothing here can run in a headless browser: the tests check the handoffs (a Scene Viewer
 links to real GLBs, the USDZ links for Quick Look, a blob for the tabletop), not the
-viewers. `scripts/models/ar.test.ts` checks the files: all four per model, standing on
-the floor, the 1 m copy 1 m long, the USDZ files binary and uncompressed.
+viewers. `scripts/models/ar.test.ts` checks the files: all four per model and both per natural
+body (and each body measured), standing on the floor, the 1 m copy 1 m long, the USDZ files
+binary and uncompressed.

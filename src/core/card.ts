@@ -64,6 +64,8 @@ export type CardView = {
   class?: SmallBodyClass;
   /** An irregular body's real shape, for its credit. */
   shape?: ShapeEntry;
+  /** Its 1 m AR copy, if it has one: its real longest dimension, for the scale. */
+  ar?: { lengthM: number };
   /** Its mean radius, for a natural body. */
   radiusKm?: number;
   facts: { label: string; value: string }[];
@@ -120,6 +122,7 @@ export function cardView(
   if (natural) view.radiusKm = natural.size.radiusKm;
   if (object.kind === 'small') view.class = object.class;
   if (object.look.shape) view.shape = object.look.shape;
+  if (object.look.ar) view.ar = object.look.ar;
   if (natural?.discovered) {
     view.discovered = { date: natural.discovered.date, by: natural.discovered.by[lang] };
   }

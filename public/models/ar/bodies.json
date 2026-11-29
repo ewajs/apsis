@@ -1,0 +1,189 @@
+{
+  "version": 1,
+  "bodies": [
+    {
+      "id": "moon",
+      "lengthM": 3474800
+    },
+    {
+      "id": "phobos",
+      "lengthM": 26199
+    },
+    {
+      "id": "deimos",
+      "lengthM": 15889
+    },
+    {
+      "id": "amalthea",
+      "lengthM": 167000
+    },
+    {
+      "id": "io",
+      "lengthM": 3643200
+    },
+    {
+      "id": "europa",
+      "lengthM": 3121600
+    },
+    {
+      "id": "ganymede",
+      "lengthM": 5268200
+    },
+    {
+      "id": "callisto",
+      "lengthM": 4820600
+    },
+    {
+      "id": "mimas",
+      "lengthM": 396400
+    },
+    {
+      "id": "enceladus",
+      "lengthM": 504200
+    },
+    {
+      "id": "tethys",
+      "lengthM": 1062000
+    },
+    {
+      "id": "dione",
+      "lengthM": 1122800
+    },
+    {
+      "id": "rhea",
+      "lengthM": 1527000
+    },
+    {
+      "id": "titan",
+      "lengthM": 5149400
+    },
+    {
+      "id": "hyperion",
+      "lengthM": 341264
+    },
+    {
+      "id": "iapetus",
+      "lengthM": 1468600
+    },
+    {
+      "id": "phoebe",
+      "lengthM": 228401
+    },
+    {
+      "id": "miranda",
+      "lengthM": 471600
+    },
+    {
+      "id": "ariel",
+      "lengthM": 1157800
+    },
+    {
+      "id": "umbriel",
+      "lengthM": 1169400
+    },
+    {
+      "id": "titania",
+      "lengthM": 1577800
+    },
+    {
+      "id": "oberon",
+      "lengthM": 1522800
+    },
+    {
+      "id": "proteus",
+      "lengthM": 420000
+    },
+    {
+      "id": "triton",
+      "lengthM": 2706800
+    },
+    {
+      "id": "charon",
+      "lengthM": 1212000
+    },
+    {
+      "id": "nix",
+      "lengthM": 38000
+    },
+    {
+      "id": "hydra",
+      "lengthM": 38000
+    },
+    {
+      "id": "mercury",
+      "lengthM": 4879400
+    },
+    {
+      "id": "venus",
+      "lengthM": 12103600
+    },
+    {
+      "id": "earth",
+      "lengthM": 12742000
+    },
+    {
+      "id": "mars",
+      "lengthM": 6779000
+    },
+    {
+      "id": "jupiter",
+      "lengthM": 139822000
+    },
+    {
+      "id": "saturn",
+      "lengthM": 273549998
+    },
+    {
+      "id": "uranus",
+      "lengthM": 50724000
+    },
+    {
+      "id": "neptune",
+      "lengthM": 49244000
+    },
+    {
+      "id": "pluto",
+      "lengthM": 2376600
+    },
+    {
+      "id": "ceres",
+      "lengthM": 939400
+    },
+    {
+      "id": "vesta",
+      "lengthM": 568113
+    },
+    {
+      "id": "psyche-asteroid",
+      "lengthM": 286982
+    },
+    {
+      "id": "didymos",
+      "lengthM": 823
+    },
+    {
+      "id": "bennu",
+      "lengthM": 563
+    },
+    {
+      "id": "ryugu",
+      "lengthM": 1021
+    },
+    {
+      "id": "apophis",
+      "lengthM": 410
+    },
+    {
+      "id": "comet-67p",
+      "lengthM": 5027
+    },
+    {
+      "id": "arrokoth",
+      "lengthM": 34546
+    },
+    {
+      "id": "sun",
+      "lengthM": 1391400000
+    }
+  ]
+}

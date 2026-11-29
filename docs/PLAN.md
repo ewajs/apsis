@@ -199,7 +199,7 @@ Contract first, on the Sun and planets; then moons, small bodies and spacecraft.
       missing. The Sun and planets first.
 - [x] **9.2 One card for every object:** facts, photos, links (Wikipedia in Spanish and
       English among them), up and down the hierarchy.
-- [ ] **9.3 AR for every object at 1 m:** planets as globes with their maps, irregular
+- [x] **9.3 AR for every object at 1 m:** planets as globes with their maps, irregular
       bodies with their shapes; real size only for spacecraft up to about 30 m.
 - [ ] **9.4 A spacecraft, straight to it:** selecting one goes to the spacecraft itself,
       with no separate close-up step.

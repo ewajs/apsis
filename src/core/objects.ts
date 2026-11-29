@@ -120,8 +120,17 @@ export type ObjectKind = AnyObject<unknown>['kind'];
 /** An object as written in `data/objects/*.yaml`: it refers to others by id. */
 export type ObjectRecord = AnyObject<ObjectId>;
 
-/** How an object looks, joined by id from the generated indexes and the textures list. */
-export type Look = { map?: string; color?: string; shape?: ShapeEntry; model?: ModelEntry };
+/**
+ * How an object looks, joined by id from the generated indexes and the textures list; `ar`,
+ * a natural body's 1 m AR copy (`npm run globes`) and its real longest dimension.
+ */
+export type Look = {
+  map?: string;
+  color?: string;
+  shape?: ShapeEntry;
+  model?: ModelEntry;
+  ar?: { lengthM: number };
+};
 
 /** What linking adds to every object. */
 type Linked = {
@@ -426,6 +435,8 @@ export type Generated = {
   shapes?: readonly ShapeEntry[];
   models?: readonly ModelEntry[];
   gallery?: ReadonlyMap<string, GalleryImage[]>;
+  /** The natural bodies' AR copies: each one's real longest dimension, by id. */
+  ar?: ReadonlyMap<string, number>;
 };
 
 /**
@@ -448,6 +459,8 @@ export function linkCatalogue(records: readonly ObjectRecord[], generated: Gener
     if (color) look.color = color;
     if (shape) look.shape = shape;
     if (model) look.model = model;
+    const arLength = generated.ar?.get(record.id);
+    if (arLength) look.ar = { lengthM: arLength };
     const object = {
       ...record,
       satellites: [],
