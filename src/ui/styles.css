@@ -37,6 +37,9 @@
   --hud-right: 64px;
   --hud-bottom: 104px;
   --hud-left: 12px;
+  /* The tool column: under the header's row, top right, this wide. */
+  --tools-top: 68px;
+  --tools-width: 54px;
 
   color-scheme: dark;
   background: var(--color-bg);

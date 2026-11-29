@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { chooseTool } from './tools.ts';
 
 test.use({ locale: 'en-US' });
 
@@ -129,7 +130,7 @@ test('hands the solar system, as it is now, to Quick Look as a tabletop', async 
   });
   await page.goto('./?view=2d&t=2026-11-23T12:00Z&ar=quick-look');
   await expect(page.locator('solar-map [data-body="earth"]')).toBeAttached();
-  await page.getByRole('button', { name: 'The solar system on your table (AR)' }).click();
+  await chooseTool(page, 'The solar system on your table (AR)');
   const handoff = page.locator('a[rel="ar"][data-ar="quick-look"]');
   await expect(handoff).toBeAttached({ timeout: 30_000 });
   expect(await handoff.getAttribute('href')).toMatch(/^blob:/);
@@ -153,7 +154,9 @@ test('offers the tabletop only where a phone can show it', async ({ page }, test
   test.skip(testInfo.project.name !== 'desktop', 'A desktop browser has no AR');
   await page.goto('./?view=2d&t=2026-11-23T12:00Z');
   await expect(page.getByRole('button', { name: 'Zoom in' })).toBeVisible();
-  await expect(
-    page.getByRole('button', { name: 'The solar system on your table (AR)' }),
-  ).toHaveCount(0);
+  await page.getByRole('button', { name: 'More tools' }).click();
+  await expect(page.getByRole('menu')).toBeVisible();
+  await expect(page.getByRole('menu').getByText('The solar system on your table (AR)')).toHaveCount(
+    0,
+  );
 });

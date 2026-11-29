@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
+import { chooseTool, zoomBy } from './tools.ts';
 
 // The default headless Chromium offers WebGPU but can't show its frames, so the phone
 // and desktop projects force the WebGL 2 fallback (as gravitas does). The `webgpu`
@@ -134,6 +135,15 @@ test('opens in 3D, and looks from straight above and back', async ({ page }, tes
   await expect(above).toHaveAttribute('aria-pressed', 'false', { timeout: 15_000 });
 });
 
+test('leaves zooming to a pinch on a touch screen', async ({ page }, testInfo) => {
+  test.skip(!['phone', 'iphone'].includes(testInfo.project.name), 'Touch screens only');
+  await page.goto(sceneAddress(testInfo.project.name));
+  await expect(
+    page.getByRole('button', { name: /Back to the solar system|Volver al/ }),
+  ).toBeVisible();
+  await expect(page.getByRole('button', { name: /Zoom in|Acercar/ })).toBeHidden();
+});
+
 test('shows the map instead when the address asks for it', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name === 'webgpu', 'The map is the same on every backend');
   await page.goto('./?t=2026-11-23T12:00Z&view=2d');
@@ -189,13 +199,14 @@ test.describe('in a Spanish browser', () => {
 test('shows true sizes on request, keeping the spacecraft marked', async ({ page }, testInfo) => {
   await page.goto(sceneAddress(testInfo.project.name));
   await expect(page.locator('canvas[data-backend]')).toBeVisible({ timeout: 20_000 });
-  await page.getByRole('button', { name: /Show true sizes|Ver tamaños reales/ }).click();
+  await chooseTool(page, /True sizes|Tamaños reales/);
   await expect(page.getByRole('status')).toHaveText(/True sizes|Tamaños reales/);
   // The planets shrink below a pixel; their names and the spacecraft's stay.
   await expect(page.locator('[data-label="europa-clipper"]')).toHaveCSS('visibility', 'visible');
 });
 
-test('zooms from the tool column', async ({ page }, testInfo) => {
+test('zooms from the tool column, with a mouse', async ({ page }, testInfo) => {
+  test.skip(['phone', 'iphone'].includes(testInfo.project.name), 'A phone pinches instead');
   await page.goto(sceneAddress(testInfo.project.name));
   await expect(page.locator('canvas[data-backend]')).toBeVisible({ timeout: 20_000 });
   // Venus: no spacecraft beside it to take its label's place (James Webb sits by Earth).
@@ -294,9 +305,7 @@ test('goes straight to a spacecraft’s model, and pinches out to its neighbourh
   const unfold = card.getByRole('button', { name: /Open the card|Abrir la ficha/ });
   await expect(unfold).toContainText('Psyche');
   // Zooming out (a pinch, the wheel, the tool column) leaves the model for the marker.
-  for (let i = 0; i < 12; i++) {
-    await page.getByRole('button', { name: /Zoom out|Alejar/ }).click();
-  }
+  await zoomBy(page, 2 ** -12);
   await expect(canvas).not.toHaveAttribute('data-model', /.+/, { timeout: 15_000 });
   await expect(page).toHaveURL(/focus=psyche/);
   // Unfolded, the card is all there, model credit and facts.

@@ -16,8 +16,8 @@ start, ADR 0021) fills the screen and every control floats over it.
 - `apsis-app` lays them out: the name top left, then the picker
   ([selection.md](selection.md); on phones the picker alone); `language-switch` and the
   info button top right; a notice (`role="status"`) under them; `view-tools` (the tool
-  column: zoom in and out, home, the top view in 3D, the scale) on the right
-  edge; the time dock at the bottom; `info-panel` (a native modal
+  column, below them on the right: zoom in and out with a mouse, home, the top view, and a
+  menu, `⋯`, with the scale and the AR tabletop); the time dock at the bottom; `info-panel` (a native modal
   `<dialog>`: credits, data date, version) on demand.
 - Shared styles are in `ui/glass.ts` (`.glass` panels, `.pill`s, `.icon-button`s), icons
   in `ui/icons.ts`; colours, fonts and the glass come from tokens in `styles.css`, with
@@ -26,6 +26,15 @@ start, ADR 0021) fills the screen and every control floats over it.
   edge; the 2D map reads them and centres itself in what's left (narrow screens let the
   tool column float over the map's edge; short ones let the map run up between the top
   pills).
+- **The tool column** (step 10.2) holds what's used often and puts the rest in a menu, so
+  it covers little of the view: on a phone, home, the top view and `⋯`. Its + and − show
+  only where the pointer is fine (`@media (pointer: coarse)` hides them): a touch screen
+  pinches, and the buttons only covered labels. The menu is a native popover (as the
+  picker's list: outside taps and Escape close it), with "Tamaños reales" ("Distancias
+  reales" on the map) as a `menuitemcheckbox`, ticked while on, and "El sistema solar en
+  tu mesa (RA)" where the phone can. Choosing an item closes it; the notice says what
+  changed. `--tools-top` and `--tools-width` in `styles.css` place it, and the notice
+  keeps clear of it.
 - Gestures: the map and the 3D canvas take every touch themselves (`touch-action:
 none`); the rest of the page is `touch-action: manipulation` (on `:root`, which every
   element is held to), so a double tap never zooms the page. It used to: two quick taps

@@ -20,7 +20,7 @@ import type { PickerEntry } from './body-picker.ts';
  * @component The app's frame (the Glass look, after gravitas): the view (slotted in by
  * main.ts: the map or the 3D scene) fills the screen, and everything else floats over
  * it. Top: the name (on phones only for screen readers), the picker, then the language and the info button; under
- * them, a notice when there is one. Right edge: the tool column. Bottom: the time dock.
+ * them, a notice when there is one, and the tool column on the right. Bottom: the time dock.
  *
  * Properties: `locale`; `pickerEntries` and `selected`, for the picker; `card`, the
  * selection's card; `tabletop`, whether the AR tabletop is on offer; `view` (the
@@ -142,7 +142,8 @@ export class ApsisApp extends LitElement {
         top: calc(var(--hud-top) + env(safe-area-inset-top));
         left: 50%;
         transform: translateX(-50%);
-        max-width: calc(100% - 24px);
+        /* Clear of the tool column, on its right. */
+        max-width: calc(100% - 2 * (var(--tools-width) + 20px));
         margin: 0;
         padding: 8px 14px;
         font-size: 0.85rem;
@@ -171,8 +172,7 @@ export class ApsisApp extends LitElement {
       view-tools {
         position: absolute;
         right: calc(12px + env(safe-area-inset-right));
-        top: 50%;
-        transform: translateY(-50%);
+        top: calc(var(--tools-top) + env(safe-area-inset-top));
       }
       .dock {
         position: absolute;
