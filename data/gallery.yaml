@@ -1124,3 +1124,631 @@ neptune:
     caption:
       es: 'Neptuno y su luna Tritón en cuarto creciente, tres días después del paso de Voyager 2.'
       en: 'Neptune and its moon Triton as crescents, three days after Voyager 2 flew past.'
+
+# The moons and small bodies (ADR 0020): the same rules. NASA's only, so far; no picture
+# under such terms of Hydra, Oberon, Proteus, Psyche, Didymos, Bennu, Ryugu, Apophis,
+# 67P or Arrokoth in NASA's library (docs/guides/gallery.md).
+
+moon:
+  - page: https://images.nasa.gov/details/art002e009006
+    url: 'https://images-assets.nasa.gov/image/art002e009006/art002e009006~orig.jpg'
+    credit: 'NASA'
+    licence: Public domain
+    caption:
+      es: 'La Luna desde Orión, el 4 de abril de 2026: la tripulación de Artemis II empieza a ver la cara oculta.'
+      en: 'The Moon from Orion on 4 April 2026: the Artemis II crew begins to see the far side.'
+  - page: https://images.nasa.gov/details/art002e012228
+    url: 'https://images-assets.nasa.gov/image/art002e012228/art002e012228~orig.jpg'
+    credit: NASA
+    licence: Public domain
+    caption:
+      es: 'Terreno volcánico donde se juntan la cara visible y la oculta, fotografiado por Artemis II el 6 de abril de 2026.'
+      en: 'Volcanic terrain where the near and far sides meet, photographed by Artemis II on 6 April 2026.'
+  - page: https://images.nasa.gov/details/GSFC_20171208_Archive_e000868
+    url: 'https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000868/GSFC_20171208_Archive_e000868~orig.jpg'
+    credit: 'NASA/Goddard Space Flight Center Scientific Visualization Studio'
+    licence: Public domain
+    caption:
+      es: 'La Luna llena, recreada con el relieve y las imágenes del Lunar Reconnaissance Orbiter.'
+      en: "The full Moon, recreated from the Lunar Reconnaissance Orbiter's relief and images."
+
+phobos:
+  - page: https://images.nasa.gov/details/PIA10367
+    url: 'https://images-assets.nasa.gov/image/PIA10367/PIA10367~orig.jpg'
+    credit: 'NASA/JPL-Caltech/University of Arizona'
+    licence: Public domain
+    caption:
+      es: 'Fobos desde 5.800 km, visto por la cámara HiRISE del Mars Reconnaissance Orbiter en 2008.'
+      en: "Phobos from 5,800 km, seen by the Mars Reconnaissance Orbiter's HiRISE camera in 2008."
+  - page: https://images.nasa.gov/details/PIA10369
+    url: 'https://images-assets.nasa.gov/image/PIA10369/PIA10369~orig.jpg'
+    credit: 'NASA/JPL-Caltech/University of Arizona'
+    licence: Public domain
+    caption:
+      es: 'La misma vista de Fobos, en color realzado.'
+      en: 'The same view of Phobos, in enhanced colour.'
+  - page: https://images.nasa.gov/details/PIA01333
+    url: 'https://images-assets.nasa.gov/image/PIA01333/PIA01333~orig.jpg'
+    credit: 'NASA/JPL/Malin Space Science Systems'
+    licence: Public domain
+    caption:
+      es: 'Fobos de cerca, visto por la cámara de Mars Global Surveyor.'
+      en: "Phobos up close, seen by Mars Global Surveyor's camera."
+
+deimos:
+  - page: https://images.nasa.gov/details/PIA11826
+    url: 'https://images-assets.nasa.gov/image/PIA11826/PIA11826~orig.jpg'
+    credit: 'NASA/JPL-Caltech/University of Arizona'
+    licence: Public domain
+    caption:
+      es: 'Deimos en alta resolución, visto por HiRISE desde la órbita de Marte en 2009.'
+      en: 'Deimos in high resolution, seen by HiRISE from Mars orbit in 2009.'
+  - page: https://images.nasa.gov/details/PIA08667
+    url: 'https://images-assets.nasa.gov/image/PIA08667/PIA08667~orig.jpg'
+    credit: 'NASA/JPL/Malin Space Science Systems'
+    licence: Public domain
+    caption:
+      es: 'Deimos visto por la cámara de Mars Global Surveyor.'
+      en: "Deimos seen by Mars Global Surveyor's camera."
+  - page: https://images.nasa.gov/details/PIA26249
+    url: 'https://images-assets.nasa.gov/image/PIA26249/PIA26249~orig.jpg'
+    credit: 'NASA/JPL-Caltech/ASU/MSSS/SSI'
+    licence: Public domain
+    caption:
+      es: 'La silueta de Deimos pasa delante del Sol, vista desde el suelo de Marte por Perseverance el 19 de enero de 2024.'
+      en: "Deimos's silhouette crosses the Sun, seen from the Martian ground by Perseverance on 19 January 2024."
+
+amalthea:
+  - page: https://images.nasa.gov/details/PIA02532
+    url: 'https://images-assets.nasa.gov/image/PIA02532/PIA02532~orig.jpg'
+    credit: 'NASA/JPL/Cornell University'
+    licence: Public domain
+    caption:
+      es: 'Una franja brillante en Amaltea, vista por Galileo.'
+      en: 'A bright streak on Amalthea, seen by Galileo.'
+  - page: https://images.nasa.gov/details/PIA02531
+    url: 'https://images-assets.nasa.gov/image/PIA02531/PIA02531~orig.jpg'
+    credit: 'NASA/JPL/Cornell University'
+    licence: Public domain
+    caption:
+      es: 'Tebe, Amaltea y Metis, tres lunas chicas de Júpiter, vistas por Galileo.'
+      en: "Thebe, Amalthea and Metis, three of Jupiter's small moons, seen by Galileo."
+  - page: https://images.nasa.gov/details/PIA01624
+    url: 'https://images-assets.nasa.gov/image/PIA01624/PIA01624~orig.jpg'
+    credit: 'NASA/JPL/Cornell University'
+    licence: Public domain
+    caption:
+      es: 'Las formas de las lunas chicas interiores de Júpiter, en imágenes de Galileo.'
+      en: "The shapes of Jupiter's small inner moons, in Galileo images."
+
+io:
+  - page: https://images.nasa.gov/details/PIA02308
+    url: 'https://images-assets.nasa.gov/image/PIA02308/PIA02308~orig.jpg'
+    credit: 'NASA/JPL/University of Arizona'
+    licence: Public domain
+    caption:
+      es: 'Ío en color real, visto por Galileo.'
+      en: 'Io in true colour, seen by Galileo.'
+  - page: https://images.nasa.gov/details/PIA00583
+    url: 'https://images-assets.nasa.gov/image/PIA00583/PIA00583~orig.jpg'
+    credit: 'NASA/JPL/University of Arizona'
+    licence: Public domain
+    caption:
+      es: 'Ío entero en alta resolución, visto por Galileo.'
+      en: 'The whole of Io in high resolution, seen by Galileo.'
+  - page: https://images.nasa.gov/details/PIA03530
+    url: 'https://images-assets.nasa.gov/image/PIA03530/PIA03530~orig.jpg'
+    credit: 'NASA/JPL/University of Arizona'
+    licence: Public domain
+    caption:
+      es: 'Loki, el volcán más poderoso de Ío, en la mejor vista de Galileo.'
+      en: "Loki, Io's most powerful volcano, in Galileo's best view."
+
+europa:
+  - page: https://images.nasa.gov/details/PIA25330
+    url: 'https://images-assets.nasa.gov/image/PIA25330/PIA25330~orig.jpg'
+    credit: 'NASA/JPL-Caltech/SWRI/MSSS'
+    licence: Public domain
+    caption:
+      es: 'La superficie helada de Europa, vista por Juno a 352 km en su paso del 29 de septiembre de 2022.'
+      en: "Europa's icy surface, seen by Juno from 352 km on its flyby of 29 September 2022."
+  - page: https://images.nasa.gov/details/PIA20028
+    url: 'https://images-assets.nasa.gov/image/PIA20028/PIA20028~orig.jpg'
+    credit: 'NASA/JPL-Caltech/SETI Institute'
+    licence: Public domain
+    caption:
+      es: 'Grietas que se cruzan sobre el hielo de Europa, en color realzado; Galileo, 25 de septiembre de 1998.'
+      en: 'Criss-crossing fractures on Europa’s ice, in enhanced colour; Galileo, 25 September 1998.'
+  - page: https://images.nasa.gov/details/PIA01295
+    url: 'https://images-assets.nasa.gov/image/PIA01295/PIA01295~orig.jpg'
+    credit: 'NASA/JPL/University of Arizona'
+    licence: Public domain
+    caption:
+      es: 'Europa en color natural y en color realzado, vista por Galileo.'
+      en: 'Europa in natural and enhanced colour, seen by Galileo.'
+
+ganymede:
+  - page: https://images.nasa.gov/details/PIA01972
+    url: 'https://images-assets.nasa.gov/image/PIA01972/PIA01972~orig.jpg'
+    credit: 'NASA/JPL'
+    licence: Public domain
+    caption:
+      es: 'Ganimedes, la luna más grande, visto por Galileo.'
+      en: 'Ganymede, the largest moon, seen by Galileo.'
+  - page: https://images.nasa.gov/details/PIA09245
+    url: 'https://images-assets.nasa.gov/image/PIA09245/PIA09245~orig.jpg'
+    credit: 'NASA/Johns Hopkins University Applied Physics Laboratory/Southwest   Research Institute'
+    licence: Public domain
+    caption:
+      es: 'Ganimedes visto por New Horizons al pasar por Júpiter camino a Plutón, 2007.'
+      en: 'Ganymede seen by New Horizons as it passed Jupiter on its way to Pluto, 2007.'
+  - page: https://images.nasa.gov/details/PIA00706
+    url: 'https://images-assets.nasa.gov/image/PIA00706/PIA00706~orig.jpg'
+    credit: 'NASA/JPL'
+    licence: Public domain
+    caption:
+      es: 'Ganimedes entero, visto por Galileo.'
+      en: 'The whole of Ganymede, seen by Galileo.'
+
+callisto:
+  - page: https://images.nasa.gov/details/PIA03456
+    url: 'https://images-assets.nasa.gov/image/PIA03456/PIA03456~orig.jpg'
+    credit: 'NASA/JPL/DLR'
+    licence: Public domain
+    caption:
+      es: 'Calisto en color: cicatrices brillantes de choques sobre una superficie oscura (Galileo).'
+      en: 'Callisto in colour: bright impact scars on a darker surface (Galileo).'
+  - page: https://images.nasa.gov/details/PIA02277
+    url: 'https://images-assets.nasa.gov/image/PIA02277/PIA02277~orig.jpg'
+    credit: 'NASA/JPL'
+    licence: Public domain
+    caption:
+      es: 'Una cuenca de impacto en Calisto, vista por Galileo.'
+      en: 'An impact basin on Callisto, seen by Galileo.'
+  - page: https://images.nasa.gov/details/PIA01510
+    url: 'https://images-assets.nasa.gov/image/PIA01510/PIA01510~orig.jpg'
+    credit: 'NASA/JPL'
+    licence: Public domain
+    caption:
+      es: 'Calisto desde 8 millones de km.'
+      en: 'Callisto from 8 million km.'
+
+mimas:
+  - page: https://images.nasa.gov/details/PIA12570
+    url: 'https://images-assets.nasa.gov/image/PIA12570/PIA12570~orig.jpg'
+    credit: 'NASA/JPL-Caltech/Space Science Institute'
+    licence: Public domain
+    caption:
+      es: 'El cráter Herschel domina Mimas en el paso más cercano de Cassini, 2010: parece la Estrella de la Muerte.'
+      en: "Herschel crater dominates Mimas on Cassini's closest flyby, 2010: it looks like the Death Star."
+  - page: https://images.nasa.gov/details/PIA20523
+    url: 'https://images-assets.nasa.gov/image/PIA20523/PIA20523~orig.jpg'
+    credit: 'NASA/JPL-Caltech/Space Science Institute'
+    licence: Public domain
+    caption:
+      es: 'El cráter Herschel, cerca del borde de Mimas (Cassini).'
+      en: "Herschel crater, near Mimas's edge (Cassini)."
+  - page: https://images.nasa.gov/details/PIA12533
+    url: 'https://images-assets.nasa.gov/image/PIA12533/PIA12533~orig.jpg'
+    credit: 'NASA/JPL/Space Science Institute'
+    licence: Public domain
+    caption:
+      es: 'Mimas, un punto oscuro sobre los anillos, ante una Saturno color pastel (Cassini).'
+      en: 'Mimas, a dark speck above the rings, against a pastel Saturn (Cassini).'
+
+enceladus:
+  - page: https://images.nasa.gov/details/JPL-2015_10_28-PIA17202
+    url: 'https://images-assets.nasa.gov/image/JPL-2015_10_28-PIA17202/JPL-2015_10_28-PIA17202~orig.jpg'
+    credit: 'NASA'
+    licence: Public domain
+    caption:
+      es: 'Encélado, visto por Cassini en 2015 antes de su paso más cercano sobre el polo sur.'
+      en: 'Enceladus, seen by Cassini in 2015 before its closest dive over the south pole.'
+  - page: https://images.nasa.gov/details/PIA01950
+    url: 'https://images-assets.nasa.gov/image/PIA01950/PIA01950~orig.jpg'
+    credit: 'NASA/JPL'
+    licence: Public domain
+    caption:
+      es: 'La superficie de Encélado, vista por Voyager 2.'
+      en: "Enceladus's surface, seen by Voyager 2."
+  - page: https://images.nasa.gov/details/PIA06531
+    url: 'https://images-assets.nasa.gov/image/PIA06531/PIA06531~orig.jpg'
+    credit: 'NASA/JPL/Space Science Institute'
+    licence: Public domain
+    caption:
+      es: 'Encélado y sus terrenos arrugados, visto por Cassini en 2004.'
+      en: 'Enceladus and its wrinkled terrain, seen by Cassini in 2004.'
+
+tethys:
+  - page: https://images.nasa.gov/details/PIA08291
+    url: 'https://images-assets.nasa.gov/image/PIA08291/PIA08291~orig.jpg'
+    credit: 'NASA/JPL/Space Science Institute'
+    licence: Public domain
+    caption:
+      es: 'Tetis, vista por Cassini.'
+      en: 'Tethys, seen by Cassini.'
+  - page: https://images.nasa.gov/details/PIA09835
+    url: 'https://images-assets.nasa.gov/image/PIA09835/PIA09835~orig.jpg'
+    credit: 'NASA/JPL/Space Science Institute'
+    licence: Public domain
+    caption:
+      es: 'Tres cráteres grandes en Tetis (Cassini).'
+      en: 'Three large craters on Tethys (Cassini).'
+  - page: https://images.nasa.gov/details/PIA10547
+    url: 'https://images-assets.nasa.gov/image/PIA10547/PIA10547~orig.jpg'
+    credit: 'NASA/JPL/Space Science Institute'
+    licence: Public domain
+    caption:
+      es: 'El cráter Penélope en Tetis (Cassini).'
+      en: 'Penelope crater on Tethys (Cassini).'
+
+dione:
+  - page: https://images.nasa.gov/details/PIA09772
+    url: 'https://images-assets.nasa.gov/image/PIA09772/PIA09772~orig.jpg'
+    credit: 'NASA/JPL/Space Science Institute'
+    licence: Public domain
+    caption:
+      es: 'Dione de frente, vista por Cassini.'
+      en: 'Dione face-on, seen by Cassini.'
+  - page: https://images.nasa.gov/details/PIA07637
+    url: 'https://images-assets.nasa.gov/image/PIA07637/PIA07637~orig.jpg'
+    credit: 'NASA/JPL/Space Science Institute'
+    licence: Public domain
+    caption:
+      es: 'Dione en el acercamiento de Cassini, 2005.'
+      en: "Dione on Cassini's approach, 2005."
+  - page: https://images.nasa.gov/details/PIA09764
+    url: 'https://images-assets.nasa.gov/image/PIA09764/PIA09764~orig.jpg'
+    credit: 'NASA/JPL/Space Science Institute'
+    licence: Public domain
+    caption:
+      es: 'Los acantilados brillantes que rayan Dione (Cassini).'
+      en: 'The bright cliffs that streak Dione (Cassini).'
+
+rhea:
+  - page: https://images.nasa.gov/details/PIA12546
+    url: 'https://images-assets.nasa.gov/image/PIA12546/PIA12546~orig.jpg'
+    credit: 'NASA/JPL/Space Science Institute'
+    licence: Public domain
+    caption:
+      es: 'Un cuarto creciente de Rea lleno de cráteres (Cassini).'
+      en: 'A crater-covered crescent of Rhea (Cassini).'
+  - page: https://images.nasa.gov/details/PIA10494
+    url: 'https://images-assets.nasa.gov/image/PIA10494/PIA10494~orig.jpg'
+    credit: 'NASA/JPL/Space Science Institute'
+    licence: Public domain
+    caption:
+      es: 'El paisaje helado de Rea, con los anillos y Saturno detrás (Cassini).'
+      en: "Rhea's icy landscape, with Saturn and its rings behind (Cassini)."
+  - page: https://images.nasa.gov/details/PIA17155
+    url: 'https://images-assets.nasa.gov/image/PIA17155/PIA17155~orig.jpg'
+    credit: 'NASA/JPL-Caltech/Space Science Institute'
+    licence: Public domain
+    caption:
+      es: 'Rea casi llena, al sol (Cassini).'
+      en: 'Rhea almost full, in sunlight (Cassini).'
+
+titan:
+  - page: https://images.nasa.gov/details/PIA17470
+    url: 'https://images-assets.nasa.gov/image/PIA17470/PIA17470~orig.jpg'
+    credit: 'NASA/JPL-Caltech/University of Arizona/University of Idaho'
+    licence: Public domain
+    caption:
+      es: 'Los lagos del norte de Titán en infrarrojo y colores falsos, vistos por Cassini.'
+      en: "Titan's northern lakes in infrared and false colour, seen by Cassini."
+  - page: https://images.nasa.gov/details/PIA02145
+    url: 'https://images-assets.nasa.gov/image/PIA02145/PIA02145~orig.jpg'
+    credit: 'NASA/JPL/University of Arizona'
+    licence: Public domain
+    caption:
+      es: 'Tres mosaicos de Titán en infrarrojo, que atraviesan su bruma (Cassini).'
+      en: 'Three infrared mosaics of Titan that see through its haze (Cassini).'
+  - page: https://images.nasa.gov/details/PIA06228
+    url: 'https://images-assets.nasa.gov/image/PIA06228/PIA06228~orig.jpg'
+    credit: 'NASA/JPL/Space Science Institute'
+    licence: Public domain
+    caption:
+      es: 'Titán en blanco y negro, visto por Cassini.'
+      en: 'Titan in black and white, seen by Cassini.'
+
+hyperion:
+  - page: https://images.nasa.gov/details/PIA07742
+    url: 'https://images-assets.nasa.gov/image/PIA07742/PIA07742~orig.jpg'
+    credit: 'NASA/JPL/Space Science Institute'
+    licence: Public domain
+    caption:
+      es: 'Hiperión en el paso de Cassini de 2005: una esponja de hielo.'
+      en: "Hyperion on Cassini's 2005 flyby: a sponge of ice."
+  - page: https://images.nasa.gov/details/PIA09790
+    url: 'https://images-assets.nasa.gov/image/PIA09790/PIA09790~orig.jpg'
+    credit: 'NASA/JPL/Space Science Institute'
+    licence: Public domain
+    caption:
+      es: 'Hiperión, golpeado por choques (Cassini).'
+      en: 'Hyperion, battered by impacts (Cassini).'
+  - page: https://images.nasa.gov/details/PIA06623
+    url: 'https://images-assets.nasa.gov/image/PIA06623/PIA06623~orig.jpg'
+    credit: 'NASA/JPL/Space Science Institute'
+    licence: Public domain
+    caption:
+      es: 'Una cara de Hiperión (Cassini).'
+      en: 'One face of Hyperion (Cassini).'
+
+iapetus:
+  - page: https://images.nasa.gov/details/PIA09010
+    url: 'https://images-assets.nasa.gov/image/PIA09010/PIA09010~orig.jpg'
+    credit: 'NASA/JPL/Space Science Institute'
+    licence: Public domain
+    caption:
+      es: 'Jápeto, con su mitad oscura y su mitad clara (Cassini).'
+      en: 'Iapetus, with its dark half and its bright half (Cassini).'
+  - page: https://images.nasa.gov/details/PIA08125
+    url: 'https://images-assets.nasa.gov/image/PIA08125/PIA08125~orig.jpg'
+    credit: 'NASA/JPL/Space Science Institute'
+    licence: Public domain
+    caption:
+      es: 'El relieve de Jápeto (Cassini).'
+      en: "Iapetus's relief (Cassini)."
+  - page: https://images.nasa.gov/details/PIA08372
+    url: 'https://images-assets.nasa.gov/image/PIA08372/PIA08372~orig.jpg'
+    credit: 'NASA/JPL/Space Science Institute'
+    licence: Public domain
+    caption:
+      es: 'Las montañas de la cresta ecuatorial de Jápeto (Cassini).'
+      en: "The mountains of Iapetus's equatorial ridge (Cassini)."
+
+phoebe:
+  - page: https://images.nasa.gov/details/PIA06073
+    url: 'https://images-assets.nasa.gov/image/PIA06073/PIA06073~orig.jpg'
+    credit: 'NASA/JPL/Space Science Institute'
+    licence: Public domain
+    caption:
+      es: 'Febe en alta resolución, en el paso de Cassini de junio de 2004.'
+      en: "Phoebe in high resolution, on Cassini's flyby of June 2004."
+  - page: https://images.nasa.gov/details/PIA18411
+    url: 'https://images-assets.nasa.gov/image/PIA18411/PIA18411~orig.jpg'
+    credit: 'NASA/JPL-Caltech/Space Science Institute'
+    licence: Public domain
+    caption:
+      es: 'Febe a la llegada y a la partida de Cassini, 2004.'
+      en: 'Phoebe as Cassini arrived and as it left, 2004.'
+  - page: https://images.nasa.gov/details/PIA06068
+    url: 'https://images-assets.nasa.gov/image/PIA06068/PIA06068~orig.jpg'
+    credit: 'NASA/JPL/Space Science Institute'
+    licence: Public domain
+    caption:
+      es: 'Un cráter de Febe, de cerca (Cassini).'
+      en: 'A crater on Phoebe, up close (Cassini).'
+
+miranda:
+  - page: https://images.nasa.gov/details/PIA00042
+    url: 'https://images-assets.nasa.gov/image/PIA00042/PIA00042~orig.jpg'
+    credit: 'NASA/JPL'
+    licence: Public domain
+    caption:
+      es: 'Miranda en color, vista por Voyager 2 el 24 de enero de 1986.'
+      en: 'Miranda in colour, seen by Voyager 2 on 24 January 1986.'
+  - page: https://images.nasa.gov/details/PIA18185
+    url: 'https://images-assets.nasa.gov/image/PIA18185/PIA18185~orig.jpg'
+    credit: 'NASA/JPL-Caltech'
+    licence: Public domain
+    caption:
+      es: 'La cara helada de Miranda, vista por Voyager 2 el 24 de enero de 1986.'
+      en: "Miranda's icy face, seen by Voyager 2 on 24 January 1986."
+  - page: https://images.nasa.gov/details/PIA00043
+    url: 'https://images-assets.nasa.gov/image/PIA00043/PIA00043~orig.jpg'
+    credit: 'NASA/JPL'
+    licence: Public domain
+    caption:
+      es: 'Un mosaico de Miranda: regiones que no encajan entre sí (Voyager 2).'
+      en: "A mosaic of Miranda: regions that don't fit together (Voyager 2)."
+
+ariel:
+  - page: https://images.nasa.gov/details/PIA01534
+    url: 'https://images-assets.nasa.gov/image/PIA01534/PIA01534~orig.jpg'
+    credit: 'NASA/JPL'
+    licence: Public domain
+    caption:
+      es: 'La superficie de Ariel, llena de cráteres y fallas, vista por Voyager 2 el 24 de enero de 1986.'
+      en: "Ariel's surface, pitted with craters and faults, seen by Voyager 2 on 24 January 1986."
+  - page: https://images.nasa.gov/details/PIA00037
+    url: 'https://images-assets.nasa.gov/image/PIA00037/PIA00037~orig.jpg'
+    credit: 'NASA/JPL'
+    licence: Public domain
+    caption:
+      es: 'Ariel en el paso más cercano de Voyager 2, el 24 de enero de 1986.'
+      en: "Ariel at Voyager 2's closest approach, 24 January 1986."
+  - page: https://images.nasa.gov/details/ARC-1986-A86-7027
+    url: 'https://images-assets.nasa.gov/image/ARC-1986-A86-7027/ARC-1986-A86-7027~orig.jpg'
+    credit: 'NASA/JPL'
+    licence: Public domain
+    trim: true
+    caption:
+      es: 'Ariel desde 130.000 km, en una copia de época (Voyager 2, 1986).'
+      en: 'Ariel from 130,000 km, in a print of the time (Voyager 2, 1986).'
+
+umbriel:
+  - page: https://images.nasa.gov/details/PIA00040
+    url: 'https://images-assets.nasa.gov/image/PIA00040/PIA00040~orig.jpg'
+    credit: 'NASA/JPL'
+    licence: Public domain
+    caption:
+      es: 'El hemisferio sur de Umbriel, la vista más detallada que tomó Voyager 2, el 24 de enero de 1986.'
+      en: "Umbriel's southern hemisphere, Voyager 2's most detailed view, 24 January 1986."
+  - page: https://images.nasa.gov/details/ARC-1986-A86-7037
+    url: 'https://images-assets.nasa.gov/image/ARC-1986-A86-7037/ARC-1986-A86-7037~orig.jpg'
+    credit: 'NASA/JPL'
+    licence: Public domain
+    trim: true
+    caption:
+      es: 'Umbriel desde 557.000 km, en una copia de época (Voyager 2, 1986).'
+      en: 'Umbriel from 557,000 km, in a print of the time (Voyager 2, 1986).'
+  - page: https://images.nasa.gov/details/ARC-1986-AC86-7018
+    url: 'https://images-assets.nasa.gov/image/ARC-1986-AC86-7018/ARC-1986-AC86-7018~orig.jpg'
+    credit: 'NASA/JPL'
+    licence: Public domain
+    trim: true
+    caption:
+      es: 'Umbriel en color, desde un millón de km, en una copia de época (Voyager 2, 1986).'
+      en: 'Umbriel in colour, from a million km, in a print of the time (Voyager 2, 1986).'
+
+titania:
+  - page: https://images.nasa.gov/details/PIA00039
+    url: 'https://images-assets.nasa.gov/image/PIA00039/PIA00039~orig.jpg'
+    credit: 'NASA/JPL'
+    licence: Public domain
+    caption:
+      es: 'Titania en la mejor imagen de Voyager 2, el 24 de enero de 1986: cráteres y valles de fallas.'
+      en: "Titania in Voyager 2's best image, 24 January 1986: craters and fault valleys."
+  - page: https://images.nasa.gov/details/PIA01979
+    url: 'https://images-assets.nasa.gov/image/PIA01979/PIA01979~orig.jpg'
+    credit: 'NASA/JPL'
+    licence: Public domain
+    caption:
+      es: 'Titania entera desde unos 500.000 km (Voyager 2, 24 de enero de 1986).'
+      en: 'The whole of Titania from about 500,000 km (Voyager 2, 24 January 1986).'
+  - page: https://images.nasa.gov/details/PIA00036
+    url: 'https://images-assets.nasa.gov/image/PIA00036/PIA00036~orig.jpg'
+    credit: 'NASA/JPL'
+    licence: Public domain
+    caption:
+      es: 'Titania en color, con una gran fosa cerca de la línea de sombra (Voyager 2).'
+      en: 'Titania in colour, with a large trench near the line of shadow (Voyager 2).'
+
+triton:
+  - page: https://images.nasa.gov/details/PIA02246
+    url: 'https://images-assets.nasa.gov/image/PIA02246/PIA02246~orig.jpg'
+    credit: 'NASA/JPL'
+    licence: Public domain
+    caption:
+      es: 'Tritón en color, visto por Voyager 2 el 20 de agosto de 1989, a 5,4 millones de km.'
+      en: 'Triton in colour, seen by Voyager 2 on 20 August 1989 from 5.4 million km.'
+  - page: https://images.nasa.gov/details/PIA02234
+    url: 'https://images-assets.nasa.gov/image/PIA02234/PIA02234~orig.jpg'
+    credit: 'NASA/JPL'
+    licence: Public domain
+    caption:
+      es: 'La primera imagen del relieve de Tritón (Voyager 2, 24 de agosto de 1989).'
+      en: "The first image of Triton's relief (Voyager 2, 24 August 1989)."
+  - page: https://images.nasa.gov/details/PIA02247
+    url: 'https://images-assets.nasa.gov/image/PIA02247/PIA02247~orig.jpg'
+    credit: 'NASA/JPL'
+    licence: Public domain
+    caption:
+      es: 'La última mirada de Voyager 2 a Tritón, el 25 de agosto de 1989.'
+      en: "Voyager 2's parting look at Triton, 25 August 1989."
+
+charon:
+  - page: https://images.nasa.gov/details/PIA19968
+    url: 'https://images-assets.nasa.gov/image/PIA19968/PIA19968~orig.jpg'
+    credit: 'NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute'
+    licence: Public domain
+    caption:
+      es: 'Caronte en color realzado, con su polo norte rojizo, visto por New Horizons el 14 de julio de 2015.'
+      en: 'Charon in enhanced colour, with its reddish north pole, seen by New Horizons on 14 July 2015.'
+  - page: https://images.nasa.gov/details/PIA19709
+    url: 'https://images-assets.nasa.gov/image/PIA19709/PIA19709~orig.jpg'
+    credit: 'NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute'
+    licence: Public domain
+    caption:
+      es: 'Caronte la víspera del paso de New Horizons, el 13 de julio de 2015.'
+      en: 'Charon the day before New Horizons flew past, 13 July 2015.'
+  - page: https://images.nasa.gov/details/PIA19966
+    url: 'https://images-assets.nasa.gov/image/PIA19966/PIA19966~orig.jpg'
+    credit: 'NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute'
+    licence: Public domain
+    caption:
+      es: 'Caronte y Plutón, dos mundos muy distintos, en color realzado (New Horizons, 2015).'
+      en: 'Charon and Pluto, two very different worlds, in enhanced colour (New Horizons, 2015).'
+
+nix:
+  - page: https://images.nasa.gov/details/PIA20287
+    url: 'https://images-assets.nasa.gov/image/PIA20287/PIA20287~orig.jpg'
+    credit: 'NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute'
+    licence: Public domain
+    caption:
+      es: 'Nix medio iluminado, una de las mejores imágenes de New Horizons, 14 de julio de 2015.'
+      en: 'Nix half lit, one of the best New Horizons images, 14 July 2015.'
+  - page: https://images.nasa.gov/details/PIA19847
+    url: 'https://images-assets.nasa.gov/image/PIA19847/PIA19847~orig.jpg'
+    credit: 'NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute'
+    licence: Public domain
+    caption:
+      es: 'Nix, con una mancha rojiza, e Hidra, vistos por New Horizons en 2015.'
+      en: 'Nix, with a reddish spot, and Hydra, seen by New Horizons in 2015.'
+  - page: https://images.nasa.gov/details/PIA20033
+    url: 'https://images-assets.nasa.gov/image/PIA20033/PIA20033~orig.jpg'
+    credit: 'NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute'
+    licence: Public domain
+    caption:
+      es: 'Caronte y las cuatro lunas chicas de Plutón, a la misma escala (New Horizons).'
+      en: "Charon and Pluto's four small moons, to the same scale (New Horizons)."
+
+pluto:
+  - page: https://images.nasa.gov/details/PIA19857
+    url: 'https://images-assets.nasa.gov/image/PIA19857/PIA19857~orig.jpg'
+    credit: 'NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute'
+    licence: Public domain
+    caption:
+      es: 'Plutón en color real, con su corazón, visto por New Horizons en julio de 2015.'
+      en: 'Pluto in true colour, with its heart, seen by New Horizons in July 2015.'
+  - page: https://images.nasa.gov/details/PIA09113
+    url: 'https://images-assets.nasa.gov/image/PIA09113/PIA09113~orig.jpg'
+    credit: 'NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute'
+    licence: Public domain
+    caption:
+      es: 'Plutón en color realzado: cada región, de un tono (New Horizons, 2015).'
+      en: 'Pluto in enhanced colour: each region its own hue (New Horizons, 2015).'
+  - page: https://images.nasa.gov/details/PIA20202
+    url: 'https://images-assets.nasa.gov/image/PIA20202/PIA20202~orig.jpg'
+    credit: 'NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute'
+    licence: Public domain
+    caption:
+      es: 'Las vistas más nítidas de Plutón, tomadas en el paso de New Horizons del 14 de julio de 2015.'
+      en: 'The sharpest views of Pluto, taken as New Horizons flew past on 14 July 2015.'
+
+ceres:
+  - page: https://images.nasa.gov/details/PIA11240
+    url: 'https://images-assets.nasa.gov/image/PIA11240/PIA11240~orig.jpg'
+    credit: 'NASA/JPL-Caltech/UCLA/MPS/DLR/IDA'
+    licence: Public domain
+    caption:
+      es: 'El cráter Occator y la montaña Ahuna Mons, de 4 km, vistos por Dawn el 11 de febrero de 2017.'
+      en: 'Occator crater and the 4 km mountain Ahuna Mons, seen by Dawn on 11 February 2017.'
+  - page: https://images.nasa.gov/details/PIA21227
+    url: 'https://images-assets.nasa.gov/image/PIA21227/PIA21227~orig.jpg'
+    credit: 'NASA/JPL-Caltech/UCLA/MPS/DLR/IDA'
+    licence: Public domain
+    caption:
+      es: 'Las manchas brillantes del cráter Occator, de sales (Dawn).'
+      en: 'The bright spots of Occator crater, made of salts (Dawn).'
+  - page: https://images.nasa.gov/details/PIA21078
+    url: 'https://images-assets.nasa.gov/image/PIA21078/PIA21078~orig.jpg'
+    credit: 'NASA/JPL-Caltech/UCLA/MPS/DLR/IDA'
+    licence: Public domain
+    caption:
+      es: 'El borde de Ceres, con el cráter Occator, de 92 km (Dawn).'
+      en: "Ceres's edge, with the 92 km Occator crater (Dawn)."
+
+vesta:
+  - page: https://images.nasa.gov/details/PIA14894
+    url: 'https://images-assets.nasa.gov/image/PIA14894/PIA14894~orig.jpg'
+    credit: 'NASA/JPL-Caltech/UCLA/MPS/DLR/IDA'
+    licence: Public domain
+    caption:
+      es: 'Vesta entera, con sus cráteres y surcos paralelos al ecuador, vista por Dawn el 24 de julio de 2011.'
+      en: 'The whole of Vesta, with its craters and grooves parallel to the equator, seen by Dawn on 24 July 2011.'
+  - page: https://images.nasa.gov/details/PIA15384
+    url: 'https://images-assets.nasa.gov/image/PIA15384/PIA15384~orig.jpg'
+    credit: 'NASA/JPL-Caltech/UCLA/MPS/DLR/IDA'
+    licence: Public domain
+    caption:
+      es: 'Amanecer en Vesta: el Sol rasante sobre su paisaje (Dawn).'
+      en: 'Sunrise on Vesta: low sunlight across its landscape (Dawn).'
+  - page: https://images.nasa.gov/details/PIA14778
+    url: 'https://images-assets.nasa.gov/image/PIA14778/PIA14778~orig.jpg'
+    credit: 'NASA/JPL-Caltech/UCLA/MPS/DLR/IDA'
+    licence: Public domain
+    caption:
+      es: 'Vesta en una vista completa de la cámara de Dawn, julio de 2011.'
+      en: "Vesta in a full view from Dawn's camera, July 2011."
