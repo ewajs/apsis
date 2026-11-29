@@ -2,6 +2,9 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { parse } from 'yaml';
 import { parseObjects, type ObjectRecord } from '../../src/core/objects.ts';
 
+/** A spacecraft as written, with its mission and where its positions come from. */
+export type SpacecraftRecord = Extract<ObjectRecord, { kind: 'spacecraft' }>;
+
 /** Where the hand-written objects live: one YAML file per group (stars, planets…). */
 export const OBJECTS_DIR = new URL('../../data/objects/', import.meta.url);
 
@@ -19,4 +22,11 @@ export function readObjects(dir: URL = OBJECTS_DIR): ObjectRecord[] {
     return data;
   });
   return parseObjects(records);
+}
+
+/** The spacecraft among the objects, in the order written: what the data scripts fetch. */
+export function readSpacecraft(dir: URL = OBJECTS_DIR): SpacecraftRecord[] {
+  return readObjects(dir).filter(
+    (object): object is SpacecraftRecord => object.kind === 'spacecraft',
+  );
 }

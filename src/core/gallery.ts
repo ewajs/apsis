@@ -1,5 +1,5 @@
 /**
- * The photo galleries of missions and objects (`public/gallery/index.json`, written by `npm run
+ * The objects' photo galleries (`public/gallery/index.json`, written by `npm run
  * gallery` from `data/gallery.yaml`; ADR 0017) and their validation. Pure.
  */
 import type { Localized } from './catalogue.ts';
@@ -18,7 +18,7 @@ export const LICENCES = {
 /** A licence an image may come under (see `LICENCES`). */
 export type Licence = keyof typeof LICENCES;
 
-/** One picture in a mission's gallery. */
+/** One picture in an object's gallery. */
 export type GalleryImage = {
   /** The large WebP (at most 1600 px), relative to the gallery folder. */
   file: string;
@@ -36,11 +36,8 @@ export type GalleryImage = {
   caption: Localized;
 };
 
-/**
- * The gallery index: each mission's or object's pictures, by id, in the order shown. (The
- * key kept its first name when objects joined: missions become objects in step 9.5.)
- */
-export type GalleryIndex = { version: 1; missions: Record<string, GalleryImage[]> };
+/** The gallery index: each object's pictures, by id, in the order shown. */
+export type GalleryIndex = { version: 1; objects: Record<string, GalleryImage[]> };
 
 /** Whether `licence` is one an image may come under. */
 export function isLicence(licence: unknown): licence is Licence {
@@ -52,11 +49,11 @@ export function parseGalleryIndex(data: unknown): GalleryIndex {
   const record = (value: unknown): value is Record<string, unknown> =>
     typeof value === 'object' && value !== null && !Array.isArray(value);
   const text = (value: unknown) => typeof value === 'string' && value.trim() !== '';
-  if (!record(data) || data.version !== 1 || !record(data.missions)) {
-    throw new Error('gallery index: needs { version: 1, missions: { <id>: [...] } }');
+  if (!record(data) || data.version !== 1 || !record(data.objects)) {
+    throw new Error('gallery index: needs { version: 1, objects: { <id>: [...] } }');
   }
   const problems: string[] = [];
-  for (const [id, images] of Object.entries(data.missions)) {
+  for (const [id, images] of Object.entries(data.objects)) {
     if (!Array.isArray(images) || images.length === 0) {
       problems.push(`${id}: needs a list of images`);
       continue;

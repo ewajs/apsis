@@ -9,7 +9,7 @@ Apsis has two halves that meet at a folder of JSON files:
 
 ```
                  ┌──────────── build time (Node, GitHub Actions) ────────────┐
-catalogue.yaml ─►│ scripts/data: validate catalogue, fetch Horizons, write   │─► public/data/*.json
+objects/*.yaml ─►│ scripts/data: validate objects, fetch Horizons, write     │─► public/data/*.json
 Horizons API  ─► │ chunks; committed archive copied as is                    │
                  └───────────────────────────────────────────────────────────┘
                  ┌──────────────────────── browser ──────────────────────────┐
@@ -26,7 +26,6 @@ redeploys the static site ([ADR 0008](decisions/0008-hosting-and-delivery.md)).
 
 ```
 data/
-  catalogue.yaml          hand-written missions, bilingual (ADR 0009); validated by core/catalogue.ts
   objects/*.yaml          everything Apsis shows, by group (ADR 0020); validated by core/objects.ts
   orbits.json             planet orbital elements, fetched once (ADR 0010)
   archive/<body>/<year>.json   committed whole past years, never edited (ADR 0011)

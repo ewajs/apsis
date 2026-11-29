@@ -63,7 +63,7 @@ It's scaled to 1 m along its longest side, stood on the floor and exported with 
 `GLTFExporter`; the USDZ files are made as a spacecraft's (`convertToUsdz`, then binary).
 The app reads `bodies.json` (`loadBodyAr`), `linkCatalogue` joins it to the objects as
 `look.ar`, and the object card offers the 1 m size through the same `arActions` as the
-mission card (`ui/ar-actions.ts`).
+spacecraft (`ui/ar-actions.ts`).
 
 ## The tabletop
 

@@ -10,7 +10,7 @@ import { icons } from './icons.ts';
 const SWIPE_PX = 50;
 
 /**
- * @component A mission's pictures, one at a time, filling the screen: a native modal
+ * @component An object's pictures, one at a time, filling the screen: a native modal
  * `<dialog>` (focus and the inert page come with it) with the picture, its caption, its
  * credit linked to its source, and its licence. Arrows (buttons or the keyboard) or a
  * swipe go to the previous or next picture; Escape or × closes it, and focus goes back
@@ -132,7 +132,7 @@ export class ImageViewer extends LitElement {
     const count = this.images.length;
     const close = msg('Cerrar', { id: 'close' });
     return html`<dialog
-      aria-label=${msg('Imágenes de la misión', { id: 'viewer-label' })}
+      aria-label=${msg('Imágenes', { id: 'viewer-label' })}
       @close=${this.#closed}
       @keydown=${this.#key}
     >

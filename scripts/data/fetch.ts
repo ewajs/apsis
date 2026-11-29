@@ -5,9 +5,8 @@
  *   1 January and 60 days ago, to 60 days ahead, skipping years already archived;
  * - `archive/<body>/<year>.json`: copied from the committed `data/archive/`;
  * - `index.json` (every body's years, and where each is, and the satellites' orbital
- *   data from CelesTrak, ADR 0016), `catalogue.json` (validated), `objects.json` (every
- *   `data/objects/*.yaml`, validated, ADR 0020) and `orbits.json` (from `data/orbits.json`,
- *   validated).
+ *   data from CelesTrak, ADR 0016), `objects.json` (every `data/objects/*.yaml`,
+ *   validated, ADR 0020) and `orbits.json` (from `data/orbits.json`, validated).
  *
  * The output is generated, never committed. Any failure exits non-zero, so a build
  * never ships partial data.
@@ -27,8 +26,7 @@ import {
 } from '../../src/core/ephemeris.ts';
 import { ARCHIVE_DIR, archivedYears } from './archive-files.ts';
 import { allBodies, PLANETS, TRACK_ONLY } from './bodies.ts';
-import { readCatalogue } from './catalogue.ts';
-import { readObjects } from './objects.ts';
+import { readObjects, readSpacecraft } from './objects.ts';
 import { fetchSatellite } from './celestrak.ts';
 import { fetchTrack, fetchWithEncounters } from './horizons-client.ts';
 
@@ -44,19 +42,19 @@ const isoDate = (ms: number) => new Date(ms).toISOString().slice(0, 10);
 const orbits: unknown = JSON.parse(
   readFileSync(new URL('../../data/orbits.json', import.meta.url), 'utf8'),
 );
-const { missions, objects } = (() => {
+const { spacecraft, objects } = (() => {
   try {
     assertOrbitFile(
       orbits,
       PLANETS.map((planet) => planet.id),
     );
-    return { missions: readCatalogue(), objects: readObjects() };
+    return { spacecraft: readSpacecraft(), objects: readObjects() };
   } catch (error) {
     console.error(error instanceof Error ? error.message : error);
     process.exit(1);
   }
 })();
-const bodies = allBodies(missions);
+const bodies = allBodies(spacecraft);
 
 const now = Date.now();
 const thisYear = new Date(now).getUTCFullYear();
@@ -125,11 +123,11 @@ try {
     index.bodies.push({ id, horizonsId, kind, years, ...(track && { track }) });
   }
   // Satellites around Earth: one CelesTrak request each, also one at a time.
-  for (const mission of missions) {
-    if (mission.celestrak === undefined) continue;
-    const satellite = await fetchSatellite(mission.celestrak, mission.id);
-    console.log(`  ${mission.id.padEnd(20)} CelesTrak elements of ${satellite.EPOCH}`);
-    index.bodies.push({ id: mission.id, kind: 'spacecraft', years: [], satellite });
+  for (const { id, mission } of spacecraft) {
+    if (!('celestrak' in mission.positions)) continue;
+    const satellite = await fetchSatellite(mission.positions.celestrak, id);
+    console.log(`  ${id.padEnd(20)} CelesTrak elements of ${satellite.EPOCH}`);
+    index.bodies.push({ id, kind: 'spacecraft', years: [], satellite });
   }
 } catch (error) {
   console.error(`\nData fetch failed: ${error instanceof Error ? error.message : error}`);
@@ -143,7 +141,6 @@ if (existsSync(ARCHIVE_DIR)) cpSync(ARCHIVE_DIR, new URL('archive/', output), { 
 for (const [file, content] of [
   ...files,
   ['index.json', index] as const,
-  ['catalogue.json', missions] as const,
   ['objects.json', objects] as const,
   ['orbits.json', orbits] as const,
 ]) {
@@ -156,5 +153,5 @@ const archivedCount = index.bodies.reduce(
   0,
 );
 console.log(
-  `Wrote ${files.length} live chunks, ${archivedCount} archived, index.json, catalogue.json, objects.json and orbits.json to public/data/`,
+  `Wrote ${files.length} live chunks, ${archivedCount} archived, index.json, objects.json and orbits.json to public/data/`,
 );

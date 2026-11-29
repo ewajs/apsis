@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 test.use({ locale: 'en-US' });
 
-const card = (page: import('@playwright/test').Page) => page.locator('mission-card');
+const card = (page: import('@playwright/test').Page) => page.locator('object-card');
 
 test('offers Android’s AR viewer the spacecraft at 1 m and at real size, saying how big', async ({
   page,

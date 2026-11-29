@@ -15,7 +15,7 @@ import { parseArgs } from 'node:util';
 import { chunkByYear, trackByYear } from '../../src/core/ephemeris.ts';
 import { ARCHIVE_DIR } from './archive-files.ts';
 import { allBodies, TRACK_ONLY } from './bodies.ts';
-import { readCatalogue } from './catalogue.ts';
+import { readSpacecraft } from './objects.ts';
 import { fetchTrack, fetchWithEncounters } from './horizons-client.ts';
 
 /** The archive's step; encounters get hourly samples around them (`fetchWithEncounters`). */
@@ -41,7 +41,7 @@ if (!Number.isInteger(first) || !Number.isInteger(last) || first > last || last 
   process.exit(1);
 }
 
-const bodies = allBodies(readCatalogue()).filter(
+const bodies = allBodies(readSpacecraft()).filter(
   (body) => !values.body || values.body.includes(body.id),
 );
 let written = 0;

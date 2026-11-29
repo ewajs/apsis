@@ -4,7 +4,7 @@ test.use({ locale: 'es-AR' });
 
 // Satellites around Earth come from the CelesTrak data the build fetched (ADR 0016),
 // which holds for a few days around its date: these tests use the present.
-const card = (page: import('@playwright/test').Page) => page.locator('mission-card');
+const card = (page: import('@playwright/test').Page) => page.locator('object-card');
 const row = (page: import('@playwright/test').Page, term: string) =>
   card(page).locator('dl > div', { hasText: term }).locator('dd');
 

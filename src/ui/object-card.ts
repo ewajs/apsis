@@ -2,7 +2,8 @@ import { LitElement, css, html, nothing } from 'lit';
 import { customElement, property, query, state } from 'lit/decorators.js';
 import { msg, str, updateWhenLocaleChanges } from '@lit/localize';
 import type { ArOffer } from '../core/ar.ts';
-import type { CardGroup, CardView, LiveRow } from '../core/card.ts';
+import type { CardGroup, CardMilestone, CardView, LiveRow } from '../core/card.ts';
+import type { ModelEntry } from '../core/models.ts';
 import type { GalleryImage } from '../core/gallery.ts';
 import type { ObjectKind } from '../core/objects.ts';
 import type { ShapeEntry } from '../core/shapes.ts';
@@ -12,27 +13,27 @@ import { formatDistance, formatDuration, formatLooseDate, formatSpeed } from './
 import { glass } from './glass.ts';
 import { icons } from './icons.ts';
 import { arActions } from './ar-actions.ts';
-import { arRoomNote, smallBodyClass } from './messages.ts';
+import { arRoomNote, arSizeNotes, smallBodyClass } from './messages.ts';
 import type { ImageViewer } from './image-viewer.ts';
 import './image-viewer.ts';
 
 /**
- * @component The card for an object (ADR 0020; all but spacecraft for now): where
+ * @component The card for every object (ADR 0020): where
  * it is at the displayed instant, what it is, its facts, its pictures, what circles it
  * now and where to read more, all from a `CardView` (`cardView` in `core/card.ts`). Top
  * left on wide screens; above the time dock on phones, short, with the rest behind
  * "More" (its thumbnails load only once that opens). A thumbnail opens `image-viewer`.
  *
- * Properties: `card`: its `view` (see `CardView`) and `ar`, how this phone can show a
- * natural body in AR at 1 m (ADR 0014), if it can.
+ * Properties: `card`: its `view` (see `CardView`) and `ar`, how this phone can show it in
+ * AR (ADR 0014), if it can.
  * Events: `body-select` with `null` when closed (closing clears the selection; the 3D
  * camera stays where it is), with the parent's id one level up, or with the id of
  * something that circles it; `overview` one level up from a planet (the whole solar
- * system, ADR 0019); `ar-view` (detail: `room`) from the AR button.
+ * system, ADR 0019); `ar-view` (detail: the size, `room` or `real`) from an AR button.
  */
 @customElement('object-card')
 export class ObjectCard extends LitElement {
-  /** What to show: the card, and how this phone can show it in AR (at 1 m), if it can. */
+  /** What to show: the card, and how this phone can show it in AR, if it can. */
   @property({ attribute: false }) card: ObjectCardData | undefined;
   /** Whether a phone shows the rest of the card too. */
   @state() private expanded = false;
@@ -130,6 +131,7 @@ export class ObjectCard extends LitElement {
               ${msg('Sin posición para esta fecha.', { id: 'card-no-position' })}
             </p>`
       }
+      ${view.satellite ? this.#satelliteNote(view.satellite) : nothing}
       ${
         view.computed
           ? html`<p class="note">
@@ -139,7 +141,15 @@ export class ObjectCard extends LitElement {
             </p>`
           : nothing
       }
-      ${ar && view.ar ? arActions(this, ar, { room: arRoomNote(view.ar.lengthM) }) : nothing}
+      ${ar ? arActions(this, ar, this.#arNotes(view)) : nothing}
+      ${
+        view.mission?.last || view.mission?.next
+          ? html`<ul class="milestones">
+              ${this.#milestone(msg('Último hito', { id: 'card-last' }), view.mission.last)}
+              ${this.#milestone(msg('Próximo hito', { id: 'card-next' }), view.mission.next)}
+            </ul>`
+          : nothing
+      }
       <button
         type="button"
         class="more"
@@ -169,6 +179,7 @@ export class ObjectCard extends LitElement {
           )}
         </ul>
         ${view.shape ? html`<p class="credit">${this.#shapeCredit(view.shape)}</p>` : nothing}
+        ${view.model ? html`<p class="credit">${this.#modelCredit(view.model)}</p>` : nothing}
       </div>
     </article>`;
   }
@@ -210,6 +221,21 @@ export class ObjectCard extends LitElement {
         return [
           msg('Velocidad respecto del Sol', { id: 'card-speed' }),
           formatSpeed(row.kmS, locale),
+        ];
+      case 'altitude':
+        return [
+          msg('Altura sobre la Tierra', { id: 'card-altitude' }),
+          formatDistance(row.km, locale, au),
+        ];
+      case 'speed-earth':
+        return [
+          msg('Velocidad respecto de la Tierra', { id: 'card-speed-earth' }),
+          formatSpeed(row.kmS, locale),
+        ];
+      case 'period':
+        return [
+          msg('Da una vuelta a la Tierra en', { id: 'card-period' }),
+          formatDuration(row.seconds, locale),
         ];
     }
   }
@@ -293,9 +319,72 @@ export class ObjectCard extends LitElement {
       }
       case 'small':
         return view.class ? smallBodyClass(view.class) : '';
-      case 'spacecraft':
-        return '';
+      case 'spacecraft': {
+        if (!view.mission) return '';
+        const { agency, target, status } = view.mission;
+        return html`${agency} · ${target} ·
+          <span class="status">
+            ${
+              status === 'active'
+                ? msg('En curso', { id: 'card-active' })
+                : msg('Terminada', { id: 'card-ended' })
+            }
+          </span>`;
+      }
     }
+  }
+
+  /** What to expect of each AR size: a spacecraft's scale and dimensions, a body's scale. */
+  #arNotes(view: CardView) {
+    if (view.model) return arSizeNotes(view.model);
+    return view.ar ? { room: arRoomNote(view.ar.lengthM) } : {};
+  }
+
+  #milestone(title: string, milestone: CardMilestone | undefined) {
+    if (!milestone) return nothing;
+    return html`<li>
+      <span>${title} · ${formatLooseDate(milestone.date, currentLocale())}</span>
+      ${milestone.text}
+    </li>`;
+  }
+
+  /** Where a satellite's position comes from, and how far to trust it (ADR 0016). */
+  #satelliteNote(satellite: NonNullable<CardView['satellite']>) {
+    const date = new Intl.DateTimeFormat(currentLocale(), {
+      day: 'numeric',
+      month: 'long',
+      timeZone: 'UTC',
+    }).format(satellite.epochMs);
+    return html`<p class="note">
+      ${
+        satellite.current
+          ? msg(str`Órbita aproximada, calculada con datos de CelesTrak del ${date}.`, {
+              id: 'card-celestrak',
+            })
+          : msg(
+              str`Su órbita se calcula solo unos días antes y después del ${date}, la fecha de sus datos.`,
+              { id: 'card-celestrak-window' },
+            )
+      }
+    </p>`;
+  }
+
+  /** Who made a spacecraft's model, and its licence; or that we made it, simplified. */
+  #modelCredit(model: ModelEntry) {
+    if (model.ours) {
+      return msg('Modelo 3D simplificado, hecho para Apsis.', { id: 'card-model-ours' });
+    }
+    const licence =
+      model.licence === 'Public domain'
+        ? msg('dominio público', { id: 'licence-public-domain' })
+        : model.licence;
+    return html`${msg('Modelo 3D:', { id: 'card-model' })}
+    ${
+      model.source
+        ? html`<a href=${model.source} target="_blank" rel="noopener">${model.credit}</a>`
+        : model.credit
+    }
+    · ${licence}`;
   }
 
   /** Where an irregular body's real shape comes from, linked, and under what licence. */

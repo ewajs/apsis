@@ -2,8 +2,6 @@ import { LitElement, css, html, nothing } from 'lit';
 import { customElement, property, query, state } from 'lit/decorators.js';
 import { live } from 'lit/directives/live.js';
 import { msg, str, updateWhenLocaleChanges } from '@lit/localize';
-import type { Mission } from '../core/catalogue.ts';
-import { localized } from '../i18n/localization.ts';
 import { glass } from './glass.ts';
 import { icons } from './icons.ts';
 import { bestMatch, matches } from './search.ts';
@@ -18,9 +16,24 @@ export type PickerEntry = {
   detail: string;
 };
 
+/** A spacecraft, as the picker lists it. */
+export type PickerCraft = {
+  id: string;
+  name: string;
+  agency: string;
+  /** What it's for, in the language showing. */
+  target: string;
+  status: 'active' | 'ended';
+  /** YYYY-MM-DD. */
+  launch: string;
+  /** Its last day with positions (YYYY-MM-DD), if it has a known end. */
+  end?: string;
+};
+
 /**
  * The picker's list, in the language showing now: missions under way, then ended ones,
- * each in catalogue order, then the Sun and the planets.
+ * each in the order written, then the Sun and the planets.
+ * @param missions The spacecraft.
  * @param planets The Sun and the planets, outwards, with their names.
  * @param moons The moons, with their names and the id of what each circles; listed after
  *   their planet (or Pluto).
@@ -28,14 +41,14 @@ export type PickerEntry = {
  *   own.
  */
 export function pickerEntries(
-  missions: readonly Mission[],
+  missions: readonly PickerCraft[],
   planets: readonly { id: string; name: string }[],
   moons: readonly { id: string; name: string; parent: string }[] = [],
   small: readonly { id: string; name: string; detail: string }[] = [],
 ) {
   const entries: PickerEntry[] = missions.map((mission) => {
-    const detail = `${mission.agency} · ${localized(mission.target)}`;
-    const end = mission.coverage?.to.slice(0, 4);
+    const detail = `${mission.agency} · ${mission.target}`;
+    const end = mission.end?.slice(0, 4);
     return {
       id: mission.id,
       name: mission.name,

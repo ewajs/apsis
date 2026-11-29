@@ -4,14 +4,10 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { parseGalleryIndex } from '../../src/core/gallery.ts';
-import { readCatalogue } from '../data/catalogue.ts';
 import { readObjects } from '../data/objects.ts';
 import { imageName, readRecipes } from './recipes.ts';
 
-const ids = [
-  ...readCatalogue().map((mission) => mission.id),
-  ...readObjects().map((object) => object.id),
-];
+const ids = readObjects().map((object) => object.id);
 
 describe('data/gallery.yaml', () => {
   it('passes validation', () => {
@@ -22,7 +18,7 @@ describe('data/gallery.yaml', () => {
     const recipes = readRecipes(ids);
     const index = parseGalleryIndex(
       JSON.parse(readFileSync('public/gallery/index.json', 'utf8')),
-    ).missions;
+    ).objects;
     expect(Object.keys(index)).toEqual([...recipes.keys()]);
     for (const [id, list] of recipes) {
       expect(
@@ -57,7 +53,7 @@ describe('readRecipes', () => {
     licence: ${licence}
     caption: { es: Hola, en: Hello }`;
 
-  it('lists every problem: unknown missions, too few pictures, licences, repeats', () => {
+  it('lists every problem: unknown objects, too few pictures, licences, repeats', () => {
     const file = write(
       `atlantis:${image('https://a/1')}${image('https://a/2')}${image('https://a/3')}
 juno:${image('https://b/1')}${image('https://b/1', 'All rights reserved')}${image('http://b/3')}
@@ -68,7 +64,7 @@ mro:${image('https://d/1')}
     expect(() => readRecipes(['juno', 'dawn', 'mro'], file)).toThrow(
       [
         'gallery.yaml:',
-        '  atlantis: not in the catalogue',
+        '  atlantis: no such object',
         '  juno[1].licence is not one we accept',
         '  juno[1]: the same picture twice',
         '  juno[2].url must be an https URL',

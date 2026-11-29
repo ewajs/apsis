@@ -1,7 +1,7 @@
 # 0020. One model for every object: typed records, linked once at load
 
-- Status: Accepted (designed with the owner, built unsupervised, 2026-11-29). Will
-  replace the mission catalogue of ADR 0009 once spacecraft move onto it (step 9.5).
+- Status: Accepted (designed with the owner, built unsupervised, 2026-11-29). Replaces
+  the mission catalogue of ADR 0009 since step 9.5.
 - Date: 2026-11-29
 
 ## Context
@@ -41,11 +41,13 @@ out case by case in `main.ts`.
   links again when a generated index arrives instead of patching objects.
 - **Time-dependent relations are functions, not fields:** `aroundAt(o, t)` (a
   spacecraft's parent changes with its orbits) and `satellitesAt(o, t)`.
-- **Contract first, on the Sun and the planets** (step 9.1); their names, radii and
-  rings now come from the objects, and the duplicates are gone. Moons, small bodies and
-  spacecraft move over in step 9.5; until then they keep their old homes. The
-  `Spacecraft` type and its validation exist already; where its positions come from
-  (Horizons, CelesTrak) joins it then.
+- **Contract first, on the Sun and the planets** (step 9.1), then moons, small bodies
+  and spacecraft (step 9.5), which took `data/catalogue.yaml`'s place. Names, radii,
+  rings, the mission card and the in-between bridges are gone.
+- **Refined in 9.5** (unsupervised): a spacecraft has no `size` of its own: its model
+  measures it (`look.model`, `npm run models`), and writing it by hand would duplicate
+  that. Its `mission` gains `positions` (`{ horizons, coverage }` or `{ celestrak }`) and
+  keeps `target` as words for its card beside `targets`, the objects it visits.
 
 ## Alternatives
 

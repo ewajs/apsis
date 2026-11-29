@@ -1,5 +1,5 @@
 /**
- * Builds the missions' photo galleries (docs/guides/gallery.md): `npm run gallery`.
+ * Builds the objects' photo galleries (docs/guides/gallery.md): `npm run gallery`.
  *
  * Reads `data/gallery.yaml`; downloads each original once (into `.cache/gallery/`), and
  * writes a WebP at most `LARGE_PX` on its longer side and a `THUMB_PX` square thumbnail (its middle)
@@ -14,7 +14,6 @@ import { parseArgs } from 'node:util';
 import { format, resolveConfig } from 'prettier';
 import sharp from 'sharp';
 import { parseGalleryIndex, type GalleryImage } from '../../src/core/gallery.ts';
-import { readCatalogue } from '../data/catalogue.ts';
 import { readObjects } from '../data/objects.ts';
 import { imageName, readRecipes, type Recipe } from './recipes.ts';
 
@@ -30,20 +29,17 @@ const CACHE = '.cache/gallery';
 const INDEX = `${OUT}/index.json`;
 
 const { values } = parseArgs({ options: { id: { type: 'string' } } });
-const recipes = readRecipes([
-  ...readCatalogue().map((mission) => mission.id),
-  ...readObjects().map((object) => object.id),
-]);
+const recipes = readRecipes([...readObjects().map((object) => object.id)]);
 mkdirSync(CACHE, { recursive: true });
 
 const previous = existsSync(INDEX)
-  ? parseGalleryIndex(JSON.parse(readFileSync(INDEX, 'utf8'))).missions
+  ? parseGalleryIndex(JSON.parse(readFileSync(INDEX, 'utf8'))).objects
   : {};
-const missions: Record<string, GalleryImage[]> = {};
+const objects: Record<string, GalleryImage[]> = {};
 for (const [id, list] of recipes) {
   const kept = previous[id];
   if (values.id && id !== values.id && kept) {
-    missions[id] = kept;
+    objects[id] = kept;
     continue;
   }
   mkdirSync(`${OUT}/${id}`, { recursive: true });
@@ -54,11 +50,11 @@ for (const [id, list] of recipes) {
   for (const file of readdirSync(`${OUT}/${id}`)) {
     if (!names.has(`${id}/${file}`)) rmSync(`${OUT}/${id}/${file}`);
   }
-  missions[id] = images;
+  objects[id] = images;
   console.log(`  ${id.padEnd(20)} ${images.length} images`);
 }
 
-const index = parseGalleryIndex({ version: 1, missions });
+const index = parseGalleryIndex({ version: 1, objects });
 writeFileSync(
   INDEX,
   await format(JSON.stringify(index, null, 2), { ...(await resolveConfig(INDEX)), parser: 'json' }),
@@ -66,13 +62,13 @@ writeFileSync(
 const CREDITS = `${OUT}/CREDITS.md`;
 writeFileSync(
   CREDITS,
-  await format(credits(index.missions, recipes), {
+  await format(credits(index.objects, recipes), {
     ...(await resolveConfig(CREDITS)),
     parser: 'markdown',
   }),
 );
-const count = Object.values(missions).flat().length;
-console.log(`Wrote ${count} images for ${Object.keys(missions).length} galleries to ${OUT}/`);
+const count = Object.values(objects).flat().length;
+console.log(`Wrote ${count} images for ${Object.keys(objects).length} galleries to ${OUT}/`);
 
 /** Downloads one picture (once) and writes its large WebP and thumbnail. */
 async function build(id: string, recipe: Recipe): Promise<GalleryImage> {

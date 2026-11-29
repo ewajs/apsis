@@ -27,20 +27,20 @@ function problems(data: unknown): string[] {
 
 describe('parseGalleryIndex', () => {
   it('accepts a valid index', () => {
-    const index = { version: 1, missions: { juno: [launch] } };
+    const index = { version: 1, objects: { juno: [launch] } };
     expect(parseGalleryIndex(index)).toEqual(index);
   });
 
   it('refuses another version or shape', () => {
-    expect(() => parseGalleryIndex({ version: 2, missions: {} })).toThrow(/version: 1/);
-    expect(() => parseGalleryIndex({ version: 1, missions: [] })).toThrow(/version: 1/);
+    expect(() => parseGalleryIndex({ version: 2, objects: {} })).toThrow(/version: 1/);
+    expect(() => parseGalleryIndex({ version: 1, objects: [] })).toThrow(/version: 1/);
   });
 
   it('lists every problem, with its place', () => {
     expect(
       problems({
         version: 1,
-        missions: {
+        objects: {
           juno: [
             { ...launch, credit: ' ', width: 0 },
             3,

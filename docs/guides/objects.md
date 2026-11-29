@@ -1,7 +1,7 @@
 # Objects
 
-Everything Apsis shows is an **object**: the Sun, the planets, their moons and the small
-bodies (dwarf planets, asteroids, comets); spacecraft join in step 9.5. Code: `src/core/objects.ts` (the types, the
+Everything Apsis shows is an **object**: the Sun, the planets, their moons, the small
+bodies (dwarf planets, asteroids, comets) and the spacecraft. Code: `src/core/objects.ts` (the types, the
 validator, the linking), `data/objects/*.yaml` (the objects), `scripts/data/objects.ts`
 (reads them), `src/data/load.ts` (loads them), `src/main.ts` (links them). Decision: ADR 0020.
 
@@ -25,8 +25,8 @@ data/objects/*.yaml ─► parseObjects ─► objects.json ─► parseObjects 
 2. **Checked** by `parseObjects`, all files together, so a moon in `moons.yaml` can go
    around a planet in `planets.yaml`. It collects every problem before throwing, each
    with its place ("io: around is "jupyter", which is no object's id").
-3. **Written out** by `npm run data` as `public/data/objects.json`, beside
-   `catalogue.json`; loaded with it by `loadCatalogue` and checked again.
+3. **Written out** by `npm run data` as `public/data/objects.json`; loaded by
+   `loadCatalogue` and checked again.
 4. **Linked** by `linkCatalogue(records, generated)`: `jupiter.around` is now the Sun
    itself, `sun.satellites` lists the planets, and each object's `look` (texture,
    colour, shape, model) and `gallery` are joined by id. `main.ts` links again when
@@ -72,28 +72,29 @@ from 6 July 2016. So the time-dependent relations are functions of an instant (U
 | ------------------------------------------ | --------------------------------------- |
 | ![Jupiter's card](object-card-desktop.png) | ![Saturn's card](object-card-phone.png) |
 
-One card for every object (step 9.2; all but spacecraft so far): `cardView(object,
-t, { lang, position, unmodelled })` in `core/card.ts` works out, purely, what it says;
+One card for every object (step 9.2): `cardView(object, t, { lang, position, computed,
+aroundEarth })` in `core/card.ts` works out, purely, what it says;
 `ui/object-card.ts` only lays it out and formats the numbers.
 
 - **Where it is now** (`live`): the distances, the signal time and the speed, from the
-  same `factsAt` as the mission card; the Sun's from Earth only, Earth's from the Sun
+  same `factsAt` for every body; the Sun's from Earth only, Earth's from the Sun
   only. `null` with no position at the instant.
 - **What it is:** the blurb, the radius, the facts as written, the discovery.
 - **Up** (`aroundAt`): what it circles now. Something around the Sun goes up to the
   whole solar system (the overview, ADR 0019), not to the Sun's card; the Sun has no up.
 - **Down** (`satellitesAt`), grouped by kind: the Sun's planets and small bodies; a
-  planet's moons and the spacecraft orbiting it now, each a button that selects it.
-  Spacecraft aren't on the model yet, so `main.ts` hands them in as `unmodelled` (what
-  each circles, and an orbiter's dates from the catalogue's `orbiting`): Jupiter lists
-  Juno from 2016, Galileo only until 2003. The bridge goes in step 9.5.
+  planet's moons and the spacecraft orbiting it now, each a button that selects it:
+  Jupiter lists Juno from 2016, Galileo only until 2003 (their `mission.orbits`).
 - For a moon or a small body, what it is ("Luna de Júpiter", "Planeta enano"), whether its
   position is computed from daily orbital elements, and its real shape's credit.
+- For a spacecraft, its agency, target and status, its last and next milestones, its
+  model's credit, and its AR sizes; for a satellite around Earth (`aroundEarth`), its
+  height, speed and turn, with the date of its CelesTrak data.
 - **Pictures** (`gallery`, [gallery.md](gallery.md)) and **links** for the language
   showing: Wikipedia in it, and the agency's page.
 
 On a phone the card stays short, the numbers only, with the rest behind "Más sobre
-Júpiter". Its look is the mission card's (`ui/card-styles.ts`, shared).
+Júpiter". Its look is in `ui/card-styles.ts`.
 
 ## Adding or changing an object
 
@@ -110,12 +111,10 @@ Júpiter". Its look is the mission card's (`ui/card-styles.ts`, shared).
 `npm run coverage` (`scripts/coverage/`) lists everything Apsis shows with what it still
 lacks: an entry on the model, its look (a spacecraft's 3D model; the Sun's or a planet's
 map; a moon's or small body's map or real shape, a plain colour not counting), pictures,
-Wikipedia in each language. It reads the objects, the catalogue, the bodies the data
-script fetches and the generated indexes; `gaps` in `report.ts` holds the rules. The
+Wikipedia in each language. It reads the objects and the generated indexes; `gaps` in `report.ts` holds the rules. The
 milestone's to-do, until it says `✓` everywhere.
 
-## Where things still live
+## Where things live besides
 
-Until step 9.5, spacecraft aren't objects: they keep the mission card, and their missions
-are in `data/catalogue.yaml` (ADR 0009); textures and colours in `core/looks.ts`; Horizons ids, for
-every body, in `scripts/data/bodies.ts`.
+Textures and colours are in `core/looks.ts`; the Horizons ids of the planets, moons and
+small bodies in `scripts/data/bodies.ts` (a spacecraft's in its `mission.positions`).

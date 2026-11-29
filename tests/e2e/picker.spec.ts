@@ -76,7 +76,7 @@ test('opens on the selection in the address', async ({ page }) => {
 });
 
 test.describe('the card', () => {
-  const card = (page: Page) => page.locator('mission-card');
+  const card = (page: Page) => page.locator('object-card');
   const fact = (page: Page, term: string) =>
     card(page).locator('dl > div', { hasText: term }).locator('dd');
 
@@ -117,7 +117,7 @@ test.describe('the card', () => {
     await page.goto('./?t=2026-11-23T12:00Z&focus=juno');
     const story = card(page).getByText('Orbita Júpiter desde 2016', { exact: false });
     await expect(story).toBeHidden();
-    await card(page).getByRole('button', { name: 'Más sobre la misión' }).click();
+    await card(page).getByRole('button', { name: 'Más sobre Juno' }).click();
     await expect(story).toBeVisible();
     await expect(card(page).getByRole('link', { name: /science\.nasa\.gov/ })).toBeVisible();
   });
