@@ -90,7 +90,7 @@ A **track** (ADR 0015) is a body's orbital elements around a parent, daily: `tra
 { center: 'jupiter', years }` in the index, `trackPath` for the files. A moon has only a
 track (no heliocentric `years`); `positionAt` (`core/positions.ts`) adds it to the
 parent's position. The moons (`MOONS` in `scripts/data/bodies.ts`) are archived from
-1977: about 2 MB per moon (40 KB a year; samples rounded by `roundElements`).
+1972: about 2 MB per moon (40 KB a year; samples rounded by `roundElements`).
 
 `chunkPath` (in `core/ephemeris.ts`) is the one place that turns a body and a year
 entry into a path, for the scripts and the browser alike. Each chunk also holds the
@@ -161,7 +161,9 @@ catalogue; the rest are checked when they join it, one pull request each.
 | New Horizons       | `-98`  | 2006-01-19 → 2050-01-01 | active, in the catalogue (4.3)                                      |
 | James Webb (JWST)  | `-170` | 2021-12-25 → 2031-11-16 | active, in the catalogue (4.3)                                      |
 | Voyager 1          | `-31`  | 1977-09-05 → 2100-01-01 | active, in the catalogue                                            |
-| Voyager 2          | `-32`  | 1977-08-20 → 2100-01-01 | to check                                                            |
+| Voyager 2          | `-32`  | 1977-08-20 → 2100-01-01 | active, in the catalogue (8.1)                                      |
+| Pioneer 10         | `-23`  | 1972-03-03 → 2050-01-01 | last signal 2003-01-23, in the catalogue (8.1); drawn until then    |
+| Pioneer 11         | `-24`  | 1973-04-06 → 2050-01-01 | contact lost 1995-09-30, in the catalogue (8.1); drawn until then   |
 | MMX                | `-239` | 2026-10-19 → 2026-12-21 | launched Oct 2026; short span                                       |
 | Tianwen-2          | none   | not in Horizons         | joins with `horizons: null`                                         |
 

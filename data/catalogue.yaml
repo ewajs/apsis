@@ -856,3 +856,102 @@
     es: Fue a ver qué dejó el choque de DART. Estudia Dimorfo y Dídimo de cerca, mide su masa y su forma, y va a soltar dos CubeSats, Milani y Juventas, para mirarlos todavía más de cerca.
     en: It went to see what DART's impact left behind. It studies Dimorphos and Didymos up close, measuring their mass and shape, and will release two CubeSats, Milani and Juventas, to look closer still.
   links: [https://www.esa.int/Space_Safety/Hera/Hera_mission_overview]
+
+- id: voyager-2
+  name: Voyager 2
+  agency: NASA
+  launch: 1977-08-20
+  target: { es: 'Júpiter, Saturno, Urano y Neptuno', en: 'Jupiter, Saturn, Uranus and Neptune' }
+  status: active
+  horizons: '-32'
+  coverage: { from: 1977-08-21, to: 2099-12-31 }
+  milestones:
+    - { date: 1979-07-09, encounter: true, es: Pasa por Júpiter, en: Flies past Jupiter }
+    - { date: 1981-08-26, encounter: true, es: Pasa por Saturno, en: Flies past Saturn }
+    - {
+        date: 1986-01-24,
+        encounter: true,
+        es: Es la primera nave en pasar por Urano,
+        en: Becomes the first spacecraft to fly past Uranus,
+      }
+    - {
+        date: 1989-08-25,
+        encounter: true,
+        es: 'Es la primera nave en pasar por Neptuno, a 4.800 km de sus nubes, y después por Tritón',
+        en: 'Becomes the first spacecraft to fly past Neptune, 4,800 km above its clouds, then past Triton',
+      }
+    - {
+        date: 2018-11-05,
+        es: Sale de la burbuja del Sol al espacio interestelar,
+        en: Leaves the Sun's bubble for interstellar space,
+      }
+  blurb:
+    es: La única nave que visitó Urano y Neptuno. Pasó por los cuatro planetas gigantes en un viaje de doce años y desde 2018 viaja por el espacio interestelar, detrás de su gemela, la Voyager 1.
+    en: The only spacecraft to have visited Uranus and Neptune. It flew past all four giant planets in a twelve-year journey, and since 2018 it has been in interstellar space, behind its twin, Voyager 1.
+  links: [https://science.nasa.gov/mission/voyager/voyager-2/]
+
+- id: pioneer-10
+  name: Pioneer 10
+  agency: NASA
+  launch: 1972-03-03
+  target: { es: Júpiter y más allá, en: Jupiter and beyond }
+  status: ended
+  horizons: '-23'
+  # Horizons runs to 2050; we draw it until its last signal.
+  coverage: { from: 1972-03-04, to: 2003-01-23 }
+  milestones:
+    - {
+        date: 1972-07-15,
+        es: Es la primera nave en entrar al cinturón de asteroides,
+        en: Becomes the first spacecraft to enter the asteroid belt,
+      }
+    - {
+        date: 1973-12-04,
+        encounter: true,
+        es: Es la primera nave en pasar por Júpiter,
+        en: Becomes the first spacecraft to fly past Jupiter,
+      }
+    - {
+        date: 1983-06-13,
+        es: Cruza la órbita de Neptuno y deja atrás los planetas,
+        en: "Crosses Neptune's orbit, leaving the planets behind",
+      }
+    - { date: 1997-03-31, es: Termina su misión científica, en: Its science mission ends }
+    - {
+        date: 2003-01-23,
+        es: 'Llega su última señal, desde 12.000 millones de km',
+        en: 'Its last signal arrives, from 12 billion km away',
+      }
+  blurb:
+    es: La primera nave en cruzar el cinturón de asteroides y en visitar Júpiter. Lleva una placa con un hombre, una mujer y un mapa para encontrar la Tierra, por si alguien la encuentra. Su última señal llegó en 2003.
+    en: The first spacecraft to cross the asteroid belt and visit Jupiter. It carries a plaque showing a man, a woman and a map to find Earth, in case anyone finds it. Its last signal arrived in 2003.
+  links: [https://science.nasa.gov/mission/pioneer-10/]
+
+- id: pioneer-11
+  name: Pioneer 11
+  agency: NASA
+  launch: 1973-04-06
+  target: { es: Júpiter y Saturno, en: Jupiter and Saturn }
+  status: ended
+  horizons: '-24'
+  # Horizons runs to 2050; we draw it until contact was lost.
+  coverage: { from: 1973-04-07, to: 1995-09-30 }
+  milestones:
+    - {
+        date: 1974-12-03,
+        encounter: true,
+        es: Pasa a 42.500 km de las nubes de Júpiter,
+        en: "Passes 42,500 km above Jupiter's clouds",
+      }
+    - {
+        date: 1979-09-01,
+        encounter: true,
+        es: Es la primera nave en pasar por Saturno,
+        en: Becomes the first spacecraft to fly past Saturn,
+      }
+    - { date: 1990-02-23, es: Cruza la órbita de Neptuno, en: Crosses Neptune's orbit }
+    - { date: 1995-09-30, es: Se pierde el contacto, en: Contact is lost }
+  blurb:
+    es: 'La primera nave en visitar Saturno, en 1979: descubrió el anillo F y abrió el camino a las Voyager. Antes había pasado por Júpiter más cerca que su gemela, la Pioneer 10. Lleva la misma placa, para quien la encuentre.'
+    en: 'The first spacecraft to visit Saturn, in 1979: it found the F ring and paved the way for the Voyagers. Before that it passed closer to Jupiter than its twin, Pioneer 10. It carries the same plaque, for whoever finds it.'
+  links: [https://science.nasa.gov/mission/pioneer-11/]

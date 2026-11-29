@@ -96,8 +96,8 @@ card says what it is ("Planeta enano", "Cometa"…).
 ## The moons
 
 The Moon; Io, Europa, Ganymede and Callisto; Enceladus and Titan; Phobos and Deimos;
-Triton; Charon, around Pluto. Archived from 1977, so
-Voyager's flybys show the moons it saw.
+Triton; Charon, around Pluto. Archived from 1972, so the Pioneers' and Voyagers' flybys
+show the moons they saw.
 
 Their maps (and the small bodies', for step 7.3) are in `public/textures/bodies/`, with
 their sources in `CREDITS.md`: the Moon from Solar System Scope, the rest from USGS

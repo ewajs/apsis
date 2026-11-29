@@ -51,7 +51,7 @@ test('switches between log and true distances, and says which', async ({ page })
 });
 
 test('says when a date has no data, instead of guessing', async ({ page }) => {
-  // Before any data (the archive starts in 1977).
+  // Before any data (the archive starts in 1972, with Pioneer 10).
   await page.goto('./?t=1970-01-01');
   await expect(page.getByText('Sin datos para esta fecha.')).toBeVisible();
   await expect(page.locator('solar-map [data-body]')).toHaveCount(0);
