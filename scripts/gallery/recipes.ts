@@ -17,6 +17,8 @@ export type Recipe = {
   credit: string;
   licence: Licence;
   caption: Localized;
+  /** Cut away a flat border around the picture (old scans framed in grey). */
+  trim?: boolean;
 };
 
 /** Where the hand-written list lives. */
@@ -66,6 +68,9 @@ export function readRecipes(
       if (!caption?.es?.trim() || !caption.en?.trim()) {
         problems.push(`${where}.caption needs es and en`);
       }
+      if (entry.trim !== undefined && typeof entry.trim !== 'boolean') {
+        problems.push(`${where}.trim must be true or false`);
+      }
       if (urls.has(entry.url as string)) problems.push(`${where}: the same picture twice`);
       urls.add(entry.url as string);
     });
@@ -76,10 +81,11 @@ export function readRecipes(
 }
 
 /**
- * The name a picture's files take: from its source address, so it stays put when the
- * list is reordered, and a picture that changes gets a new name (the service worker
- * keeps each name for good).
+ * The name a picture's files take: from its source address (and whether it's trimmed),
+ * so it stays put when the list is reordered, and a picture that changes gets a new
+ * name (the service worker keeps each name for good).
  */
 export function imageName(recipe: Recipe): string {
-  return createHash('sha256').update(recipe.url).digest('hex').slice(0, 10);
+  const source = recipe.trim ? `${recipe.url}#trim` : recipe.url;
+  return createHash('sha256').update(source).digest('hex').slice(0, 10);
 }

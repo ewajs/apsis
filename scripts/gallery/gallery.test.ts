@@ -57,9 +57,11 @@ describe('readRecipes', () => {
     const file = write(
       `atlantis:${image('https://a/1')}${image('https://a/2')}${image('https://a/3')}
 juno:${image('https://b/1')}${image('https://b/1', 'All rights reserved')}${image('http://b/3')}
-dawn:${image('https://c/1')}`,
+dawn:${image('https://c/1')}
+mro:${image('https://d/1')}
+    trim: yes${image('https://d/2')}${image('https://d/3')}`,
     );
-    expect(() => readRecipes(['juno', 'dawn'], file)).toThrow(
+    expect(() => readRecipes(['juno', 'dawn', 'mro'], file)).toThrow(
       [
         'gallery.yaml:',
         '  atlantis: not in the catalogue',
@@ -67,6 +69,7 @@ dawn:${image('https://c/1')}`,
         '  juno[1]: the same picture twice',
         '  juno[2].url must be an https URL',
         '  dawn: needs 3 to 4 images',
+        '  mro[0].trim must be true or false',
       ].join('\n'),
     );
   });

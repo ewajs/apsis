@@ -631,3 +631,90 @@ dart:
     caption:
       es: 'La superficie de Dimorphos dos segundos antes del choque, el 26 de septiembre de 2022.'
       en: "Dimorphos's surface two seconds before impact, 26 September 2022."
+
+voyager-2:
+  - page: https://images.nasa.gov/details/PIA21743
+    url: 'https://images-assets.nasa.gov/image/PIA21743/PIA21743~orig.jpg'
+    credit: NASA/JPL-Caltech/KSC
+    licence: Public domain
+    caption:
+      es: 'Voyager 2 encerrada en la cofia del cohete, en el Centro Espacial Kennedy, agosto de 1977.'
+      en: "Voyager 2 enclosed in the rocket's fairing at Kennedy Space Center, August 1977."
+  - page: https://images.nasa.gov/details/PIA21745
+    url: 'https://images-assets.nasa.gov/image/PIA21745/PIA21745~orig.jpg'
+    credit: NASA/JPL-Caltech
+    licence: Public domain
+    caption:
+      es: 'Despega el Titan IIIE con Voyager 2 desde Cabo Cañaveral, el 20 de agosto de 1977.'
+      en: 'A Titan IIIE lifts off with Voyager 2 from Cape Canaveral, 20 August 1977.'
+  - page: https://images.nasa.gov/details/PIA18182
+    url: 'https://images-assets.nasa.gov/image/PIA18182/PIA18182~orig.jpg'
+    credit: NASA/JPL-Caltech
+    licence: Public domain
+    caption:
+      es: 'Urano, visto por Voyager 2 en enero de 1986: la única nave que lo visitó.'
+      en: 'Uranus, seen by Voyager 2 in January 1986: the only spacecraft to visit it.'
+  - page: https://images.nasa.gov/details/PIA01492
+    url: 'https://images-assets.nasa.gov/image/PIA01492/PIA01492~orig.jpg'
+    credit: NASA/JPL
+    licence: Public domain
+    caption:
+      es: 'Neptuno y su Gran Mancha Oscura, fotografiados por Voyager 2 en agosto de 1989.'
+      en: 'Neptune and its Great Dark Spot, photographed by Voyager 2 in August 1989.'
+
+pioneer-10:
+  - page: https://images.nasa.gov/details/ARC-1972-AC72-2135
+    url: 'https://images-assets.nasa.gov/image/ARC-1972-AC72-2135/ARC-1972-AC72-2135~orig.jpg'
+    credit: NASA Ames
+    licence: Public domain
+    trim: true
+    caption:
+      es: Pioneer 10 en Cabo Kennedy antes del lanzamiento; junto a la antena va la placa para quien la encuentre.
+      en: Pioneer 10 at Cape Kennedy before launch; beside the antenna is the plaque for whoever finds it.
+  - page: https://images.nasa.gov/details/ARC-1972-AC72-2142
+    url: 'https://images-assets.nasa.gov/image/ARC-1972-AC72-2142/ARC-1972-AC72-2142~orig.jpg'
+    credit: NASA Ames/KSC
+    licence: Public domain
+    trim: true
+    caption:
+      es: 'Despega el Atlas-Centaur con Pioneer 10, el 2 de marzo de 1972.'
+      en: 'An Atlas-Centaur lifts off with Pioneer 10, 2 March 1972.'
+  - page: https://images.nasa.gov/details/ARC-1972-AC72-1338
+    url: 'https://images-assets.nasa.gov/image/ARC-1972-AC72-1338/ARC-1972-AC72-1338~orig.jpg'
+    credit: NASA Ames
+    licence: Public domain
+    caption:
+      es: 'La placa de Pioneer, diseñada por Carl Sagan y Frank Drake: quiénes somos y desde dónde salió la nave.'
+      en: 'The Pioneer plaque, designed by Carl Sagan and Frank Drake: who we are and where the spacecraft came from.'
+  - page: https://images.nasa.gov/details/ARC-1973-AC73-9253
+    url: 'https://images-assets.nasa.gov/image/ARC-1973-AC73-9253/ARC-1973-AC73-9253~orig.jpg'
+    credit: NASA Ames
+    licence: Public domain
+    trim: true
+    caption:
+      es: 'Júpiter fotografiado por Pioneer 10 a 2,6 millones de km, diciembre de 1973: la primera nave en llegar.'
+      en: 'Jupiter photographed by Pioneer 10 from 2.6 million km, December 1973: the first spacecraft to get there.'
+
+pioneer-11:
+  - page: https://images.nasa.gov/details/ARC-1973-AC73-9345
+    url: 'https://images-assets.nasa.gov/image/ARC-1973-AC73-9345/ARC-1973-AC73-9345~orig.jpg'
+    credit: NASA Ames/Rick Guidice
+    licence: Public domain
+    trim: true
+    caption:
+      es: 'Una Pioneer pasa por Júpiter, que la desvía hacia afuera (ilustración).'
+      en: "A Pioneer swinging past Jupiter, which flings it outwards (artist's concept)."
+  - page: https://images.nasa.gov/details/KSC-73P-0116
+    url: 'https://images-assets.nasa.gov/image/KSC-73P-0116/KSC-73P-0116~orig.jpg'
+    credit: NASA/KSC
+    licence: Public domain
+    caption:
+      es: 'Pioneer 11 en Cabo Kennedy, antes de montarse en el cohete, 1973.'
+      en: 'Pioneer 11 at Cape Kennedy before being mounted on its rocket, 1973.'
+  - page: https://images.nasa.gov/details/9139575
+    url: 'https://images-assets.nasa.gov/image/9139575/9139575~orig.jpg'
+    credit: NASA
+    licence: Public domain
+    caption:
+      es: 'Despega el Atlas-Centaur con Pioneer 11, el 5 de abril de 1973.'
+      en: 'An Atlas-Centaur lifts off with Pioneer 11, 5 April 1973.'

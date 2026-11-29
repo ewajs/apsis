@@ -26,6 +26,8 @@ opens one large, with its caption, credit and licence (ADR 0017). Code:
    download: NASA's `…~orig.jpg`, or `…~large.jpg` where the original is a TIFF; ESA's
    "Image Source File" link), `credit` exactly as asked, `licence`, and `caption` in
    Spanish (Rioplatense) and English. One sentence, with a date and place where it helps.
+   An old scan framed in a flat border (Pioneer's) takes `trim: true`: the border that
+   matches its corner pixel is cut away before converting.
 4. `npm run gallery` (or `-- --id juno`). It downloads what's new into
    `.cache/gallery/`, writes `public/gallery/<id>/<name>.webp` (at most 1600 px) and
    `<name>-thumb.webp` (a 320 px square from the middle), the index and `CREDITS.md`,
@@ -34,7 +36,7 @@ opens one large, with its caption, credit and licence (ADR 0017). Code:
    choice. `npm test` checks the list against the catalogue and that `public/gallery/`
    matches it.
 
-A file's name is the start of a hash of its source address, so the service worker can
+A file's name is the start of a hash of its source address (and `trim`), so the service worker can
 keep it forever: a different picture gets a different name.
 
 ## In the app
@@ -63,5 +65,6 @@ a licence), **Hayabusa2** (JAXA's terms forbid any change to its pictures, and
 resizing and cropping a thumbnail are changes) and **Hera** (all but one of ESA's Hera
 pictures are under its standard licence). ExoMars TGO has three: ESA's launch and clean-room photos are under its
 standard licence. Rosetta, BepiColombo and Mars Express have no launch photo for the same
-reason; their galleries are artist's impressions and their own pictures. OSIRIS-REx has
-three: its other photos have people as their subject (the capsule's recovery).
+reason; their galleries are artist's impressions and their own pictures. OSIRIS-REx's capsule
+recovery photos are left out (people are their subject). Pioneer 11 has three: NASA's
+library has no Saturn picture of its own that we found.
