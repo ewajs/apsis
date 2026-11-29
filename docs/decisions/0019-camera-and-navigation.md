@@ -96,4 +96,4 @@ Until v0.7.5 "nothing selected" meant "the camera on the Sun": the card's ×, th
 
 ## Revisit when
 
-Guided tours (step 10.1) want a camera fixed to the stars, or to a body's surface.
+Guided tours (step 13.1) want a camera fixed to the stars, or to a body's surface.
