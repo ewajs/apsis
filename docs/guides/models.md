@@ -8,12 +8,13 @@ Code: `scripts/models/` (the pipeline), `data/models.yaml` (what to build),
 ## Building them
 
 `npm run models` (or `-- --id juno` for one) reads `data/models.yaml`. Each entry is
-either a model from elsewhere (`url`, `page`, `credit`, `licence`) or ours (`own: true`,
-built by `scripts/models/own/<id>.ts`). For each one it:
+either a model from elsewhere (`url`, `page`, `credit`, `licence`) or ours: `blender: true`,
+built in Blender by `scripts/models/blender/<id>.py` (see "Our own"), or `own: true`, built
+in code by `scripts/models/own/<id>.ts`. For each one it:
 
-1. **loads it:** downloads it once into `.cache/models/`, or runs our builder and turns
-   its three.js objects into a glTF document (`three-to-gltf.ts`; three's own exporter
-   needs a browser);
+1. **loads it:** downloads it once into `.cache/models/`, runs our Blender script headless
+   (it writes a GLB already in the body frame), or runs our builder and turns its three.js
+   objects into a glTF document (`three-to-gltf.ts`; three's own exporter needs a browser);
 2. **puts it in the body frame:** turned by the entry's `rotate` (degrees about x, y, z)
    so +Z runs along the high-gain antenna and +Y along the solar arrays, centred, and
    scaled so its largest dimension is `lengthM`;
@@ -117,9 +118,10 @@ its magnetometer boom deployed, away from it.
 | Mars Express   | ESA SPICE kernels (DSK), our materials; MARSIS booms left out   | ESA SPICE Service, MEX team     | 0.2 MB |
 | ExoMars TGO    | ESA SPICE kernels (DSK), our materials (antenna's pose stowed)  | ESA SPICE Service, TGO team     | 0.3 MB |
 | JUICE          | ESA SPICE kernels (DSK), our materials (medium-gain stowed)     | ESA SPICE Service, JUICE team   | 0.6 MB |
+| Hope           | ours, in Blender                                                | Apsis                           | 0.3 MB |
+| Tiangong       | ours, in Blender                                                | Apsis                           | 1.5 MB |
 
-Hope and Tiangong have no free model yet: markers for now, ours later. BepiColombo stays
-ours: its SPICE kernels are binary (DSK), not OBJ.
+BepiColombo stays ours: its SPICE kernels are binary (DSK), not OBJ.
 
 The ISS is over the 5 MB budget, knowingly: 195,000 triangles of real detail across 343
 parts, after the simplifier took what it could without blurring the trusses; it loads
@@ -128,6 +130,65 @@ station's modules on the nadir side, as it really flies, and Hubble's aft end, i
 aperture to the sky.
 
 ## Our own
+
+Where nothing free exists, we build the spacecraft ourselves, simplified, and the card
+says so ("Modelo 3D simplificado, hecho para Apsis").
+
+### In Blender
+
+New models are built in [Blender](https://www.blender.org/) (5.3, a developer tool like
+uv, not an npm dependency): `npm run models -- --id hope` runs
+`blender -b --factory-startup -P scripts/models/blender/hope.py -- <out.glb>`, and the
+GLB it writes goes through the same pipeline as a download. The script is the model's
+source, committed; its header names the references its shapes and sizes come from
+(official photos, diagrams, published dimensions). Blender places everything in its own
+axes, which the export keeps (no Y-up turn), so a part at Blender's (x, y, z) is at the
+body frame's: +Z the antenna, +Y the arrays, metres.
+
+`blender/parts.py` has the pieces, tuned for one hard light, the Sun:
+
+- **Insulation blanket** (`blanket`): any convex shape (`box_shape`,
+  `chamfered_box_shape`, `prism_shape`) wrapped in pieces of uneven size, each puffed a
+  little and softly wrinkled, with dark seams where the core shows. Its materials (gold,
+  pale gold, silver, black, white ceramic) carry a normal map of **crumpled foil**, made
+  by the script itself: the texture is cut into Voronoi cells, each a flat facet tilted at
+  random, large ones and small ones, over a gentle undulation. Under the Sun the facets
+  catch the light one by one, which is what makes blanket read as blanket.
+- **Solar arrays:** rigid panels (`solar_panel`, `wing`) and flexible blankets on a mast
+  (`flexible_wing`), their cells a colour map of real cells (`cells_material`: each cell
+  a slightly different shade, fine silver fingers, the substrate in the gaps), tiled at
+  the cells' real size. Strips of mirrors (`mirror_columns`) for arrays that fly near the
+  Sun.
+- **The rest:** parabolic dishes with a rolled rim (`dish`), engine bells (`nozzle`),
+  star trackers' and cameras' baffles (`baffle`), struts, boxes with rounded edges that
+  catch a highlight, cylinders and spheres.
+
+Textures are made with numpy when the script runs (nothing to download), and every
+random choice is seeded, so a model builds the same every time.
+
+To check one by eye: `scripts/models/blender/render.py` renders it (Cycles) from
+three-quarters, from +X, +Y and +Z under a single sun, the AR copy as a standing person
+sees it at 1 m, and puts reference photos beside them in one contact sheet:
+
+```sh
+blender -b --factory-startup -P scripts/models/blender/render.py -- \
+  .cache/models/hope-blender.glb /tmp/hope.png .cache/references/hope/*.jpg \
+  --ar public/models/ar/hope-1m.glb
+```
+
+Reference photos go in `.cache/references/<id>/`, never committed (they aren't ours).
+
+- **Hope** is a cuboid bus with chamfered edges in gold blanket, its black 1.85 m dish
+  on top, two fixed wings of two panels at its top edges, the cells facing the dish's way
+  (near Mars, Earth and the Sun stand close in the sky). The instrument deck is on +X,
+  the side the app lights.
+- **Tiangong** is Tianhe with Wentian and Mengtian on its node's side ports, in a T, and
+  flies as the ISS's model does: +Z to nadir, +Y along the labs, Tianhe aft along −X;
+  in AR it stands zenith up (`arUp: -z`). The labs' wings run out from their far ends on
+  masts, two orange-edged blankets a wing; Tianhe's smaller ones along the labs' axis.
+  Visiting craft are left out.
+
+### In code
 
 `own/parts.ts` has the pieces: a bus quilted in blanket (`blanketBox`: gold, silver, or the
 white ceramic of spacecraft that fly near the Sun, in slightly puffed pillows with dark
