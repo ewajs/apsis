@@ -61,7 +61,7 @@ keep it forever: a different picture gets a different name.
 
 All catalogue missions have pictures except **Tiangong** (China's space agency publishes
 no terms that allow it) and **Hope** (the Emirates Mars Mission publishes images without
-a licence), **Hayabusa2** (JAXA's terms forbid any change to its pictures, and
+a licence), **Hayabusa2** and **Akatsuki** (JAXA's terms forbid any change to its pictures, and
 resizing and cropping a thumbnail are changes) and **Hera** (all but one of ESA's Hera
 pictures are under its standard licence). ExoMars TGO has three: ESA's launch and clean-room photos are under its
 standard licence. Rosetta, BepiColombo and Mars Express have no launch photo for the same

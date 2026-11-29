@@ -6,7 +6,7 @@
 #
 # Licences: NASA's images carry no copyright ("Public domain"); ESA's only where the
 # page says CC BY-SA 3.0 IGO; ESA/Webb's and ESA/Hubble's are CC BY 4.0. Anything else
-# is refused (src/core/gallery.ts). Tiangong, Hope, Hayabusa2 and Hera have none
+# is refused (src/core/gallery.ts). Tiangong, Hope, Hayabusa2, Akatsuki and Hera have none
 # (docs/guides/gallery.md says why).
 
 juno:
@@ -718,3 +718,56 @@ pioneer-11:
     caption:
       es: 'Despega el Atlas-Centaur con Pioneer 11, el 5 de abril de 1973.'
       en: 'An Atlas-Centaur lifts off with Pioneer 11, 5 April 1973.'
+
+ulysses:
+  - page: https://images.nasa.gov/details/90PC-1357
+    url: 'https://images-assets.nasa.gov/image/90PC-1357/90PC-1357~orig.jpg'
+    credit: NASA/KSC
+    licence: Public domain
+    caption:
+      es: 'Ulysses sobre sus etapas impulsoras, en el Centro Espacial Kennedy, agosto de 1990.'
+      en: 'Ulysses on its booster stages at Kennedy Space Center, August 1990.'
+  - page: https://images.nasa.gov/details/s41-s-100
+    url: 'https://images-assets.nasa.gov/image/s41-s-100/s41-s-100~orig.jpg'
+    credit: NASA
+    licence: Public domain
+    caption:
+      es: 'Despega el transbordador Discovery con Ulysses, el 6 de octubre de 1990.'
+      en: 'Space Shuttle Discovery lifts off with Ulysses, 6 October 1990.'
+  - page: https://images.nasa.gov/details/s41-601-009
+    url: 'https://images-assets.nasa.gov/image/s41-601-009/s41-601-009~orig.jpg'
+    credit: NASA
+    licence: Public domain
+    caption:
+      es: Ulysses y sus etapas impulsoras se alejan de Discovery rumbo a Júpiter y los polos del Sol.
+      en: "Ulysses and its booster stages leave Discovery, bound for Jupiter and the Sun's poles."
+
+messenger:
+  - page: https://images.nasa.gov/details/PIA18145
+    url: 'https://images-assets.nasa.gov/image/PIA18145/PIA18145~orig.jpg'
+    credit: NASA/Johns Hopkins University Applied Physics Laboratory/Carnegie Institution of Washington
+    licence: Public domain
+    caption:
+      es: 'MESSENGER en órbita de Mercurio, con su parasol hacia el Sol (ilustración).'
+      en: "MESSENGER in orbit around Mercury, its sunshade toward the Sun (artist's concept)."
+  - page: https://images.nasa.gov/details/KSC-04pd0433
+    url: 'https://images-assets.nasa.gov/image/KSC-04pd0433/KSC-04pd0433~orig.jpg'
+    credit: NASA/KSC
+    licence: Public domain
+    caption:
+      es: 'MESSENGER al llegar al cuarto limpio de Astrotech, Florida, marzo de 2004.'
+      en: "MESSENGER on arrival in Astrotech's clean room, Florida, March 2004."
+  - page: https://images.nasa.gov/details/KSC-04pd1628
+    url: 'https://images-assets.nasa.gov/image/KSC-04pd1628/KSC-04pd1628~orig.jpg'
+    credit: NASA/KSC
+    licence: Public domain
+    caption:
+      es: 'Despega el Delta II con MESSENGER desde Cabo Cañaveral, el 3 de agosto de 2004.'
+      en: 'A Delta II lifts off with MESSENGER from Cape Canaveral, 3 August 2004.'
+  - page: https://images.nasa.gov/details/PIA16853
+    url: 'https://images-assets.nasa.gov/image/PIA16853/PIA16853~orig.jpg'
+    credit: NASA/Johns Hopkins University Applied Physics Laboratory/Carnegie Institution of Washington
+    licence: Public domain
+    caption:
+      es: 'Mercurio en colores realzados, que muestran de qué está hecha su superficie.'
+      en: 'Mercury in enhanced colour, which shows what its surface is made of.'
