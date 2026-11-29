@@ -122,5 +122,8 @@ motion. Each frame of the flight (`#fly`), eased in and out (smoothstep):
   above the ecliptic and looking in: the neighbourhood ADR 0005 asks for, the inner
   planets behind Psyche, the outer system behind Voyager.
 
-When the flight ends, the camera keeps orbiting the focus as before. Orbit lines and
+A focus with no position yet (its year still loading) holds the flight where it is until
+the position arrives; one that loses its position later holds the view instead (see
+[scene.md](scene.md#when-the-focus-has-no-position)). When the flight ends, the camera
+keeps orbiting the focus as before. Orbit lines and
 trails are redrawn whenever the origin moves, so they're right during the flight too.

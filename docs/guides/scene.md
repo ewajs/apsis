@@ -47,6 +47,29 @@ at the origin, which is why panning is off: a drag turns, the wheel or a pinch z
 (three.js's `OrbitControls`), and the tool column's + and − call `zoomBy`, which moves
 the camera within the same limits.
 
+## When the focus has no position
+
+Not every body has a position at every instant: a satellite only within a few days of
+its CelesTrak data (`SATELLITE_DAYS`, ADR 0016), a spacecraft only within its coverage,
+and anything only once its year has loaded. Time can leave that window at any moment:
+playing at a day per second takes the ISS out of it in three seconds, and so does
+dragging the slider.
+
+The view then **holds**: `#focusAt` keeps looking where the focus was last seen, carried
+along with its parent since (`heldFocus`, `scene/held-focus.ts`), so the ISS ten days
+past its data leaves the view beside Earth, as it was, and the card says there's no
+position for that date. When time comes back to the data, the view follows the focus
+again. A body without a position isn't drawn at all: its marker, its orbit or trail and
+its model all hide, so nothing stays where it was last drawn. The canvas says
+`data-held="iss"` while it holds, for tests.
+
+A flight to a focus not seen yet (picked at an instant whose year is still loading)
+waits where it is until the position arrives, then flies.
+
+Until v0.7.5 a focus without a position sent the origin to the Sun, with the camera a
+few thousand km from its centre (inside it), and nothing to see; a model left behind
+showed up beside the next focus.
+
 ## True scale with a minimum size
 
 Bodies are spheres of their true radius (`core/bodies.ts`), scaled up only when that

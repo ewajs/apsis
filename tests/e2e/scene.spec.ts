@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 
 // The default headless Chromium offers WebGPU but can't show its frames, so the phone
@@ -56,6 +57,25 @@ async function countMiddlePixels(page: Page, kind: 'sun' | 'neptune'): Promise<n
     },
     { data: png.toString('base64'), kind },
   );
+}
+
+/** How many pixels on the whole canvas are lit blue (Earth's oceans, up close), in CSS px. */
+async function countBluePixels(page: Page): Promise<number> {
+  const box = (await page.locator('canvas[data-backend]').boundingBox())!;
+  const png = await page.screenshot({ scale: 'css', clip: box });
+  return page.evaluate(async (data) => {
+    const bitmap = await createImageBitmap(
+      await (await fetch(`data:image/png;base64,${data}`)).blob(),
+    );
+    const context = new OffscreenCanvas(bitmap.width, bitmap.height).getContext('2d')!;
+    context.drawImage(bitmap, 0, 0);
+    const { data: rgba } = context.getImageData(0, 0, bitmap.width, bitmap.height);
+    let count = 0;
+    for (let i = 0; i < rgba.length; i += 4) {
+      if (rgba[i + 2]! > 90 && rgba[i + 2]! > rgba[i]! + 30) count++;
+    }
+    return count;
+  }, png.toString('base64'));
 }
 
 test('shows the Sun and the planets in 3D', async ({ page }, testInfo) => {
@@ -286,4 +306,73 @@ test('draws the Milky Way behind everything', async ({ page }, testInfo) => {
       ),
     )
     .toBe(true);
+});
+
+/** A satellite's CelesTrak epoch, from the data the build fetched (ADR 0016), as UTC ms. */
+function satelliteEpoch(id: string): number {
+  const index = JSON.parse(
+    readFileSync(new URL('../../public/data/index.json', import.meta.url), 'utf8'),
+  ) as { bodies: { id: string; satellite?: { EPOCH: string } }[] };
+  return Date.parse(`${index.bodies.find((body) => body.id === id)!.satellite!.EPOCH}Z`);
+}
+
+/** Drags the time bar's slider to an instant (UTC ms). */
+async function seek(page: Page, instantMs: number) {
+  await page
+    .locator('time-slider')
+    .getByRole('slider')
+    .evaluate((input: HTMLInputElement, value) => {
+      input.value = String(value);
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    }, instantMs);
+}
+
+const DAY_MS = 86_400_000;
+
+test('holds the view on Earth while a satellite has no position, and comes back', async ({
+  page,
+}, testInfo) => {
+  // Whole-canvas screenshots and a model, in software rendering: slow, not stuck.
+  test.setTimeout(120_000);
+  // Picked on another date, time goes to Hubble's data; its card folds out of the way.
+  await page.goto(sceneAddress(testInfo.project.name, '&focus=hubble'));
+  const canvas = page.locator('canvas[data-backend]');
+  await expect(canvas).toBeVisible({ timeout: 20_000 });
+  await page
+    .locator('mission-card')
+    .getByRole('button', { name: /Fold the card|Plegar la ficha/ })
+    .click();
+  const earthInView = () =>
+    expect.poll(() => countBluePixels(page), { timeout: PIXELS_MS }).toBeGreaterThan(2_000);
+  await earthInView();
+  await expect(canvas).not.toHaveAttribute('data-held', /.*/);
+  // Ten days on, its orbit is no longer computed: Hubble goes, and the view holds beside
+  // Earth (until v0.7.5 it fell back to the Sun, from inside it, and Earth was gone).
+  await seek(page, satelliteEpoch('hubble') + 10 * DAY_MS);
+  await expect(canvas).toHaveAttribute('data-held', 'hubble');
+  await expect(page.locator('[data-label="hubble"]')).toHaveCSS('visibility', 'hidden');
+  await earthInView();
+  // Back within its data, the view follows it again.
+  await seek(page, satelliteEpoch('hubble') + 3_600_000);
+  await expect(canvas).not.toHaveAttribute('data-held', /.*/);
+});
+
+test('hides a spacecraft’s model while it has no position', async ({ page }, testInfo) => {
+  // Whole-canvas screenshots and a model, in software rendering: slow, not stuck.
+  test.setTimeout(120_000);
+  await page.goto(sceneAddress(testInfo.project.name, '&focus=hubble'));
+  const canvas = page.locator('canvas[data-backend]');
+  await expect(canvas).toBeVisible({ timeout: 20_000 });
+  const card = page.locator('mission-card');
+  await card.getByRole('button', { name: /See it up close|Ver la nave de cerca/ }).click();
+  await expect(canvas).toHaveAttribute('data-models', 'hubble', { timeout: 15_000 });
+  await seek(page, satelliteEpoch('hubble') + 10 * DAY_MS);
+  await expect(canvas).toHaveAttribute('data-models', '');
+  // Nor does it stay where it was last drawn, beside the next focus (as it did until v0.7.5).
+  await page.getByRole('button', { name: /Find another|Buscar otro/ }).click();
+  await page.keyboard.type('juno');
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/focus=juno/);
+  await expect(page.locator('[data-label="hubble"]')).toHaveCSS('visibility', 'hidden');
+  await expect(canvas).toHaveAttribute('data-models', '');
 });
