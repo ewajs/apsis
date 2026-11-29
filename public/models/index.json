@@ -306,6 +306,26 @@
       "dimensionsM": [3.719, 2.879, 6.2]
     },
     {
+      "id": "near-shoemaker",
+      "file": "near-shoemaker.glb",
+      "lengthM": 5.3,
+      "credit": "NASA",
+      "licence": "Public domain",
+      "ours": false,
+      "source": "https://github.com/nasa/NASA-3D-Resources",
+      "dimensionsM": [5.3, 2.868, 5.3]
+    },
+    {
+      "id": "stardust",
+      "file": "stardust.glb",
+      "lengthM": 4.8,
+      "credit": "NASA",
+      "licence": "Public domain",
+      "ours": false,
+      "source": "https://github.com/nasa/NASA-3D-Resources",
+      "dimensionsM": [2.818, 1.386, 4.8]
+    },
+    {
       "id": "mars-express",
       "file": "mars-express.glb",
       "lengthM": 12,

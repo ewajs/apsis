@@ -115,6 +115,8 @@ its magnetometer boom deployed, away from it.
 | Ulysses        | nasa/NASA-3D-Resources, its 72 m wire antenna left out          | NASA                            | 0.2 MB |
 | MESSENGER      | nasa/NASA-3D-Resources                                          | NASA                            | 0.3 MB |
 | OSIRIS-REx     | science.nasa.gov 3D model (sampling arm out)                    | NASA VTAD                       | 0.5 MB |
+| NEAR Shoemaker | nasa/NASA-3D-Resources, cells recoloured                        | NASA                            | 0.1 MB |
+| Stardust       | nasa/NASA-3D-Resources, cells recoloured                        | NASA                            | 0.5 MB |
 | Mars Express   | ESA SPICE kernels (DSK), our materials; MARSIS booms left out   | ESA SPICE Service, MEX team     | 0.2 MB |
 | ExoMars TGO    | ESA SPICE kernels (DSK), our materials (antenna's pose stowed)  | ESA SPICE Service, TGO team     | 0.3 MB |
 | JUICE          | ESA SPICE kernels (DSK), our materials (medium-gain stowed)     | ESA SPICE Service, JUICE team   | 0.6 MB |
