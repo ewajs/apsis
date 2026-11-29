@@ -30,6 +30,7 @@ import {
   subtract,
   type Vector3,
 } from '../core/math.ts';
+import type { Box } from '../core/labels.ts';
 import { pickAt } from '../core/pick.ts';
 import { orbitPathThrough, type OrbitalElements } from '../core/orbits.ts';
 import { bodyAxes, type RotationModel } from '../core/rotation.ts';
@@ -50,7 +51,7 @@ import {
 } from './apparent-size.ts';
 import { BodyShapes } from './body-shapes.ts';
 import { CraftModels } from './craft-models.ts';
-import { LabelLayer, type ScreenBody } from './label-layer.ts';
+import { LabelLayer, type PartText, type ScreenBody, type ScreenPart } from './label-layer.ts';
 import { flightOrigin } from './flight.ts';
 import { heldFocus, type Sighting } from './held-focus.ts';
 import { sphereBasis } from './sphere-basis.ts';
@@ -237,6 +238,26 @@ const MINIMUM_PX: Record<BodyKind | 'sun', number> = {
 const MOON_CLEARANCE_PX = 8;
 /** An irregular body's real shape loads, and replaces its sphere, from this size on screen. */
 const SHAPE_MIN_PX = 16;
+/**
+ * A close-up names the spacecraft's parts (step 11.2) while its model spans at least this
+ * share of the view's narrow side: zoomed out further, the labels would crowd a speck.
+ */
+const PARTS_MIN_SHARE = 0.25;
+/**
+ * A part's label hides when the model stands between it and the camera: when a ray to its
+ * pin meets the model more than this share of the model's length short of the pin. The
+ * pin's own part, up to that thick (a 4.4 m module on the 109 m ISS), doesn't hide it.
+ */
+const PART_HIDDEN_MARGIN = 0.04;
+/** A part is checked again once the camera has moved this share of the model's length. */
+const PART_RECHECK = 0.005;
+/**
+ * The tool column (ui/apsis-app.ts), which on a phone floats over the view's right edge:
+ * its margins beside its width (`--tools-width`), and its height below `--tools-top`, in px.
+ * Part labels keep clear of it.
+ */
+const TOOLS_MARGIN_PX = 20;
+const TOOLS_HEIGHT_PX = 150;
 
 /** The 3D view. Create it with `SolarScene.create`, which resolves once it can draw. */
 export class SolarScene {
@@ -312,6 +333,26 @@ export class SolarScene {
   #linesDrawnFor = '';
   /** Whether the camera looked from above last frame (`onAbove`). */
   #above = false;
+  /** Each model's parts in the visitor's language, by spacecraft (`setPartTexts`). */
+  #partTexts: Readonly<Record<string, readonly PartText[]>> = {};
+  /** The spacecraft whose parts the labels name now, if any. */
+  #partsOf: string | undefined;
+  #raycaster = new THREE.Raycaster();
+  /**
+   * Whether the model hides each of its parts, as last checked, and from where (the camera
+   * in the model's frame). At most one ray a frame, in turn, and none while the view holds
+   * still: through the ISS's 195,000 triangles, a ray for every part every frame took 7 ms.
+   */
+  #partsHidden = new Map<string, { hidden: boolean; from: THREE.Vector3 }>();
+  #nextPartRay = 0;
+  /**
+   * Where part labels may go, in CSS px: the room the floating controls leave, less the
+   * tool column where it floats over it.
+   */
+  #room: { box: Box; tools: Box } = {
+    box: { left: 0, top: 0, width: 1, height: 1 },
+    tools: { left: 0, top: 0, width: 0, height: 0 },
+  };
 
   /** Creates the renderer (WebGPU, or WebGL 2 where WebGPU is missing) and the scene. */
   static async create(options: SceneOptions): Promise<SolarScene> {
@@ -425,6 +466,15 @@ export class SolarScene {
       if (name !== undefined) drawn.body = { ...drawn.body, name };
     }
     this.#labels.setNames(this.#drawn.map(({ body }) => body));
+  }
+
+  /**
+   * The names and notes of each model's parts, by spacecraft (step 11.2), in the visitor's
+   * language: shown in its close-up. Call again after a language change.
+   */
+  setPartTexts(texts: Readonly<Record<string, readonly PartText[]>>): void {
+    this.#partTexts = texts;
+    this.#partsOf = undefined; // set again on the next frame
   }
 
   /** The instant shown, in TDB seconds since J2000. */
@@ -1071,10 +1121,18 @@ export class SolarScene {
     // Close up, the card names the spacecraft; a label beside a model that fills the
     // screen would float far off. It can still be tapped.
     const close = this.#drawn.find((drawn) => drawn.body.id === this.#focus)?.modelShown;
+    const parts = close ? this.#partsOnScreen(this.#focus) : undefined;
+    const partsOf = parts ? this.#focus : undefined;
+    if (partsOf !== this.#partsOf) {
+      this.#partsOf = partsOf;
+      this.#partsHidden.clear();
+      this.#labels.setParts(partsOf ? (this.#partTexts[partsOf] ?? []) : []);
+    }
     this.#labels.place(
       close ? onScreen.filter(({ id }) => id !== this.#focus) : onScreen,
       this.#width,
       this.#height,
+      parts && { pins: parts, room: this.#room.box, obstacles: [this.#room.tools] },
     );
     // For tests and tools: which spacecraft's model fills the view, if any.
     const canvas = this.#renderer.domElement;
@@ -1088,6 +1146,63 @@ export class SolarScene {
       .filter((object) => object.name.startsWith('model:') && object.visible)
       .map((object) => object.name.slice('model:'.length))
       .join(' ');
+  }
+
+  /**
+   * Where a spacecraft's parts are pinned on screen (step 11.2), turned with its model,
+   * leaving out those the model hides from the camera; `undefined` while it's too small to
+   * name them, or the camera is still flying in.
+   */
+  #partsOnScreen(id: string): ScreenPart[] | undefined {
+    const models = this.#models;
+    const model = models?.loaded(id);
+    const lengthKm = models?.lengthKm(id);
+    if (!models || !model || !lengthKm || this.#flight) return undefined;
+    const distance = this.#eye.distanceTo(model.position);
+    const share =
+      apparentPx(lengthKm, distance, FOV_DEG, this.#height) / Math.min(this.#width, this.#height);
+    if (share < PARTS_MIN_SHARE) return undefined;
+    // The ray below meets the model's meshes where they are this frame.
+    model.updateWorldMatrix(true, true);
+    const eye = model.worldToLocal(this.#camera.position.clone());
+    const labels = models.labels(id);
+    const turn = labels[this.#nextPartRay++ % labels.length]?.part;
+    const parts: ScreenPart[] = [];
+    const pin = new THREE.Vector3();
+    for (const { part, at } of labels) {
+      // From the model's frame to the world's, then the scene's (the world's turn).
+      pin
+        .copy(at)
+        .applyQuaternion(model.quaternion)
+        .add(model.position)
+        .applyQuaternion(this.#world.quaternion);
+      const last = this.#partsHidden.get(part);
+      const stale = part === turn && last && last.from.distanceTo(eye) > PART_RECHECK * lengthKm;
+      const seen =
+        last && !stale
+          ? last
+          : { hidden: this.#hides(model, pin, PART_HIDDEN_MARGIN * lengthKm), from: eye };
+      this.#partsHidden.set(part, seen);
+      if (seen.hidden) continue;
+      pin.project(this.#camera);
+      if (pin.z < -1 || pin.z > 1) continue;
+      parts.push({
+        part,
+        x: ((pin.x + 1) / 2) * this.#width,
+        y: ((1 - pin.y) / 2) * this.#height,
+      });
+    }
+    return parts;
+  }
+
+  /** Whether the model stands between the camera and a point (in the scene's axes). */
+  #hides(model: THREE.Object3D, point: THREE.Vector3, marginKm: number): boolean {
+    const toPoint = point.clone().sub(this.#camera.position);
+    const far = toPoint.length() - marginKm;
+    if (far <= 0) return false;
+    this.#raycaster.set(this.#camera.position, toPoint.normalize());
+    this.#raycaster.far = far;
+    return this.#raycaster.intersectObject(model, true).length > 0;
   }
 
   /**
@@ -1229,6 +1344,17 @@ export class SolarScene {
     const hud = (edge: string) => parseFloat(style.getPropertyValue(`--hud-${edge}`)) || 0;
     const shift = Math.round((hud('bottom') - hud('top')) / 2);
     this.#camera.setViewOffset(width, height, 0, shift, width, height);
+    const tools = TOOLS_MARGIN_PX + (parseFloat(style.getPropertyValue('--tools-width')) || 0);
+    const toolsTop = parseFloat(style.getPropertyValue('--tools-top')) || 0;
+    this.#room = {
+      box: {
+        left: hud('left'),
+        top: hud('top'),
+        width: width - hud('left') - hud('right'),
+        height: height - hud('top') - hud('bottom'),
+      },
+      tools: { left: width - tools, top: 0, width: tools, height: toolsTop + TOOLS_HEIGHT_PX },
+    };
     this.#camera.updateProjectionMatrix();
   }
 }

@@ -358,6 +358,37 @@ test('leaves a spacecraft’s model behind when it flies to another', async ({ p
   await expect(canvas).toHaveAttribute('data-models', 'juno');
 });
 
+test('names a spacecraft’s parts in its close-up, and tells what each does', async ({
+  page,
+}, testInfo) => {
+  await page.goto(sceneAddress(testInfo.project.name, '&focus=juno'));
+  const canvas = page.locator('canvas[data-backend]');
+  await expect(canvas).toBeVisible({ timeout: 20_000 });
+  await expect(canvas).toHaveAttribute('data-model', 'juno', { timeout: 15_000 });
+  // Its parts are buttons over the model (step 11.2), once the camera has arrived.
+  const antenna = page.getByRole('button', {
+    name: /^(High-gain antenna|Antena de alta ganancia)$/,
+  });
+  await expect(antenna).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByRole('button', { name: /^(Magnetometer|Magnetómetro)$/ })).toBeVisible();
+  // A tap tells what it does on this mission; Escape closes it…
+  const note = page.locator('#part-note-high-gain-antenna');
+  await antenna.click();
+  await expect(note).toBeVisible();
+  await expect(note).toContainText(/2[.,]5 m/);
+  await page.keyboard.press('Escape');
+  await expect(note).toBeHidden();
+  // …and so does a tap elsewhere.
+  await antenna.click();
+  await expect(note).toBeVisible();
+  await canvas.click({ position: { x: 20, y: 150 } });
+  await expect(note).toBeHidden();
+  // Leaving the close-up takes the labels with it.
+  await zoomBy(page, 2 ** -12);
+  await expect(canvas).not.toHaveAttribute('data-model', /.+/, { timeout: 15_000 });
+  await expect(antenna).toBeHidden();
+});
+
 test.describe('with its data held back', () => {
   // Requests a service worker makes don't reach page.route: without one, they all do.
   test.use({ serviceWorkers: 'block' });

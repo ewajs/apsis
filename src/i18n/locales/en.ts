@@ -118,4 +118,62 @@ export const templates = {
   'viewer-credit': 'Credit:',
   'credit-gallery':
     'Mission pictures: NASA, no copyright; ESA, CC BY-SA 3.0 IGO; ESA/Webb and ESA/Hubble, CC BY 4.0. Each one says where it comes from.',
+  'part-high-gain-antenna': 'High-gain antenna',
+  'part-solar-arrays': 'Solar arrays',
+  'part-magnetometer': 'Magnetometer',
+  'part-main-engine': 'Main engine',
+  'part-rtg': 'Radioisotope generator (RTG)',
+  'part-huygens-probe': 'Huygens probe',
+  'part-cameras': 'Camera platform',
+  'part-primary-mirror': 'Primary mirror',
+  'part-secondary-mirror': 'Secondary mirror',
+  'part-sunshield': 'Sunshield',
+  'part-radiators': 'Radiators',
+  'part-canadarm2': 'Canadarm2 robotic arm',
+  'part-zvezda': 'Zvezda service module',
+  'part-kibo': 'Kibo, the Japanese lab',
+  'part-note-voyager-high-gain-antenna':
+    'It’s 3.7 m across. From more than 20 billion km it still sends data, at 160 bits a second, gathered by the Deep Space Network’s dishes of up to 70 m.',
+  'part-note-voyager-magnetometer':
+    'At the end of a 13 m boom, away from the spacecraft. It told when each Voyager left the solar wind’s bubble for interstellar space: Voyager 1 in 2012, Voyager 2 in 2018.',
+  'part-note-voyager-rtg':
+    'Three generators at the end of an arm turn the heat of plutonium-238 into electricity. They gave about 470 W at launch and lose about 4 W a year: instruments are switched off one by one.',
+  'part-note-voyager-cameras':
+    'It turns to point the cameras and other instruments. Both Voyagers photographed Jupiter and Saturn; Voyager 2 went on to Uranus and Neptune, and Voyager 1 took the Pale Blue Dot in 1990.',
+  'part-note-juno-high-gain-antenna':
+    'It’s 2.5 m across and points at Earth to send the data home. Its signal also measures Jupiter’s gravity: the planet’s tugs shift its frequency ever so slightly.',
+  'part-note-juno-solar-arrays':
+    'Three wings almost 9 m long. Juno is the first solar-powered spacecraft to reach Jupiter, where sunlight is 25 times fainter than here: they give about 500 W.',
+  'part-note-juno-magnetometer':
+    'At the tip of one wing, away from the rest of the spacecraft so it doesn’t measure its own magnetism. It maps Jupiter’s magnetic field, born deep inside the planet.',
+  'part-note-juno-main-engine':
+    'In July 2016 it fired for 35 minutes to slow down into orbit around Jupiter. A fault in some valves kept it from firing again to shorten the orbit: Juno goes round every 53 days, not 14.',
+  'part-note-cassini-high-gain-antenna':
+    'It’s 4 m across. Besides talking to Earth, it was a radar, to see Titan’s methane lakes under its haze, and a shield against dust when crossing the rings.',
+  'part-note-cassini-huygens-probe':
+    'ESA’s probe rode on Cassini until December 2004. On 14 January 2005 it parachuted down to Titan: the most distant landing ever made.',
+  'part-note-cassini-magnetometer':
+    'At the end of an 11 m boom, away from the electronics. It noticed Enceladus had an atmosphere, which led to closer flybys and the discovery of its geysers.',
+  'part-note-cassini-rtg':
+    'One of three generators that turn the heat of plutonium-238 into electricity: about 880 W at launch. Saturn gets 90 times less sunlight than Earth.',
+  'part-note-cassini-main-engine':
+    'It has two, one a spare. On 1 July 2004 it fired for 96 minutes to slow down into orbit around Saturn.',
+  'part-note-jwst-primary-mirror':
+    '6.5 m across: 18 hexagons of beryllium coated in gold, which reflects infrared very well. It travelled folded and opened in space.',
+  'part-note-jwst-secondary-mirror':
+    'It takes the light from the primary and sends it through the hole in the middle to the instruments. Its three legs unfolded in space, and tiny motors adjust it.',
+  'part-note-jwst-sunshield':
+    'Five very thin layers the size of a tennis court that block the Sun, Earth and the Moon. They keep the mirrors below −220 °C, the cold they need to see in infrared.',
+  'part-note-jwst-solar-arrays':
+    'Always facing the Sun, on the sunshield’s hot side: it gives about 2 kW, a space heater’s worth, for the whole observatory.',
+  'part-note-iss-solar-arrays':
+    'Eight wings 35 m long that turn to follow the Sun. Since 2021, newer, smaller arrays that roll out (iROSA) have been added on top.',
+  'part-note-iss-radiators':
+    'The heat of the equipment and the crew travels in ammonia to these panels, which radiate it into space: there’s no air there to carry it away.',
+  'part-note-iss-canadarm2':
+    'A 17.6 m arm made in Canada. It catches cargo ships, moves astronauts and equipment, and “walks” from one end of the station to the other.',
+  'part-note-iss-zvezda':
+    'In 2000 the Russian module was the crew’s first home. Its engines, and those of the ships docked at its back, raise the orbit that drag from the air keeps lowering.',
+  'part-note-iss-kibo':
+    'The station’s largest module. Outside it has a platform for experiments in vacuum, and its own robotic arm.',
 };

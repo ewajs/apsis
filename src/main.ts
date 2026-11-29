@@ -81,6 +81,7 @@ import {
   sceneLoading,
   smallBodyClass,
 } from './ui/messages.ts';
+import { partTexts, type PartText } from './ui/parts.ts';
 import { openInQuickLook } from './scene/quick-look.ts';
 import { trailPoints } from './core/trails.ts';
 import type { TableBody } from './scene/tabletop.ts';
@@ -357,6 +358,7 @@ app.addEventListener('locale-change', (event) => {
   localStorage.setItem(LOCALE_KEY, locale);
   void showLocale(locale).then(() => {
     scene?.setNames(names());
+    scene?.setPartTexts(partNames());
     map.names = names();
     fillPicker();
     showCard();
@@ -689,6 +691,7 @@ function startScene(): Promise<SolarScene | undefined> {
       sceneView.firstChild?.remove(); // the loading text
       sceneView.style.cssText = 'position:relative;display:grid;min-height:0';
       scene = created;
+      created.setPartTexts(partNames());
       fillScene();
       return created;
     } catch (error) {
@@ -705,6 +708,13 @@ function names(): Record<string, string> {
   const all: Record<string, string> = {};
   for (const object of objects.values()) all[object.id] = localized(object.name);
   return all;
+}
+
+/** Each model's named parts in the language showing now, by spacecraft (step 11.2). */
+function partNames(): Record<string, PartText[]> {
+  return Object.fromEntries(
+    models.map((model) => [model.id, partTexts(model.id, model.labels ?? [])]),
+  );
 }
 
 /**

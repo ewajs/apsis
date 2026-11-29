@@ -194,6 +194,10 @@ with no free spot hides; a label whose position hasn't changed isn't touched.
 Body names come from the objects (shared with the map), mission names from the
 catalogue; `main.ts` renames them after a language switch (`setNames`).
 
+In a close-up the same layer names the spacecraft's parts, as buttons that open a note
+(step 11.2); they're placed first, and the names keep off them. See "Part labels" in
+[models.md](models.md).
+
 ## Tilt, spin and rings
 
 Each planet (and the Sun) is tilted and turned to how it stands at the shown instant,
