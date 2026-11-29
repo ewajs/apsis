@@ -1,0 +1,60 @@
+name: Archive
+
+# The January roll-over (ADR 0011): archives the year that just ended into data/archive/
+# and opens a PR with it. Nothing new, nothing opened.
+on:
+  # 3 January, 07:41 UTC: a few days in, off the hour. The live window still reaches 60
+  # days back, so there's time to review the PR (ADR 0011).
+  schedule:
+    - cron: '41 7 3 1 *'
+  workflow_dispatch:
+    inputs:
+      year:
+        description: 'Year to archive (default: last year)'
+        required: false
+
+permissions:
+  contents: write
+  pull-requests: write
+  # To start CI on the PR's branch: a PR opened with GITHUB_TOKEN doesn't trigger it.
+  actions: write
+
+concurrency:
+  group: archive
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      YEAR: ${{ inputs.year }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Pick the year
+        run: echo "YEAR=${YEAR:-$(( $(date -u +%Y) - 1 ))}" >> "$GITHUB_ENV"
+      # One request at a time, with retries and backoff, like every data script (ADR 0002).
+      - run: npm run data:archive -- --year "$YEAR"
+      - name: Open the PR
+        run: |
+          if [ -z "$(git status --porcelain data/archive)" ]; then
+            echo "Nothing new for $YEAR."
+            exit 0
+          fi
+          branch="archive/$YEAR"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c "$branch"
+          git add data/archive
+          git commit -m "data: archive $YEAR"
+          git push --force origin "$branch"
+          if [ -z "$(gh pr list --head "$branch" --json number --jq '.[]')" ]; then
+            gh pr create --head "$branch" --title "data: archive $YEAR" --body \
+              "The year $YEAR, archived by the scheduled job (ADR 0011). CI was started on this branch by the same job; if its checks don't show, close and reopen this PR to run them."
+          fi
+          gh workflow run ci.yml --ref "$branch"
