@@ -39,10 +39,10 @@ test('keeps Earth in place while following the ISS at a day a second', async ({
   const backend = ['phone', 'desktop'].includes(testInfo.project.name) ? '&backend=webgl2' : '';
   await page.goto(`./?view=3d&focus=iss&t=${t}${backend}`);
   await expect(page.locator('canvas[data-backend]')).toBeVisible({ timeout: 20_000 });
-  // The card folded out of the way (on a phone it covers the tool column), then out from
-  // the station's model (step 9.4) to where Earth is small beside it, so its label sits
-  // right by it: about 130,000 km, nineteen halvings from 240 m.
-  await page.getByRole('button', { name: /Fold the card|Plegar la ficha/ }).click();
+  // The card folds itself for the close-up (on a phone it would cover the tool column);
+  // then out from the station's model (step 9.4) to where Earth is small beside it, so its
+  // label sits right by it: about 130,000 km, nineteen halvings from 240 m.
+  await expect(page.getByRole('button', { name: /Open the card|Abrir la ficha/ })).toBeVisible();
   for (let i = 0; i < 19; i++) {
     await page.getByRole('button', { name: /Zoom out|Alejar/ }).click();
   }

@@ -277,21 +277,28 @@ test('does nothing when you tap empty space', async ({ page }, testInfo) => {
 test('goes straight to a spacecraft’s model, and pinches out to its neighbourhood', async ({
   page,
 }, testInfo) => {
+  // Twelve zoom steps and the unfold add up past a minute in a phone's software rendering.
+  test.slow();
   await page.goto(sceneAddress(testInfo.project.name, '&focus=psyche'));
   const canvas = page.locator('canvas[data-backend]');
   await expect(canvas).toBeVisible({ timeout: 20_000 });
   const card = page.locator('object-card');
-  await expect(card).toContainText(/Simplified 3D model, made for Apsis|Modelo 3D simplificado/);
-  // Selected, it's there up close (step 9.4); the card names it, its label steps aside.
+  // Selected, it's there up close (step 9.4), its label steps aside, and the card folds out
+  // of its way (on a phone it would cover the spacecraft and the tool column).
   await expect(canvas).toHaveAttribute('data-model', 'psyche', { timeout: 15_000 });
   await expect(page.locator('[data-label="psyche"]')).toHaveCSS('visibility', 'hidden');
-  await expect(card.getByText(/From the Sun|Distancia al Sol/)).toBeVisible();
+  const unfold = card.getByRole('button', { name: /Open the card|Abrir la ficha/ });
+  await expect(unfold).toContainText('Psyche');
   // Zooming out (a pinch, the wheel, the tool column) leaves the model for the marker.
   for (let i = 0; i < 12; i++) {
     await page.getByRole('button', { name: /Zoom out|Alejar/ }).click();
   }
   await expect(canvas).not.toHaveAttribute('data-model', /.+/, { timeout: 15_000 });
   await expect(page).toHaveURL(/focus=psyche/);
+  // Unfolded, the card is all there, model credit and facts.
+  await unfold.click();
+  await expect(card).toContainText(/Simplified 3D model, made for Apsis|Modelo 3D simplificado/);
+  await expect(card.getByText(/From the Sun|Distancia al Sol/)).toBeVisible();
 });
 
 test('leaves a spacecraft’s model behind when it flies to another', async ({ page }, testInfo) => {
@@ -340,8 +347,11 @@ test.describe('with its data held back', () => {
     // Software WebGL takes a while over its first frames.
     await page.waitForTimeout(3_000);
     release();
-    // Once its position is in and the camera has got there (the card's numbers say it has)…
-    await expect(page.locator('object-card')).toContainText(/From the Sun|Distancia al Sol/, {
+    // Once its position is in and the camera has got there (the card's numbers say it has;
+    // the card folded itself for the close-up)…
+    const card = page.locator('object-card');
+    await card.getByRole('button', { name: /Open the card|Abrir la ficha/ }).click();
+    await expect(card).toContainText(/From the Sun|Distancia al Sol/, {
       timeout: 20_000,
     });
     // …it's at Juno, up close (step 9.4).
@@ -391,14 +401,13 @@ test('holds the view on Earth while a satellite has no position, and comes back'
 }, testInfo) => {
   // Whole-canvas screenshots and a model, in software rendering: slow, not stuck.
   test.setTimeout(120_000);
-  // Picked on another date, time goes to Hubble's data; its card folds out of the way.
+  // Picked on another date, time goes to Hubble's data; its card folds itself out of the way.
   await page.goto(sceneAddress(testInfo.project.name, '&focus=hubble'));
   const canvas = page.locator('canvas[data-backend]');
   await expect(canvas).toBeVisible({ timeout: 20_000 });
-  await page
-    .locator('object-card')
-    .getByRole('button', { name: /Fold the card|Plegar la ficha/ })
-    .click();
+  await expect(
+    page.locator('object-card').getByRole('button', { name: /Open the card|Abrir la ficha/ }),
+  ).toBeVisible();
   const earthInView = () =>
     expect.poll(() => countBluePixels(page), { timeout: PIXELS_MS }).toBeGreaterThan(2_000);
   await earthInView();
