@@ -140,8 +140,9 @@ satellites out.
 
 Phobos, Deimos, Hyperion, Phoebe, Vesta, Didymos, Bennu, Ryugu, Apophis, comet 67P and
 Arrokoth aren't round.
-Up close they take the shape models their missions published, and Psyche an approximate
-one of ours, built by `npm run shapes` from `data/shapes.yaml` into
+Up close they take the shape models their missions published, as do Amalthea and Proteus
+(P. Stooke's, from Voyager and Galileo images); Psyche, Nix and Hydra take approximate
+ones of ours, built by `npm run shapes` from `data/shapes.yaml` into
 `public/models/bodies/` (with an index the app reads, `core/shapes.ts`):
 
 | Body     | Shape model                                 | Credit                                       | Licence          | Triangles     |
@@ -158,6 +159,10 @@ one of ours, built by `npm run shapes` from `data/shapes.yaml` into
 | Psyche   | ours, approximate (Shepard et al. 2021)     | Apsis                                        | MIT              | 82 k          |
 | Hyperion | Thomas (Cassini), PDS Small Bodies Node     | P. C. Thomas, NASA PDS                       | Public domain    | 29 k          |
 | Phoebe   | Gaskell (Cassini), PDS Small Bodies Node    | R. W. Gaskell, NASA PDS                      | Public domain    | 3.1 M → 200 k |
+| Amalthea | Stooke's radius grid (west longitudes), PDS | P. Stooke, NASA PDS                          | Public domain    | 5 k           |
+| Proteus  | Stooke's radius grid (west longitudes), PDS | P. Stooke, NASA PDS                          | Public domain    | 5 k           |
+| Nix      | ours, approximate (Weaver et al. 2016)      | Apsis                                        | MIT              | 82 k          |
+| Hydra    | ours, approximate (Weaver et al. 2016)      | Apsis                                        | MIT              | 82 k          |
 
 The script simplifies each to at most 200,000 triangles (Meshopt), divides by the body's
 mean radius and turns it into the frame of three's unit sphere, with the sphere's own
@@ -173,7 +178,8 @@ A shape comes one of three ways (`data/shapes.yaml`):
 - **Downloaded** from its `url`, once, into `.cache/shapes/<id>.obj` (or `.tab`).
 - **Put there by hand**, under that name, where the archive turns scripts away (the PDS
   Small Bodies Node's `sbnarchive` sits behind a browser check): the script stops and
-  says where to put it if it's missing. Apophis's OBJ came that way. Besides OBJ the
+  says where to put it if it's missing. Apophis's OBJ came that way, and Amalthea's and
+  Proteus's radius grids. Besides OBJ the
   script reads P. Stooke's radius grids (`.tab`: `longitude latitude radius` every 5°;
   `parseRadiusGrid`), whose `longitudes` count east or west.
 - **Ours, approximate** (`blender: true`), where no shape was published: a Blender script
