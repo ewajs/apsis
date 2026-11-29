@@ -25,7 +25,8 @@ mirror). Nothing else knows about the difference.
 **Floating origin.** The scene keeps every position in kilometres as JavaScript
 numbers (64-bit) and, each frame, subtracts the current focus's position before
 writing three.js positions. The camera orbits near the origin. The depth buffer is
-logarithmic.
+logarithmic. (Since v0.8.0 the world is also turned with the focus and its parent, so
+the camera goes round with them: ADR 0019.)
 
 ## Reasons and alternatives
 

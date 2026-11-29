@@ -24,3 +24,4 @@ not silently contradicted by code.
 | [0016](0016-earth-orbit.md)                        | Satellites around Earth: CelesTrak's data, propagated in the app      |
 | [0017](0017-gallery.md)                            | Mission pictures: hand-picked, converted once and committed           |
 | [0018](0018-updates-while-open.md)                 | Updates while open: at a safe moment, then a reload that says so      |
+| [0019](0019-camera-and-navigation.md)              | The camera turns with the focus and its parent                        |

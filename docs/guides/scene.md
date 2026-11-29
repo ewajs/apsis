@@ -2,10 +2,10 @@
 
 The Sun, the planets and their orbits, and the spacecraft with their trails, in three
 dimensions, at true scale with a minimum size on screen, every body named. Code: `src/scene/` (`solar-scene.ts`, `apparent-size.ts`, `label-layer.ts`),
-`src/core/frames.ts` (axes), `src/core/math.ts` (vectors), `orbitPathThrough` in
-`src/core/orbits.ts`, and the wiring in
+`src/core/frames.ts` (axes, the pair's frame), `src/core/math.ts` (vectors),
+`orbitPathThrough` in `src/core/orbits.ts`, and the wiring in
 `src/main.ts`. Decisions: ADR 0001 (renderer), 0004 (frames, floating origin), 0005
-(scale).
+(scale), 0019 (the camera's frame).
 
 | The inner solar system                         | Earth up close                           | On a phone                        |
 | ---------------------------------------------- | ---------------------------------------- | --------------------------------- |
@@ -69,6 +69,43 @@ waits where it is until the position arrives, then flies.
 Until v0.7.5 a focus without a position sent the origin to the Sun, with the camera a
 few thousand km from its centre (inside it), and nothing to see; a model left behind
 showed up beside the next focus.
+
+## The camera turns with what it follows
+
+Moving with the focus isn't enough: if the camera's axes stayed fixed to the stars,
+whatever the focus circles would swing round the view (Jupiter round Io every 42 hours,
+Earth round the ISS fifteen times a second at a day a second). So the camera goes round
+with the focus and its **parent** (ADR 0019): a moon's planet, a satellite's Earth, an
+orbiter's planet while its track covers the instant, the Sun for planets, small bodies
+and spacecraft in cruise. The Sun itself turns with the stars.
+
+`pairFrame` (`core/frames.ts`, pure) gives the pair's axes from their relative position
+`r` and motion `v` (two positions a minute apart):
+
+```text
+x = r / |r|                  from the parent to the focus
+z = (r × v) / |r × v|        square to the orbit's plane, flipped to the side nearer north
+y = z × x                    the way the focus goes
+```
+
+In those axes the parent never moves: it's always straight down −x. The scene doesn't
+turn the camera into them; it turns the world. Every mesh, line, light and the sky sit
+in one `THREE.Group` (`#world`), whose quaternion is set each frame to the turn into the
+pair's frame (`turnInto`): x to the right, z up, y into the screen. The camera and
+`OrbitControls` live outside the group and never know: a drag still orbits the origin,
+on top of the turning. Anything that compares the camera with a body goes through the
+turn: `#eye` (the camera in the world's axes, for distances and the sky) and `#project`
+(a body's position turned, then projected, for labels, taps and crowded moons).
+
+Two rules keep it calm:
+
+- **The pair in view** (`pairInView`): from more than twenty times a pair's separation
+  away (`PAIR_SPAN`), the camera turns with the next pair up instead (Io–Jupiter, then
+  Jupiter–Sun), so zooming out from Io doesn't wheel the solar system round.
+- **No jumps:** when the pair changes under the camera (a zoom past that distance, an
+  orbiter arriving at its planet), the new frame is taken over as the world stands
+  (`#standing`). Flights, instead, turn the world to the plain frame of the pair they
+  end with, so the view is level when they arrive ([selection.md](selection.md)).
 
 ## True scale with a minimum size
 

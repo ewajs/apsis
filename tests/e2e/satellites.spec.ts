@@ -21,3 +21,47 @@ test('brings the time to a satellite’s data when it is picked years away', asy
   await expect(row(page, 'Altura sobre la Tierra')).toHaveText(/^\d{3} km$/);
   await expect(page.locator('time-slider')).not.toContainText('2020');
 });
+
+test('keeps Earth in place while following the ISS at a day a second', async ({
+  page,
+  request,
+}, testInfo) => {
+  test.setTimeout(60_000);
+  // Two days before the data's epoch, paused: then playing for a few seconds stays within
+  // the days it holds (`SATELLITE_DAYS`).
+  const index = (await (await request.get('./data/index.json')).json()) as {
+    bodies: { id: string; satellite?: { EPOCH: string } }[];
+  };
+  const epoch = Date.parse(`${index.bodies.find((body) => body.id === 'iss')!.satellite!.EPOCH}Z`);
+  const t = new Date(epoch - 2 * 86_400_000).toISOString().slice(0, 16) + 'Z';
+  const backend = ['phone', 'desktop'].includes(testInfo.project.name) ? '&backend=webgl2' : '';
+  await page.goto(`./?view=3d&focus=iss&t=${t}${backend}`);
+  await expect(page.locator('canvas[data-backend]')).toBeVisible({ timeout: 20_000 });
+  // The card folded out of the way (on a phone it covers the tool column), then out to
+  // where Earth is small beside the station, so its label sits right by it.
+  await page.getByRole('button', { name: /Fold the card|Plegar la ficha/ }).click();
+  for (let i = 0; i < 2; i++) await page.getByRole('button', { name: /Zoom out|Alejar/ }).click();
+  const earth = page.locator('[data-label="earth"]');
+  await expect(earth).toHaveCSS('visibility', 'visible', { timeout: 20_000 });
+
+  await page.getByRole('button', { name: /^(Play|Reproducir)$/ }).click();
+  // Eight times over three seconds the station goes round Earth about 45 times: were the
+  // camera fixed to the stars, Earth would be somewhere else round it each time, a
+  // hundred px across. Turning with the pair, it stays put. Its label may still step to
+  // the other side of it now and then, when a neighbour's takes its place: most of the
+  // time it's in the same spot.
+  const spots: { x: number; y: number }[] = [];
+  for (let i = 0; i < 8; i++) {
+    await page.waitForTimeout(400);
+    // A hidden label keeps its last place: only a visible one counts.
+    const spot = await earth.evaluate((label) => {
+      const box = label.getBoundingClientRect();
+      const visible = getComputedStyle(label).visibility === 'visible';
+      return visible ? { x: box.x + box.width / 2, y: box.y + box.height / 2 } : null;
+    });
+    if (spot) spots.push(spot);
+  }
+  const together = (spot: { x: number; y: number }) =>
+    spots.filter((other) => Math.hypot(other.x - spot.x, other.y - spot.y) < 12).length;
+  expect(Math.max(0, ...spots.map(together))).toBeGreaterThanOrEqual(5);
+});

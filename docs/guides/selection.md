@@ -121,9 +121,14 @@ motion. Each frame of the flight (`#fly`), eased in and out (smoothstep):
   so the camera stands outside it, at 1.5 times its distance from the Sun, tilted 32°
   above the ecliptic and looking in: the neighbourhood ADR 0005 asks for, the inner
   planets behind Psyche, the outer system behind Voyager.
+- **The turn:** the world turns from how it stood to the frame of the new focus and its
+  parent ([scene.md](scene.md), ADR 0019), so the view arrives level, with the parent
+  where it will stay. The direction above is worked out in space and put into that
+  frame; a planet's, kept, is kept in it.
 
 A focus with no position yet (its year still loading) holds the flight where it is until
 the position arrives; one that loses its position later holds the view instead (see
-[scene.md](scene.md#when-the-focus-has-no-position)). When the flight ends, the camera
-keeps orbiting the focus as before. Orbit lines and
-trails are redrawn whenever the origin moves, so they're right during the flight too.
+[scene.md](scene.md#when-the-focus-has-no-position)), and the camera's turn holds with
+it. When the flight ends, the camera keeps orbiting the focus, turning with it and its
+parent. Orbit lines and trails are redrawn whenever the origin moves, so they're right
+during the flight too.
