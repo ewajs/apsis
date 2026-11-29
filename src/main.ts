@@ -692,6 +692,9 @@ function fillScene() {
     },
   );
   scene.select(selected, false);
+  // A close-up asked for before the data arrived (from the map, right at start-up) stays:
+  // selecting the focus again would back out of it.
+  if (closeUp) scene.closeUp(true);
   scene.trueScale = trueScale.scene;
   showTime(time.playback);
 }
