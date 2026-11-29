@@ -43,6 +43,11 @@
   color: var(--color-text);
   font-family: var(--font-ui);
   -webkit-text-size-adjust: 100%;
+  /* No double-tap zoom: two quick taps on a button (zoom in, twice) zoomed the page, and
+     from there every pinch went to the map or the 3D view (touch-action: none), with the
+     controls out of reach. Pinching the page still zooms it, for reading. Browsers
+     intersect touch-action with the ancestors', so this holds for the whole page. */
+  touch-action: manipulation;
 }
 
 body {

@@ -67,3 +67,12 @@ test('opens offline after the first visit, map included', async ({ page, context
   ).toBeVisible();
   await expect(page.locator('solar-map [data-body="earth"]')).toBeAttached();
 });
+
+test('doesn’t zoom the page on a double tap, and still lets a pinch zoom it', async ({ page }) => {
+  await page.goto('./');
+  // `manipulation` is panning and pinch-zoom without double-tap zoom. It holds for the
+  // whole page: browsers intersect an element's touch-action with its ancestors'.
+  await expect(page.locator('html')).toHaveCSS('touch-action', 'manipulation');
+  const viewport = await page.locator('meta[name="viewport"]').getAttribute('content');
+  expect(viewport).not.toMatch(/user-scalable|maximum-scale/);
+});

@@ -26,6 +26,12 @@ and every control floats over it.
   edge; the 2D map reads them and centres itself in what's left (narrow screens let the
   tool column float over the map's edge; short ones let the map run up between the top
   pills).
+- Gestures: the map and the 3D canvas take every touch themselves (`touch-action:
+none`); the rest of the page is `touch-action: manipulation` (on `:root`, which every
+  element is held to), so a double tap never zooms the page. It used to: two quick taps
+  on "+" zoomed it, and every pinch from there went to the view under the fingers, with
+  the controls out of reach. A pinch on the controls or a card still zooms the page, for
+  reading: the viewport doesn't forbid it.
 - Inter and Space Grotesk are self-hosted (`@fontsource-variable/*`, imported in
   `main.ts`); only the Latin files are precached.
 
