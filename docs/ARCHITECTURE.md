@@ -42,9 +42,9 @@ src/
                           model and what each card says (objects, card)
   data/                   browser loading: the catalogue, then years on demand
   scene/                  three.js: renderer, camera, bodies, markers, trails
-  map/                    2D top-down SVG of the ecliptic plane
-  ui/                     Lit components (ADR 0012): the frame, the picker and cards, view and
-                          language switches, tool column, time dock, info panel; shared glass styles and icons;
+  map/                    2D top-down SVG of the ecliptic plane (the fallback, ADR 0021)
+  ui/                     Lit components (ADR 0012): the frame, the picker and cards, the
+                          language switch, tool column, time dock, info panel; shared glass styles and icons;
                           styles.css holds the design tokens
   i18n/                   @lit/localize setup, locale modules
   time/                   the time controller: the clock, driving core/playback.ts
@@ -89,7 +89,7 @@ case anywhere else. See [the time guide](guides/time.md).
 
 ## Rendering
 
-The scene (loaded only when the 3D view is first shown) uses three.js `WebGPURenderer`
+The scene (its own chunk, loaded right after the page; ADR 0021) uses three.js `WebGPURenderer`
 (WebGL 2 fallback) with a logarithmic depth buffer. Positions
 stay in kilometres as 64-bit JavaScript numbers; each frame the scene subtracts the
 focus's position before writing three.js positions, so the GPU's 32-bit floats only

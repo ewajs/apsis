@@ -207,7 +207,7 @@ Contract first, on the Sun and planets; then moons, small bodies and spacecraft.
 
 ## M10 — World and time (v0.10.0)
 
-- [ ] **10.1 3D is the only view.** A top-down (zenithal) camera preset replaces the
+- [x] **10.1 3D is the only view.** A top-down (zenithal) camera preset replaces the
       2D/3D toggle; the 2D map stays, code kept, only as a fallback where 3D can't start.
 - [ ] **10.2 A slimmer tool column** on the right; zoom by gestures on phones.
 - [ ] **10.3 Speed as a logarithmic slider** with detents: pause in the middle, reverse

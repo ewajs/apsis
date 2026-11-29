@@ -13,7 +13,7 @@ test('a mission’s story shows its pictures; one opens large, with its credit',
   page.on('request', (request) => {
     if (/\/gallery\/.+\.webp$/.test(request.url())) fetched.push(request.url());
   });
-  await page.goto('./?t=2026-11-23T12:00Z&focus=juno');
+  await page.goto('./?view=2d&t=2026-11-23T12:00Z&focus=juno');
   await expect(card(page).getByRole('heading', { name: 'Juno' })).toBeVisible();
   if (testInfo.project.name !== 'desktop') {
     // On a phone the story waits behind "More", and so do its pictures.
@@ -48,7 +48,7 @@ test('a mission’s story shows its pictures; one opens large, with its credit',
 });
 
 test('a picture under a Creative Commons licence links to it', async ({ page }, testInfo) => {
-  await page.goto('./?t=2026-11-23T12:00Z&focus=rosetta');
+  await page.goto('./?view=2d&t=2026-11-23T12:00Z&focus=rosetta');
   if (testInfo.project.name !== 'desktop') {
     await card(page)
       .getByRole('button', { name: /^Más sobre / })

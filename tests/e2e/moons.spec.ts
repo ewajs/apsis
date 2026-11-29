@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 test.use({ locale: 'es-AR' });
 
 test('lists the moons after their planet, and describes one', async ({ page }) => {
-  await page.goto('./?t=2026-11-28T12:00Z');
+  await page.goto('./?view=2d&t=2026-11-28T12:00Z');
   await expect(page.locator('solar-map [data-body="earth"]')).toBeAttached();
   await page.getByRole('button', { name: /Buscar una misión|Buscar otro/ }).click();
   await page.getByRole('searchbox', { name: 'Buscar una misión o un planeta' }).fill('io');
@@ -20,14 +20,14 @@ test('lists the moons after their planet, and describes one', async ({ page }) =
 });
 
 test('keeps moons off the map, where they’d sit on their planet', async ({ page }) => {
-  await page.goto('./?t=2026-11-28T12:00Z');
+  await page.goto('./?view=2d&t=2026-11-28T12:00Z');
   await expect(page.locator('solar-map [data-body="jupiter"]')).toBeAttached();
   await expect(page.locator('solar-map [data-body="io"]')).toHaveCount(0);
 });
 
 test('shows a planet’s moons around it in 3D', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name === 'iphone', 'WebKit here draws 3D too slowly for this');
-  await page.goto('./?t=2026-11-28T12:00Z&view=3d&backend=webgl2&focus=jupiter');
+  await page.goto('./?t=2026-11-28T12:00Z&backend=webgl2&focus=jupiter');
   await expect(page.locator('canvas[data-backend]')).toBeVisible({ timeout: 20_000 });
   // Seen from a little farther out, the four big moons stand clear of Jupiter.
   for (let i = 0; i < 4; i++) await page.getByRole('button', { name: 'Alejar' }).click();
@@ -39,7 +39,7 @@ test('shows a planet’s moons around it in 3D', async ({ page }, testInfo) => {
 });
 
 test('lists dwarf planets, asteroids and comets, and describes one', async ({ page }) => {
-  await page.goto('./?t=2026-11-28T12:00Z');
+  await page.goto('./?view=2d&t=2026-11-28T12:00Z');
   await expect(page.locator('solar-map [data-body="earth"]')).toBeAttached();
   await page.getByRole('button', { name: /Buscar una misión|Buscar otro/ }).click();
   await page.getByRole('searchbox', { name: 'Buscar una misión o un planeta' }).fill('pluton');
@@ -65,14 +65,14 @@ test('swaps Phobos’s sphere for its real shape up close', async ({ page }, tes
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   const shape = page.waitForResponse(/\/models\/bodies\/phobos\.glb$/, { timeout: 30_000 });
-  await page.goto('./?t=2026-11-28T12:00Z&view=3d&backend=webgl2&focus=phobos');
+  await page.goto('./?t=2026-11-28T12:00Z&backend=webgl2&focus=phobos');
   expect((await shape).ok()).toBe(true);
   await expect(page.locator('object-card')).toContainText('Forma 3D: R. W. Gaskell');
   expect(errors).toEqual([]);
 });
 
 test('goes one level up from a moon to its planet, then to the solar system', async ({ page }) => {
-  await page.goto('./?t=2026-11-28T12:00Z&focus=io');
+  await page.goto('./?view=2d&t=2026-11-28T12:00Z&focus=io');
   const card = page.locator('object-card');
   await expect(card.getByRole('heading', { name: 'Ío' })).toBeVisible();
   await card.getByRole('button', { name: 'Júpiter', exact: true }).click();

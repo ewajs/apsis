@@ -26,3 +26,4 @@ not silently contradicted by code.
 | [0018](0018-updates-while-open.md)                 | Updates while open: at a safe moment, then a reload that says so       |
 | [0019](0019-camera-and-navigation.md)              | The camera turns with the focus and its parent; going back is explicit |
 | [0020](0020-objects.md)                            | One model for every object: typed records, linked once at load         |
+| [0021](0021-one-view.md)                           | 3D is the view; the 2D map only stands in                              |

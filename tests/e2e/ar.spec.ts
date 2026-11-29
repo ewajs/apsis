@@ -8,7 +8,7 @@ test('offers Android’s AR viewer the spacecraft at 1 m and at real size, sayin
   page,
   request,
 }) => {
-  await page.goto('./?t=2026-11-23T12:00Z&focus=juno&ar=scene-viewer');
+  await page.goto('./?view=2d&t=2026-11-23T12:00Z&focus=juno&ar=scene-viewer');
   const query = async (name: RegExp) => {
     const href = (await card(page).getByRole('link', { name }).getAttribute('href'))!;
     expect(href.startsWith('intent://arvr.google.com/scene-viewer/1.0?')).toBe(true);
@@ -50,7 +50,7 @@ test('hands the spacecraft to Quick Look ready-made: 1 m fetched ahead, real siz
   // The 1 m file is fetched as soon as the card shows; once here, a tap opens it from
   // memory (before, it opens the file's address).
   const fetched = page.waitForResponse(/\/models\/ar\/juno-1m\.usdz$/);
-  await page.goto('./?t=2026-11-23T12:00Z&focus=juno&ar=quick-look');
+  await page.goto('./?view=2d&t=2026-11-23T12:00Z&focus=juno&ar=quick-look');
   expect((await fetched).ok()).toBe(true);
   const handoff = page.locator('a[rel="ar"][data-ar="quick-look"]');
   await expect(async () => {
@@ -75,7 +75,7 @@ test('says so when an AR file isn’t on the phone and there’s no connection',
   page,
   context,
 }) => {
-  await page.goto('./?t=2026-11-23T12:00Z&focus=juno&ar=quick-look');
+  await page.goto('./?view=2d&t=2026-11-23T12:00Z&focus=juno&ar=quick-look');
   const real = card(page).getByRole('button', { name: /^Real size \(AR\)/ });
   await expect(real).toBeVisible();
   await context.setOffline(true);
@@ -93,7 +93,7 @@ test('offers a planet and an irregular body at 1 m, never at real size', async (
     ['saturn', /^Saturn · 1 m · scale 1:274,000,000$/],
     ['bennu', /^Bennu · 1 m · scale 1:563$/],
   ] as const) {
-    await page.goto(`./?t=2026-11-23T12:00Z&focus=${id}&ar=scene-viewer`);
+    await page.goto(`./?view=2d&t=2026-11-23T12:00Z&focus=${id}&ar=scene-viewer`);
     const link = body.getByRole('link', { name: /^In your room \(AR\)/ });
     const href = (await link.getAttribute('href'))!;
     const params = new URLSearchParams(href.slice(href.indexOf('?') + 1, href.indexOf('#')));
@@ -105,14 +105,14 @@ test('offers a planet and an irregular body at 1 m, never at real size', async (
 });
 
 test('offers the ISS at 1 m only: at real size it would outgrow any room', async ({ page }) => {
-  await page.goto('./?t=2026-11-23T12:00Z&focus=iss&ar=scene-viewer');
+  await page.goto('./?view=2d&t=2026-11-23T12:00Z&focus=iss&ar=scene-viewer');
   await expect(card(page).getByRole('link', { name: /^In your room \(AR\)/ })).toBeVisible();
   await expect(card(page).getByText('Real size (AR)')).toHaveCount(0);
 });
 
 test('offers no AR where there’s no AR viewer', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop', 'A desktop browser has none');
-  await page.goto('./?t=2026-11-23T12:00Z&focus=juno');
+  await page.goto('./?view=2d&t=2026-11-23T12:00Z&focus=juno');
   await expect(card(page).getByRole('heading', { name: 'Juno' })).toBeVisible();
   await expect(card(page).getByText('In your room (AR)')).toHaveCount(0);
 });
@@ -127,7 +127,7 @@ test('hands the solar system, as it is now, to Quick Look as a tabletop', async 
       true,
     );
   });
-  await page.goto('./?t=2026-11-23T12:00Z&ar=quick-look');
+  await page.goto('./?view=2d&t=2026-11-23T12:00Z&ar=quick-look');
   await expect(page.locator('solar-map [data-body="earth"]')).toBeAttached();
   await page.getByRole('button', { name: 'The solar system on your table (AR)' }).click();
   const handoff = page.locator('a[rel="ar"][data-ar="quick-look"]');
@@ -151,7 +151,7 @@ test('hands the solar system, as it is now, to Quick Look as a tabletop', async 
 
 test('offers the tabletop only where a phone can show it', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop', 'A desktop browser has no AR');
-  await page.goto('./?t=2026-11-23T12:00Z');
+  await page.goto('./?view=2d&t=2026-11-23T12:00Z');
   await expect(page.getByRole('button', { name: 'Zoom in' })).toBeVisible();
   await expect(
     page.getByRole('button', { name: 'The solar system on your table (AR)' }),

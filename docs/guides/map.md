@@ -1,5 +1,8 @@
 # The 2D map
 
+Since v0.10 (ADR 0021) the map only stands in where the 3D view can't start, or when the
+address asks for it (`?view=2d`); the 3D view's top view does what it was for.
+
 The solar system seen from above the ecliptic's north pole: the Sun, the planets with
 their orbits (see [orbits.md](orbits.md)) and the spacecraft at one instant, with each
 spacecraft's last 30 days as a trail. The scale rings are dashed, so they don't read

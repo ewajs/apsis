@@ -6,17 +6,17 @@ installs and works offline. Code: `src/main.ts`, `src/ui/`, `src/i18n/`,
 
 ## The frame
 
-| Phone, map                | The info panel          | Desktop, 3D                   |
+| Phone (until v0.9)        | The info panel          | Desktop, 3D                   |
 | ------------------------- | ----------------------- | ----------------------------- |
 | ![Phone](frame-phone.png) | ![Info](frame-info.png) | ![Desktop](frame-desktop.png) |
 
-The look is "Glass" (ADR 0012, after gravitas): the view (map or 3D) fills the screen
-and every control floats over it.
+The look is "Glass" (ADR 0012, after gravitas): the view (3D, or the map where 3D can't
+start, ADR 0021) fills the screen and every control floats over it.
 
 - `apsis-app` lays them out: the name top left, then the picker
-  ([selection.md](selection.md); on phones the picker alone); `view-switch`, `language-switch` and the
+  ([selection.md](selection.md); on phones the picker alone); `language-switch` and the
   info button top right; a notice (`role="status"`) under them; `view-tools` (the tool
-  column: zoom in and out, back to the whole map on the map, the scale) on the right
+  column: zoom in and out, home, the top view in 3D, the scale) on the right
   edge; the time dock at the bottom; `info-panel` (a native modal
   `<dialog>`: credits, data date, version) on demand.
 - Shared styles are in `ui/glass.ts` (`.glass` panels, `.pill`s, `.icon-button`s), icons
@@ -44,7 +44,7 @@ none`); the rest of the page is `touch-action: manipulation` (on `:root`, which 
 2. picks the language: a choice saved in `localStorage` wins, otherwise Spanish for
    any Spanish browser language and English for the rest (`pickLocale`, tested);
 3. loads that language's text (`setLocale`), sets `<html lang>`, and puts
-   `<apsis-app>` in the page.
+   `<apsis-app>` in the page, and starts the 3D view (the map where it can't start).
 
 Storage and `navigator.languages` are touched only in `main.ts`; `pickLocale` takes
 them as arguments, so it stays a plain function with unit tests.

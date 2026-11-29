@@ -9,7 +9,7 @@ const row = (page: import('@playwright/test').Page, term: string) =>
   card(page).locator('dl > div', { hasText: term }).locator('dd');
 
 test('shows the ISS around Earth, from CelesTrak, and says it is approximate', async ({ page }) => {
-  await page.goto('./?focus=iss');
+  await page.goto('./?view=2d&focus=iss');
   await expect(row(page, 'Altura sobre la Tierra')).toHaveText(/^4\d\d km$/);
   await expect(row(page, 'Velocidad respecto de la Tierra')).toHaveText(/^7,\d km\/s$/);
   await expect(row(page, 'Da una vuelta a la Tierra en')).toHaveText(/^1 h 3\d min$/);
@@ -19,7 +19,7 @@ test('shows the ISS around Earth, from CelesTrak, and says it is approximate', a
 });
 
 test('brings the time to a satellite’s data when it is picked years away', async ({ page }) => {
-  await page.goto('./?t=2020-01-01T12:00Z&focus=hubble');
+  await page.goto('./?view=2d&t=2020-01-01T12:00Z&focus=hubble');
   await expect(row(page, 'Altura sobre la Tierra')).toHaveText(/^\d{3} km$/);
   await expect(page.locator('time-slider')).not.toContainText('2020');
 });
@@ -37,7 +37,7 @@ test('keeps Earth in place while following the ISS at a day a second', async ({
   const epoch = Date.parse(`${index.bodies.find((body) => body.id === 'iss')!.satellite!.EPOCH}Z`);
   const t = new Date(epoch - 2 * 86_400_000).toISOString().slice(0, 16) + 'Z';
   const backend = ['phone', 'desktop'].includes(testInfo.project.name) ? '&backend=webgl2' : '';
-  await page.goto(`./?view=3d&focus=iss&t=${t}${backend}`);
+  await page.goto(`./?focus=iss&t=${t}${backend}`);
   await expect(page.locator('canvas[data-backend]')).toBeVisible({ timeout: 20_000 });
   // The card folds itself for the close-up (on a phone it would cover the tool column);
   // then out from the station's model (step 9.4) to where Earth is small beside it, so its

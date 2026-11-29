@@ -31,6 +31,11 @@ export const icons = {
     icon(
       svg`<circle cx="12" cy="12" r="3"></circle><path d="M12 2v4M12 18v4M2 12h4M18 12h4"></path>`,
     ),
+  /** An orbit seen from straight above, its body on it: the top view. */
+  above: () =>
+    icon(
+      svg`<circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="1.5" fill="currentColor"></circle><circle cx="17.7" cy="6.3" r="2" fill="currentColor"></circle>`,
+    ),
   /** A cube in a frame's corners: AR, the solar system on your table. */
   ar: () =>
     icon(

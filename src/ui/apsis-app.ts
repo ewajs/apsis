@@ -6,11 +6,10 @@ import type { Locale } from '../i18n/localization.ts';
 import { glass } from './glass.ts';
 import { icons } from './icons.ts';
 import type { InfoPanel } from './info-panel.ts';
-import type { View } from './view-switch.ts';
+import type { View } from './view-tools.ts';
 import './info-panel.ts';
 import './language-switch.ts';
 import './time-slider.ts';
-import './view-switch.ts';
 import './view-tools.ts';
 import './body-picker.ts';
 import './object-card.ts';
@@ -20,16 +19,16 @@ import type { PickerEntry } from './body-picker.ts';
 /**
  * @component The app's frame (the Glass look, after gravitas): the view (slotted in by
  * main.ts: the map or the 3D scene) fills the screen, and everything else floats over
- * it. Top: the name (on phones only for screen readers), the picker, then the view switch, the language and the info button; under
+ * it. Top: the name (on phones only for screen readers), the picker, then the language and the info button; under
  * them, a notice when there is one. Right edge: the tool column. Bottom: the time dock.
  *
  * Properties: `locale`; `pickerEntries` and `selected`, for the picker; `card`, the
  * selection's card; `tabletop`, whether the AR tabletop is on offer; `view` (the
- * map or the 3D scene); `trueScale` and `mapAtHome`
+ * 3D scene, or the map where 3D can't start); `trueScale`, `mapAtHome` and `above`
  * (for the tool column); `fetchedAt` and `version` (for the info panel); `notice`, a short message
  * for the visitor, if any; `playback` and `timeRange`, for the time dock.
- * Events: `body-select` from the picker and the card, `overview` from the card; `locale-change`, `view-change`, `tabletop`, `zoom-by`, `view-home` and
- * `true-scale-change` bubble up from the switches and tools, and `time-play`, `time-pause`, `time-seek` and `time-live` from
+ * Events: `body-select` from the picker and the card, `overview` from the card; `locale-change`, `tabletop`, `zoom-by`, `view-home`,
+ * `look-from-above` and `true-scale-change` bubble up from the switch and tools, and `time-play`, `time-pause`, `time-seek` and `time-live` from
  * the time dock.
  */
 @customElement('apsis-app')
@@ -47,11 +46,13 @@ export class ApsisApp extends LitElement {
   /** The selection's card, if anything is selected. */
   @property({ attribute: false }) card: ObjectCardData | undefined;
   /** Which view is showing. */
-  @property() view: View = 'map';
+  @property() view: View = 'scene';
   /** Whether the view showing is at true scale. */
   @property({ type: Boolean }) trueScale = false;
   /** Whether the map shows all of itself, centred. */
   @property({ type: Boolean }) mapAtHome = true;
+  /** Whether the 3D camera looks from straight above. */
+  @property({ type: Boolean }) above = false;
   /** Whether the AR tabletop is on offer on this phone (ADR 0014). */
   @property({ type: Boolean }) tabletop = false;
   /** A short message for the visitor, shown under the top controls. */
@@ -203,7 +204,6 @@ export class ApsisApp extends LitElement {
         </h1>
         <body-picker .entries=${this.pickerEntries} .selected=${this.selected}></body-picker>
         <span class="spacer"></span>
-        <view-switch .view=${this.view}></view-switch>
         <language-switch .locale=${this.locale}></language-switch>
         <button
           type="button"
@@ -220,6 +220,7 @@ export class ApsisApp extends LitElement {
         .view=${this.view}
         ?trueScale=${this.trueScale}
         ?atHome=${this.mapAtHome}
+        ?above=${this.above}
         ?tabletop=${this.tabletop}
       ></view-tools>
       ${this.card ? html`<object-card .card=${this.card}></object-card>` : nothing}
