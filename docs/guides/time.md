@@ -11,9 +11,10 @@ playing forwards and backwards. Code: `src/core/playback.ts` (pure),
 
 ## Going back
 
-The archive holds every planet from 1977 and every mission in the catalogue from
+The archive holds every planet from 1972 and every mission in the catalogue from
 launch (Cassini from 1997 to its end in 2017), so the slider reaches back to
-1 January 1977.
+1 January 1972, the year Pioneer 10 left. Until step 8.1 it began in 1977, with the
+Voyagers.
 
 | 5 March 1979: Voyager 1 at Jupiter              | 1 July 2004: Cassini arrives at Saturn               |
 | ----------------------------------------------- | ---------------------------------------------------- |

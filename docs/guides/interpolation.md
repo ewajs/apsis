@@ -14,8 +14,8 @@ seconds (TAI − UTC) plus TT − TAI = 32.184 s. TDB − TT, at most 2 ms, is i
 tdbSecondsFromUtcMs(Date.now()); // seconds since J2000, comparable with sample times
 ```
 
-The constant is right since 2017. For older dates it overstates the offset (by 21 s in
-1977); at a spacecraft's speed that's a few hundred km, invisible at the scales we draw.
+The constant is right since 2017. For older dates it overstates the offset (by 27 s in
+1972); at a spacecraft's speed that's a few hundred km, invisible at the scales we draw.
 
 ## Between two samples: cubic Hermite
 

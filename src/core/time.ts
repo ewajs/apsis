@@ -7,7 +7,7 @@
  * TDB − UTC in seconds, valid since the last leap second (2017-01-01): 37 leap seconds
  * (TAI − UTC) plus 32.184 s (TT − TAI). TDB − TT never exceeds 2 ms and is ignored.
  * Earlier dates had fewer leap seconds, so this overstates the offset by up to 21 s
- * for 1977; at a spacecraft's speed that is a few hundred km, invisible at the scales
+ * for 1972; at a spacecraft's speed that is a few hundred km, invisible at the scales
  * we draw. A leap-second table would fix it if close-ups of old flybys ever need it.
  */
 export const TDB_MINUS_UTC_SECONDS = 69.184;

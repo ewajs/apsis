@@ -109,7 +109,7 @@ export class InfoPanel extends LitElement {
       </header>
       <p>
         ${msg(
-          'Dónde están, y dónde estuvieron, las misiones al espacio profundo: en un mapa o en un sistema solar en 3D, desde 1977 hasta dos meses adelante.',
+          'Dónde están, y dónde estuvieron, las misiones al espacio profundo: en un mapa o en un sistema solar en 3D, desde 1972 hasta dos meses adelante.',
           { id: 'info-about' },
         )}
       </p>

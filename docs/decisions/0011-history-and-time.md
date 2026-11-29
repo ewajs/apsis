@@ -112,6 +112,8 @@ km, invisible).
 1. **The year roll-over is a manual command** (`npm run data:archive -- --year <last
 year>`) run in January; nothing breaks while it waits.
 2. **Planets go back to 1977**, so the slider never shows spacecraft without planets.
+   (Amended in step 8.1: back to 1972, with the moons and small bodies, for Pioneer 10
+   and 11; the same rule, an earlier first mission.)
 3. **Ended missions:** Cassini first (3.5), then Rosetta, Galileo and Dawn (moved to
    4.4), each only with a Horizons ephemeris (all four have one: −82, −226, −77, −203).
    Coverage stops at the mission's end, even where Horizons predicts on (Dawn still
