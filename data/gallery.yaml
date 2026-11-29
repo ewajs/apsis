@@ -1,5 +1,6 @@
-# The missions' photo galleries (ADR 0017, docs/guides/gallery.md): `npm run gallery`
-# builds public/gallery/ from this list. Per mission (catalogue id), 3 or 4 pictures in
+# The photo galleries (ADR 0017, docs/guides/gallery.md): `npm run gallery` builds
+# public/gallery/ from this list. Per mission (catalogue id) or object (data/objects/,
+# after the missions), 3 or 4 pictures in
 # the order shown: the page that states each one's credit and licence, a direct download
 # of the original, the credit as the source asks, the licence, and a caption in both
 # languages (also its alternative text).
@@ -914,3 +915,212 @@ stardust:
     caption:
       es: 'El núcleo del cometa Wild 2, de unos 5 km, en el sobrevuelo del 2 de enero de 2004.'
       en: 'The nucleus of comet Wild 2, about 5 km across, on the flyby of 2 January 2004.'
+
+# The Sun and the planets (ADR 0020): the same rules.
+
+sun:
+  - page: https://images.nasa.gov/details/NHQ201708210100
+    url: 'https://images-assets.nasa.gov/image/NHQ201708210100/NHQ201708210100~large.jpg'
+    credit: NASA/Aubrey Gemignani
+    licence: Public domain
+    caption:
+      es: 'La corona del Sol en el eclipse total del 21 de agosto de 2017, desde Madras, Oregón.'
+      en: "The Sun's corona in the total eclipse of 21 August 2017, from Madras, Oregon."
+  - page: https://images.nasa.gov/details/PIA22661
+    url: 'https://images-assets.nasa.gov/image/PIA22661/PIA22661~orig.jpg'
+    credit: NASA/GSFC/Solar Dynamics Observatory
+    licence: Public domain
+    caption:
+      es: 'Dos protuberancias se retuercen sobre el Sol, en luz ultravioleta extrema, julio de 2018.'
+      en: 'Two prominences twist above the Sun, in extreme ultraviolet light, July 2018.'
+  - page: https://images.nasa.gov/details/PIA22645
+    url: 'https://images-assets.nasa.gov/image/PIA22645/PIA22645~orig.jpg'
+    credit: NASA/GSFC/Solar Dynamics Observatory
+    licence: Public domain
+    caption:
+      es: 'Lazos brillantes sobre una región activa: partículas cargadas que siguen el campo magnético, julio de 2018.'
+      en: 'Bright loops above an active region: charged particles following the magnetic field, July 2018.'
+
+mercury:
+  - page: https://images.nasa.gov/details/PIA15162
+    url: 'https://images-assets.nasa.gov/image/PIA15162/PIA15162~orig.jpg'
+    credit: NASA/Johns Hopkins University Applied Physics Laboratory/Carnegie Institution of Washington
+    licence: Public domain
+    caption:
+      es: 'Mercurio entero, en un mosaico de imágenes de MESSENGER.'
+      en: 'The whole of Mercury, in a mosaic of MESSENGER images.'
+  - page: https://images.nasa.gov/details/PIA17280
+    url: 'https://images-assets.nasa.gov/image/PIA17280/PIA17280~orig.jpg'
+    credit: NASA/Johns Hopkins University Applied Physics Laboratory/Carnegie Institution of Washington
+    licence: Public domain
+    caption:
+      es: 'El borde de Mercurio, iluminado de costado, visto por MESSENGER.'
+      en: "Mercury's edge, lit from the side, seen by MESSENGER."
+  - page: https://images.nasa.gov/details/PIA19421
+    url: 'https://images-assets.nasa.gov/image/PIA19421/PIA19421~orig.jpg'
+    credit: NASA/Johns Hopkins University Applied Physics Laboratory/Carnegie Institution of Washington
+    licence: Public domain
+    caption:
+      es: 'Tres cráteres en la cuenca Caloris, en colores realzados: las llanuras volcánicas se ven naranjas.'
+      en: 'Three craters in the Caloris basin, in enhanced colour: the volcanic plains show orange.'
+
+venus:
+  - page: https://images.nasa.gov/details/PIA00271
+    url: 'https://images-assets.nasa.gov/image/PIA00271/PIA00271~orig.jpg'
+    credit: NASA/JPL
+    licence: Public domain
+    caption:
+      es: 'El hemisferio norte de Venus bajo las nubes, armado con el radar de Magellan.'
+      en: "Venus's northern hemisphere beneath the clouds, put together from Magellan's radar."
+  - page: https://images.nasa.gov/details/PIA00111
+    url: 'https://images-assets.nasa.gov/image/PIA00111/PIA00111~orig.jpg'
+    credit: NASA/JPL
+    licence: Public domain
+    caption:
+      es: 'Las nubes de Venus en colores, vistas por Galileo el 14 de febrero de 1990, camino a Júpiter.'
+      en: "Venus's clouds, colourised, seen by Galileo on 14 February 1990 on its way to Jupiter."
+  - page: https://images.nasa.gov/details/PIA00254
+    url: 'https://images-assets.nasa.gov/image/PIA00254/PIA00254~orig.jpg'
+    credit: NASA/JPL
+    licence: Public domain
+    caption:
+      es: 'El volcán Maat Mons, en una vista en 3D hecha con el radar de Magellan.'
+      en: "The volcano Maat Mons, in a 3D view made from Magellan's radar."
+
+earth:
+  - page: https://images.nasa.gov/details/GSFC_20171208_Archive_e000522
+    url: 'https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000522/GSFC_20171208_Archive_e000522~orig.png'
+    credit: NASA/DSCOVR EPIC team
+    licence: Public domain
+    caption:
+      es: 'La Tierra desde 1,5 millones de km, con el huracán Patricia frente a México, octubre de 2015.'
+      en: 'Earth from 1.5 million km, with Hurricane Patricia off Mexico, October 2015.'
+  - page: https://images.nasa.gov/details/art002e021278
+    url: 'https://images-assets.nasa.gov/image/art002e021278/art002e021278~orig.jpg'
+    credit: NASA
+    licence: Public domain
+    caption:
+      es: 'La Tierra se pone detrás de la Luna, fotografiada por la tripulación de Artemis II el 6 de abril de 2026.'
+      en: 'Earth sets behind the Moon, photographed by the Artemis II crew on 6 April 2026.'
+  - page: https://images.nasa.gov/details/PIA18033
+    url: 'https://images-assets.nasa.gov/image/PIA18033/PIA18033~orig.jpg'
+    credit: NASA
+    licence: Public domain
+    caption:
+      es: 'La Tierra entera, en un mosaico del satélite Suomi NPP, enero de 2012.'
+      en: 'The whole Earth, in a mosaic from the Suomi NPP satellite, January 2012.'
+
+mars:
+  - page: https://images.nasa.gov/details/PIA00407
+    url: 'https://images-assets.nasa.gov/image/PIA00407/PIA00407~orig.jpg'
+    credit: NASA/JPL/USGS
+    licence: Public domain
+    caption:
+      es: 'Marte, en mosaicos de imágenes de los orbitadores Viking.'
+      en: 'Mars, in mosaics of images from the Viking orbiters.'
+  - page: https://images.nasa.gov/details/PIA24765
+    url: 'https://images-assets.nasa.gov/image/PIA24765/PIA24765~orig.jpg'
+    credit: NASA/JPL-Caltech/ASU/MSSS
+    licence: Public domain
+    caption:
+      es: 'El suelo del cráter Jezero, donde Perseverance buscó su primera roca para perforar, 2021.'
+      en: 'The floor of Jezero crater, where Perseverance looked for its first rock to drill, 2021.'
+  - page: https://images.nasa.gov/details/PIA24420
+    url: 'https://images-assets.nasa.gov/image/PIA24420/PIA24420~orig.jpg'
+    credit: NASA/JPL-Caltech/University of Arizona
+    licence: Public domain
+    caption:
+      es: 'Dunas con escarcha en un cráter de las llanuras del norte, vistas desde órbita por HiRISE.'
+      en: 'Frosty dunes in a crater in the northern plains, seen from orbit by HiRISE.'
+
+jupiter:
+  - page: https://images.nasa.gov/details/PIA02873
+    url: 'https://images-assets.nasa.gov/image/PIA02873/PIA02873~orig.jpg'
+    credit: NASA/JPL/University of Arizona
+    licence: Public domain
+    caption:
+      es: 'Júpiter en color real, con la sombra de Europa, armado con imágenes de Cassini del 7 de diciembre de 2000.'
+      en: "Jupiter in true colour, with Europa's shadow, put together from Cassini images of 7 December 2000."
+  - page: https://images.nasa.gov/details/PIA00144
+    url: 'https://images-assets.nasa.gov/image/PIA00144/PIA00144~orig.jpg'
+    credit: NASA/JPL
+    licence: Public domain
+    caption:
+      es: 'Júpiter con Ío y Europa, fotografiados por Voyager 1 el 13 de febrero de 1979.'
+      en: 'Jupiter with Io and Europa, photographed by Voyager 1 on 13 February 1979.'
+  - page: https://images.nasa.gov/details/PIA00022
+    url: 'https://images-assets.nasa.gov/image/PIA00022/PIA00022~orig.jpg'
+    credit: NASA/JPL
+    licence: Public domain
+    caption:
+      es: 'La Gran Mancha Roja, en un mosaico de Voyager 1, marzo de 1979.'
+      en: 'The Great Red Spot, in a Voyager 1 mosaic, March 1979.'
+
+saturn:
+  - page: https://images.nasa.gov/details/PIA21345
+    url: 'https://images-assets.nasa.gov/image/PIA21345/PIA21345~orig.jpg'
+    credit: NASA/JPL-Caltech/Space Science Institute
+    licence: Public domain
+    caption:
+      es: 'Una de las últimas miradas de Cassini a Saturno y sus anillos, en 2017, antes del final de la misión.'
+      en: "One of Cassini's last looks at Saturn and its rings, in 2017, before the mission ended."
+  - page: https://images.nasa.gov/details/PIA08329
+    url: 'https://images-assets.nasa.gov/image/PIA08329/PIA08329~orig.jpg'
+    credit: NASA/JPL/Space Science Institute
+    licence: Public domain
+    caption:
+      es: 'Saturno tapa el Sol y los anillos brillan a contraluz; Cassini, 2006.'
+      en: 'Saturn hides the Sun and its rings glow, backlit; Cassini, 2006.'
+  - page: https://images.nasa.gov/details/PIA11141
+    url: 'https://images-assets.nasa.gov/image/PIA11141/PIA11141~orig.jpg'
+    credit: NASA/JPL/Space Science Institute
+    licence: Public domain
+    caption:
+      es: 'Saturno visto por Cassini en 2008, cuatro años después de llegar.'
+      en: 'Saturn seen by Cassini in 2008, four years after it arrived.'
+
+uranus:
+  - page: https://esawebb.org/images/weic2332a/
+    url: 'https://cdn.esawebb.org/archives/images/large/weic2332a.jpg'
+    credit: 'NASA, ESA, CSA, STScI'
+    licence: CC BY 4.0
+    caption:
+      es: 'Urano y sus anillos en infrarrojo, vistos por el telescopio Webb (publicada en diciembre de 2023).'
+      en: 'Uranus and its rings in infrared, seen by the Webb telescope (released December 2023).'
+  - page: https://esawebb.org/images/weic2602a/
+    url: 'https://cdn.esawebb.org/archives/images/large/weic2602a.jpg'
+    credit: 'ESA/Webb, NASA, CSA, STScI, P. Tiranti, H. Melin, M. Zamani (ESA/Webb)'
+    licence: CC BY 4.0
+    caption:
+      es: 'Urano y sus anillos, observados por Webb en enero de 2025.'
+      en: 'Uranus and its rings, observed by Webb in January 2025.'
+  - page: https://images.nasa.gov/details/PIA00143
+    url: 'https://images-assets.nasa.gov/image/PIA00143/PIA00143~orig.jpg'
+    credit: NASA/JPL
+    licence: Public domain
+    caption:
+      es: 'Urano en cuarto creciente: la última imagen de Voyager 2 al alejarse, el 25 de enero de 1986.'
+      en: "Uranus as a crescent: Voyager 2's last image as it left, 25 January 1986."
+
+neptune:
+  - page: https://images.nasa.gov/details/PIA00046
+    url: 'https://images-assets.nasa.gov/image/PIA00046/PIA00046~orig.jpg'
+    credit: NASA/JPL
+    licence: Public domain
+    caption:
+      es: 'Neptuno entero, fotografiado por Voyager 2 en agosto de 1989.'
+      en: 'The whole of Neptune, photographed by Voyager 2 in August 1989.'
+  - page: https://images.nasa.gov/details/PIA02245
+    url: 'https://images-assets.nasa.gov/image/PIA02245/PIA02245~orig.jpg'
+    credit: NASA/JPL
+    licence: Public domain
+    caption:
+      es: 'La Gran Mancha Oscura, una tormenta tan larga como la Tierra es ancha, vista por Voyager 2 en 1989.'
+      en: 'The Great Dark Spot, a storm as long as Earth is wide, seen by Voyager 2 in 1989.'
+  - page: https://images.nasa.gov/details/PIA02215
+    url: 'https://images-assets.nasa.gov/image/PIA02215/PIA02215~orig.jpg'
+    credit: NASA/JPL
+    licence: Public domain
+    caption:
+      es: 'Neptuno y su luna Tritón en cuarto creciente, tres días después del paso de Voyager 2.'
+      en: 'Neptune and its moon Triton as crescents, three days after Voyager 2 flew past.'

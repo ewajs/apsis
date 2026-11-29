@@ -1,5 +1,5 @@
 /**
- * What `data/gallery.yaml` holds (ADR 0017): for each mission, the pictures to show, each
+ * What `data/gallery.yaml` holds (ADR 0017): for each mission or object, the pictures to show, each
  * with where it comes from, who to credit, its licence and a caption in both languages.
  */
 import { createHash } from 'node:crypto';
@@ -28,11 +28,11 @@ export const GALLERY_FILE = new URL('../../data/gallery.yaml', import.meta.url);
 export const IMAGES_PER_MISSION = { min: 3, max: 4 } as const;
 
 /**
- * Reads and checks `data/gallery.yaml` against the catalogue's ids; throws with every
- * problem found.
+ * Reads and checks `data/gallery.yaml` against the ids it may use (the catalogue's
+ * missions and the objects); throws with every problem found.
  */
 export function readRecipes(
-  missionIds: readonly string[],
+  ids: readonly string[],
   file: URL = GALLERY_FILE,
 ): Map<string, Recipe[]> {
   const data: unknown = parse(readFileSync(file, 'utf8'));
@@ -43,7 +43,7 @@ export function readRecipes(
   const recipes = new Map<string, Recipe[]>();
   const urls = new Set<string>();
   for (const [id, list] of Object.entries(data as Record<string, unknown>)) {
-    if (!missionIds.includes(id)) problems.push(`${id}: not in the catalogue`);
+    if (!ids.includes(id)) problems.push(`${id}: not in the catalogue`);
     if (
       !Array.isArray(list) ||
       list.length < IMAGES_PER_MISSION.min ||

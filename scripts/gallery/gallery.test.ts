@@ -5,9 +5,13 @@ import { pathToFileURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { parseGalleryIndex } from '../../src/core/gallery.ts';
 import { readCatalogue } from '../data/catalogue.ts';
+import { readObjects } from '../data/objects.ts';
 import { imageName, readRecipes } from './recipes.ts';
 
-const ids = readCatalogue().map((mission) => mission.id);
+const ids = [
+  ...readCatalogue().map((mission) => mission.id),
+  ...readObjects().map((object) => object.id),
+];
 
 describe('data/gallery.yaml', () => {
   it('passes validation', () => {

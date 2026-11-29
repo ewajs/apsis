@@ -1622,6 +1622,375 @@
           "en": "The nucleus of comet Wild 2, about 5 km across, on the flyby of 2 January 2004."
         }
       }
+    ],
+    "sun": [
+      {
+        "file": "sun/17ff88bd92.webp",
+        "thumb": "sun/17ff88bd92-thumb.webp",
+        "width": 1600,
+        "height": 1269,
+        "credit": "NASA/Aubrey Gemignani",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/NHQ201708210100",
+        "caption": {
+          "es": "La corona del Sol en el eclipse total del 21 de agosto de 2017, desde Madras, Oregón.",
+          "en": "The Sun's corona in the total eclipse of 21 August 2017, from Madras, Oregon."
+        }
+      },
+      {
+        "file": "sun/bf86053c03.webp",
+        "thumb": "sun/bf86053c03-thumb.webp",
+        "width": 1600,
+        "height": 1597,
+        "credit": "NASA/GSFC/Solar Dynamics Observatory",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/PIA22661",
+        "caption": {
+          "es": "Dos protuberancias se retuercen sobre el Sol, en luz ultravioleta extrema, julio de 2018.",
+          "en": "Two prominences twist above the Sun, in extreme ultraviolet light, July 2018."
+        }
+      },
+      {
+        "file": "sun/d4289e69c1.webp",
+        "thumb": "sun/d4289e69c1-thumb.webp",
+        "width": 1600,
+        "height": 1600,
+        "credit": "NASA/GSFC/Solar Dynamics Observatory",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/PIA22645",
+        "caption": {
+          "es": "Lazos brillantes sobre una región activa: partículas cargadas que siguen el campo magnético, julio de 2018.",
+          "en": "Bright loops above an active region: charged particles following the magnetic field, July 2018."
+        }
+      }
+    ],
+    "mercury": [
+      {
+        "file": "mercury/3675741176.webp",
+        "thumb": "mercury/3675741176-thumb.webp",
+        "width": 1600,
+        "height": 1600,
+        "credit": "NASA/Johns Hopkins University Applied Physics Laboratory/Carnegie Institution of Washington",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/PIA15162",
+        "caption": {
+          "es": "Mercurio entero, en un mosaico de imágenes de MESSENGER.",
+          "en": "The whole of Mercury, in a mosaic of MESSENGER images."
+        }
+      },
+      {
+        "file": "mercury/c1b5087cab.webp",
+        "thumb": "mercury/c1b5087cab-thumb.webp",
+        "width": 1020,
+        "height": 1024,
+        "credit": "NASA/Johns Hopkins University Applied Physics Laboratory/Carnegie Institution of Washington",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/PIA17280",
+        "caption": {
+          "es": "El borde de Mercurio, iluminado de costado, visto por MESSENGER.",
+          "en": "Mercury's edge, lit from the side, seen by MESSENGER."
+        }
+      },
+      {
+        "file": "mercury/d7ce7f452c.webp",
+        "thumb": "mercury/d7ce7f452c-thumb.webp",
+        "width": 1600,
+        "height": 900,
+        "credit": "NASA/Johns Hopkins University Applied Physics Laboratory/Carnegie Institution of Washington",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/PIA19421",
+        "caption": {
+          "es": "Tres cráteres en la cuenca Caloris, en colores realzados: las llanuras volcánicas se ven naranjas.",
+          "en": "Three craters in the Caloris basin, in enhanced colour: the volcanic plains show orange."
+        }
+      }
+    ],
+    "venus": [
+      {
+        "file": "venus/61928e61cf.webp",
+        "thumb": "venus/61928e61cf-thumb.webp",
+        "width": 1600,
+        "height": 1600,
+        "credit": "NASA/JPL",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/PIA00271",
+        "caption": {
+          "es": "El hemisferio norte de Venus bajo las nubes, armado con el radar de Magellan.",
+          "en": "Venus's northern hemisphere beneath the clouds, put together from Magellan's radar."
+        }
+      },
+      {
+        "file": "venus/818819e298.webp",
+        "thumb": "venus/818819e298-thumb.webp",
+        "width": 500,
+        "height": 500,
+        "credit": "NASA/JPL",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/PIA00111",
+        "caption": {
+          "es": "Las nubes de Venus en colores, vistas por Galileo el 14 de febrero de 1990, camino a Júpiter.",
+          "en": "Venus's clouds, colourised, seen by Galileo on 14 February 1990 on its way to Jupiter."
+        }
+      },
+      {
+        "file": "venus/f4b4e09e11.webp",
+        "thumb": "venus/f4b4e09e11-thumb.webp",
+        "width": 1600,
+        "height": 1280,
+        "credit": "NASA/JPL",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/PIA00254",
+        "caption": {
+          "es": "El volcán Maat Mons, en una vista en 3D hecha con el radar de Magellan.",
+          "en": "The volcano Maat Mons, in a 3D view made from Magellan's radar."
+        }
+      }
+    ],
+    "earth": [
+      {
+        "file": "earth/f14609c3fd.webp",
+        "thumb": "earth/f14609c3fd-thumb.webp",
+        "width": 1600,
+        "height": 1600,
+        "credit": "NASA/DSCOVR EPIC team",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000522",
+        "caption": {
+          "es": "La Tierra desde 1,5 millones de km, con el huracán Patricia frente a México, octubre de 2015.",
+          "en": "Earth from 1.5 million km, with Hurricane Patricia off Mexico, October 2015."
+        }
+      },
+      {
+        "file": "earth/179d87a16c.webp",
+        "thumb": "earth/179d87a16c-thumb.webp",
+        "width": 1600,
+        "height": 1067,
+        "credit": "NASA",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/art002e021278",
+        "caption": {
+          "es": "La Tierra se pone detrás de la Luna, fotografiada por la tripulación de Artemis II el 6 de abril de 2026.",
+          "en": "Earth sets behind the Moon, photographed by the Artemis II crew on 6 April 2026."
+        }
+      },
+      {
+        "file": "earth/8b9ad15a57.webp",
+        "thumb": "earth/8b9ad15a57-thumb.webp",
+        "width": 1600,
+        "height": 1600,
+        "credit": "NASA",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/PIA18033",
+        "caption": {
+          "es": "La Tierra entera, en un mosaico del satélite Suomi NPP, enero de 2012.",
+          "en": "The whole Earth, in a mosaic from the Suomi NPP satellite, January 2012."
+        }
+      }
+    ],
+    "mars": [
+      {
+        "file": "mars/e8f7c5caee.webp",
+        "thumb": "mars/e8f7c5caee-thumb.webp",
+        "width": 1600,
+        "height": 1600,
+        "credit": "NASA/JPL/USGS",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/PIA00407",
+        "caption": {
+          "es": "Marte, en mosaicos de imágenes de los orbitadores Viking.",
+          "en": "Mars, in mosaics of images from the Viking orbiters."
+        }
+      },
+      {
+        "file": "mars/236efd41f4.webp",
+        "thumb": "mars/236efd41f4-thumb.webp",
+        "width": 1600,
+        "height": 798,
+        "credit": "NASA/JPL-Caltech/ASU/MSSS",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/PIA24765",
+        "caption": {
+          "es": "El suelo del cráter Jezero, donde Perseverance buscó su primera roca para perforar, 2021.",
+          "en": "The floor of Jezero crater, where Perseverance looked for its first rock to drill, 2021."
+        }
+      },
+      {
+        "file": "mars/8c1044fc68.webp",
+        "thumb": "mars/8c1044fc68-thumb.webp",
+        "width": 1600,
+        "height": 1000,
+        "credit": "NASA/JPL-Caltech/University of Arizona",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/PIA24420",
+        "caption": {
+          "es": "Dunas con escarcha en un cráter de las llanuras del norte, vistas desde órbita por HiRISE.",
+          "en": "Frosty dunes in a crater in the northern plains, seen from orbit by HiRISE."
+        }
+      }
+    ],
+    "jupiter": [
+      {
+        "file": "jupiter/b08207b400.webp",
+        "thumb": "jupiter/b08207b400-thumb.webp",
+        "width": 1600,
+        "height": 900,
+        "credit": "NASA/JPL/University of Arizona",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/PIA02873",
+        "caption": {
+          "es": "Júpiter en color real, con la sombra de Europa, armado con imágenes de Cassini del 7 de diciembre de 2000.",
+          "en": "Jupiter in true colour, with Europa's shadow, put together from Cassini images of 7 December 2000."
+        }
+      },
+      {
+        "file": "jupiter/38c803b2a9.webp",
+        "thumb": "jupiter/38c803b2a9-thumb.webp",
+        "width": 820,
+        "height": 540,
+        "credit": "NASA/JPL",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/PIA00144",
+        "caption": {
+          "es": "Júpiter con Ío y Europa, fotografiados por Voyager 1 el 13 de febrero de 1979.",
+          "en": "Jupiter with Io and Europa, photographed by Voyager 1 on 13 February 1979."
+        }
+      },
+      {
+        "file": "jupiter/ec6b8c01fa.webp",
+        "thumb": "jupiter/ec6b8c01fa-thumb.webp",
+        "width": 1600,
+        "height": 1161,
+        "credit": "NASA/JPL",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/PIA00022",
+        "caption": {
+          "es": "La Gran Mancha Roja, en un mosaico de Voyager 1, marzo de 1979.",
+          "en": "The Great Red Spot, in a Voyager 1 mosaic, March 1979."
+        }
+      }
+    ],
+    "saturn": [
+      {
+        "file": "saturn/a68ad83cfa.webp",
+        "thumb": "saturn/a68ad83cfa-thumb.webp",
+        "width": 1600,
+        "height": 828,
+        "credit": "NASA/JPL-Caltech/Space Science Institute",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/PIA21345",
+        "caption": {
+          "es": "Una de las últimas miradas de Cassini a Saturno y sus anillos, en 2017, antes del final de la misión.",
+          "en": "One of Cassini's last looks at Saturn and its rings, in 2017, before the mission ended."
+        }
+      },
+      {
+        "file": "saturn/58d0c87b07.webp",
+        "thumb": "saturn/58d0c87b07-thumb.webp",
+        "width": 1600,
+        "height": 789,
+        "credit": "NASA/JPL/Space Science Institute",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/PIA08329",
+        "caption": {
+          "es": "Saturno tapa el Sol y los anillos brillan a contraluz; Cassini, 2006.",
+          "en": "Saturn hides the Sun and its rings glow, backlit; Cassini, 2006."
+        }
+      },
+      {
+        "file": "saturn/b76d920708.webp",
+        "thumb": "saturn/b76d920708-thumb.webp",
+        "width": 1600,
+        "height": 775,
+        "credit": "NASA/JPL/Space Science Institute",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/PIA11141",
+        "caption": {
+          "es": "Saturno visto por Cassini en 2008, cuatro años después de llegar.",
+          "en": "Saturn seen by Cassini in 2008, four years after it arrived."
+        }
+      }
+    ],
+    "uranus": [
+      {
+        "file": "uranus/7d36352da3.webp",
+        "thumb": "uranus/7d36352da3-thumb.webp",
+        "width": 566,
+        "height": 409,
+        "credit": "NASA, ESA, CSA, STScI",
+        "licence": "CC BY 4.0",
+        "source": "https://esawebb.org/images/weic2332a/",
+        "caption": {
+          "es": "Urano y sus anillos en infrarrojo, vistos por el telescopio Webb (publicada en diciembre de 2023).",
+          "en": "Uranus and its rings in infrared, seen by the Webb telescope (released December 2023)."
+        }
+      },
+      {
+        "file": "uranus/1b881a5817.webp",
+        "thumb": "uranus/1b881a5817-thumb.webp",
+        "width": 1600,
+        "height": 1485,
+        "credit": "ESA/Webb, NASA, CSA, STScI, P. Tiranti, H. Melin, M. Zamani (ESA/Webb)",
+        "licence": "CC BY 4.0",
+        "source": "https://esawebb.org/images/weic2602a/",
+        "caption": {
+          "es": "Urano y sus anillos, observados por Webb en enero de 2025.",
+          "en": "Uranus and its rings, observed by Webb in January 2025."
+        }
+      },
+      {
+        "file": "uranus/b190e2342f.webp",
+        "thumb": "uranus/b190e2342f-thumb.webp",
+        "width": 794,
+        "height": 960,
+        "credit": "NASA/JPL",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/PIA00143",
+        "caption": {
+          "es": "Urano en cuarto creciente: la última imagen de Voyager 2 al alejarse, el 25 de enero de 1986.",
+          "en": "Uranus as a crescent: Voyager 2's last image as it left, 25 January 1986."
+        }
+      }
+    ],
+    "neptune": [
+      {
+        "file": "neptune/dd6ee2c803.webp",
+        "thumb": "neptune/dd6ee2c803-thumb.webp",
+        "width": 1000,
+        "height": 1000,
+        "credit": "NASA/JPL",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/PIA00046",
+        "caption": {
+          "es": "Neptuno entero, fotografiado por Voyager 2 en agosto de 1989.",
+          "en": "The whole of Neptune, photographed by Voyager 2 in August 1989."
+        }
+      },
+      {
+        "file": "neptune/ff3513975a.webp",
+        "thumb": "neptune/ff3513975a-thumb.webp",
+        "width": 650,
+        "height": 650,
+        "credit": "NASA/JPL",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/PIA02245",
+        "caption": {
+          "es": "La Gran Mancha Oscura, una tormenta tan larga como la Tierra es ancha, vista por Voyager 2 en 1989.",
+          "en": "The Great Dark Spot, a storm as long as Earth is wide, seen by Voyager 2 in 1989."
+        }
+      },
+      {
+        "file": "neptune/b4b7cb34c7.webp",
+        "thumb": "neptune/b4b7cb34c7-thumb.webp",
+        "width": 800,
+        "height": 600,
+        "credit": "NASA/JPL",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/PIA02215",
+        "caption": {
+          "es": "Neptuno y su luna Tritón en cuarto creciente, tres días después del paso de Voyager 2.",
+          "en": "Neptune and its moon Triton as crescents, three days after Voyager 2 flew past."
+        }
+      }
     ]
   }
 }

@@ -15,6 +15,7 @@ import { format, resolveConfig } from 'prettier';
 import sharp from 'sharp';
 import { parseGalleryIndex, type GalleryImage } from '../../src/core/gallery.ts';
 import { readCatalogue } from '../data/catalogue.ts';
+import { readObjects } from '../data/objects.ts';
 import { imageName, readRecipes, type Recipe } from './recipes.ts';
 
 /** The large picture's longer side, at most: sharp on a desktop, light on a phone. */
@@ -29,7 +30,10 @@ const CACHE = '.cache/gallery';
 const INDEX = `${OUT}/index.json`;
 
 const { values } = parseArgs({ options: { id: { type: 'string' } } });
-const recipes = readRecipes(readCatalogue().map((mission) => mission.id));
+const recipes = readRecipes([
+  ...readCatalogue().map((mission) => mission.id),
+  ...readObjects().map((object) => object.id),
+]);
 mkdirSync(CACHE, { recursive: true });
 
 const previous = existsSync(INDEX)
@@ -68,7 +72,7 @@ writeFileSync(
   }),
 );
 const count = Object.values(missions).flat().length;
-console.log(`Wrote ${count} images for ${Object.keys(missions).length} missions to ${OUT}/`);
+console.log(`Wrote ${count} images for ${Object.keys(missions).length} galleries to ${OUT}/`);
 
 /** Downloads one picture (once) and writes its large WebP and thumbnail. */
 async function build(id: string, recipe: Recipe): Promise<GalleryImage> {

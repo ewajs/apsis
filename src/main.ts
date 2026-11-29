@@ -29,7 +29,8 @@ import {
   loadShapes,
   type Catalogue,
 } from './data/load.ts';
-import { instantWithData } from './core/catalogue.ts';
+import { instantWithData, looseDateStart } from './core/catalogue.ts';
+import { cardView, type Unmodelled } from './core/card.ts';
 import { earthOrbitFacts, factsAt } from './core/facts.ts';
 import {
   positionAt,
@@ -149,7 +150,13 @@ let objects: Objects = new Map();
  */
 function relink() {
   if (!data) return;
-  objects = linkCatalogue(data.objects, { maps: TEXTURES, colors: COLORS, models, shapes });
+  objects = linkCatalogue(data.objects, {
+    maps: TEXTURES,
+    colors: COLORS,
+    models,
+    shapes,
+    ...(gallery && { gallery }),
+  });
 }
 
 /** A body's mean radius, km: the Sun's and the planets' from the objects. Spacecraft: 0. */
@@ -183,8 +190,8 @@ void shapesLoading.then((loaded) => {
   showCard();
 });
 /**
- * The missions' pictures (ADR 0017): the index is fetched the first time a mission's card
- * shows, the pictures themselves only when the card's story does.
+ * The pictures (ADR 0017), by object or mission id: the index is fetched the first time a
+ * card shows, the pictures themselves only when the card's story does.
  */
 let gallery: Awaited<ReturnType<typeof loadGallery>> | undefined;
 let galleryLoading: Promise<void> | undefined;
@@ -438,10 +445,31 @@ app.addEventListener('body-select', (event) => {
 /** The selection's card at the displayed instant: its distances, speed and story. */
 function showCard() {
   if (!selected || !data || !store) {
-    app.card = undefined;
+    app.card = app.objectCard = undefined;
     return;
   }
+  galleryLoading ??= loadGallery(`${import.meta.env.BASE_URL}gallery/`).then((loaded) => {
+    gallery = loaded;
+    relink();
+    showCard();
+  });
   const tdb = tdbSecondsFromUtcMs(time.playback.instantMs);
+  const object = findObject(objects, selected);
+  if (object) {
+    const [at, velocity] = [
+      positionAt(selected, tdb, store.world),
+      velocityAt(selected, tdb, store.world),
+    ];
+    app.card = undefined;
+    app.objectCard = cardView(object, time.playback.instantMs, {
+      lang: app.locale === 'en' ? 'en' : 'es',
+      position:
+        at && velocity ? factsAt(at, velocity, positionAt('earth', tdb, store.world)) : null,
+      unmodelled: unmodelled(),
+    });
+    return;
+  }
+  app.objectCard = undefined;
   const entry = data.index.bodies.find((b) => b.id === selected);
   const kind = selected === 'sun' ? 'sun' : entry?.kind;
   if (!kind) return;
@@ -455,12 +483,6 @@ function showCard() {
   const model = models.find((entry) => entry.id === selected);
   if (model) prepareAr(model);
   const mission = data.missions.find((m) => m.id === selected);
-  if (mission && !galleryLoading) {
-    galleryLoading = loadGallery(`${import.meta.env.BASE_URL}gallery/`).then((loaded) => {
-      gallery = loaded;
-      showCard();
-    });
-  }
   const earth = positionAt('earth', tdb, world);
   const earthVelocity = velocityAt('earth', tdb, world);
   app.card = {
@@ -493,6 +515,42 @@ function showCard() {
           ? { viewer: 'quick-look' }
           : undefined,
   };
+}
+
+/**
+ * What circles the objects but isn't on the model yet (step 9.5), for their cards: moons
+ * and small bodies always, satellites around Earth, orbiters while they're there.
+ */
+function unmodelled(): Unmodelled[] {
+  if (!data) return [];
+  const named = names();
+  const bodies = data.index.bodies.flatMap((body): Unmodelled[] =>
+    (body.kind === 'moon' || body.kind === 'small') && body.track
+      ? [
+          {
+            id: body.id,
+            name: named[body.id] ?? body.id,
+            kind: body.kind,
+            around: body.track.center,
+          },
+        ]
+      : [],
+  );
+  const craft = data.missions.flatMap((mission): Unmodelled[] => {
+    const base = { id: mission.id, name: mission.name, kind: 'spacecraft' as const };
+    if (mission.celestrak !== undefined) return [{ ...base, around: 'earth' }];
+    if (!mission.orbiting) return [];
+    const { body, from, to } = mission.orbiting;
+    return [
+      {
+        ...base,
+        around: body,
+        fromMs: looseDateStart(from),
+        ...(to !== undefined && { toMs: looseDateStart(to) }),
+      },
+    ];
+  });
+  return [...bodies, ...craft];
 }
 
 /**

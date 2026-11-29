@@ -235,10 +235,10 @@ test('keeps the view when the card closes, and goes home on request', async ({
   const before = await fromMiddle();
   // Closing the card clears the selection, not the view (ADR 0019).
   await page
-    .locator('mission-card')
+    .locator('object-card')
     .getByRole('button', { name: /Clear|Quitar/ })
     .click();
-  await expect(page.locator('mission-card')).toHaveCount(0);
+  await expect(page.locator('object-card')).toHaveCount(0);
   await expect(neptune).toHaveCSS('font-weight', '400');
   await expect(page).toHaveURL(/focus=neptune/);
   expect(Math.abs((await fromMiddle()) - before)).toBeLessThan(4);
@@ -268,7 +268,7 @@ test('does nothing when you tap empty space', async ({ page }, testInfo) => {
   await page.mouse.click(canvas.x + 20, canvas.y + canvas.height * 0.7);
   await page.waitForTimeout(500);
   expect(page.url()).toBe(address);
-  await expect(page.locator('mission-card')).toHaveCount(1);
+  await expect(page.locator('object-card')).toHaveCount(1);
   await expect
     .poll(() => countMiddlePixels(page, 'neptune'), { timeout: PIXELS_MS })
     .toBeGreaterThan(200);
