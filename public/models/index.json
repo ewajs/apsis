@@ -66,6 +66,33 @@
       "dimensionsM": [8.807, 7.376, 18]
     },
     {
+      "id": "lucy",
+      "file": "lucy.glb",
+      "lengthM": 15.82,
+      "credit": "Apsis",
+      "licence": "MIT",
+      "ours": true,
+      "dimensionsM": [7.416, 2.438, 15.82]
+    },
+    {
+      "id": "dart",
+      "file": "dart.glb",
+      "lengthM": 19,
+      "credit": "Apsis",
+      "licence": "MIT",
+      "ours": true,
+      "dimensionsM": [2.431, 1.422, 19]
+    },
+    {
+      "id": "hera",
+      "file": "hera.glb",
+      "lengthM": 11.5,
+      "credit": "Apsis",
+      "licence": "MIT",
+      "ours": true,
+      "dimensionsM": [2.103, 2.723, 11.5]
+    },
+    {
       "id": "juno",
       "file": "juno.glb",
       "lengthM": 20.1,
