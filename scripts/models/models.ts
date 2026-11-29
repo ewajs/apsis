@@ -2,8 +2,8 @@
  * Builds the spacecraft models (ADR 0013, docs/guides/models.md): `npm run models`.
  *
  * Reads `data/models.yaml`; for each spacecraft, takes a free model from its source
- * (downloaded once into `.cache/models/`) or builds our own in code
- * (`scripts/models/own/<id>.ts`); brings it into the shared body frame (metres, centred,
+ * (downloaded once into `.cache/models/`) or builds our own (in code,
+ * `scripts/models/own/<id>.ts`, or in Blender, `scripts/models/blender/<id>.py`); brings it into the shared body frame (metres, centred,
  * +Z along the high-gain antenna, +Y along the solar arrays) at its real size;
  * compresses it; and writes `public/models/<id>.glb` and `public/models/index.json`, with
  * the AR files beside each AR copy (`ar-variants.ts`).
@@ -11,6 +11,7 @@
  *   npm run models                 every model
  *   npm run models -- --id juno    one
  */
+import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import { Material, NodeIO, getBounds, type Document } from '@gltf-transform/core';
@@ -68,6 +69,12 @@ type Recipe = {
   rotate?: [number, number, number];
   /** Our own: built by `scripts/models/own/<id>.ts`. */
   own?: boolean;
+  /**
+   * Our own, built in Blender by `scripts/models/blender/<id>.py`, run headless: it
+   * writes a GLB in the body frame, which the rest of the pipeline takes as it would a
+   * download.
+   */
+  blender?: boolean;
   /**
    * A model in pieces, as ESA's SPICE kernels give it (one OBJ per part, no materials):
    * each part downloaded, clipped to `keep` if given (file units), placed (`at`, file
@@ -161,6 +168,8 @@ for (const recipe of recipes) {
       weld(),
       simplify({ simplifier: MeshoptSimplifier, ratio: 0.25, error: 0.02 }),
     );
+    // Simplifying can pull in the extremes a little: back on the floor, centred.
+    placeOnFloor(ar);
   }
   if ((await arSize()) > AR_BUDGET_BYTES) await arTextures(ar, AR_TEXTURE_MAX_PX / 2);
   const file = `${recipe.id}.glb`;
@@ -174,7 +183,7 @@ for (const recipe of recipes) {
     lengthM: recipe.lengthM,
     credit: recipe.credit,
     licence: recipe.licence,
-    ours: recipe.own === true,
+    ours: recipe.own === true || recipe.blender === true,
     ...(recipe.page && { source: recipe.page }),
     ...(recipe.pointing && { pointing: recipe.pointing }),
   };
@@ -211,6 +220,24 @@ async function load(recipe: Recipe): Promise<Document> {
       build: () => import('three').Object3D;
     };
     return threeToDocument(build());
+  }
+  if (recipe.blender) {
+    const out = `${CACHE}/${recipe.id}-blender.glb`;
+    execFileSync(
+      'blender',
+      [
+        '-b',
+        '--factory-startup',
+        '--python-exit-code',
+        '1',
+        '-P',
+        `scripts/models/blender/${recipe.id}.py`,
+        '--',
+        out,
+      ],
+      { stdio: ['ignore', 'ignore', 'inherit'] },
+    );
+    return io.read(out);
   }
   if (recipe.parts) return threeToDocument(await fromParts(recipe.id, recipe.parts));
   if (!recipe.url) throw new Error(`${recipe.id}: needs a url, parts, or own: true`);
@@ -397,9 +424,17 @@ async function standForAr(document: Document, up: '+z' | '-z'): Promise<void> {
   }
   const floor = document.createNode('floor').addChild(stand);
   scene.addChild(floor);
-  const { min, max } = getBounds(scene);
-  floor.setTranslation([-(min[0] + max[0]) / 2, -min[1], -(min[2] + max[2]) / 2]);
+  placeOnFloor(document);
   await arTextures(document, AR_TEXTURE_MAX_PX);
+}
+
+/** Moves the AR copy (its `floor` node) so its lowest point is at 0, centred over it. */
+function placeOnFloor(document: Document): void {
+  const scene = document.getRoot().listScenes()[0]!;
+  const floor = scene.listChildren()[0]!;
+  const [x, y, z] = floor.getTranslation();
+  const { min, max } = getBounds(scene);
+  floor.setTranslation([x - (min[0] + max[0]) / 2, y - min[1], z - (min[2] + max[2]) / 2]);
 }
 
 /**

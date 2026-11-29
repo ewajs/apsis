@@ -21,6 +21,13 @@
 - **Not used:** ESA's Scifleet models (their terms forbid redistribution and derivative
   works without written permission), NASA's Eyes assets (no licence stated), and
   Sketchfab uploads of unclear provenance. BepiColombo and Psyche are therefore ours.
+- **Ours in Blender** (amended 2026-11-28, v0.8.0, under the owner's mandate that the
+  models look stunning, up to about 12 MB): a Python script per model in
+  `scripts/models/blender/`, run headless by the pipeline, the shared parts in
+  `parts.py`. Blender gives what three.js geometry built in Node could not easily:
+  textures made in the script (crumpled foil as a normal map, real solar cells),
+  bevelled edges, and renders to compare against photos. Blender is a developer tool,
+  like uv; the built files are committed, so neither the app nor CI needs it.
 - **One pipeline,** `npm run models` (`data/models.yaml` → `public/models/`): fetch (cached
   in `.cache/`), bring into **one body frame** (metres, centred, +Z along the high-gain
   antenna, +Y along the solar arrays), scale to the real size, merge and prune, quantise

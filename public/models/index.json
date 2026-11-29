@@ -20,6 +20,24 @@
       "dimensionsM": [7.3, 3.342, 24.8]
     },
     {
+      "id": "hope",
+      "file": "hope.glb",
+      "lengthM": 7.9,
+      "credit": "Apsis",
+      "licence": "MIT",
+      "ours": true,
+      "dimensionsM": [2.925, 3.274, 7.9]
+    },
+    {
+      "id": "tiangong",
+      "file": "tiangong.glb",
+      "lengthM": 55.6,
+      "credit": "Apsis",
+      "licence": "MIT",
+      "ours": true,
+      "dimensionsM": [18.289, 55.6, 38.572]
+    },
+    {
       "id": "juno",
       "file": "juno.glb",
       "lengthM": 20.1,

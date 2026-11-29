@@ -3,7 +3,8 @@
 # - A model from elsewhere needs a direct `url` to a GLB or glTF, its `page`, the exact
 #   `credit` and `licence`, and `rotate` (degrees about x, y, z) if it isn't already in
 #   the body frame: +Z along the high-gain antenna, +Y along the solar arrays.
-# - `own: true` builds ours from scripts/models/own/<id>.ts; the card says so.
+# - `own: true` builds ours from scripts/models/own/<id>.ts; `blender: true`, in Blender,
+#   from scripts/models/blender/<id>.py. The card says so.
 # - `lengthM` is the real largest dimension; the model is scaled to it.
 
 - id: bepicolombo
@@ -17,6 +18,20 @@
   lengthM: 24.8
   credit: Apsis
   licence: MIT
+
+- id: hope
+  blender: true
+  lengthM: 7.9
+  credit: Apsis
+  licence: MIT
+
+- id: tiangong
+  blender: true
+  lengthM: 55.6
+  credit: Apsis
+  licence: MIT
+  # +Z to nadir, as the ISS's: in AR it stands zenith up.
+  arUp: -z
 
 - id: juno
   url: https://assets.science.nasa.gov/content/dam/science/psd/solar/2023/09/j/Juno.glb
