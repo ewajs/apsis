@@ -800,8 +800,17 @@ export class SolarScene {
   #placeLabels(): void {
     const onScreen: ScreenBody[] = [];
     const point = new THREE.Vector3();
+    // Who gets the free spots first: the selection, then the planets (the few anchors
+    // the eye finds its way by), then the spacecraft, then the rest. With some 30
+    // missions, spacecraft crowd around Earth and yield there rather than hide "Tierra".
     const rank = (body: SceneBody) =>
-      body.id === this.#selected ? 2 : body.kind === 'spacecraft' ? 1 : 0;
+      body.id === this.#selected
+        ? 3
+        : body.kind === 'planet'
+          ? 2
+          : body.kind === 'spacecraft'
+            ? 1
+            : 0;
     const order = [...this.#drawn].sort((a, b) => rank(b.body) - rank(a.body));
     for (const { body, mesh, modelShown } of order) {
       if (!mesh.visible && !modelShown) continue;

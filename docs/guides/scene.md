@@ -122,8 +122,11 @@ language, and nothing to rebuild when it changes. `LabelLayer` keeps one `<span>
 body over the canvas. Every frame, `#placeLabels` projects each visible body to the
 screen (three.js's `Vector3.project`, which gives -1…1 coordinates, turned into CSS
 px), works out its radius in px, and hands the list to `placeLabels` in
-`core/labels.ts`: the same algorithm the 2D map uses, spacecraft first. A label with
-no free spot hides; a label whose position hasn't changed isn't touched.
+`core/labels.ts`: the same algorithm the 2D map uses. In 3D the selection's label is
+placed first, then the planets' (the few anchors the eye finds its way by), then the
+spacecraft's, then moons and small bodies; with some 30 missions, spacecraft crowd
+around Earth and yield there. The 2D map still puts spacecraft before planets. A label
+with no free spot hides; a label whose position hasn't changed isn't touched.
 
 Planet names come from `i18n/bodies.ts` (shared with the map), mission names from the
 catalogue; `main.ts` renames them after a language switch (`setNames`).
