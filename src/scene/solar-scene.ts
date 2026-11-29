@@ -276,8 +276,6 @@ export class SolarScene {
         to?: { direction: THREE.Vector3; distance: number; ms: number };
       }
     | undefined;
-  /** Whether the camera is (or is flying) close up to the focused spacecraft's model. */
-  #closeUp = false;
   /** Where each body was on screen last frame, for taps. */
   #onScreen: ScreenBody[] = [];
   #press: { id: number; x: number; y: number } | undefined;
@@ -369,7 +367,7 @@ export class SolarScene {
     return backend.isWebGPUBackend ? 'webgpu' : 'webgl2';
   }
 
-  /** Whether the camera is flying: to the focus, or into or out of a close-up. */
+  /** Whether the camera is flying to the focus. */
   get flying(): boolean {
     return this.#flight !== undefined;
   }
@@ -414,10 +412,11 @@ export class SolarScene {
   }
 
   /**
-   * Selects a body: its label stands out and always shows, and the camera centres on it.
-   * With `fly`, the camera flies there over `FLIGHT_MS` (unless the visitor prefers
-   * reduced motion); otherwise it's there on the next frame. With `null`, nothing is
-   * selected and the camera stays where it is (ADR 0019): going back is `home`.
+   * Selects a body: its label stands out and always shows, and the camera centres on it:
+   * a spacecraft with a model close up, on its sunlit side (step 9.4: pinching out shows
+   * its neighbourhood). With `fly`, the camera flies there over `FLIGHT_MS` (unless the
+   * visitor prefers reduced motion); otherwise it's there on the next frame. With `null`,
+   * nothing is selected and the camera stays where it is (ADR 0019): going back is `home`.
    */
   select(id: string | null, fly = true): void {
     this.#selected = id;
@@ -432,7 +431,6 @@ export class SolarScene {
   home(fly = true): void {
     this.#focus = 'sun';
     this.#lastSeen = undefined;
-    this.#closeUp = false;
     this.#startFlight(fly);
     this.#flight!.home = true;
   }
@@ -440,26 +438,10 @@ export class SolarScene {
   /** Centres the camera on `focus`, by a flight (`#fly`) unless it's there already. */
   #centreOn(focus: string, fly: boolean): void {
     const target = this.#drawn.find((drawn) => drawn.body.id === focus);
-    if (!target || (focus === this.#focus && !this.#closeUp)) return;
+    if (!target || focus === this.#focus) return;
     this.#focus = focus;
     this.#lastSeen = undefined;
-    this.#closeUp = false;
     this.#startFlight(fly);
-  }
-
-  /** Whether a spacecraft has a model to see close up. */
-  hasModel(id: string): boolean {
-    return this.#models?.lengthKm(id) !== undefined;
-  }
-
-  /**
-   * Flies to the focused spacecraft's model, on its sunlit side, or back out to its
-   * neighbourhood. A dive across ten orders of magnitude, so it takes its time.
-   */
-  closeUp(on: boolean): void {
-    if (on === this.#closeUp || !this.hasModel(this.#focus)) return;
-    this.#closeUp = on;
-    this.#startFlight(true);
   }
 
   #startFlight(fly: boolean): void {
@@ -853,8 +835,8 @@ export class SolarScene {
     if (this.#focus === 'sun') {
       distance = START_DISTANCE_KM;
       if (this.#flight?.home) direction = START_DIRECTION.clone();
-    } else if (this.#closeUp && lengthKm) {
-      // The sunlit side, three-quarters on.
+    } else if (lengthKm) {
+      // A spacecraft with a model, close up: the sunlit side, three-quarters on.
       distance = lengthKm * CLOSE_UP_LENGTHS;
       spaced = sunlitSide(focusAt);
     } else if (target.framedByParent && target.parent) {

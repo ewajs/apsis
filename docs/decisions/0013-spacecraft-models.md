@@ -45,7 +45,8 @@
   (three's `RoomEnvironment`, prefiltered, at 0.45): in space there's nothing else to
   reflect and metal goes black, and every spacecraft render cheats the same way.
   Planets don't get it; their night sides stay dark.
-- **Close-up:** the card's "Ver la nave de cerca" flies from wherever the camera is to
+- **Close-up:** selecting the spacecraft (since step 9.4, amended 2026-11-29; until then
+  the card's "Ver la nave de cerca") flies from wherever the camera is to
   2.2 model-lengths from the spacecraft, on its sunlit side (55° round from the Sun, 18°
   up), the distance shrinking by equal factors; a flight's length grows with the orders
   of magnitude it crosses (0.9 to 3.2 s), none with reduced motion.

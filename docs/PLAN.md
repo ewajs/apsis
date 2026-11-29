@@ -201,7 +201,7 @@ Contract first, on the Sun and planets; then moons, small bodies and spacecraft.
       English among them), up and down the hierarchy.
 - [x] **9.3 AR for every object at 1 m:** planets as globes with their maps, irregular
       bodies with their shapes; real size only for spacecraft up to about 30 m.
-- [ ] **9.4 A spacecraft, straight to it:** selecting one goes to the spacecraft itself,
+- [x] **9.4 A spacecraft, straight to it:** selecting one goes to the spacecraft itself,
       with no separate close-up step.
 - [~] **9.5 Moons, small bodies and spacecraft** move onto the model, in that order.
 

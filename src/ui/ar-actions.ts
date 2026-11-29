@@ -26,8 +26,8 @@ export function arActions(
           new CustomEvent<ArSize>('ar-view', { detail: size, bubbles: true, composed: true }),
         );
       return offer.viewer === 'scene-viewer'
-        ? html`<a class="close-up ar" href=${offer.href[size] ?? ''} @click=${view}>${content}</a>`
-        : html`<button type="button" class="close-up ar" @click=${view}>${content}</button>`;
+        ? html`<a class="action ar" href=${offer.href[size] ?? ''} @click=${view}>${content}</a>`
+        : html`<button type="button" class="action ar" @click=${view}>${content}</button>`;
     })}
   </div>`;
 }
