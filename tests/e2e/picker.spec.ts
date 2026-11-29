@@ -12,7 +12,7 @@ async function search(page: Page, text: string) {
 }
 
 test.beforeEach(async ({ page }) => {
-  await page.goto('./?t=2026-11-23T12:00Z');
+  await page.goto('./?view=2d&t=2026-11-23T12:00Z');
   await expect(page.locator('solar-map [data-body="earth"]')).toBeAttached();
 });
 
@@ -59,7 +59,7 @@ test('selects what you tap on the map, and clears it', async ({ page }) => {
 });
 
 test('does nothing when you tap empty space on the map', async ({ page }) => {
-  await page.goto('./?t=2026-11-23T12:00Z&focus=saturn');
+  await page.goto('./?view=2d&t=2026-11-23T12:00Z&focus=saturn');
   await expect(ring(page)).toHaveAttribute('data-selected', 'saturn');
   const map = (await page.locator('solar-map').boundingBox())!;
   const address = page.url();
@@ -70,7 +70,7 @@ test('does nothing when you tap empty space on the map', async ({ page }) => {
 });
 
 test('opens on the selection in the address', async ({ page }) => {
-  await page.goto('./?t=2026-11-23T12:00Z&focus=juno');
+  await page.goto('./?view=2d&t=2026-11-23T12:00Z&focus=juno');
   await expect(ring(page)).toHaveAttribute('data-selected', 'juno');
   await expect(page.getByRole('button', { name: 'Elegido: Juno. Buscar otro' })).toBeVisible();
 });
@@ -83,7 +83,7 @@ test.describe('the card', () => {
   test('says how far, how long a signal takes and how fast, and the milestones', async ({
     page,
   }) => {
-    await page.goto('./?t=2026-11-23T12:00Z&focus=voyager-1');
+    await page.goto('./?view=2d&t=2026-11-23T12:00Z&focus=voyager-1');
     await expect(card(page).getByRole('heading', { name: 'Voyager 1' })).toBeVisible();
     await expect(card(page)).toContainText('NASA · el espacio interestelar · En curso');
     // A light-day from Earth since 18 November 2026: the catalogue and the data agree.
@@ -94,7 +94,7 @@ test.describe('the card', () => {
   });
 
   test('describes a planet without measuring Earth from itself', async ({ page }) => {
-    await page.goto('./?t=2026-11-23T12:00Z&focus=earth');
+    await page.goto('./?view=2d&t=2026-11-23T12:00Z&focus=earth');
     const earth = page.locator('object-card');
     await expect(earth).toContainText('Planeta');
     await expect(
@@ -104,7 +104,7 @@ test.describe('the card', () => {
   });
 
   test('closes, clearing the selection', async ({ page }) => {
-    await page.goto('./?t=2026-11-23T12:00Z&focus=juno');
+    await page.goto('./?view=2d&t=2026-11-23T12:00Z&focus=juno');
     await card(page).getByRole('button', { name: 'Quitar la selección' }).click();
     await expect(card(page)).toHaveCount(0);
     await expect(ring(page)).toHaveCount(0);
@@ -114,7 +114,7 @@ test.describe('the card', () => {
 
   test('keeps the story behind “More” on a phone', async ({ page }, testInfo) => {
     test.skip(testInfo.project.name === 'desktop', 'Phones only: a desktop shows it all');
-    await page.goto('./?t=2026-11-23T12:00Z&focus=juno');
+    await page.goto('./?view=2d&t=2026-11-23T12:00Z&focus=juno');
     const story = card(page).getByText('Orbita Júpiter desde 2016', { exact: false });
     await expect(story).toBeHidden();
     await card(page).getByRole('button', { name: 'Más sobre Juno' }).click();

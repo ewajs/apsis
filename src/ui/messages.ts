@@ -8,7 +8,7 @@ import type { ModelEntry } from '../core/models.ts';
 import type { SmallBodyClass } from '../core/objects.ts';
 import { currentLocale } from '../i18n/localization.ts';
 import { formatMetres } from './format.ts';
-import type { View } from './view-switch.ts';
+import type { View } from './view-tools.ts';
 
 /** What the 3D canvas shows, for screen readers. */
 export const sceneLabel = () =>
@@ -19,11 +19,15 @@ export const sceneLabel = () =>
 /** While three.js starts. */
 export const sceneLoading = () => msg('Preparando la vista 3D…', { id: 'scene-loading' });
 
-/** When the 3D view can't start on this device. */
+/** When the 3D view can't start on this device: the 2D map stands in. */
 export const sceneFailed = () =>
   msg('Este dispositivo no pudo mostrar la vista 3D. Seguí con el mapa en 2D.', {
     id: 'scene-failed',
   });
+
+/** When the positions couldn't be loaded, said over the 3D view (the map says it itself). */
+export const dataFailed = () =>
+  msg('No pudimos cargar las posiciones. Probá de nuevo en un rato.', { id: 'data-failed' });
 
 /** What the scale tool has just switched to, said briefly. */
 export function scaleNote(view: View, trueScale: boolean): string {

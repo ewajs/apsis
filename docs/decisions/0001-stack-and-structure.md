@@ -2,6 +2,7 @@
 
 - Status: Accepted; implemented in step 0.2. Amended 2026-11-22: `WebGPURenderer`
   instead of `WebGLRenderer`, once AR became a handoff to the phone's own viewer.
+  Amended 2026-11-29 (ADR 0021): the 2D map only stands in where 3D can't start.
 - Date: 2026-11-22
 
 ## Decision

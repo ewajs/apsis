@@ -58,7 +58,7 @@ The matrix is Android Chromium, iPhone WebKit and desktop Chromium, plus a WebGP
 project for the 3D view ([the scene guide](docs/guides/scene.md) explains why).
 The tests serve the build on port 4173; if another project's tests hold it, pick
 another: `E2E_PORT=4174 npm run e2e`.
-`?view=3d`, `?focus=neptune`, `?backend=webgl2` and `?t=…` help when trying things by
+`?view=2d` (the map fallback), `?focus=neptune`, `?backend=webgl2` and `?t=…` help when trying things by
 hand.
 
 CI runs `check`, `npm audit --omit=dev` (advisories in what ships), `data` and `build` on every

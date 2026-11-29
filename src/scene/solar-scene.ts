@@ -117,6 +117,8 @@ export type SceneOptions = {
   sky?: string;
   /** Called with a body's id when it's tapped or clicked. */
   onPick?: (id: string) => void;
+  /** Called when the camera comes to look from above, or leaves it (`lookFromAbove`). */
+  onAbove?: (above: boolean) => void;
   /** The spacecraft models: their folder (a URL ending in `/`) and what's there. */
   models?: { base: string; entries: readonly ModelEntry[] };
   /** The irregular bodies' real shapes: their folder and what's there. */
@@ -137,6 +139,18 @@ const START_DIRECTION = new THREE.Vector3(
   Math.sin(radians(START_ELEVATION_DEG)),
   Math.cos(radians(START_ELEVATION_DEG)),
 );
+/**
+ * The top view (`lookFromAbove`): the camera this far off straight above the focus, so the
+ * view keeps its bearing (exactly overhead, "up" on screen would be undefined), and counted
+ * as from above within this many degrees of overhead.
+ */
+const ABOVE_TILT_DEG = 0.5;
+const ABOVE_WITHIN_DEG = 3;
+/**
+ * From above the Sun, the camera rises at least far enough to show this radius across the
+ * screen's narrow side: Mars's orbit, the inner planets laid out like a map.
+ */
+const ABOVE_SUN_RADIUS_KM = 1.75 * KM_PER_AU;
 /** How far the camera can pull back. */
 const MAX_DISTANCE_KM = 400 * KM_PER_AU;
 /** On a new focus, the camera frames it from this many radii away. */
@@ -273,6 +287,8 @@ export class SolarScene {
         still: boolean;
         /** Back to the overview: to where the camera started, not just to the Sun. */
         home?: boolean;
+        /** Only a new angle on the same focus: where the camera goes (`lookFromAbove`). */
+        aim?: { direction: THREE.Vector3; distance: number };
         to?: { direction: THREE.Vector3; distance: number; ms: number };
       }
     | undefined;
@@ -286,6 +302,8 @@ export class SolarScene {
   #craftColor: THREE.Color;
   /** The time and focus the orbit lines and trails were last drawn for. */
   #linesDrawnFor = '';
+  /** Whether the camera looked from above last frame (`onAbove`). */
+  #above = false;
 
   /** Creates the renderer (WebGPU, or WebGL 2 where WebGPU is missing) and the scene. */
   static async create(options: SceneOptions): Promise<SolarScene> {
@@ -433,6 +451,31 @@ export class SolarScene {
     this.#lastSeen = undefined;
     this.#startFlight(fly);
     this.#flight!.home = true;
+  }
+
+  /**
+   * The top view (step 10.1): flies the camera to straight above the focus, looking down on
+   * its orbit's plane (ecliptic north, for the Sun), or back down to the three-quarter view
+   * it opens with. The focus and the distance stay; from above the Sun the camera rises
+   * enough to show the inner planets (`ABOVE_SUN_RADIUS_KM`). Either way the view keeps its
+   * bearing: what was at the top of the screen stays there.
+   */
+  lookFromAbove(above: boolean): void {
+    const position = this.#camera.position;
+    const bearing = new THREE.Vector3(position.x, 0, position.z);
+    if (bearing.lengthSq() === 0) bearing.set(0, 0, 1);
+    bearing.normalize();
+    const elevation = radians(above ? 90 - ABOVE_TILT_DEG : START_ELEVATION_DEG);
+    const direction = bearing
+      .multiplyScalar(Math.cos(elevation))
+      .add(new THREE.Vector3(0, Math.sin(elevation), 0));
+    let distance = position.length();
+    if (above && this.#focus === 'sun') {
+      const narrowFov = Math.min(1, this.#width / this.#height) * Math.tan(radians(FOV_DEG / 2));
+      distance = Math.max(distance, ABOVE_SUN_RADIUS_KM / narrowFov);
+    }
+    this.#startFlight(true);
+    this.#flight!.aim = { direction, distance };
   }
 
   /** Centres the camera on `focus`, by a flight (`#fly`) unless it's there already. */
@@ -681,6 +724,13 @@ export class SolarScene {
     this.#sky?.position.copy(this.#eye);
     this.#placeLabels();
     this.#renderer.render(this.#scene, this.#camera);
+    const above =
+      this.#camera.position.y >
+      this.#camera.position.length() * Math.cos(radians(ABOVE_WITHIN_DEG));
+    if (above !== this.#above) {
+      this.#above = above;
+      this.#options.onAbove?.(above);
+    }
   }
 
   /** Where a body is at `t`, heliocentric km; `null` when nothing loaded covers it. */
@@ -826,6 +876,8 @@ export class SolarScene {
    * for a planet, worked out in space for the rest and turned into that frame.
    */
   #flightEnd(focusAt: Vector3, from: number, states: ReadonlyMap<string, Vector3>) {
+    const aim = this.#flight?.aim;
+    if (aim) return { ...aim, ms: flightMs(aim.distance, from) };
     const target = this.#drawn.find((drawn) => drawn.body.id === this.#focus)!.body;
     let direction = this.#camera.position.clone().normalize();
     /** A direction worked out in space (ecliptic), to turn into the pair's frame. */
@@ -860,9 +912,7 @@ export class SolarScene {
       const turn = this.#pairFor(states, distance)?.turn ?? this.#world.quaternion;
       direction = new THREE.Vector3(...toScene(spaced)).applyQuaternion(turn);
     }
-    const decades = Math.abs(Math.log10(distance / from));
-    const ms = Math.min(FLIGHT_MS.max, FLIGHT_MS.min + FLIGHT_MS.perDecade * decades);
-    return { direction, distance, ms };
+    return { direction, distance, ms: flightMs(distance, from) };
   }
 
   /** How close the camera may come to the focus: outside a planet, or a model's length. */
@@ -1137,4 +1187,10 @@ function sunlitSide(at: Vector3): Vector3 {
   const flat = normalize(add(scale(toSun, Math.cos(phase)), scale(across, Math.sin(phase))));
   const up = radians(CLOSE_UP_ELEVATION_DEG);
   return normalize(add(scale(flat, Math.cos(up)), [0, 0, Math.sin(up)]));
+}
+
+/** How long a flight from `fromKm` to `toKm` away takes: longer the more decades it crosses. */
+function flightMs(toKm: number, fromKm: number): number {
+  const decades = Math.abs(Math.log10(toKm / fromKm));
+  return Math.min(FLIGHT_MS.max, FLIGHT_MS.min + FLIGHT_MS.perDecade * decades);
 }

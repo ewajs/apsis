@@ -9,14 +9,14 @@ const addressTime = (url: string) => {
 const DAY_MS = 86_400_000;
 
 test('follows now when no instant is asked for', async ({ page }) => {
-  await page.goto('./');
+  await page.goto('./?view=2d');
   await expect(page.locator('solar-map [data-body="earth"]')).toBeAttached();
   expect(addressTime(page.url())).toBeNull();
 });
 
 test('plays forwards a day per second, and the address follows', async ({ page }) => {
   const start = Date.UTC(2026, 10, 1);
-  await page.goto(`./?t=2026-11-01T00:00Z&play=day`);
+  await page.goto(`./?view=2d&t=2026-11-01T00:00Z&play=day`);
   await expect(page.locator('solar-map [data-body="earth"]')).toBeAttached();
   // Three seconds or so of real time: about three days of the solar system.
   await expect
@@ -33,7 +33,7 @@ test('plays backwards into the archive, and stops at its start', async ({ page }
   const first = Math.min(
     ...index.bodies.flatMap((body: { years: { year: number }[] }) => body.years.map((y) => y.year)),
   );
-  await page.goto(`./?t=${first}-03-01T00:00Z&play=-month`);
+  await page.goto(`./?view=2d&t=${first}-03-01T00:00Z&play=-month`);
   await expect(page.locator('solar-map [data-body="earth"]')).toBeAttached();
   await expect.poll(() => addressTime(page.url()), { timeout: 15_000 }).toBe(Date.UTC(first, 0, 1));
   // And it stays there: stopped, not running past the data.
@@ -47,11 +47,11 @@ test('loads an archived year when the instant needs it, and only then', async ({
     if (request.url().includes('/data/archive/')) archive.push(request.url());
   });
   // Mid-2026 needs only the live year: nothing from the archive.
-  await page.goto('./?t=2026-06-15T00:00Z');
+  await page.goto('./?view=2d&t=2026-06-15T00:00Z');
   await expect(page.locator('solar-map [data-body="earth"]')).toBeAttached();
   expect(archive).toEqual([]);
   // Mid-2025 is archived: its files load, and Earth is drawn there.
-  await page.goto('./?t=2025-06-15T00:00Z');
+  await page.goto('./?view=2d&t=2025-06-15T00:00Z');
   await expect(page.locator('solar-map [data-body="earth"]')).toBeAttached();
   expect(archive.some((url) => url.endsWith('/data/archive/earth/2025.json'))).toBe(true);
 });
@@ -60,7 +60,7 @@ test.describe('the time bar', () => {
   const bar = (page: import('@playwright/test').Page) => page.locator('time-slider');
 
   test('plays and pauses, and goes back to now', async ({ page }) => {
-    await page.goto('./?t=2026-11-01T00:00Z');
+    await page.goto('./?view=2d&t=2026-11-01T00:00Z');
     await expect(page.locator('solar-map [data-body="earth"]')).toBeAttached();
     const start = addressTime(page.url())!;
 
@@ -84,7 +84,7 @@ test.describe('the time bar', () => {
   });
 
   test('plays backwards at a backwards pace', async ({ page }) => {
-    await page.goto('./?t=2026-11-20T00:00Z');
+    await page.goto('./?view=2d&t=2026-11-20T00:00Z');
     await expect(page.locator('solar-map [data-body="earth"]')).toBeAttached();
     const start = addressTime(page.url())!;
     // Speed and direction are one menu: "← 1 week/s".
@@ -100,7 +100,7 @@ test.describe('the time bar', () => {
   });
 
   test('jumps to the date the slider is dragged to', async ({ page }) => {
-    await page.goto('./');
+    await page.goto('./?view=2d');
     await expect(page.locator('solar-map [data-body="earth"]')).toBeAttached();
     const target = Date.UTC(2026, 10, 10, 12, 0);
     await bar(page)
@@ -118,7 +118,7 @@ test.describe('the time bar', () => {
 });
 
 test('keeps an archived year for offline, once seen', async ({ page, context }) => {
-  await page.goto('./?t=2025-06-15T00:00Z');
+  await page.goto('./?view=2d&t=2025-06-15T00:00Z');
   await page.evaluate(async () => {
     await navigator.serviceWorker.ready;
     if (!navigator.serviceWorker.controller) {
@@ -146,16 +146,16 @@ test('samples close passes hourly', async ({ request }) => {
 });
 
 test('goes back to Cassini at Saturn and Voyager 1 at Jupiter', async ({ page }) => {
-  await page.goto('./?t=2010-06-01T00:00Z');
+  await page.goto('./?view=2d&t=2010-06-01T00:00Z');
   await expect(page.locator('solar-map [data-body="cassini"]')).toBeAttached();
   await expect(page.locator('solar-map [data-body="juno"]')).toHaveCount(0);
-  await page.goto('./?t=1979-03-05T12:00Z');
+  await page.goto('./?view=2d&t=1979-03-05T12:00Z');
   await expect(page.locator('solar-map [data-body="voyager-1"]')).toBeAttached();
   await expect(page.locator('solar-map [data-body="cassini"]')).toHaveCount(0);
 });
 
 test('keeps the time dock still while the date changes', async ({ page }) => {
-  await page.goto('./?t=2026-11-23T20:32Z');
+  await page.goto('./?view=2d&t=2026-11-23T20:32Z');
   await expect(page.locator('solar-map [data-body="earth"]')).toBeAttached();
   const dock = page.locator('time-slider');
   const now = dock.getByRole('button', { name: /^(Now|Ahora)$/ });

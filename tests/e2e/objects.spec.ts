@@ -14,7 +14,7 @@ async function openStory(page: Page, name: string) {
 }
 
 test('describes a planet: where it is, its facts, pictures and links', async ({ page }) => {
-  await page.goto('./?t=2026-11-29T12:00Z&focus=jupiter');
+  await page.goto('./?view=2d&t=2026-11-29T12:00Z&focus=jupiter');
   await expect(card(page).getByRole('heading', { name: 'Júpiter' })).toBeVisible();
   await expect(row(page, 'Distancia al Sol')).toHaveText(/^5,\d\d UA$/);
   await openStory(page, 'Júpiter');
@@ -29,7 +29,7 @@ test('describes a planet: where it is, its facts, pictures and links', async ({ 
 });
 
 test('lists what circles a planet now, each one a way there', async ({ page }) => {
-  await page.goto('./?t=2026-11-29T12:00Z&focus=jupiter');
+  await page.goto('./?view=2d&t=2026-11-29T12:00Z&focus=jupiter');
   await openStory(page, 'Júpiter');
   const moons = card(page).getByRole('list', { name: 'Lunas' });
   // The Galilean moons, in order from Jupiter (Amalthea, nearer, too once the data has it).
@@ -44,7 +44,7 @@ test('lists what circles a planet now, each one a way there', async ({ page }) =
 });
 
 test("lists the Sun's planets and small bodies, and has no level above it", async ({ page }) => {
-  await page.goto('./?t=2026-11-29T12:00Z&focus=sun');
+  await page.goto('./?view=2d&t=2026-11-29T12:00Z&focus=sun');
   await expect(card(page).getByRole('heading', { name: 'Sol' })).toBeVisible();
   await expect(card(page)).toContainText('Nuestra estrella');
   await expect(card(page).getByRole('button', { name: 'Sistema solar' })).toHaveCount(0);
@@ -63,7 +63,7 @@ test.describe('in English', () => {
   test.use({ locale: 'en-GB' });
 
   test('speaks English, Wikipedia included', async ({ page }) => {
-    await page.goto('./?t=2026-11-29T12:00Z&focus=saturn');
+    await page.goto('./?view=2d&t=2026-11-29T12:00Z&focus=saturn');
     await expect(card(page).getByRole('heading', { name: 'Saturn' })).toBeVisible();
     const more = card(page).getByRole('button', { name: 'More about Saturn' });
     if (await more.isVisible()) await more.click();

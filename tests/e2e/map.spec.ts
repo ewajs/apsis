@@ -9,7 +9,7 @@ const index = JSON.parse(
 test.use({ locale: 'es-AR' });
 
 test('shows the Sun, every planet and every spacecraft with data now', async ({ page }) => {
-  await page.goto('./');
+  await page.goto('./?view=2d');
   const map = page.locator('solar-map');
   await expect(map.locator('circle.sun')).toBeAttached();
   // Everything with data now (a live year); ended missions such as Cassini are absent.
@@ -31,7 +31,7 @@ test('puts Earth where Horizons says it is', async ({ page, request }) => {
   const [t, x, y] = chunk.samples[1] as number[];
   // TDB seconds since J2000 back to a UTC address parameter (TDB − UTC = 69.184 s).
   const utc = new Date((t! + 946_728_000 - 69.184) * 1000).toISOString();
-  await page.goto(`./?t=${utc}`);
+  await page.goto(`./?view=2d&t=${utc}`);
 
   const marker = page.locator('solar-map [data-body="earth"] circle');
   await expect(marker).toBeAttached();
@@ -42,7 +42,7 @@ test('puts Earth where Horizons says it is', async ({ page, request }) => {
 });
 
 test('switches between log and true distances, and says which', async ({ page }) => {
-  await page.goto('./');
+  await page.goto('./?view=2d');
   await expect(page.locator('solar-map [data-body="earth"]')).toBeAttached();
   await page.getByRole('button', { name: 'Ver distancias reales' }).click();
   await expect(page.getByRole('status')).toHaveText('Distancias reales');
@@ -52,7 +52,7 @@ test('switches between log and true distances, and says which', async ({ page })
 
 test('says when a date has no data, instead of guessing', async ({ page }) => {
   // Before any data (the archive starts in 1972, with Pioneer 10).
-  await page.goto('./?t=1970-01-01');
+  await page.goto('./?view=2d&t=1970-01-01');
   await expect(page.getByText('Sin datos para esta fecha.')).toBeVisible();
   await expect(page.locator('solar-map [data-body]')).toHaveCount(0);
 });
@@ -61,7 +61,7 @@ test('leaves out missions outside their own years, without calling it missing da
   page,
 }) => {
   // In 1990 there are planets and Voyager 1, but no Juno or Cassini yet: not a gap.
-  await page.goto('./?t=1990-06-01');
+  await page.goto('./?view=2d&t=1990-06-01');
   await expect(page.locator('solar-map [data-body="earth"]')).toBeAttached();
   await expect(page.locator('solar-map [data-body="voyager-1"]')).toBeAttached();
   await expect(page.locator('solar-map [data-body="juno"]')).toHaveCount(0);
@@ -74,7 +74,7 @@ test('fits a phone held either way', async ({ page }) => {
     { width: 844, height: 390 },
   ]) {
     await page.setViewportSize(viewport);
-    await page.goto('./');
+    await page.goto('./?view=2d');
     await expect(page.locator('solar-map [data-body="earth"]')).toBeAttached();
     const fits = await page.evaluate(() => document.documentElement.scrollHeight <= innerHeight);
     expect(fits).toBe(true);
@@ -82,7 +82,7 @@ test('fits a phone held either way', async ({ page }) => {
 });
 
 test('puts every planet and small body on its drawn orbit', async ({ page }) => {
-  await page.goto('./');
+  await page.goto('./?view=2d');
   await expect(page.locator('solar-map [data-body="earth"]')).toBeAttached();
   // Read every marker and orbit in one go, from one render.
   const gaps = await page.locator('solar-map').evaluate((map) => {
@@ -135,7 +135,7 @@ async function earthFromSun(page: Page) {
 
 test.describe('moving around the map', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('./?t=2026-11-23T12:00Z');
+    await page.goto('./?view=2d&t=2026-11-23T12:00Z');
     await expect(page.locator('solar-map [data-body="earth"]')).toBeAttached();
   });
 

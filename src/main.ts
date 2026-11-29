@@ -1,14 +1,15 @@
 /**
- * Wires the app together: picks the language, shows the shell and the map, loads the
- * data, keeps the displayed instant moving, and starts the 3D view the first time it's
- * asked for. Storage, the clock, the address bar and the browser's language
- * preferences are touched only here (the edges, ADR 0001).
+ * Wires the app together: picks the language, shows the shell and the 3D view (the 2D map
+ * where 3D can't start), loads the data, and keeps the displayed instant moving. Storage,
+ * the clock, the address bar and the browser's language preferences are touched only here
+ * (the edges, ADR 0001).
  *
  * Address parameters, for links and tests: `t=2026-12-03T16:15Z` (show that instant,
- * paused), `play=day|week|month` (play at that speed, `-day` backwards), `view=3d`
- * (start in 3D), `focus=juno` (what the 3D camera centres on, and what's selected when
- * the page opens; ADR 0019), `backend=webgl2` (force the 3D fallback). The address follows the first four as
- * they change, so a reload comes back to the same place (an update's, ADR 0018).
+ * paused), `play=day|week|month` (play at that speed, `-day` backwards), `focus=juno`
+ * (what the 3D camera centres on, and what's selected when the page opens; ADR 0019),
+ * `view=2d` (the 2D map instead of 3D: the fallback, on purpose), `backend=webgl2` (force
+ * the 3D fallback). The address follows the first three as they change, and keeps
+ * `view=2d`, so a reload comes back to the same place (an update's, ADR 0018).
  */
 import '@fontsource-variable/inter';
 import '@fontsource-variable/space-grotesk';
@@ -63,6 +64,7 @@ import {
   arRoomNote,
   arSizeNotes,
   closeLabel,
+  dataFailed,
   scaleNote,
   sceneFailed,
   sceneLabel,
@@ -72,7 +74,7 @@ import {
 import { openInQuickLook } from './scene/quick-look.ts';
 import { trailPoints } from './core/trails.ts';
 import type { TableBody } from './scene/tabletop.ts';
-import type { View } from './ui/view-switch.ts';
+import type { View } from './ui/view-tools.ts';
 import './map/solar-map.ts';
 import './ui/apsis-app.ts';
 
@@ -88,7 +90,10 @@ const map = document.createElement('solar-map');
 const sceneView = document.createElement('div');
 sceneView.style.cssText =
   'position:relative;display:grid;place-content:center;min-height:0;color:var(--color-muted)';
-sceneView.hidden = true;
+// The 3D view is the view (step 10.1); the map only stands in where 3D can't start.
+map.hidden = true;
+/** `?view=2d`: the map on purpose (to compare, and for tests), not for want of 3D. */
+const mapAsked = params.get('view') === '2d';
 app.append(map, sceneView);
 
 let data: Catalogue | undefined;
@@ -348,10 +353,6 @@ app.addEventListener('locale-change', (event) => {
   });
 });
 
-app.addEventListener('view-change', (event) => {
-  void showView((event as CustomEvent<View>).detail);
-});
-
 /** Each view's own scale setting: log or true distances; enlarged or true sizes. */
 const trueScale: Record<View, boolean> = { map: false, scene: false };
 let noticeTimer: ReturnType<typeof setTimeout> | undefined;
@@ -505,6 +506,10 @@ app.addEventListener('zoom-by', (event) => {
   if (app.view === 'map') map.zoomBy(factor);
   else scene?.zoomBy(factor);
 });
+// The top view: the 3D camera from straight above the focus, or back to three-quarters.
+app.addEventListener('look-from-above', (event) => {
+  scene?.lookFromAbove((event as CustomEvent<boolean>).detail);
+});
 // Home: back to the view's overview; in 3D, the camera flies back to the Sun.
 app.addEventListener('view-home', () => {
   if (app.view === 'map') {
@@ -524,10 +529,11 @@ map.addEventListener('map-view-change', (event) => {
 const time = new TimeController(parseInstant(params.get('t')), showTime);
 let addressWrittenAt = 0;
 
-/** Hands the instant to both views, and keeps the address bar in step. */
+/** Hands the instant to the view showing, and keeps the address bar in step. */
 function showTime(playback: Playback) {
   const tdb = tdbSecondsFromUtcMs(playback.instantMs);
-  map.time = tdb;
+  // A hidden map would still redraw on every frame of play: it catches up when it shows.
+  if (app.view === 'map') map.time = tdb;
   if (scene) scene.time = tdb;
   app.playback = playback;
   showCard();
@@ -541,7 +547,7 @@ function showTime(playback: Playback) {
 /**
  * Writes what's showing into the address bar, so a reload (an update's, ADR 0018) or a
  * shared link comes back to it: `t` (unless following now), `play` while playing at a
- * named speed, `view=3d` and `focus`.
+ * named speed, `focus`, and `view=2d` if the link asked for the map.
  */
 function writeAddress(playback: Playback) {
   addressWrittenAt = performance.now();
@@ -556,7 +562,7 @@ function writeAddress(playback: Playback) {
     playback.live ? undefined : new Date(playback.instantMs).toISOString().slice(0, 16) + 'Z',
   );
   set('play', speed && `${playback.rate < 0 ? '-' : ''}${speed}`);
-  set('view', app.view === 'scene' ? '3d' : undefined);
+  set('view', mapAsked ? '2d' : undefined);
   set('focus', centred ?? undefined);
   history.replaceState(null, '', address);
 }
@@ -585,7 +591,7 @@ app.addEventListener('time-seek', (event) => time.seek((event as CustomEvent<num
 app.addEventListener('time-live', () => time.goLive());
 
 /**
- * Shows the map or the 3D view; the 3D code loads the first time it's needed.
+ * Shows the 3D view, or the map where it can't start; the 3D code loads after the page.
  * @param notice What to tell the visitor, if anything (why 3D isn't showing).
  */
 async function showView(view: View, notice = '') {
@@ -593,6 +599,7 @@ async function showView(view: View, notice = '') {
   app.trueScale = trueScale[view];
   app.notice = notice;
   showCard();
+  map.time = tdbSecondsFromUtcMs(time.playback.instantMs);
   map.hidden = view !== 'map';
   sceneView.hidden = view !== 'scene';
   writeAddress(time.playback);
@@ -624,6 +631,7 @@ function startScene(): Promise<SolarScene | undefined> {
         backend: params.get('backend') === 'webgl2' ? 'webgl2' : 'auto',
         sky: '2k_stars_milky_way.jpg',
         onPick: (id) => select(id),
+        onAbove: (above) => (app.above = above),
         models: { base: modelsBase, entries: models },
         shapes: { base: shapesBase, entries: shapes },
       });
@@ -897,7 +905,7 @@ addEventListener('vite:preloadError', (event) => {
 
 await showLocale(pickLocale(localStorage.getItem(LOCALE_KEY), navigator.languages));
 document.body.replaceChildren(app);
-if (params.get('view') === '3d') void showView('scene');
+void showView(mapAsked ? 'map' : 'scene');
 if (justUpdated()) say(appUpdated(__APP_VERSION__));
 
 try {
@@ -942,4 +950,5 @@ try {
 } catch (error) {
   console.error(error);
   map.status = 'failed';
+  if (app.view === 'scene') app.notice = dataFailed();
 }

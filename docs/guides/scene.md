@@ -13,11 +13,11 @@ dimensions, at true scale with a minimum size on screen, every body named. Code:
 
 ## Getting there
 
-The 2D map is the default. The **2D / 3D** switch in the header (or `?view=3d` in the
-address) shows the 3D view; `main.ts` imports `scene/solar-scene.ts` only then, so the
-page itself stays small (13 KB gzipped) and three.js (about 230 KB gzipped) loads on
-demand. If it can't start (an old device, a failed download), the map stays and a
-short notice says why.
+The page opens in 3D (ADR 0021; until v0.9 it opened on the 2D map, with a switch).
+`main.ts` imports `scene/solar-scene.ts` right after the page, as its own chunk, so the
+shell shows at once (13 KB gzipped) with "Preparando la vista 3D…" while three.js (about
+230 KB gzipped) arrives. If it can't start (an old device, a failed download), the 2D
+map takes its place and a short notice says why. `?view=2d` shows the map on purpose.
 
 `SolarScene.create` makes a three.js `WebGPURenderer`, which uses WebGPU where the
 browser has it and falls back to WebGL 2 by itself. The canvas says which in
@@ -47,6 +47,20 @@ at the origin, which is why panning is off: a drag turns, the wheel or a pinch z
 (three.js's `OrbitControls`), and the tool column's + and − call `zoomBy`, which moves
 the camera within the same limits. Its home button calls `home`: a flight back to the
 Sun, to where the camera started.
+
+## From above
+
+The tool column's top-view button (step 10.1) calls `lookFromAbove(true)`: a flight that
+keeps the focus and the distance and only changes the angle, to straight above it (half a
+degree off, so the view keeps its bearing: what was at the top of the screen stays
+there). "Above" is the world's up, which is the pair's orbit normal (see below): ecliptic
+north for the Sun, a planet's orbit's north for a planet. Above the Sun the camera also
+rises until Mars's orbit fits the screen's narrow side, so the inner planets lie there
+like on a map. `lookFromAbove(false)` comes back down to the three-quarter view's 32°.
+
+Every frame the scene checks whether the camera is within 3° of overhead and tells
+`main.ts` when that changes (`onAbove`), so the button is pressed while the view is from
+above, however it got there, and a drag that tilts it away releases it.
 
 ## When the focus has no position
 

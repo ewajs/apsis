@@ -8,7 +8,7 @@ import { expect, test, type Page } from '@playwright/test';
 const FORCE_WEBGL = ['phone', 'desktop'];
 function sceneAddress(project: string, extra = '') {
   const backend = FORCE_WEBGL.includes(project) ? '&backend=webgl2' : '';
-  return `./?t=2026-11-23T12:00Z&view=3d${backend}${extra}`;
+  return `./?t=2026-11-23T12:00Z${backend}${extra}`;
 }
 
 /** Errors on the page, apart from the GPU stall that screenshots themselves cause. */
@@ -121,16 +121,25 @@ test('flies to what you pick, and picks what you tap', async ({ page }, testInfo
     .toBeGreaterThan(200);
 });
 
-test('switches between the map and the 3D view', async ({ page }, testInfo) => {
-  const backend = FORCE_WEBGL.includes(testInfo.project.name) ? '&backend=webgl2' : '';
-  await page.goto(`./?t=2026-11-23T12:00Z${backend}`);
-  await expect(page.locator('solar-map [data-body="earth"]')).toBeAttached();
-  await page.getByRole('button', { name: /Vista en 3D|3D view/ }).click();
+test('opens in 3D, and looks from straight above and back', async ({ page }, testInfo) => {
+  await page.goto(sceneAddress(testInfo.project.name));
   await expect(page.locator('canvas[data-backend]')).toBeVisible({ timeout: 20_000 });
   await expect(page.locator('solar-map')).toBeHidden();
-  await page.getByRole('button', { name: /Mapa en 2D|2D map/ }).click();
-  await expect(page.locator('solar-map')).toBeVisible();
-  await expect(page.locator('canvas[data-backend]')).toBeHidden();
+  const above = page.getByRole('button', { name: /View from above|Ver desde arriba/ });
+  await expect(above).toHaveAttribute('aria-pressed', 'false');
+  await above.click();
+  // Pressed once the camera has flown up there, and again not once it has come back down.
+  await expect(above).toHaveAttribute('aria-pressed', 'true', { timeout: 15_000 });
+  await above.click();
+  await expect(above).toHaveAttribute('aria-pressed', 'false', { timeout: 15_000 });
+});
+
+test('shows the map instead when the address asks for it', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name === 'webgpu', 'The map is the same on every backend');
+  await page.goto('./?t=2026-11-23T12:00Z&view=2d');
+  await expect(page.locator('solar-map [data-body="earth"]')).toBeAttached();
+  await expect(page.locator('canvas[data-backend]')).toHaveCount(0);
+  await expect(page).toHaveURL(/view=2d/);
 });
 
 test.describe('without the 3D code', () => {
@@ -141,7 +150,7 @@ test.describe('without the 3D code', () => {
   test('stays on the map, and says why, when 3D can’t start', async ({ page }) => {
     // The 3D code fails to load, as on a device or network that can't get it.
     await page.route(/solar-scene.*\.js$/, (route) => route.abort());
-    await page.goto('./?t=2026-11-23T12:00Z&view=3d');
+    await page.goto('./?t=2026-11-23T12:00Z');
     await expect(page.getByRole('status')).toContainText(/vista 3D|3D view/);
     await expect(page.locator('solar-map')).toBeVisible();
   });
@@ -184,11 +193,6 @@ test('shows true sizes on request, keeping the spacecraft marked', async ({ page
   await expect(page.getByRole('status')).toHaveText(/True sizes|Tamaños reales/);
   // The planets shrink below a pixel; their names and the spacecraft's stay.
   await expect(page.locator('[data-label="europa-clipper"]')).toHaveCSS('visibility', 'visible');
-  // Each view keeps its own setting: the map is still on its log scale.
-  await page.getByRole('button', { name: /2D map|Mapa en 2D/ }).click();
-  await expect(
-    page.getByRole('button', { name: /Show true distances|Ver distancias reales/ }),
-  ).toBeVisible();
 });
 
 test('zooms from the tool column', async ({ page }, testInfo) => {
@@ -313,18 +317,6 @@ test('leaves a spacecraft’s model behind when it flies to another', async ({ p
   await expect(canvas).toHaveAttribute('data-model', 'juno', { timeout: 15_000 });
   // Psyche's model stays with Psyche, out of sight: only Juno's is drawn.
   await expect(canvas).toHaveAttribute('data-models', 'juno');
-});
-
-test('goes straight to the selected spacecraft when 3D opens from the map', async ({
-  page,
-}, testInfo) => {
-  test.skip(testInfo.project.name === 'webgpu', 'The map is the same on every backend');
-  await page.goto('./?t=2026-11-23T12:00Z&focus=psyche&backend=webgl2');
-  await expect(page.locator('object-card')).toBeVisible();
-  await page.getByRole('button', { name: /Vista en 3D|3D view/ }).click();
-  await expect(page.locator('canvas[data-backend]')).toHaveAttribute('data-model', 'psyche', {
-    timeout: 20_000,
-  });
 });
 
 test.describe('with its data held back', () => {
