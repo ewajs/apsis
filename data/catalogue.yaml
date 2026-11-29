@@ -1241,3 +1241,103 @@
     es: Se acerca al Sol más que Mercurio, y con cada pasada por Venus inclina su órbita un poco más para mirar los polos del Sol, que nadie había visto. En 2025 sacó las primeras fotos del polo sur.
     en: It comes closer to the Sun than Mercury, and with every pass by Venus it tilts its orbit a little more to look at the Sun's poles, which no one had ever seen. In 2025 it took the first pictures of the south pole.
   links: [https://www.esa.int/Science_Exploration/Space_Science/Solar_Orbiter]
+
+- id: near-shoemaker
+  name: NEAR Shoemaker
+  agency: NASA
+  launch: 1996-02-17
+  target: { es: el asteroide Eros, en: the asteroid Eros }
+  status: ended
+  horizons: '-93'
+  # Horizons runs to 2010, with NEAR resting on Eros from the landing on.
+  coverage: { from: 1996-02-20, to: 2001-02-28 }
+  milestones:
+    - {
+        date: 1997-06-27,
+        encounter: true,
+        es: Pasa por el asteroide Matilde,
+        en: Flies past the asteroid Mathilde,
+      }
+    - {
+        date: 1998-01-23,
+        encounter: true,
+        es: Pasa por la Tierra para tomar impulso,
+        en: Swings past Earth for a boost,
+      }
+    - {
+        date: 1998-12-23,
+        encounter: true,
+        es: 'Le falla un encendido y pasa de largo por Eros',
+        en: 'A failed engine burn sends it flying past Eros',
+      }
+    - {
+        date: 2000-02-14,
+        encounter: true,
+        es: Vuelve a Eros y es la primera nave en orbitar un asteroide,
+        en: Returns to Eros and becomes the first spacecraft to orbit an asteroid,
+      }
+    - {
+        date: 2001-02-12,
+        es: 'Se posa sobre Eros, aunque no estaba hecha para eso',
+        en: 'Touches down on Eros, though it was never built to land',
+      }
+    - { date: 2001-02-28, es: Llega su última señal, en: Its last signal arrives }
+  blurb:
+    es: La primera nave en orbitar un asteroide y en posarse sobre uno. Dio vueltas un año alrededor de Eros, sacó 160.000 fotos y terminó apoyándose con suavidad en su superficie, donde sigue.
+    en: The first spacecraft to orbit an asteroid and to land on one. It circled Eros for a year, took 160,000 pictures and ended by setting itself gently down on its surface, where it still is.
+  links: [https://science.nasa.gov/mission/near-shoemaker/]
+
+- id: stardust
+  name: Stardust
+  agency: NASA
+  launch: 1999-02-07
+  target: { es: los cometas Wild 2 y Tempel 1, en: comets Wild 2 and Tempel 1 }
+  status: ended
+  horizons: '-29'
+  coverage: { from: 1999-02-08, to: 2011-03-12 }
+  milestones:
+    - {
+        date: 2001-01-15,
+        encounter: true,
+        es: Pasa por la Tierra para tomar impulso,
+        en: Swings past Earth for a boost,
+      }
+    - {
+        date: 2002-11-02,
+        encounter: true,
+        es: Pasa por el asteroide Annefrank,
+        en: Flies past the asteroid Annefrank,
+      }
+    - {
+        date: 2004-01-02,
+        encounter: true,
+        es: Atraviesa la nube del cometa Wild 2 a 250 km y junta su polvo,
+        en: "Flies through comet Wild 2's cloud, 250 km away, catching its dust",
+      }
+    - {
+        date: 2006-01-15,
+        encounter: true,
+        es: 'Deja caer en Utah la cápsula con el polvo del cometa',
+        en: 'Drops the capsule with the comet dust in Utah',
+      }
+    - {
+        date: 2009-01-14,
+        encounter: true,
+        es: Pasa otra vez por la Tierra rumbo a Tempel 1,
+        en: Swings past Earth again on its way to Tempel 1,
+      }
+    - {
+        date: 2011-02-15,
+        encounter: true,
+        es: Visita el cometa Tempel 1 y es la primera nave en volver a un cometa,
+        en: Visits comet Tempel 1 and becomes the first spacecraft to revisit a comet,
+      }
+    - {
+        date: 2011-03-24,
+        es: Se queda sin combustible y termina la misión,
+        en: 'Runs out of fuel, ending the mission',
+      }
+  blurb:
+    es: La primera nave en traer a la Tierra polvo de un cometa. Lo atrapó en aerogel, una espuma de vidrio livianísima, al cruzar la nube del cometa Wild 2, y lo dejó caer en Utah en 2006. Después fue a ver el cometa Tempel 1.
+    en: The first spacecraft to bring comet dust back to Earth. It caught it in aerogel, a feather-light glass foam, as it flew through comet Wild 2's cloud, and dropped it in Utah in 2006. Then it went on to see comet Tempel 1.
+  links: [https://science.nasa.gov/mission/stardust/]

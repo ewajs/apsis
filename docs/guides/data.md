@@ -169,6 +169,8 @@ catalogue; the rest are checked when they join it, one pull request each.
 | Ulysses            | `-55`  | 1990-10-06 → 2050-01-01 | ended 2009-06-30, in the catalogue (8.1); drawn until then                                                 |
 | MESSENGER          | `-236` | 2004-08-03 → 2015-05-01 | ended 2015-04-30 (impact), in the catalogue (8.1)                                                          |
 | Akatsuki           | `-5`   | 2010-05-21 → 2025-08-24 | contact lost April 2024, ended 2025-09-18; in the catalogue (8.1), drawn to the last tracking (2024-04-26) |
+| NEAR Shoemaker     | `-93`  | 1996-02-19 → 2010-01-01 | ended 2001-02-28, in the catalogue (8.1); on Eros from 2001-02-12                                          |
+| Stardust           | `-29`  | 1999-02-07 → 2011-03-13 | ended 2011-03-24, in the catalogue (8.1)                                                                   |
 | MMX                | `-239` | 2026-10-19 → 2026-12-21 | launched Oct 2026; short span                                                                              |
 | Tianwen-2          | none   | not in Horizons         | joins with `horizons: null`                                                                                |
 

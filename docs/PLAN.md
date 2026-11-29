@@ -167,9 +167,12 @@ The owner's priority: models and AR first, and they should look stunning (up to 
 
 ## M8 — Everyone (v0.8.0)
 
-- [ ] **8.1 The catalogue to about 30 missions,** each fact-checked with sources:
+- [x] **8.1 The catalogue to about 30 missions,** each fact-checked with sources:
       Voyager 2, Pioneer 10 and 11, Ulysses, MESSENGER, JUICE, Lucy, Hera, Solar Orbiter,
       Hayabusa2, OSIRIS-REx/APEX and more. Parallel research, one PR per few entries.
+      Done: 15 missions (36 in all), Bennu, Ryugu and Apophis, 16 more moons, and the
+      archive back to 1972 for the Pioneers. Giotto, Mariner 10, Magellan and Viking 1
+      have no trajectory in Horizons.
 - [~] **8.1b Mission pictures.** Three or four per mission (the spacecraft, its clean
   room, its launch, its most famous picture), with credit, licence and a caption,
   in the card's story and a full-screen viewer (ADR 0017). The 21 missions first
