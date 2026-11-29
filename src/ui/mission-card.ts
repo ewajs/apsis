@@ -1,9 +1,10 @@
 import { LitElement, css, html, nothing } from 'lit';
-import { customElement, property, state } from 'lit/decorators.js';
+import { customElement, property, query, state } from 'lit/decorators.js';
 import { msg, str, updateWhenLocaleChanges } from '@lit/localize';
 import { milestonesAround, type Milestone, type Mission } from '../core/catalogue.ts';
 import type { EarthOrbitFacts, Facts } from '../core/facts.ts';
 import type { ArSize } from '../core/ar.ts';
+import type { GalleryImage } from '../core/gallery.ts';
 import type { ModelEntry } from '../core/models.ts';
 import type { ShapeEntry } from '../core/shapes.ts';
 import { lightTimeSeconds } from '../core/units.ts';
@@ -13,6 +14,8 @@ import { formatDistance, formatDuration, formatLooseDate, formatSpeed } from './
 import { glass } from './glass.ts';
 import { arSizeNotes } from './messages.ts';
 import { icons } from './icons.ts';
+import type { ImageViewer } from './image-viewer.ts';
+import './image-viewer.ts';
 
 /** What the card shows: the selection at the displayed instant. */
 export type Card = {
@@ -37,6 +40,11 @@ export type Card = {
     { facts: EarthOrbitFacts | null; periodSeconds: number; epochMs: number } | undefined;
   /** The displayed instant, UTC ms: which milestones are past. */
   instantMs: number;
+  /**
+   * A mission's pictures (ADR 0017), `file` and `thumb` as URLs: thumbnails in its story,
+   * each opening the viewer.
+   */
+  gallery?: GalleryImage[] | undefined;
   /** Its 3D model, if it has one: the close-up button and the credit. */
   model?: ModelEntry | undefined;
   /** An irregular body's real shape, if it has one: its credit. */
@@ -55,8 +63,9 @@ export type Card = {
 /**
  * @component The card for the selection: what it is, how far it is from the Sun and
  * from Earth, how long a signal takes, how fast it goes, and for a mission its last
- * and next milestones, what it's for and where to read more. Top left on wide
- * screens; above the time dock on phones, with the mission's story behind "More".
+ * and next milestones, what it's for, its pictures and where to read more. Top left on
+ * wide screens; above the time dock on phones, with the mission's story behind "More"
+ * (its thumbnails load only once that opens). A thumbnail opens `image-viewer`.
  *
  * Properties: `card` (see `Card`).
  * Events: `body-select` with `null` when closed (closing clears the selection);
@@ -75,6 +84,7 @@ export class MissionCard extends LitElement {
    * what it describes; the selection stays. Going close up folds it.
    */
   @state() private folded = false;
+  @query('image-viewer') private viewer!: ImageViewer;
 
   constructor() {
     super();
@@ -255,6 +265,31 @@ export class MissionCard extends LitElement {
         margin: 10px 0 0;
         padding: 0;
         list-style: none;
+      }
+      /* Thumbnails, four to a row, square; lazy, so a phone fetches them only once the
+         story shows. */
+      .story .gallery {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 6px;
+        margin-top: 12px;
+      }
+      .gallery button {
+        display: block;
+        width: 100%;
+        aspect-ratio: 1;
+        padding: 0;
+        border: 0;
+        border-radius: calc(var(--radius) / 2);
+        overflow: hidden;
+        background: var(--glass-press);
+        cursor: pointer;
+      }
+      .gallery img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
       }
       a {
         color: var(--color-craft);
@@ -444,6 +479,7 @@ export class MissionCard extends LitElement {
               </button>
               <div id="story" class="story ${this.expanded ? 'open' : ''}">
                 <p>${localized(mission.blurb)}</p>
+                ${card.gallery ? this.#gallery(card.gallery) : nothing}
                 <ul>
                   ${mission.links.map(
                     (link) =>
@@ -459,6 +495,28 @@ export class MissionCard extends LitElement {
           : nothing
       }
     </article>`;
+  }
+
+  /** The mission's thumbnails, each opening the viewer at its picture. */
+  #gallery(images: GalleryImage[]) {
+    return html`<ul class="gallery" aria-label=${msg('Imágenes', { id: 'card-gallery' })}>
+        ${images.map(
+          (image, i) =>
+            html`<li>
+              <button type="button" @click=${() => this.viewer.open(i)}>
+                <img
+                  src=${image.thumb}
+                  alt=${localized(image.caption)}
+                  width="320"
+                  height="320"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </button>
+            </li>`,
+        )}
+      </ul>
+      <image-viewer .images=${images}></image-viewer>`;
   }
 
   /** Where a satellite's position comes from, and how far to trust it (ADR 0016). */

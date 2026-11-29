@@ -1,0 +1,573 @@
+# The missions' photo galleries (ADR 0017, docs/guides/gallery.md): `npm run gallery`
+# builds public/gallery/ from this list. Per mission (catalogue id), 3 or 4 pictures in
+# the order shown: the page that states each one's credit and licence, a direct download
+# of the original, the credit as the source asks, the licence, and a caption in both
+# languages (also its alternative text).
+#
+# Licences: NASA's images carry no copyright ("Public domain"); ESA's only where the
+# page says CC BY-SA 3.0 IGO; ESA/Webb's and ESA/Hubble's are CC BY 4.0. Anything else
+# is refused (src/core/gallery.ts). Tiangong and Hope have none: no source we found
+# states terms that allow it.
+
+juno:
+  - page: https://images.nasa.gov/details/PIA20704
+    url: 'https://images-assets.nasa.gov/image/PIA20704/PIA20704~orig.jpg'
+    credit: NASA/JPL-Caltech
+    licence: Public domain
+    caption:
+      es: 'Juno sobre Júpiter, con sus tres paneles solares desplegados (ilustración).'
+      en: "Juno over Jupiter, its three solar arrays unfolded (artist's concept)."
+  - page: https://images.nasa.gov/details/KSC-2011-3835
+    url: 'https://images-assets.nasa.gov/image/KSC-2011-3835/KSC-2011-3835~orig.jpg'
+    credit: NASA/Jack Pfaller
+    licence: Public domain
+    caption:
+      es: 'Prueba de iluminación de los paneles solares de Juno en un cuarto limpio de Florida, mayo de 2011.'
+      en: "Lighting test of Juno's solar arrays in a Florida clean room, May 2011."
+  - page: https://images.nasa.gov/details/201108050007HQ
+    url: 'https://images-assets.nasa.gov/image/201108050007HQ/201108050007HQ~large.jpg'
+    credit: NASA/Bill Ingalls
+    licence: Public domain
+    caption:
+      es: 'Despega el Atlas V con Juno desde Cabo Cañaveral, el 5 de agosto de 2011.'
+      en: 'An Atlas V lifts off with Juno from Cape Canaveral, 5 August 2011.'
+  - page: https://images.nasa.gov/details/PIA21380
+    url: 'https://images-assets.nasa.gov/image/PIA21380/PIA21380~orig.jpg'
+    credit: NASA/JPL-Caltech/SwRI/MSSS
+    licence: Public domain
+    caption:
+      es: 'El polo sur de Júpiter y sus ciclones, vistos por JunoCam el 2 de febrero de 2017.'
+      en: "Jupiter's south pole and its cyclones, seen by JunoCam on 2 February 2017."
+
+europa-clipper:
+  - page: https://images.nasa.gov/details/PIA26442
+    url: 'https://images-assets.nasa.gov/image/PIA26442/PIA26442~orig.jpg'
+    credit: NASA/JPL-Caltech
+    licence: Public domain
+    caption:
+      es: 'Europa Clipper ante Júpiter y Europa, la luna que va a estudiar (ilustración).'
+      en: "Europa Clipper with Jupiter and Europa, the moon it will study (artist's concept)."
+  - page: https://images.nasa.gov/details/PIA25957
+    url: 'https://images-assets.nasa.gov/image/PIA25957/PIA25957~orig.jpg'
+    credit: NASA/JPL-Caltech
+    licence: Public domain
+    caption:
+      es: 'Su antena de alta ganancia, de 3 m, recién instalada en el JPL, 2023.'
+      en: 'Its 3 m high-gain antenna, just installed at JPL, 2023.'
+  - page: https://images.nasa.gov/details/PIA26066
+    url: 'https://images-assets.nasa.gov/image/PIA26066/PIA26066~orig.jpg'
+    credit: NASA/Frank Michaux
+    licence: Public domain
+    caption:
+      es: 'Prueba de un panel solar en el Centro Espacial Kennedy: cada ala mide unos 14 m, 2024.'
+      en: 'Testing a solar array at Kennedy Space Center: each wing is about 14 m long, 2024.'
+  - page: https://images.nasa.gov/details/KSC-20241014-PH-KLS01_0060
+    url: 'https://images-assets.nasa.gov/image/KSC-20241014-PH-KLS01_0060/KSC-20241014-PH-KLS01_0060~orig.JPG'
+    credit: NASA/Kim Shiflett
+    licence: Public domain
+    caption:
+      es: 'Despega el Falcon Heavy con Europa Clipper desde el Centro Espacial Kennedy, el 14 de octubre de 2024.'
+      en: 'A Falcon Heavy lifts off with Europa Clipper from Kennedy Space Center, 14 October 2024.'
+
+psyche:
+  - page: https://images.nasa.gov/details/PIA23875
+    url: 'https://images-assets.nasa.gov/image/PIA23875/PIA23875~orig.jpg'
+    credit: NASA/JPL-Caltech/ASU
+    licence: Public domain
+    caption:
+      es: 'La nave Psyche, con sus paneles solares en cruz (ilustración).'
+      en: "The Psyche spacecraft, with its cross-shaped solar arrays (artist's concept)."
+  - page: https://images.nasa.gov/details/PIA25135
+    url: 'https://images-assets.nasa.gov/image/PIA25135/PIA25135~orig.jpg'
+    credit: NASA/JPL-Caltech
+    licence: Public domain
+    caption:
+      es: 'Uno de sus paneles solares, desplegado en una prueba en el JPL, 2022.'
+      en: 'One of its solar arrays, unfolded in a test at JPL, 2022.'
+  - page: https://images.nasa.gov/details/KSC-20230626-PH-FMX01_0087
+    url: 'https://images-assets.nasa.gov/image/KSC-20230626-PH-FMX01_0087/KSC-20230626-PH-FMX01_0087~orig.JPG'
+    credit: NASA/Frank Michaux
+    licence: Public domain
+    caption:
+      es: 'Psyche en un cuarto limpio de Florida, antes del lanzamiento, junio de 2023.'
+      en: 'Psyche in a Florida clean room before launch, June 2023.'
+  - page: https://images.nasa.gov/details/NHQ202310130003
+    url: 'https://images-assets.nasa.gov/image/NHQ202310130003/NHQ202310130003~orig.jpg'
+    credit: NASA/Aubrey Gemignani
+    licence: Public domain
+    caption:
+      es: 'Despega el Falcon Heavy con Psyche desde el Centro Espacial Kennedy, el 13 de octubre de 2023.'
+      en: 'A Falcon Heavy lifts off with Psyche from Kennedy Space Center, 13 October 2023.'
+
+parker-solar-probe:
+  - page: https://images.nasa.gov/details/KSC-20180419-PH_KLS01_0047
+    url: 'https://images-assets.nasa.gov/image/KSC-20180419-PH_KLS01_0047/KSC-20180419-PH_KLS01_0047~orig.JPG'
+    credit: NASA/Kim Shiflett
+    licence: Public domain
+    caption:
+      es: 'Parker en un cuarto limpio de Florida, durante una prueba de sus antenas, abril de 2018.'
+      en: 'Parker in a Florida clean room during a test of its antennas, April 2018.'
+  - page: https://images.nasa.gov/details/KSC-20180627-PH_GEB01_0043
+    url: 'https://images-assets.nasa.gov/image/KSC-20180627-PH_GEB01_0043/KSC-20180627-PH_GEB01_0043~orig.JPG'
+    credit: NASA/Glenn Benson
+    licence: Public domain
+    caption:
+      es: 'Su escudo térmico, de 2,4 m, a punto de montarse en la nave, junio de 2018.'
+      en: 'Its 2.4 m heat shield about to be fitted to the spacecraft, June 2018.'
+  - page: https://images.nasa.gov/details/NHQ201808120017
+    url: 'https://images-assets.nasa.gov/image/NHQ201808120017/NHQ201808120017~large.jpg'
+    credit: NASA/Bill Ingalls
+    licence: Public domain
+    caption:
+      es: Despega el Delta IV Heavy con Parker antes del amanecer del 12 de agosto de 2018.
+      en: A Delta IV Heavy lifts off with Parker before dawn on 12 August 2018.
+  - page: https://images.nasa.gov/details/NHQ201808120010
+    url: 'https://images-assets.nasa.gov/image/NHQ201808120010/NHQ201808120010~large.jpg'
+    credit: NASA/Bill Ingalls
+    licence: Public domain
+    caption:
+      es: 'La estela del lanzamiento sobre Cabo Cañaveral, en una foto de exposición larga.'
+      en: "The launch's trail over Cape Canaveral, in a long exposure."
+
+voyager-1:
+  - page: https://images.nasa.gov/details/PIA04495
+    url: 'https://images-assets.nasa.gov/image/PIA04495/PIA04495~orig.jpg'
+    credit: NASA/JPL
+    licence: Public domain
+    caption:
+      es: 'Una Voyager, con su antena de 3,7 m apuntada a la Tierra (ilustración).'
+      en: "A Voyager spacecraft, its 3.7 m antenna pointed at Earth (artist's concept)."
+  - page: https://images.nasa.gov/details/PIA21747
+    url: 'https://images-assets.nasa.gov/image/PIA21747/PIA21747~orig.jpg'
+    credit: NASA/JPL-Caltech/KSC
+    licence: Public domain
+    caption:
+      es: 'Despega el Titan IIIE con Voyager 1 desde Cabo Cañaveral, el 5 de septiembre de 1977.'
+      en: 'A Titan IIIE lifts off with Voyager 1 from Cape Canaveral, 5 September 1977.'
+  - page: https://images.nasa.gov/details/PIA00065
+    url: 'https://images-assets.nasa.gov/image/PIA00065/PIA00065~orig.jpg'
+    credit: NASA/JPL
+    licence: Public domain
+    caption:
+      es: 'La Gran Mancha Roja de Júpiter, fotografiada por Voyager 1 en 1979.'
+      en: "Jupiter's Great Red Spot, photographed by Voyager 1 in 1979."
+  - page: https://images.nasa.gov/details/PIA23645
+    url: 'https://images-assets.nasa.gov/image/PIA23645/PIA23645~orig.jpg'
+    credit: NASA/JPL-Caltech
+    licence: Public domain
+    caption:
+      es: 'El «punto azul pálido»: la Tierra a 6000 millones de km, el 14 de febrero de 1990 (procesada de nuevo en 2020).'
+      en: "The 'Pale Blue Dot': Earth from 6 billion km on 14 February 1990 (reprocessed in 2020)."
+
+new-horizons:
+  - page: https://images.nasa.gov/details/PIA10075
+    url: 'https://images-assets.nasa.gov/image/PIA10075/PIA10075~orig.jpg'
+    credit: NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute
+    licence: Public domain
+    caption:
+      es: New Horizons ante Plutón y Caronte (ilustración).
+      en: "New Horizons at Pluto and Charon (artist's concept)."
+  - page: https://images.nasa.gov/details/KSC-06pd0102
+    url: 'https://images-assets.nasa.gov/image/KSC-06pd0102/KSC-06pd0102~orig.jpg'
+    credit: NASA/KSC
+    licence: Public domain
+    caption:
+      es: 'Despega el Atlas V con New Horizons desde Cabo Cañaveral, el 19 de enero de 2006.'
+      en: 'An Atlas V lifts off with New Horizons from Cape Canaveral, 19 January 2006.'
+  - page: https://images.nasa.gov/details/PIA19952
+    url: 'https://images-assets.nasa.gov/image/PIA19952/PIA19952~orig.jpg'
+    credit: NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute
+    licence: Public domain
+    caption:
+      es: 'Plutón en colores realzados, con el «corazón» de Tombaugh Regio, julio de 2015.'
+      en: "Pluto in enhanced colour, with the 'heart' of Tombaugh Regio, July 2015."
+  - page: https://images.nasa.gov/details/PIA19948
+    url: 'https://images-assets.nasa.gov/image/PIA19948/PIA19948~orig.jpg'
+    credit: NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute
+    licence: Public domain
+    caption:
+      es: 'Montañas, llanuras heladas y capas de bruma de Plutón a contraluz, 15 minutos después del máximo acercamiento.'
+      en: "Pluto's mountains, icy plains and layers of haze, backlit, 15 minutes after closest approach."
+
+bepicolombo:
+  - page: https://www.esa.int/media/about-us/directorates/science/bepicolombo/bepicolombo-entering-orbit-around-mercury-artist-impression
+    url: 'https://media.esa.int/global/public/common/image/2026/11/bepicolombo-mercury-orbit-insertion-020.jpg?dl'
+    credit: ESA/ATG Europe
+    licence: CC BY-SA 3.0 IGO
+    caption:
+      es: BepiColombo entra en órbita de Mercurio (ilustración).
+      en: "BepiColombo entering orbit around Mercury (artist's impression)."
+  - page: https://www.esa.int/media/bepicolombo-stack-en-201511
+    url: 'https://media.esa.int/legacy/web/images/esa_multimedia/images/2017/04/bepicolombo_stack2/17052738-2-eng-GB/BepiColombo_stack.jpg?dl'
+    credit: ESA–C. Carreau
+    licence: CC BY-SA 3.0 IGO
+    caption:
+      es: 'Los tres módulos apilados en el centro de pruebas de la ESA, julio de 2017; el cono de la derecha protege a Mio.'
+      en: "The three modules stacked at ESA's test centre, July 2017; the cone on the right shields Mio."
+  - page: https://www.esa.int/media/bepicolombo-meets-mercury
+    url: 'https://media.esa.int/legacy/web/images/esa_multimedia/images/2021/10/bepicolombo_meets_mercury/23493061-1-eng-GB/BepiColombo_meets_Mercury.png?dl'
+    credit: ESA/BepiColombo/MTM
+    licence: CC BY-SA 3.0 IGO
+    caption:
+      es: 'Mercurio desde una cámara de la propia nave, en su primer sobrevuelo, el 1 de octubre de 2021.'
+      en: "Mercury from one of the spacecraft's own cameras on its first flyby, 1 October 2021."
+  - page: https://www.esa.int/media/bepicolombo-hugs-mercury
+    url: 'https://media.esa.int/legacy/web/images/esa_multimedia/images/2023/06/bepicolombo_hugs_mercury/24939493-1-eng-GB/BepiColombo_hugs_Mercury.png?dl'
+    credit: ESA/BepiColombo/MTM
+    licence: CC BY-SA 3.0 IGO
+    caption:
+      es: 'Mercurio junto a la nave en el tercer sobrevuelo, el 19 de junio de 2023.'
+      en: 'Mercury beside the spacecraft on the third flyby, 19 June 2023.'
+
+jwst:
+  - page: https://esawebb.org/images/ann2204a/
+    url: 'https://cdn.esawebb.org/archives/images/large/ann2204a.jpg'
+    credit: 'NASA-GSFC, Adriana M. Gutierrez (CI Lab)'
+    licence: CC BY 4.0
+    caption:
+      es: 'Webb desplegado: el espejo de 6,5 m sobre un parasol del tamaño de una cancha de tenis (ilustración).'
+      en: "Webb fully deployed: its 6.5 m mirror above a sunshield the size of a tennis court (artist's impression)."
+  - page: https://esawebb.org/images/Webb_Northrop_Grumman_a/
+    url: 'https://cdn.esawebb.org/archives/images/publicationjpg/Webb_Northrop_Grumman_a.jpg'
+    credit: NASA/Chris Gunn
+    licence: CC BY 4.0
+    caption:
+      es: 'Webb con el parasol y el espejo desplegados, en el cuarto limpio de Northrop Grumman, California.'
+      en: "Webb with its sunshield and mirror deployed in Northrop Grumman's clean room, California."
+  - page: https://images.nasa.gov/details/NHQ202112250022
+    url: 'https://images-assets.nasa.gov/image/NHQ202112250022/NHQ202112250022~orig.jpg'
+    credit: NASA/Chris Gunn
+    licence: Public domain
+    caption:
+      es: 'Despega el Ariane 5 con Webb desde Kourou, Guayana Francesa, el 25 de diciembre de 2021.'
+      en: 'An Ariane 5 lifts off with Webb from Kourou, French Guiana, 25 December 2021.'
+  - page: https://esawebb.org/images/weic2205a/
+    url: 'https://cdn.esawebb.org/archives/images/publicationjpg/weic2205a.jpg'
+    credit: 'NASA, ESA, CSA, and STScI'
+    licence: CC BY 4.0
+    caption:
+      es: 'Los «acantilados cósmicos» de la nebulosa de Carina, una de las primeras imágenes de Webb, julio de 2022.'
+      en: "The 'Cosmic Cliffs' of the Carina Nebula, one of Webb's first images, July 2022."
+
+iss:
+  - page: https://images.nasa.gov/details/sts088-703-019
+    url: 'https://images-assets.nasa.gov/image/sts088-703-019/sts088-703-019~orig.jpg'
+    credit: NASA
+    licence: Public domain
+    caption:
+      es: 'El comienzo de la estación: Zarya y Unity, los dos primeros módulos, unidos en diciembre de 1998.'
+      en: 'Where the station began: Zarya and Unity, its first two modules, joined in December 1998.'
+  - page: https://images.nasa.gov/details/s134e010593
+    url: 'https://images-assets.nasa.gov/image/s134e010593/s134e010593~orig.jpg'
+    credit: NASA
+    licence: Public domain
+    caption:
+      es: 'La estación vista desde el transbordador Endeavour al alejarse, mayo de 2011.'
+      en: 'The station seen from the departing Space Shuttle Endeavour, May 2011.'
+  - page: https://images.nasa.gov/details/iss066e081311
+    url: 'https://images-assets.nasa.gov/image/iss066e081311/iss066e081311~orig.jpg'
+    credit: NASA
+    licence: Public domain
+    caption:
+      es: 'La estación desde la cápsula Crew Dragon, sobre la Tierra, noviembre de 2021.'
+      en: 'The station from a Crew Dragon capsule, above Earth, November 2021.'
+  - page: https://images.nasa.gov/details/s134e011413
+    url: 'https://images-assets.nasa.gov/image/s134e011413/s134e011413~orig.jpg'
+    credit: NASA
+    licence: Public domain
+    caption:
+      es: 'La estación a contraluz, con el Sol entre sus paneles solares, 2011.'
+      en: 'The station against the light, the Sun between its solar arrays, 2011.'
+
+hubble:
+  - page: https://images.nasa.gov/details/S90-44867
+    url: 'https://images-assets.nasa.gov/image/S90-44867/S90-44867~orig.jpg'
+    credit: NASA
+    licence: Public domain
+    caption:
+      es: 'Despega el transbordador Discovery con Hubble, el 24 de abril de 1990.'
+      en: 'Space Shuttle Discovery lifts off with Hubble, 24 April 1990.'
+  - page: https://images.nasa.gov/details/s31-10-019
+    url: 'https://images-assets.nasa.gov/image/s31-10-019/s31-10-019~orig.jpg'
+    credit: NASA
+    licence: Public domain
+    caption:
+      es: 'Hubble, en el brazo robótico de Discovery, antes de quedar libre en órbita, abril de 1990.'
+      en: "Hubble on Discovery's robotic arm before its release into orbit, April 1990."
+  - page: https://images.nasa.gov/details/s125e012033
+    url: 'https://images-assets.nasa.gov/image/s125e012033/s125e012033~orig.jpg'
+    credit: NASA
+    licence: Public domain
+    caption:
+      es: 'Hubble tras su último servicio, recién liberado desde Atlantis, mayo de 2009.'
+      en: 'Hubble after its last servicing, just released from Atlantis, May 2009.'
+  - page: https://esahubble.org/images/heic1501a/
+    url: 'https://cdn.esahubble.org/archives/images/publicationjpg/heic1501a.jpg'
+    credit: 'NASA, ESA/Hubble and the Hubble Heritage Team'
+    licence: CC BY 4.0
+    caption:
+      es: 'Los «pilares de la creación», en la nebulosa del Águila, en la versión de 2014.'
+      en: "The 'Pillars of Creation' in the Eagle Nebula, in the 2014 version."
+
+mro:
+  - page: https://images.nasa.gov/details/PIA04916
+    url: 'https://images-assets.nasa.gov/image/PIA04916/PIA04916~orig.jpg'
+    credit: NASA/JPL
+    licence: Public domain
+    caption:
+      es: 'MRO sobre Marte, con su antena de 3 m (ilustración).'
+      en: "MRO over Mars, with its 3 m antenna (artist's concept)."
+  - page: https://images.nasa.gov/details/05pd0859
+    url: 'https://images-assets.nasa.gov/image/05pd0859/05pd0859~orig.jpg'
+    credit: NASA/KSC
+    licence: Public domain
+    caption:
+      es: 'MRO en un cuarto limpio de Florida, antes del lanzamiento, mayo de 2005.'
+      en: 'MRO in a Florida clean room before launch, May 2005.'
+  - page: https://images.nasa.gov/details/PIA04143
+    url: 'https://images-assets.nasa.gov/image/PIA04143/PIA04143~orig.jpg'
+    credit: NASA/JPL/KSC/Lockheed Martin Space Systems
+    licence: Public domain
+    caption:
+      es: 'Despega el Atlas V con MRO desde Cabo Cañaveral, el 12 de agosto de 2005.'
+      en: 'An Atlas V lifts off with MRO from Cape Canaveral, 12 August 2005.'
+  - page: https://images.nasa.gov/details/PIA10368
+    url: 'https://images-assets.nasa.gov/image/PIA10368/PIA10368~orig.jpg'
+    credit: NASA/JPL-Caltech/University of Arizona
+    licence: Public domain
+    caption:
+      es: 'Fobos, la luna de Marte, a 6800 km de la cámara HiRISE de MRO, 2008.'
+      en: "Phobos, Mars's moon, from 6,800 km by MRO's HiRISE camera, 2008."
+
+maven:
+  - page: https://images.nasa.gov/details/PIA17487
+    url: 'https://images-assets.nasa.gov/image/PIA17487/PIA17487~orig.jpg'
+    credit: NASA/GSFC
+    licence: Public domain
+    caption:
+      es: MAVEN sobre Marte (ilustración).
+      en: "MAVEN over Mars (artist's concept)."
+  - page: https://images.nasa.gov/details/KSC-2013-3205
+    url: 'https://images-assets.nasa.gov/image/KSC-2013-3205/KSC-2013-3205~orig.jpg'
+    credit: NASA/Tim Jacobs
+    licence: Public domain
+    caption:
+      es: 'Ingenieros revisan MAVEN en el Centro Espacial Kennedy, 2013.'
+      en: 'Engineers check MAVEN at Kennedy Space Center, 2013.'
+  - page: https://images.nasa.gov/details/201311180003HQ
+    url: 'https://images-assets.nasa.gov/image/201311180003HQ/201311180003HQ~large.jpg'
+    credit: NASA/Bill Ingalls
+    licence: Public domain
+    caption:
+      es: 'Despega el Atlas V con MAVEN desde Cabo Cañaveral, el 18 de noviembre de 2013.'
+      en: 'An Atlas V lifts off with MAVEN from Cape Canaveral, 18 November 2013.'
+  - page: https://images.nasa.gov/details/PIA26304
+    url: 'https://images-assets.nasa.gov/image/PIA26304/PIA26304~orig.jpg'
+    credit: NASA/University of Colorado/LASP
+    licence: Public domain
+    caption:
+      es: 'Auroras en el lado nocturno de Marte (en violeta) durante la tormenta solar de mayo de 2024, vistas por MAVEN.'
+      en: "Auroras on Mars's night side (in purple) during the solar storm of May 2024, seen by MAVEN."
+
+mars-express:
+  - page: https://www.esa.int/media/mars-express-en-209341
+    url: 'https://media.esa.int/legacy/web/images/esa_multimedia/images/2018/04/mars_express/17447281-1-eng-GB/Mars_Express.jpg?dl'
+    credit: 'Spacecraft image credit: ESA/ATG medialab; Mars: ESA/DLR/FU Berlin'
+    licence: CC BY-SA 3.0 IGO
+    caption:
+      es: Mars Express sobre Marte (ilustración).
+      en: "Mars Express over Mars (artist's impression)."
+  - page: https://www.esa.int/media/perspective-view-of-korolev-crater
+    url: 'https://media.esa.int/legacy/web/images/esa_multimedia/images/2018/12/perspective_view_of_korolev_crater/18938178-1-eng-GB/Perspective_view_of_Korolev_crater.jpg?dl'
+    credit: ESA/DLR/FU Berlin
+    licence: CC BY-SA 3.0 IGO
+    caption:
+      es: 'El cráter Korolev, lleno de hielo, en perspectiva, a partir de la cámara HRSC de Mars Express.'
+      en: "Korolev crater, filled with ice, in perspective, from Mars Express's HRSC camera."
+  - page: https://www.esa.int/media/the-red-planet-in-natural-colour
+    url: 'https://media.esa.int/legacy/web/images/esa_multimedia/images/2023/05/the_red_planet_in_natural_colour/24894506-1-eng-GB/The_Red_Planet_in_natural_colour.jpg?dl'
+    credit: ESA/DLR/FU Berlin/G. Michael
+    licence: CC BY-SA 3.0 IGO
+    caption:
+      es: 'Marte en colores naturales sobre los Valles Marineris, un mosaico de 20 años de HRSC, 2023.'
+      en: 'Mars in natural colour above Valles Marineris, a mosaic of 20 years of HRSC, 2023.'
+  - page: https://www.esa.int/media/mars-express-hrsc-image-of-phobos-taken-on-7-march-2010
+    url: 'https://media.esa.int/legacy/web/images/esa_multimedia/images/2010/03/mars_express_hrsc_image_of_phobos_taken_on_7_march_2010/10254169-2-eng-GB/Mars_Express_HRSC_image_of_Phobos_taken_on_7_March_2010.jpg?dl'
+    credit: ESA/DLR/FU Berlin (G. Neukum)
+    licence: CC BY-SA 3.0 IGO
+    caption:
+      es: 'Fobos, fotografiado por Mars Express el 7 de marzo de 2010.'
+      en: 'Phobos, photographed by Mars Express on 7 March 2010.'
+
+exomars-tgo:
+  - page: https://www.esa.int/media/exomars-2016-tgo-enters-orbit-en-375960
+    url: 'https://media.esa.int/legacy/web/images/esa_multimedia/images/2016/02/exomars_2016_tgo_enters_orbit/15822083-1-eng-GB/ExoMars_2016_TGO_enters_orbit.jpg?dl'
+    credit: ESA/ATG medialab
+    licence: CC BY-SA 3.0 IGO
+    caption:
+      es: 'TGO frena para entrar en órbita de Marte, en octubre de 2016 (ilustración).'
+      en: "TGO braking into orbit around Mars, October 2016 (artist's impression)."
+  - page: https://www.esa.int/media/at-the-rim-of-a-crater
+    url: 'https://media.esa.int/legacy/web/images/esa_multimedia/images/2021/02/at_the_rim_of_a_crater/23141530-1-eng-GB/At_the_rim_of_a_crater.png?dl'
+    credit: ESA/Roscosmos/CaSSIS
+    licence: CC BY-SA 3.0 IGO
+    caption:
+      es: 'La pared de un cráter al norte de la cuenca Hellas, en los colores de la cámara CaSSIS, 2021.'
+      en: "A crater wall north of the Hellas basin, in the CaSSIS camera's colours, 2021."
+  - page: https://www.esa.int/media/ice-filled-crater
+    url: 'https://media.esa.int/legacy/web/images/esa_multimedia/images/2019/12/ice-filled_crater/21533921-1-eng-GB/Ice-filled_crater.jpg?dl'
+    credit: ESA/Roscosmos/CaSSIS
+    licence: CC BY-SA 3.0 IGO
+    caption:
+      es: 'Un cráter de 7 km con hielo, en el norte de Marte, a primera hora de la mañana, octubre de 2019.'
+      en: "A 7 km crater holding ice in Mars's far north, early in the morning, October 2019."
+
+mars-odyssey:
+  - page: https://images.nasa.gov/details/PIA04244
+    url: 'https://images-assets.nasa.gov/image/PIA04244/PIA04244~orig.jpg'
+    credit: NASA/JPL
+    licence: Public domain
+    caption:
+      es: Mars Odyssey sobre Marte (ilustración).
+      en: "Mars Odyssey over Mars (artist's concept)."
+  - page: https://images.nasa.gov/details/KSC01pp0600
+    url: 'https://images-assets.nasa.gov/image/KSC01pp0600/KSC01pp0600~orig.JPG'
+    credit: NASA/KSC
+    licence: Public domain
+    caption:
+      es: 'Mars Odyssey en preparación en el Centro Espacial Kennedy, 2001.'
+      en: 'Mars Odyssey being prepared at Kennedy Space Center, 2001.'
+  - page: https://images.nasa.gov/details/KSC-01pp0743
+    url: 'https://images-assets.nasa.gov/image/KSC-01pp0743/KSC-01pp0743~orig.JPG'
+    credit: NASA/KSC
+    licence: Public domain
+    caption:
+      es: 'Despega el Delta II con Mars Odyssey desde Cabo Cañaveral, el 7 de abril de 2001.'
+      en: 'A Delta II lifts off with Mars Odyssey from Cape Canaveral, 7 April 2001.'
+  - page: https://images.nasa.gov/details/PIA26203
+    url: 'https://images-assets.nasa.gov/image/PIA26203/PIA26203~orig.jpg'
+    credit: NASA/JPL-Caltech/ASU
+    licence: Public domain
+    caption:
+      es: 'El horizonte de Marte por la cámara THEMIS, como ven el de la Tierra desde la estación espacial, 2023.'
+      en: "Mars's horizon by the THEMIS camera, the way astronauts see Earth's from the space station, 2023."
+
+cassini:
+  - page: https://images.nasa.gov/details/PIA03883
+    url: 'https://images-assets.nasa.gov/image/PIA03883/PIA03883~orig.jpg'
+    credit: NASA/JPL
+    licence: Public domain
+    caption:
+      es: 'Cassini al llegar a Saturno, en 2004 (ilustración).'
+      en: "Cassini arriving at Saturn in 2004 (artist's concept)."
+  - page: https://images.nasa.gov/details/PIA04603
+    url: 'https://images-assets.nasa.gov/image/PIA04603/PIA04603~orig.jpg'
+    credit: NASA/JPL
+    licence: Public domain
+    caption:
+      es: Cassini en una sala de armado del JPL.
+      en: Cassini in an assembly room at JPL.
+  - page: https://images.nasa.gov/details/PIA01050
+    url: 'https://images-assets.nasa.gov/image/PIA01050/PIA01050~orig.jpg'
+    credit: NASA/JPL/KSC
+    licence: Public domain
+    caption:
+      es: 'Despega el Titan IVB con Cassini y Huygens, el 15 de octubre de 1997.'
+      en: 'A Titan IVB lifts off with Cassini and Huygens, 15 October 1997.'
+  - page: https://images.nasa.gov/details/PIA17172
+    url: 'https://images-assets.nasa.gov/image/PIA17172/PIA17172~orig.jpg'
+    credit: NASA/JPL-Caltech/SSI
+    licence: Public domain
+    caption:
+      es: '«El día que la Tierra sonrió»: Saturno a contraluz el 19 de julio de 2013; la Tierra es el punto azul abajo a la derecha.'
+      en: "'The Day the Earth Smiled': Saturn backlit on 19 July 2013; Earth is the blue dot at lower right."
+
+galileo:
+  - page: https://images.nasa.gov/details/PIA18176
+    url: 'https://images-assets.nasa.gov/image/PIA18176/PIA18176~orig.jpg'
+    credit: NASA
+    licence: Public domain
+    caption:
+      es: Galileo frente a Ío y Júpiter (ilustración).
+      en: "Galileo at Io and Jupiter (artist's concept)."
+  - page: https://images.nasa.gov/details/s34-s-025
+    url: 'https://images-assets.nasa.gov/image/s34-s-025/s34-s-025~orig.jpg'
+    credit: NASA
+    licence: Public domain
+    caption:
+      es: 'Despega el transbordador Atlantis con Galileo, el 18 de octubre de 1989.'
+      en: 'Space Shuttle Atlantis lifts off with Galileo, 18 October 1989.'
+  - page: https://images.nasa.gov/details/s34-71-000ak
+    url: 'https://images-assets.nasa.gov/image/s34-71-000ak/s34-71-000ak~orig.jpg'
+    credit: NASA
+    licence: Public domain
+    caption:
+      es: 'Galileo, sobre su etapa impulsora, sale de la bodega de Atlantis en órbita.'
+      en: "Galileo, on its booster stage, rises from Atlantis's payload bay in orbit."
+  - page: https://images.nasa.gov/details/PIA19048
+    url: 'https://images-assets.nasa.gov/image/PIA19048/PIA19048~orig.jpg'
+    credit: NASA/JPL-Caltech/SETI Institute
+    licence: Public domain
+    caption:
+      es: 'Europa, la luna helada de Júpiter, en un mosaico de Galileo procesado de nuevo en 2014.'
+      en: "Europa, Jupiter's icy moon, in a Galileo mosaic reprocessed in 2014."
+
+rosetta:
+  - page: https://www.esa.int/media/philae-separation-en-375373
+    url: 'https://media.esa.int/legacy/web/images/esa_multimedia/images/2014/02/philae_separation/14277274-1-eng-GB/Philae_separation.jpg?dl'
+    credit: ESA/ATG medialab
+    licence: CC BY-SA 3.0 IGO
+    caption:
+      es: 'Rosetta suelta a Philae sobre el cometa, en noviembre de 2014 (ilustración).'
+      en: "Rosetta releasing Philae over the comet, November 2014 (artist's impression)."
+  - page: https://www.esa.int/media/philae-touchdown-en-375379
+    url: 'https://media.esa.int/legacy/web/images/esa_multimedia/images/2014/02/philae_touchdown/14277344-1-eng-GB/Philae_touchdown.jpg?dl'
+    credit: ESA/ATG medialab
+    licence: CC BY-SA 3.0 IGO
+    caption:
+      es: Philae posado en el cometa (ilustración).
+      en: "Philae on the comet's surface (artist's impression)."
+  - page: https://www.esa.int/media/rosetta-s-comet
+    url: 'https://media.esa.int/legacy/web/images/esa_multimedia/images/2015/09/rosetta_s_comet/15624734-1-eng-GB/Rosetta_s_comet.jpg?dl'
+    credit: ESA/Rosetta/Navcam
+    licence: CC BY-SA 3.0 IGO
+    caption:
+      es: 'El cometa 67P/Churyumov–Gerasimenko a 63 km, por la cámara de navegación de Rosetta, agosto de 2014.'
+      en: "Comet 67P/Churyumov–Gerasimenko from 63 km, by Rosetta's navigation camera, August 2014."
+  - page: https://www.esa.int/media/comet-cliffs
+    url: 'https://media.esa.int/legacy/web/images/esa_multimedia/images/2016/07/comet_cliffs/16066186-1-eng-GB/Comet_cliffs.jpg?dl'
+    credit: ESA/Rosetta/NavCam
+    licence: CC BY-SA 3.0 IGO
+    caption:
+      es: 'Acantilados del cometa 67P, por la cámara de navegación de Rosetta.'
+      en: "Cliffs on comet 67P, by Rosetta's navigation camera."
+
+dawn:
+  - page: https://images.nasa.gov/details/PIA14125
+    url: 'https://images-assets.nasa.gov/image/PIA14125/PIA14125~orig.jpg'
+    credit: NASA/JPL-Caltech
+    licence: Public domain
+    caption:
+      es: 'Dawn rumbo a Vesta, con su motor iónico encendido (ilustración).'
+      en: "Dawn on its way to Vesta, its ion engine firing (artist's concept)."
+  - page: https://images.nasa.gov/details/KSC-07pd1255
+    url: 'https://images-assets.nasa.gov/image/KSC-07pd1255/KSC-07pd1255~orig.jpg'
+    credit: NASA/Jack Pfaller
+    licence: Public domain
+    caption:
+      es: 'Dawn en un cuarto limpio de Florida, antes del lanzamiento, 2007.'
+      en: 'Dawn in a Florida clean room before launch, 2007.'
+  - page: https://images.nasa.gov/details/KSC-07PD-2590
+    url: 'https://images-assets.nasa.gov/image/KSC-07PD-2590/KSC-07PD-2590~orig.jpg'
+    credit: NASA/Tony Gray
+    licence: Public domain
+    caption:
+      es: 'Despega el Delta II con Dawn desde Cabo Cañaveral, el 27 de septiembre de 2007.'
+      en: 'A Delta II lifts off with Dawn from Cape Canaveral, 27 September 2007.'
+  - page: https://images.nasa.gov/details/PIA21079
+    url: 'https://images-assets.nasa.gov/image/PIA21079/PIA21079~orig.jpg'
+    credit: NASA/JPL-Caltech/UCLA/MPS/DLR/IDA
+    licence: Public domain
+    caption:
+      es: 'Ceres en color, vista por Dawn.'
+      en: 'Ceres in colour, seen by Dawn.'

@@ -12,8 +12,8 @@ An _apsis_ is one of the two extreme points of an orbit: the closest and the
 farthest from the body it goes around.
 
 **Status:** v0.7.5. Where 25 missions are and have been, from 1977 to two months
-ahead, on a 2D map or in a 3D solar system; search for one or tap it, read its card, dive
-to the spacecraft itself, and on a phone see it in your room, or the whole solar system
+ahead, on a 2D map or in a 3D solar system; search for one or tap it, read its card and look
+through its pictures, dive to the spacecraft itself, and on a phone see it in your room, or the whole solar system
 on your table, in AR. Close up: orbiters on their orbits around Jupiter, Saturn, Mercury
 and Mars, the moons they visit, dwarf planets, asteroids and a comet, and the ISS, Hubble
 and Tiangong around Earth. Next: about 30 missions and what's coming up. [The plan](docs/PLAN.md) lists the milestones, and
@@ -47,8 +47,10 @@ npm run check   # what every PR must pass
 - Planet textures: [Solar System Scope](https://www.solarsystemscope.com/textures/),
   licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), based on
   NASA elevation and imagery data.
+- Mission pictures: NASA (no copyright), ESA (CC BY-SA 3.0 IGO), ESA/Webb and
+  ESA/Hubble (CC BY 4.0); each one's credit and source in `public/gallery/CREDITS.md`.
 
 ## License
 
 Code is [MIT](LICENSE). Third-party assets keep their own licenses, listed above
-and in `public/textures/CREDITS.md` once they are added.
+and in `public/textures/CREDITS.md` and `public/gallery/CREDITS.md`.

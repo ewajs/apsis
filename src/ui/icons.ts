@@ -20,6 +20,9 @@ export const icons = {
   /** Folding a panel away, and opening it again. */
   fold: () => icon(svg`<path d="m6 15 6-6 6 6"></path>`),
   unfold: () => icon(svg`<path d="m6 9 6 6 6-6"></path>`),
+  /** Stepping back and forth through pictures. */
+  previous: () => icon(svg`<path d="m15 6-6 6 6 6"></path>`),
+  next: () => icon(svg`<path d="m9 6 6 6-6 6"></path>`),
   play: (size = 18) => icon(svg`<path d="M8 5.5v13l10-6.5z" fill="currentColor"></path>`, size),
   pause: (size = 18) => icon(svg`<path d="M9 5v14M15 5v14"></path>`, size),
   search: (size = 18) =>
