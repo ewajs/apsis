@@ -1013,6 +1013,114 @@
           "en": "Ceres in colour, seen by Dawn."
         }
       }
+    ],
+    "osiris-rex": [
+      {
+        "file": "osiris-rex/422b5d0ea7.webp",
+        "thumb": "osiris-rex/422b5d0ea7-thumb.webp",
+        "width": 1600,
+        "height": 1067,
+        "credit": "NASA/Cory Huston",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/KSC-20160805-PH_CSH01_0011",
+        "caption": {
+          "es": "Prueba de iluminación de un panel solar de OSIRIS-REx, en Florida, agosto de 2016.",
+          "en": "Lighting test of an OSIRIS-REx solar array, in Florida, August 2016."
+        }
+      },
+      {
+        "file": "osiris-rex/15463b0bde.webp",
+        "thumb": "osiris-rex/15463b0bde-thumb.webp",
+        "width": 1065,
+        "height": 1600,
+        "credit": "NASA/Sandy Joseph and Tim Terry",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/KSC-20160908-PH_SRJ04_0013",
+        "caption": {
+          "es": "Despega el Atlas V con OSIRIS-REx desde Cabo Cañaveral, el 8 de septiembre de 2016.",
+          "en": "An Atlas V lifts off with OSIRIS-REx from Cape Canaveral, 8 September 2016."
+        }
+      },
+      {
+        "file": "osiris-rex/f400a97596.webp",
+        "thumb": "osiris-rex/f400a97596-thumb.webp",
+        "width": 1024,
+        "height": 968,
+        "credit": "NASA/Goddard/University of Arizona",
+        "licence": "Public domain",
+        "source": "https://science.nasa.gov/resource/bennu-mosaic/",
+        "caption": {
+          "es": "El asteroide Bennu, de 500 m, en un mosaico de 12 fotos tomadas desde 24 km, diciembre de 2018.",
+          "en": "Asteroid Bennu, 500 m across, in a mosaic of 12 pictures from 24 km away, December 2018."
+        }
+      },
+      {
+        "file": "osiris-rex/b9029f7411.webp",
+        "thumb": "osiris-rex/b9029f7411-thumb.webp",
+        "width": 1600,
+        "height": 1200,
+        "credit": "NASA/Erika Blumenfeld & Joseph Aebersold",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/jsc2024e023025",
+        "caption": {
+          "es": "Parte de la muestra del asteroide Bennu traída a la Tierra en 2023.",
+          "en": "Part of the sample of asteroid Bennu brought to Earth in 2023."
+        }
+      }
+    ],
+    "dart": [
+      {
+        "file": "dart/ce4491c526.webp",
+        "thumb": "dart/ce4491c526-thumb.webp",
+        "width": 1600,
+        "height": 900,
+        "credit": "NASA/Johns Hopkins APL/Steve Gribben",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/PIA25329",
+        "caption": {
+          "es": "DART rumbo a Dimorphos, la luna de Didymos (ilustración).",
+          "en": "DART heading for Dimorphos, Didymos's moon (artist's concept)."
+        }
+      },
+      {
+        "file": "dart/1c974238c1.webp",
+        "thumb": "dart/1c974238c1-thumb.webp",
+        "width": 1067,
+        "height": 1600,
+        "credit": "NASA/Johns Hopkins APL/Ed Whitman",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/KSC-20211116-PH-EGW01_0001",
+        "caption": {
+          "es": "DART antes de encapsularse en la cofia del Falcon 9, noviembre de 2021.",
+          "en": "DART before being enclosed in the Falcon 9's fairing, November 2021."
+        }
+      },
+      {
+        "file": "dart/bccf576cc5.webp",
+        "thumb": "dart/bccf576cc5-thumb.webp",
+        "width": 1600,
+        "height": 1267,
+        "credit": "NASA/Bill Ingalls",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/NHQ202111230020",
+        "caption": {
+          "es": "Despega el Falcon 9 con DART desde Vandenberg, California, el 24 de noviembre de 2021 (hora UTC).",
+          "en": "A Falcon 9 lifts off with DART from Vandenberg, California, 24 November 2021 (UTC)."
+        }
+      },
+      {
+        "file": "dart/0337a1b9b0.webp",
+        "thumb": "dart/0337a1b9b0-thumb.webp",
+        "width": 985,
+        "height": 985,
+        "credit": "NASA/Johns Hopkins APL",
+        "licence": "Public domain",
+        "source": "https://science.nasa.gov/asset/hubble/surface-image-of-dimorphos",
+        "caption": {
+          "es": "La superficie de Dimorphos dos segundos antes del choque, el 26 de septiembre de 2022.",
+          "en": "Dimorphos's surface two seconds before impact, 26 September 2022."
+        }
+      }
     ]
   }
 }

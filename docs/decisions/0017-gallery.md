@@ -20,12 +20,14 @@ the rest of Apsis.
   NASA credited), ESA's only where the page says CC BY-SA 3.0 IGO (not "ESA Standard
   Licence"), and ESA/Webb's and ESA/Hubble's CC BY 4.0. `core/gallery.ts` refuses any
   other, so a slip in the data can't ship. Missions with no picture under such terms get
-  none: Tiangong (China's space agency states none) and Hope (the UAE's mission
-  publishes images without a licence).
+  none: Tiangong (China's space agency states none), Hope (the UAE's mission publishes
+  images without a licence), Hayabusa2 (JAXA allows educational use but no change to a
+  picture, and resizing or cropping is one) and Hera (ESA's standard licence, all but
+  one).
 - **Converted once by `npm run gallery`,** committed: a WebP at most 1600 px on its
   longer side (quality 80) and a 320 px square thumbnail (its middle), named after a hash
-  of the source address. About 10 MB for 75 pictures: 125 KB a picture and 9 KB a
-  thumbnail. The downloads are cached in `.cache/gallery/` and never committed.
+  of the source address. About 125 KB a picture and 9 KB a thumbnail (12 MB for
+  the first 83). The downloads are cached in `.cache/gallery/` and never committed.
   `public/gallery/CREDITS.md` is written beside them.
 - **Lazy all the way:** the small index loads the first time a mission's card shows; the
   thumbnails (`loading="lazy"`) only when the story shows (behind "More" on a phone);
