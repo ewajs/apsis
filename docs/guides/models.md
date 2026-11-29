@@ -120,6 +120,9 @@ its magnetometer boom deployed, away from it.
 | JUICE          | ESA SPICE kernels (DSK), our materials (medium-gain stowed)     | ESA SPICE Service, JUICE team   | 0.6 MB |
 | Hope           | ours, in Blender                                                | Apsis                           | 0.3 MB |
 | Tiangong       | ours, in Blender                                                | Apsis                           | 1.5 MB |
+| Hayabusa2      | ours, in Blender                                                | Apsis                           | 0.4 MB |
+| Akatsuki       | ours, in Blender                                                | Apsis                           | 0.2 MB |
+| Solar Orbiter  | ours, in Blender                                                | Apsis                           | 0.3 MB |
 
 BepiColombo stays ours: its SPICE kernels are binary (DSK), not OBJ.
 
@@ -187,6 +190,16 @@ Reference photos go in `.cache/references/<id>/`, never committed (they aren't o
   in AR it stands zenith up (`arUp: -z`). The labs' wings run out from their far ends on
   masts, two orange-edged blankets a wing; Tianhe's smaller ones along the labs' axis.
   Visiting craft are left out.
+- **Hayabusa2** is a box in pale gold blanket with its two flat high-gain antennas on
+  top, two wings of three panels on long yokes, the sampler horn below, the re-entry
+  capsule on +X and the ion engines on −X.
+- **Akatsuki** is a box in pale gold blanket with its flat round high-gain antenna on
+  top, its cameras on +X and two wings of two panels on long booms; the arrays' span
+  isn't published, so it's read off JAXA's CG (about 5.2 m).
+- **Solar Orbiter** flies, as Parker does, with its heat shield on +Z to the Sun
+  (`pointing: sun`): dark Solar Black with silver tape and the instruments' doors, over
+  a bus in black blanket; the arrays along ±Y, tilted alike, part mirrors; the dish on
+  +X, the instrument boom out of the back and the three radio antennas.
 
 ### In code
 

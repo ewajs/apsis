@@ -33,6 +33,26 @@
   # +Z to nadir, as the ISS's: in AR it stands zenith up.
   arUp: -z
 
+- id: hayabusa2
+  blender: true
+  lengthM: 6
+  credit: Apsis
+  licence: MIT
+
+- id: akatsuki
+  blender: true
+  lengthM: 5.2
+  credit: Apsis
+  licence: MIT
+
+- id: solar-orbiter
+  blender: true
+  lengthM: 18
+  credit: Apsis
+  licence: MIT
+  # The heat shield on +Z, flown to the Sun, as Parker's.
+  pointing: sun
+
 - id: juno
   url: https://assets.science.nasa.gov/content/dam/science/psd/solar/2023/09/j/Juno.glb
   page: https://science.nasa.gov/resource/juno-3d-model/

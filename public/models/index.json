@@ -38,6 +38,34 @@
       "dimensionsM": [18.289, 55.6, 38.572]
     },
     {
+      "id": "hayabusa2",
+      "file": "hayabusa2.glb",
+      "lengthM": 6,
+      "credit": "Apsis",
+      "licence": "MIT",
+      "ours": true,
+      "dimensionsM": [1.465, 2.581, 6]
+    },
+    {
+      "id": "akatsuki",
+      "file": "akatsuki.glb",
+      "lengthM": 5.2,
+      "credit": "Apsis",
+      "licence": "MIT",
+      "ours": true,
+      "dimensionsM": [1.777, 2.037, 5.2]
+    },
+    {
+      "id": "solar-orbiter",
+      "file": "solar-orbiter.glb",
+      "lengthM": 18,
+      "credit": "Apsis",
+      "licence": "MIT",
+      "ours": true,
+      "pointing": "sun",
+      "dimensionsM": [8.807, 7.376, 18]
+    },
+    {
       "id": "juno",
       "file": "juno.glb",
       "lengthM": 20.1,
