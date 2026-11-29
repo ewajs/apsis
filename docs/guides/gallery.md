@@ -76,3 +76,9 @@ The Sun and the planets have three each (step 9.2), NASA's but for two of Uranus
 ESA/Webb's (CC BY 4.0): Voyager 2's are its only close-ups, and the one Voyager picture not
 already in its mission's gallery is a thin crescent. A picture can't appear twice in the
 list, so the planets' are others than those in their missions' galleries.
+
+27 moons and small bodies have three each too (step 9.5), all NASA's, from Voyager, Galileo,
+Cassini, Dawn, New Horizons, Mars orbiters, Perseverance and Artemis II. None yet for Hydra,
+Oberon, Proteus, Psyche, Didymos, Bennu, Ryugu, Apophis, 67P or Arrokoth: NASA's library
+has no three pictures of each under its own terms (Rosetta's of 67P are ESA's, Ryugu's
+JAXA's). `npm run coverage` lists them.
