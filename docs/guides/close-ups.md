@@ -80,7 +80,9 @@ around small bodies ("required masses not defined").
 ## Small bodies
 
 Where missions went: the dwarf planets Pluto and Ceres, the asteroids Vesta, Psyche and
-Didymos, comet 67P/Churyumov–Gerasimenko and the Kuiper belt object Arrokoth (7.3). Each
+Didymos, comet 67P/Churyumov–Gerasimenko and the Kuiper belt object Arrokoth (7.3); the
+near-Earth asteroids Bennu, Ryugu and Apophis (8.1), where OSIRIS-REx and Hayabusa2
+went and OSIRIS-APEX is going. Each
 has a track around the Sun (`center: 'sun'`) sampled every 10 days, enough for their
 slow ellipses; 67P's Horizons ID is `DES=1000012;CAP;`, the orbit solution of its closest
 apparition. Moons and small bodies have only a track: the scripts fetch no heliocentric
@@ -143,6 +145,7 @@ moon. It does so once the body is at its true size and at least 16 px across
 (`#showShape`, `scene/body-shapes.ts`); each file is 0.04–1.7 MB. The card credits the
 shape ("Forma 3D: …").
 
-Psyche has no published model: a sphere for now, ours later. Dimorphos's model sits beside
+Psyche has no published model: a sphere for now, ours later; Bennu, Ryugu and Apophis
+are spheres until theirs arrive. Dimorphos's model sits beside
 Didymos's in Hera's kernels (`g_00243mm_spc_obj_dimo_0000n00000_v004.obj`), for when the moon
 is a body of its own.

@@ -694,3 +694,165 @@
     es: La única nave que orbitó dos cuerpos del cinturón de asteroides, Vesta y después Ceres, gracias a su propulsión eléctrica. Se quedó sin combustible en 2018 y sigue en órbita de Ceres.
     en: The only spacecraft to orbit two bodies in the asteroid belt, Vesta and then Ceres, thanks to electric propulsion. It ran out of fuel in 2018 and remains in orbit around Ceres.
   links: [https://science.nasa.gov/mission/dawn/]
+
+- id: osiris-rex
+  name: OSIRIS-REx / APEX
+  agency: NASA
+  launch: 2016-09-08
+  target: { es: Bennu y Apofis, en: Bennu and Apophis }
+  status: active
+  horizons: '-64'
+  coverage: { from: 2016-09-09, to: 2030-03-21 }
+  milestones:
+    - {
+        date: 2017-09-22,
+        encounter: true,
+        es: Pasa por la Tierra para tomar impulso,
+        en: Swings past Earth for a boost,
+      }
+    - { date: 2018-12-03, encounter: true, es: Llega a Bennu, en: Arrives at Bennu }
+    - {
+        date: 2020-10-20,
+        es: Toca Bennu un instante y junta una muestra,
+        en: Touches Bennu for a moment and grabs a sample,
+      }
+    - { date: 2021-05-10, es: Deja Bennu rumbo a la Tierra, en: Leaves Bennu for Earth }
+    - {
+        date: 2023-09-24,
+        encounter: true,
+        es: Deja caer la muestra en el desierto de Utah y sigue viaje como OSIRIS-APEX,
+        en: Drops the sample into the Utah desert and travels on as OSIRIS-APEX,
+      }
+    - {
+        date: 2025-09-23,
+        encounter: true,
+        es: Pasa otra vez por la Tierra,
+        en: Swings past Earth again,
+      }
+    - {
+        date: 2027-03-16,
+        encounter: true,
+        es: Pasa por la Tierra una vez más,
+        en: Swings past Earth once more,
+      }
+    - {
+        date: 2029-04-13,
+        es: Apofis pasa a 32.000 km de la Tierra,
+        en: 'Apophis passes 32,000 km from Earth',
+      }
+    - { date: 2029-06, es: Llega a Apofis, en: Arrives at Apophis }
+  blurb:
+    es: Fue hasta Bennu, un asteroide oscuro y lleno de piedras, y en 2023 trajo a la Tierra 121,6 gramos de su superficie. Ahora, como OSIRIS-APEX, va hacia Apofis, que en 2029 va a pasar más cerca de la Tierra que muchos satélites.
+    en: It went to Bennu, a dark, boulder-strewn asteroid, and in 2023 brought 121.6 grams of its surface back to Earth. Now, as OSIRIS-APEX, it is headed for Apophis, which in 2029 will pass closer to Earth than many satellites.
+  links:
+    [https://science.nasa.gov/mission/osiris-rex/, https://science.nasa.gov/mission/osiris-apex/]
+
+- id: hayabusa2
+  name: Hayabusa2
+  agency: JAXA
+  launch: 2014-12-03
+  target: { es: Ryugu y el asteroide 1998 KY26, en: Ryugu and the asteroid 1998 KY26 }
+  status: active
+  horizons: '-37'
+  coverage: { from: 2014-12-04, to: 2027-02-18 }
+  milestones:
+    - {
+        date: 2015-12-03,
+        encounter: true,
+        es: Pasa por la Tierra para tomar impulso,
+        en: Swings past Earth for a boost,
+      }
+    - { date: 2018-06-27, encounter: true, es: Llega a Ryugu, en: Arrives at Ryugu }
+    - {
+        date: 2019-02-22,
+        es: Toca Ryugu y junta una muestra,
+        en: Touches down on Ryugu and grabs a sample,
+      }
+    - {
+        date: 2019-04-05,
+        es: Dispara un proyectil contra Ryugu y le abre un cráter,
+        en: 'Fires a projectile into Ryugu, opening a crater',
+      }
+    - {
+        date: 2019-07-11,
+        es: Vuelve a tocarlo y junta material de abajo de la superficie,
+        en: 'Touches down again, collecting material from beneath the surface',
+      }
+    - { date: 2019-11-13, es: Deja Ryugu rumbo a la Tierra, en: Leaves Ryugu for Earth }
+    - {
+        date: 2020-12-05,
+        encounter: true,
+        es: Deja caer la cápsula sobre Australia y sigue viaje,
+        en: Drops its capsule over Australia and travels on,
+      }
+    - {
+        date: 2026-07-05,
+        encounter: true,
+        es: Pasa a unos 400 m del asteroide Torifune,
+        en: Passes some 400 m from the asteroid Torifune,
+      }
+    - { date: 2027-12, es: Pasa otra vez por la Tierra, en: Swings past Earth again }
+    - { date: 2028-06, es: Pasa por la Tierra una vez más, en: Swings past Earth once more }
+    - { date: 2031-07, es: Llega al asteroide 1998 KY26, en: Arrives at the asteroid 1998 KY26 }
+  blurb:
+    es: En 2020 trajo a la Tierra pedacitos de Ryugu, un asteroide con forma de trompo, algunos de abajo de su superficie, que destapó con un proyectil. Ahora va hacia 1998 KY26, un asteroide chiquito que gira sobre sí mismo en unos diez minutos.
+    en: In 2020 it brought back to Earth bits of Ryugu, an asteroid shaped like a spinning top, some from beneath its surface, which it laid bare with a projectile. Now it is headed for 1998 KY26, a tiny asteroid that spins around in about ten minutes.
+  links: [https://www.hayabusa2.jaxa.jp/en/]
+
+- id: dart
+  name: DART
+  agency: NASA
+  launch: 2021-11-24
+  target: { es: Dimorfo (luna de Dídimo), en: Dimorphos (moon of Didymos) }
+  status: ended
+  horizons: '-135'
+  # Horizons runs to 2099, but from the impact (26 September, 23:14 UTC) it puts DART at
+  # Didymos. The day after keeps the impact's hourly samples, and nothing past it moves.
+  coverage: { from: 2021-11-25, to: 2022-09-27 }
+  milestones:
+    - {
+        date: 2022-09-26,
+        encounter: true,
+        es: Choca contra Dimorfo a 22.000 km/h,
+        en: 'Crashes into Dimorphos at 22,000 km/h',
+      }
+    - {
+        date: 2022-10-11,
+        es: La NASA confirma que el choque acortó la órbita de Dimorfo en 32 minutos,
+        en: NASA confirms the impact shortened Dimorphos's orbit by 32 minutes,
+      }
+  blurb:
+    es: 'La primera prueba de defensa planetaria: chocó a propósito contra Dimorfo, la luna de 160 m del asteroide Dídimo, y le cambió la órbita. Ninguno de los dos era un peligro; la idea era aprender a desviar uno que sí lo fuera.'
+    en: 'The first planetary defence test: it crashed on purpose into Dimorphos, the 160 m moon of the asteroid Didymos, and changed its orbit. Neither posed any danger; the point was to learn how to deflect one that does.'
+  links: [https://science.nasa.gov/mission/dart/]
+
+- id: hera
+  name: Hera
+  agency: ESA
+  launch: 2024-10-07
+  target: { es: Dídimo y Dimorfo, en: Didymos and Dimorphos }
+  status: active
+  horizons: '-91'
+  coverage: { from: 2024-10-08, to: 2027-01-12 }
+  milestones:
+    - {
+        date: 2025-03-12,
+        encounter: true,
+        es: 'Pasa por Marte, y a 300 km de Deimos, para tomar impulso',
+        en: 'Swings past Mars, and 300 km from Deimos, for a boost',
+      }
+    - {
+        date: 2026-11-04,
+        encounter: true,
+        es: Llega a Dídimo y Dimorfo,
+        en: Arrives at Didymos and Dimorphos,
+      }
+    - {
+        date: 2026-12,
+        es: Se acerca a los asteroides para estudiarlos en detalle,
+        en: Moves closer to study the asteroids in detail,
+      }
+  blurb:
+    es: Fue a ver qué dejó el choque de DART. Estudia Dimorfo y Dídimo de cerca, mide su masa y su forma, y va a soltar dos CubeSats, Milani y Juventas, para mirarlos todavía más de cerca.
+    en: It went to see what DART's impact left behind. It studies Dimorphos and Didymos up close, measuring their mass and shape, and will release two CubeSats, Milani and Juventas, to look closer still.
+  links: [https://www.esa.int/Space_Safety/Hera/Hera_mission_overview]

@@ -92,6 +92,10 @@ const TEXTURES: Readonly<Record<string, string>> = {
 const COLORS: Readonly<Record<string, string>> = {
   'psyche-asteroid': '#8d877d',
   didymos: '#77716b',
+  // Bennu and Ryugu are among the darkest asteroids known; Apophis is a paler stony one.
+  bennu: '#45423f',
+  ryugu: '#4b4743',
+  apophis: '#8a8177',
   'comet-67p': '#56524d',
   arrokoth: '#a0675c',
 };
