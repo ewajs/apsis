@@ -68,7 +68,8 @@ export type Card = {
  * (its thumbnails load only once that opens). A thumbnail opens `image-viewer`.
  *
  * Properties: `card` (see `Card`).
- * Events: `body-select` with `null` when closed (closing clears the selection);
+ * Events: `body-select` with `null` when closed (closing clears the selection; the 3D
+ * camera stays where it is);
  * `close-up` (detail: whether to go close up to the model, or back out); `ar-view`
  * (detail: the size, `room` or `real`: show the model in Quick Look; Scene Viewer's
  * are links that open it themselves, and fire it too, so the shell knows AR has the

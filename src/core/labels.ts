@@ -1,7 +1,8 @@
 /**
  * Places map labels so they don't overlap each other, the markers or fixed obstacles
  * (such as the scale rings' labels): each label tries the right of its marker, then
- * the left, above, below and the four diagonals, and hides if none is free.
+ * the left, above, below and the four diagonals, and hides if none is free; a label that
+ * must show (the selection's) may cover markers and obstacles when nothing else is free.
  * Pure and greedy: labels earlier in the list win.
  */
 
@@ -16,6 +17,11 @@ export type LabelRequest = {
   radius: number;
   width: number;
   height: number;
+  /**
+   * Shown whatever is in the way (the selection's): with no free spot, it may cover
+   * markers and obstacles, as long as it stays in bounds and off the labels placed before it.
+   */
+  always?: boolean | undefined;
 };
 
 /** Gap between a marker's edge and its label, in px. */
@@ -52,7 +58,7 @@ export function placeLabels(
     height: radius * 2,
   }));
   const placed = new Map<string, Box>();
-  for (const { id, x, y, radius, width, height } of requests) {
+  for (const { id, x, y, radius, width, height, always } of requests) {
     const reach = radius + LABEL_GAP;
     const candidates: Box[] = [
       { left: x + reach, top: y - height / 2, width, height },
@@ -64,13 +70,15 @@ export function placeLabels(
       { left: x - reach - width, top: y - reach - height, width, height },
       { left: x - reach - width, top: y + reach, width, height },
     ];
-    const free = candidates.find(
-      (box) =>
-        inside(box, bounds) &&
-        ![...placed.values()].some((other) => overlaps(box, other)) &&
-        !markers.some((marker) => overlaps(box, marker)) &&
-        !blocked.some((obstacle) => overlaps(box, obstacle)),
-    );
+    const roomy = (box: Box) =>
+      inside(box, bounds) && ![...placed.values()].some((other) => overlaps(box, other));
+    const free =
+      candidates.find(
+        (box) =>
+          roomy(box) &&
+          !markers.some((marker) => overlaps(box, marker)) &&
+          !blocked.some((obstacle) => overlaps(box, obstacle)),
+      ) ?? (always ? candidates.find(roomy) : undefined);
     if (free) placed.set(id, free);
   }
   return placed;

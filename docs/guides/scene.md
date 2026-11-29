@@ -45,7 +45,8 @@ on screen. `frames.test.ts` shows the difference: over a km lost near Neptune wi
 absolute positions, under a centimetre with relative ones. The camera orbits the focus
 at the origin, which is why panning is off: a drag turns, the wheel or a pinch zooms
 (three.js's `OrbitControls`), and the tool column's + and − call `zoomBy`, which moves
-the camera within the same limits.
+the camera within the same limits. Its home button calls `home`: a flight back to the
+Sun, to where the camera started.
 
 ## When the focus has no position
 

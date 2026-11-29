@@ -73,6 +73,7 @@ export const templates = {
   'map-scale-to-linear': 'Show true distances',
   'map-scale-to-log': 'Show log scale',
   'map-home': 'Show the whole map',
+  'scene-home': 'Back to the solar system',
   'zoom-in': 'Zoom in',
   'picker-open': 'Find a mission or a planet',
   'picker-open-selected': str`Selected: ${0}. Find another`,

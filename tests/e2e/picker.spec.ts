@@ -53,8 +53,20 @@ test('selects what you tap on the map, and clears it', async ({ page }) => {
   await expect(ring(page)).toHaveAttribute('data-selected', 'saturn');
   // The pill's ×; the card has one too.
   await page.locator('body-picker').getByRole('button', { name: 'Quitar la selección' }).click();
-  await expect(page).not.toHaveURL(/focus=/);
   await expect(ring(page)).toHaveCount(0);
+  // What the 3D camera centres on stays (ADR 0019).
+  await expect(page).toHaveURL(/focus=saturn/);
+});
+
+test('does nothing when you tap empty space on the map', async ({ page }) => {
+  await page.goto('./?t=2026-11-23T12:00Z&focus=saturn');
+  await expect(ring(page)).toHaveAttribute('data-selected', 'saturn');
+  const map = (await page.locator('solar-map').boundingBox())!;
+  const address = page.url();
+  await page.mouse.click(map.x + map.width - 30, map.y + map.height * 0.6);
+  await page.waitForTimeout(300);
+  expect(page.url()).toBe(address);
+  await expect(ring(page)).toHaveAttribute('data-selected', 'saturn');
 });
 
 test('opens on the selection in the address', async ({ page }) => {
@@ -92,7 +104,9 @@ test.describe('the card', () => {
     await page.goto('./?t=2026-11-23T12:00Z&focus=juno');
     await card(page).getByRole('button', { name: 'Quitar la selección' }).click();
     await expect(card(page)).toHaveCount(0);
-    await expect(page).not.toHaveURL(/focus=/);
+    await expect(ring(page)).toHaveCount(0);
+    // The 3D camera stays where it was: the address still says what it centres on.
+    await expect(page).toHaveURL(/focus=juno/);
   });
 
   test('keeps the story behind “More” on a phone', async ({ page }, testInfo) => {

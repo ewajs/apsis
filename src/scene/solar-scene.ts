@@ -131,6 +131,12 @@ const FAR_KM = 1_000 * KM_PER_AU;
 /** Where the camera starts: this far from the Sun, this high above the ecliptic. */
 const START_DISTANCE_KM = 3.2 * KM_PER_AU;
 const START_ELEVATION_DEG = 32;
+/** Which way the camera looks at the Sun from at first, and from home: from above the ecliptic. */
+const START_DIRECTION = new THREE.Vector3(
+  0,
+  Math.sin(radians(START_ELEVATION_DEG)),
+  Math.cos(radians(START_ELEVATION_DEG)),
+);
 /** How far the camera can pull back. */
 const MAX_DISTANCE_KM = 400 * KM_PER_AU;
 /** On a new focus, the camera frames it from this many radii away. */
@@ -265,6 +271,8 @@ export class SolarScene {
         distance: number;
         at: number;
         still: boolean;
+        /** Back to the overview: to where the camera started, not just to the Sun. */
+        home?: boolean;
         to?: { direction: THREE.Vector3; distance: number; ms: number };
       }
     | undefined;
@@ -335,12 +343,7 @@ export class SolarScene {
     (this.#sun.mesh.material as THREE.Material).dispose();
     this.#sun.mesh.material = new THREE.MeshBasicMaterial();
 
-    const elevation = (START_ELEVATION_DEG * Math.PI) / 180;
-    this.#camera.position.set(
-      0,
-      START_DISTANCE_KM * Math.sin(elevation),
-      START_DISTANCE_KM * Math.cos(elevation),
-    );
+    this.#camera.position.copy(START_DIRECTION).multiplyScalar(START_DISTANCE_KM);
     this.#controls = new OrbitControls(this.#camera, canvas);
     // The camera always orbits the focus, at the origin: panning would break that.
     this.#controls.enablePan = false;
@@ -348,8 +351,10 @@ export class SolarScene {
     this.#controls.maxDistance = MAX_DISTANCE_KM;
     // A tap picks a body; OrbitControls takes drags, so only a press that stays put counts.
     canvas.addEventListener('pointerdown', (event) => {
-      if (event.isPrimary)
-        this.#press = { id: event.pointerId, x: event.clientX, y: event.clientY };
+      // A second finger makes it a pinch, never a tap, even if the first stays put.
+      this.#press = event.isPrimary
+        ? { id: event.pointerId, x: event.clientX, y: event.clientY }
+        : undefined;
     });
     canvas.addEventListener('pointerup', (event) => this.#tap(event));
 
@@ -409,14 +414,31 @@ export class SolarScene {
   }
 
   /**
-   * Selects a body: the camera orbits it, and its label stands out; with `null`, the
-   * Sun. With `fly`, the camera flies there over `FLIGHT_MS` (unless the visitor
-   * prefers reduced motion); otherwise it's there on the next frame.
+   * Selects a body: its label stands out and always shows, and the camera centres on it.
+   * With `fly`, the camera flies there over `FLIGHT_MS` (unless the visitor prefers
+   * reduced motion); otherwise it's there on the next frame. With `null`, nothing is
+   * selected and the camera stays where it is (ADR 0019): going back is `home`.
    */
   select(id: string | null, fly = true): void {
     this.#selected = id;
     this.#labels.emphasise(id);
-    const focus = id ?? 'sun';
+    if (id) this.#centreOn(id, fly);
+  }
+
+  /**
+   * Back to the overview the view opens on: the camera flies to the Sun, from where it
+   * started, and turns with the stars again.
+   */
+  home(fly = true): void {
+    this.#focus = 'sun';
+    this.#lastSeen = undefined;
+    this.#closeUp = false;
+    this.#startFlight(fly);
+    this.#flight!.home = true;
+  }
+
+  /** Centres the camera on `focus`, by a flight (`#fly`) unless it's there already. */
+  #centreOn(focus: string, fly: boolean): void {
     const target = this.#drawn.find((drawn) => drawn.body.id === focus);
     if (!target || (focus === this.#focus && !this.#closeUp)) return;
     this.#focus = focus;
@@ -828,8 +850,10 @@ export class SolarScene {
     let spaced: Vector3 | undefined;
     let distance = target.radiusKm * FOCUS_DISTANCE_RADII;
     const lengthKm = this.#models?.lengthKm(target.id);
-    if (this.#focus === 'sun') distance = START_DISTANCE_KM;
-    else if (this.#closeUp && lengthKm) {
+    if (this.#focus === 'sun') {
+      distance = START_DISTANCE_KM;
+      if (this.#flight?.home) direction = START_DIRECTION.clone();
+    } else if (this.#closeUp && lengthKm) {
       // The sunlit side, three-quarters on.
       distance = lengthKm * CLOSE_UP_LENGTHS;
       spaced = sunlitSide(focusAt);
@@ -960,6 +984,7 @@ export class SolarScene {
       const lengthKm = modelShown ? this.#models?.lengthKm(body.id) : undefined;
       onScreen.push({
         id: body.id,
+        always: body.id === this.#selected,
         x: ((point.x + 1) / 2) * this.#width,
         y: ((1 - point.y) / 2) * this.#height,
         radius: lengthKm

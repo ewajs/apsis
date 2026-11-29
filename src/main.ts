@@ -6,8 +6,8 @@
  *
  * Address parameters, for links and tests: `t=2026-12-03T16:15Z` (show that instant,
  * paused), `play=day|week|month` (play at that speed, `-day` backwards), `view=3d`
- * (start in 3D), `focus=juno` (what's selected: the map rings it, the 3D camera orbits
- * it), `backend=webgl2` (force the 3D fallback). The address follows the first four as
+ * (start in 3D), `focus=juno` (what the 3D camera centres on, and what's selected when
+ * the page opens; ADR 0019), `backend=webgl2` (force the 3D fallback). The address follows the first four as
  * they change, so a reload comes back to the same place (an update's, ADR 0018).
  */
 import '@fontsource-variable/inter';
@@ -366,8 +366,13 @@ app.addEventListener('true-scale-change', (event) => {
   say(scaleNote(app.view, value));
 });
 
-/** The selected body ('sun', a planet, a mission), or none; `?focus=` in the address. */
+/** The selected body ('sun', a planet, a mission), or none: what the card describes. */
 let selected: string | null = params.get('focus');
+/**
+ * What the 3D camera centres on, `?focus=` in the address: the last body selected, until
+ * home takes it back to the Sun (`null`). Closing the card leaves it (ADR 0019).
+ */
+let centred: string | null = selected;
 
 /**
  * Selects a body in every view, and the address follows. A mission picked at an instant
@@ -389,6 +394,7 @@ function select(id: string | null, move: 'fly' | 'jump' | 'stay' = 'fly') {
     if (instant !== time.playback.instantMs) time.seek(instant);
   }
   selected = id;
+  if (id) centred = id;
   closeUp = false;
   app.selected = map.selected = id;
   scene?.select(id, move === 'fly');
@@ -494,7 +500,18 @@ app.addEventListener('zoom-by', (event) => {
   if (app.view === 'map') map.zoomBy(factor);
   else scene?.zoomBy(factor);
 });
-app.addEventListener('view-home', () => map.goHome());
+// Home: back to the view's overview; in 3D, the camera flies back to the Sun.
+app.addEventListener('view-home', () => {
+  if (app.view === 'map') {
+    map.goHome();
+    return;
+  }
+  scene?.home();
+  centred = null;
+  closeUp = false;
+  showCard();
+  writeAddress(time.playback);
+});
 map.addEventListener('map-view-change', (event) => {
   app.mapAtHome = (event as CustomEvent<boolean>).detail;
 });
@@ -536,7 +553,7 @@ function writeAddress(playback: Playback) {
   );
   set('play', speed && `${playback.rate < 0 ? '-' : ''}${speed}`);
   set('view', app.view === 'scene' ? '3d' : undefined);
-  set('focus', selected ?? undefined);
+  set('focus', centred ?? undefined);
   history.replaceState(null, '', address);
 }
 showTime(time.playback);
@@ -700,6 +717,8 @@ function fillScene() {
       rotation: ROTATION.sun!,
     },
   );
+  // The card may have been closed before 3D first showed: the camera still centres there.
+  if (centred && centred !== selected) scene.select(centred, false);
   scene.select(selected, false);
   // A close-up asked for before the data arrived (from the map, right at start-up) stays:
   // selecting the focus again would back out of it.
