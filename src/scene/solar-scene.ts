@@ -6,7 +6,9 @@
  *
  * Positions stay in km as 64-bit numbers. Every frame, the focus's position is
  * subtracted before anything reaches three.js (the floating origin), so the GPU's
- * 32-bit floats only see small numbers near what you're looking at.
+ * 32-bit floats only see small numbers near what you're looking at. Then the whole
+ * world is turned with the focus and its parent (ADR 0019), so the camera, which only
+ * ever orbits the origin, goes round with them.
  */
 import * as THREE from 'three/webgpu';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -15,7 +17,7 @@ import { defaultAttitude } from '../core/attitude.ts';
 import { position, type BodyKind, type Chunk } from '../core/ephemeris.ts';
 import type { ModelEntry } from '../core/models.ts';
 import type { ShapeEntry } from '../core/shapes.ts';
-import { galacticAxes, toScene } from '../core/frames.ts';
+import { galacticAxes, pairFrame, pairInView, toScene, type Axes } from '../core/frames.ts';
 import { stateFromChunks } from '../core/interpolate.ts';
 import {
   add,
@@ -92,6 +94,12 @@ export type SceneBody = {
   color?: string | undefined;
 };
 
+/**
+ * A pair the camera turns with (ADR 0019): which (`'io>jupiter'`, or `'stars'`), and the
+ * turn that takes the world into its frame at the shown instant.
+ */
+type Pair = { key: string; turn: THREE.Quaternion };
+
 /** Which GPU interface draws the scene. */
 export type Backend = 'webgpu' | 'webgl2';
 
@@ -155,6 +163,11 @@ const CLOSE_UP_LENGTHS = 2.2;
  */
 const CLOSE_UP_PHASE_DEG = 55;
 const CLOSE_UP_ELEVATION_DEG = 18;
+/**
+ * The focus's motion relative to its parent, for its frame (ADR 0019), comes from its
+ * positions this many seconds apart: a few degrees of the ISS's 92-minute orbit.
+ */
+const PAIR_STEP_S = 60;
 /** A press that moves less than this, in px, is a tap, not a turn of the camera. */
 const TAP_SLOP_PX = 8;
 /** Points per orbit line. */
@@ -201,6 +214,21 @@ const SHAPE_MIN_PX = 16;
 export class SolarScene {
   #renderer: THREE.WebGPURenderer;
   #scene = new THREE.Scene();
+  /**
+   * Everything that's in space, turned with the focus and its parent (ADR 0019): the
+   * camera and its controls live outside it, in the turning frame.
+   */
+  #world = new THREE.Group();
+  /** The camera's position in the world's own axes, this frame: for distances. */
+  #eye = new THREE.Vector3();
+  /** The pair the world turned with last frame (`Pair.key`). */
+  #pairKey: string | undefined;
+  /**
+   * How the camera stands in the pair's frame: the world's turn is this, then the turn into
+   * the frame. None after a flight (the frame as it is); taken over unchanged when the pair
+   * changes under the camera, so the view doesn't jump (ADR 0019).
+   */
+  #standing = new THREE.Quaternion();
   #camera = new THREE.PerspectiveCamera(FOV_DEG, 1, NEAR_KM, FAR_KM);
   #controls: OrbitControls;
   #sunLight = new THREE.PointLight(0xffffff, SUN_INTENSITY, 0, 0);
@@ -231,6 +259,8 @@ export class SolarScene {
   #flight:
     | {
         from: Vector3;
+        /** How the world was turned when it started. */
+        turn: THREE.Quaternion;
         direction: THREE.Vector3;
         distance: number;
         at: number;
@@ -297,7 +327,8 @@ export class SolarScene {
       );
     }
 
-    this.#scene.add(new THREE.AmbientLight(0xffffff, AMBIENT_INTENSITY), this.#sunLight);
+    this.#scene.add(new THREE.AmbientLight(0xffffff, AMBIENT_INTENSITY), this.#world);
+    this.#world.add(this.#sunLight);
     if (options.sky) this.#sky = this.#skyFor(options.sky);
     this.#sun = this.#add({ id: 'sun', kind: 'planet', name: '', radiusKm: 0, chunks: new Map() });
     // The Sun is the light, so it isn't lit: swap the standard material for a basic one.
@@ -412,6 +443,7 @@ export class SolarScene {
   #startFlight(fly: boolean): void {
     this.#flight = {
       from: this.#origin,
+      turn: this.#world.quaternion.clone(),
       direction: this.#camera.position.clone().normalize(),
       distance: this.#camera.position.length(),
       at: performance.now(),
@@ -476,7 +508,7 @@ export class SolarScene {
           });
     const mesh = new THREE.Mesh(this.#sphere, material);
     mesh.name = body.id;
-    this.#scene.add(mesh);
+    this.#world.add(mesh);
     if (body.texture) this.#loadTexture(mesh, body.texture);
     if (body.rings) mesh.add(this.#ringsFor(body.radiusKm, body.rings));
     const drawn: Drawn = { body, mesh };
@@ -502,7 +534,7 @@ export class SolarScene {
     );
     // Its bounds change as the focus moves; always draw it.
     line.frustumCulled = false;
-    this.#scene.add(line);
+    this.#world.add(line);
     return line;
   }
 
@@ -568,20 +600,18 @@ export class SolarScene {
     const sunAt: Vector3 = [0, 0, 0];
     const states = new Map<string, Vector3>([['sun', sunAt]]);
     for (const { body } of this.#drawn) {
-      if (body.id === 'sun') continue;
-      if (body.place) {
-        const at = body.place(this.#time);
-        if (at) states.set(body.id, at);
-        continue;
-      }
-      const state = stateFromChunks(body.chunks, this.#time);
-      if (state) states.set(body.id, position(state));
+      const at = this.#positionOf(body, this.#time);
+      if (at) states.set(body.id, at);
     }
     const focusAt = this.#focusAt(states);
     // Not seen since it became the focus (its year still loading): the view, and a flight
     // to it, wait where they are.
     if (!focusAt && this.#flight) this.#flight.at = performance.now();
-    const origin = focusAt ? this.#fly(focusAt) : this.#origin;
+    const flight = this.#flight;
+    if (flight && focusAt) flight.to ??= this.#flightEnd(focusAt, flight.distance, states);
+    // A flight turns with the pair it ends with; otherwise, with the one the camera sees.
+    const pair = this.#pairFor(states, flight?.to?.distance ?? this.#camera.position.length());
+    const origin = focusAt ? this.#fly(focusAt, pair) : this.#origin;
     this.#origin = origin;
 
     // Orbits and trails only move when the time or the origin does, not with the camera.
@@ -591,6 +621,8 @@ export class SolarScene {
 
     this.#controls.minDistance = this.#closest();
     this.#controls.update();
+    this.#camera.updateMatrixWorld();
+    this.#eye.copy(this.#camera.position).applyQuaternion(this.#world.quaternion.clone().invert());
     // Close to a spacecraft the near plane must be millimetres; far out, 1 km.
     const near = nearPlaneKm(this.#camera.position.length());
     if (near !== this.#camera.near) {
@@ -614,7 +646,7 @@ export class SolarScene {
       }
       mesh.position.set(...toScene(subtract(at, origin)));
       const minimum = MINIMUM_PX[body.id === 'sun' ? 'sun' : body.kind];
-      const distance = this.#camera.position.distanceTo(mesh.position);
+      const distance = this.#eye.distanceTo(mesh.position);
       // Spacecraft are markers, not bodies to scale (ADR 0005): true scale leaves them be.
       const trueScale = this.#trueScale && body.kind !== 'spacecraft';
       mesh.scale.setScalar(
@@ -642,9 +674,97 @@ export class SolarScene {
     this.#hideCrowdedMoons();
     this.#sunLight.position.copy(this.#sun.mesh.position);
     // The sky moves with the camera, so it's always as far away: at infinity, in effect.
-    this.#sky?.position.copy(this.#camera.position);
+    this.#sky?.position.copy(this.#eye);
     this.#placeLabels();
     this.#renderer.render(this.#scene, this.#camera);
+  }
+
+  /** Where a body is at `t`, heliocentric km; `null` when nothing loaded covers it. */
+  #positionOf(body: SceneBody, t: number): Vector3 | null {
+    if (body.id === 'sun') return [0, 0, 0];
+    if (body.place) return body.place(t);
+    const state = stateFromChunks(body.chunks, t);
+    return state ? position(state) : null;
+  }
+
+  /**
+   * The pair the camera turns with when it stands `distanceKm` from the focus (ADR 0019):
+   * the focus and its parent, or a pair further up (its parent and the Sun) when that one
+   * is a speck from there (`pairInView`); the stars beyond. `null` while a body it needs
+   * has no position.
+   */
+  #pairFor(states: ReadonlyMap<string, Vector3>, distanceKm: number): Pair | null {
+    const chain: { body: SceneBody; parent: SceneBody; separation: number }[] = [];
+    let body = this.#drawn.find((drawn) => drawn.body.id === this.#focus)?.body;
+    for (let id = body && this.#parentOf(body); body && id; id = this.#parentOf(body)) {
+      const parent = this.#drawn.find((drawn) => drawn.body.id === id)?.body;
+      const [at, parentAt] = [states.get(body.id), states.get(id)];
+      if (!parent || !at || !parentAt) return null;
+      chain.push({ body, parent, separation: length(subtract(at, parentAt)) });
+      body = parent;
+    }
+    const index = pairInView(
+      chain.map(({ separation }) => separation),
+      distanceKm,
+    );
+    if (index < 0) return { key: 'stars', turn: new THREE.Quaternion() };
+    const { body: focus, parent } = chain[index]!;
+    const axes = this.#pairAxes(focus, parent, states);
+    return axes ? { key: `${focus.id}>${parent.id}`, turn: turnInto(axes) } : null;
+  }
+
+  /**
+   * Turns the world with `pair` (ADR 0019): into its frame as it is now, after how the
+   * camera stands in it (`#standing`). A new pair is taken over as the world stands, so
+   * the view goes on from there without a jump; without one (no position), it holds.
+   */
+  #turnWith(pair: Pair | null): void {
+    if (!pair) return;
+    if (pair.key !== this.#pairKey) {
+      // standing · turn = the world's turn now, so nothing moves this frame.
+      this.#standing.copy(this.#world.quaternion).multiply(pair.turn.clone().invert());
+      this.#pairKey = pair.key;
+    }
+    this.#world.quaternion.multiplyQuaternions(this.#standing, pair.turn);
+  }
+
+  /**
+   * The body whose frame the camera turns in when `body` is the focus: a moon's or a
+   * satellite's planet, an orbiter's while its track covers the instant, otherwise the
+   * Sun; `null` for the Sun itself, which turns with the stars.
+   */
+  #parentOf(body: SceneBody): string | null {
+    if (body.id === 'sun') return null;
+    if (!body.parent) return 'sun';
+    const orbiting = body.kind !== 'spacecraft' || body.framedByParent;
+    return orbiting || body.localOrbit?.(this.#time) ? body.parent : 'sun';
+  }
+
+  /**
+   * The frame of `focus` and its parent at the shown instant: their relative position, and
+   * their relative motion over `PAIR_STEP_S` (forwards, or backwards at the data's end).
+   */
+  #pairAxes(
+    focus: SceneBody,
+    parent: SceneBody,
+    states: ReadonlyMap<string, Vector3>,
+  ): Axes | null {
+    const [at, parentAt] = [states.get(focus.id), states.get(parent.id)];
+    if (!at || !parentAt) return null;
+    const relative = (t: number) => {
+      const [a, b] = [this.#positionOf(focus, t), this.#positionOf(parent, t)];
+      return a && b ? subtract(a, b) : null;
+    };
+    const r = subtract(at, parentAt);
+    const later = relative(this.#time + PAIR_STEP_S);
+    const earlier = later ? null : relative(this.#time - PAIR_STEP_S);
+    const motion = later ? subtract(later, r) : earlier ? subtract(r, earlier) : null;
+    return motion ? pairFrame(r, motion) : null;
+  }
+
+  /** A point in the world's axes, projected to the screen (-1…1; see `Vector3.project`). */
+  #project(point: THREE.Vector3): THREE.Vector3 {
+    return point.applyQuaternion(this.#world.quaternion).project(this.#camera);
   }
 
   /**
@@ -672,14 +792,23 @@ export class SolarScene {
    * planet's 12 radii doesn't rush through the last part, and the origin keeps pace
    * with it (`flightOrigin`), so the focus never leaves the view. A spacecraft is seen
    * from outside its distance from the Sun, looking in (`CRAFT_FOCUS_SUN_DISTANCES`).
+   * The world turns, at the same pace, from how it was to the frame of the pair the
+   * flight ends with (ADR 0019). Without a flight it goes round with the pair (`#turnWith`).
    */
-  #fly(focusAt: Vector3): Vector3 {
+  #fly(focusAt: Vector3, pair: Pair | null): Vector3 {
     const flight = this.#flight;
-    if (!flight) return focusAt;
-    flight.to ??= this.#flightEnd(focusAt, flight.distance);
+    if (!flight?.to) {
+      this.#turnWith(pair);
+      return focusAt;
+    }
     const { to } = flight;
     const t = flight.still ? 1 : Math.min(1, (performance.now() - flight.at) / to.ms);
     const eased = t * t * (3 - 2 * t);
+    if (pair) {
+      this.#world.quaternion.slerpQuaternions(flight.turn, pair.turn, eased);
+      this.#pairKey = pair.key;
+      this.#standing.identity();
+    }
     const along = flight.direction.clone().lerp(to.direction, eased).normalize();
     const distance = flight.distance * (to.distance / flight.distance) ** eased;
     this.#camera.position.copy(along.multiplyScalar(distance));
@@ -687,22 +816,28 @@ export class SolarScene {
     return flightOrigin(flight.from, focusAt, eased, distance, flight.distance, to.distance);
   }
 
-  /** Where a flight to the focus (at `focusAt`) ends, and how long it takes from `from` km. */
-  #flightEnd(focusAt: Vector3, from: number) {
+  /**
+   * Where a flight to the focus (at `focusAt`) ends, and how long it takes from `from` km.
+   * The direction is the camera's, in the frame of the pair it ends with (ADR 0019): kept
+   * for a planet, worked out in space for the rest and turned into that frame.
+   */
+  #flightEnd(focusAt: Vector3, from: number, states: ReadonlyMap<string, Vector3>) {
     const target = this.#drawn.find((drawn) => drawn.body.id === this.#focus)!.body;
     let direction = this.#camera.position.clone().normalize();
+    /** A direction worked out in space (ecliptic), to turn into the pair's frame. */
+    let spaced: Vector3 | undefined;
     let distance = target.radiusKm * FOCUS_DISTANCE_RADII;
     const lengthKm = this.#models?.lengthKm(target.id);
     if (this.#focus === 'sun') distance = START_DISTANCE_KM;
     else if (this.#closeUp && lengthKm) {
       // The sunlit side, three-quarters on.
       distance = lengthKm * CLOSE_UP_LENGTHS;
-      direction = new THREE.Vector3(...toScene(sunlitSide(focusAt)));
+      spaced = sunlitSide(focusAt);
     } else if (target.framedByParent && target.parent) {
       // Its planet and its orbit fill the view, lit side on.
       const parent = this.#drawn.find((drawn) => drawn.body.id === target.parent)?.body;
       distance = (parent?.radiusKm ?? 0) * PARENT_FRAMING_RADII;
-      direction = new THREE.Vector3(...toScene(sunlitSide(focusAt)));
+      spaced = sunlitSide(focusAt);
     } else if (target.kind === 'spacecraft') {
       distance = Math.max(CRAFT_FOCUS_MIN_KM, length(focusAt) * CRAFT_FOCUS_SUN_DISTANCES);
       // Outward from the Sun, tilted up from the ecliptic.
@@ -713,7 +848,11 @@ export class SolarScene {
         (Math.cos(up) * focusAt[1]) / outward,
         Math.sin(up),
       ];
-      direction = new THREE.Vector3(...toScene(ecliptic));
+      spaced = ecliptic;
+    }
+    if (spaced) {
+      const turn = this.#pairFor(states, distance)?.turn ?? this.#world.quaternion;
+      direction = new THREE.Vector3(...toScene(spaced)).applyQuaternion(turn);
     }
     const decades = Math.abs(Math.log10(distance / from));
     const ms = Math.min(FLIGHT_MS.max, FLIGHT_MS.min + FLIGHT_MS.perDecade * decades);
@@ -747,7 +886,7 @@ export class SolarScene {
       drawn.mesh.visible &&
       modelShows(lengthKm, distance, FOV_DEG, this.#height);
     if (model) {
-      if (!model.parent) this.#scene.add(model);
+      if (!model.parent) this.#world.add(model);
       model.visible = shows;
       model.position.copy(drawn.mesh.position);
       // Antenna to Earth, the Sun across the arrays (core/attitude.ts).
@@ -814,10 +953,10 @@ export class SolarScene {
     const order = [...this.#drawn].sort((a, b) => rank(b.body) - rank(a.body));
     for (const { body, mesh, modelShown } of order) {
       if (!mesh.visible && !modelShown) continue;
-      point.copy(mesh.position).project(this.#camera);
+      this.#project(point.copy(mesh.position));
       // Outside -1…1 in depth means behind the camera or past the far plane.
       if (point.z < -1 || point.z > 1) continue;
-      const distance = this.#camera.position.distanceTo(mesh.position);
+      const distance = this.#eye.distanceTo(mesh.position);
       const lengthKm = modelShown ? this.#models?.lengthKm(body.id) : undefined;
       onScreen.push({
         id: body.id,
@@ -845,7 +984,7 @@ export class SolarScene {
     if (this.#held) canvas.dataset.held = this.#focus;
     else delete canvas.dataset.held;
     // And every model drawn this frame, whatever the focus.
-    canvas.dataset.models = this.#scene.children
+    canvas.dataset.models = this.#world.children
       .filter((object) => object.name.startsWith('model:') && object.visible)
       .map((object) => object.name.slice('model:'.length))
       .join(' ');
@@ -896,13 +1035,13 @@ export class SolarScene {
       if (drawn.body.id === this.#focus) continue;
       const parent = this.#drawn.find((other) => other.body.id === drawn.body.parent);
       if (!parent?.mesh.visible) continue;
-      moon.copy(drawn.mesh.position).project(this.#camera);
-      planet.copy(parent.mesh.position).project(this.#camera);
+      this.#project(moon.copy(drawn.mesh.position));
+      this.#project(planet.copy(parent.mesh.position));
       const apartPx = Math.hypot(
         ((moon.x - planet.x) / 2) * this.#width,
         ((moon.y - planet.y) / 2) * this.#height,
       );
-      const distance = this.#camera.position.distanceTo(parent.mesh.position);
+      const distance = this.#eye.distanceTo(parent.mesh.position);
       const planetPx = parent.mesh.scale.x / unitsPerPixel(distance, FOV_DEG, this.#height);
       const enlarged = drawn.mesh.scale.x > drawn.body.radiusKm;
       const shows = !moonCrowds(enlarged, apartPx, planetPx, MOON_CLEARANCE_PX);
@@ -935,7 +1074,8 @@ export class SolarScene {
     ) as [THREE.Vector3, THREE.Vector3, THREE.Vector3];
     sky.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z));
     this.#loadTexture(sky, file);
-    this.#scene.add(sky);
+    // In the world, so the stars turn with it: they drift as the camera goes round.
+    this.#world.add(sky);
     return sky;
   }
 
@@ -966,6 +1106,17 @@ export class SolarScene {
     this.#camera.aspect = width / height;
     this.#camera.updateProjectionMatrix();
   }
+}
+
+/**
+ * The turn that takes the world into a pair's frame (ADR 0019), as the camera sees it:
+ * the frame's x to the right, its z (the orbit's normal) up and its y, the way the body
+ * goes, into the screen. The camera's start position looks along the body's motion.
+ */
+function turnInto({ x, y, z }: Axes): THREE.Quaternion {
+  const axis = (v: Vector3) => new THREE.Vector3(...toScene(v));
+  const frame = new THREE.Matrix4().makeBasis(axis(x), axis(z), axis(scale(y, -1)));
+  return new THREE.Quaternion().setFromRotationMatrix(frame).invert();
 }
 
 /**

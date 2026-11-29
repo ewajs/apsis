@@ -182,6 +182,10 @@ The owner's priority: models and AR first, and they should look stunning (up to 
 - [ ] **8.3 The January archive, automatic.** A scheduled job opens the archive PR.
 - [x] **8.4 Updates while open.** A new version waits for a safe moment, then the page
       reloads where it was and says so; a missing lazy file reloads once (ADR 0018).
+- [~] **8.5 The camera and navigation** (ADR 0019): the 3D camera turns with the focus
+  and its parent, so the parent stays put; closing the card keeps the view, and
+  going back is explicit (home, a parent on the card); a tap on empty space does
+  nothing.
 
 ## M9 — Hardening (v0.9.0)
 
