@@ -67,5 +67,5 @@ out case by case in `main.ts`.
 - Facts are written text, not numbers ("9 h 56 min"): nothing computes with them, and a
   translator can phrase each one well. Numbers the app uses (radius, rings) stay numbers.
 - Adding an object is a YAML entry and a PR; `npm test` checks the files.
-- `npm run coverage` (to come, step 9.1) will list what each object still lacks (model, shape, map, pictures,
+- `npm run coverage` lists what each object still lacks (model, shape, map, pictures,
   links): the to-do for the milestone.

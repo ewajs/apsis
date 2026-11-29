@@ -27,7 +27,8 @@
     "gallery": "node scripts/gallery/gallery.ts",
     "models": "node scripts/models/models.ts",
     "models:ar": "node scripts/models/models-ar.ts",
-    "shapes": "node scripts/models/shapes.ts"
+    "shapes": "node scripts/models/shapes.ts",
+    "coverage": "node scripts/coverage/coverage.ts"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

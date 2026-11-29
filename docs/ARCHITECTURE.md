@@ -33,6 +33,7 @@ data/
 scripts/data/             Node + TS: Horizons client, catalogue validation, chunk writer
 scripts/models/           the model pipeline (ADR 0013) and our own models' builders
 scripts/gallery/          the mission pictures (ADR 0017): data/gallery.yaml to public/gallery/
+scripts/coverage/         what each object still lacks (`npm run coverage`, ADR 0020)
 src/
   core/                   pure: vector maths (math.ts), Horizons parsing, time scales,
                           Hermite interpolation, frames (ecliptic, equatorial,

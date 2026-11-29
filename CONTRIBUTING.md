@@ -49,6 +49,7 @@ version `0.N.0` in `package.json` and a short release note in PLAN.md.
 | `npm run e2e`                             | Build, then the browser tests on a phone and a desktop          |
 | `npm run icons`                           | Redraw the icon and render its PNGs into `public/`              |
 | `npm run gallery`                         | Rebuild the mission pictures in `public/gallery/` (ADR 0017)    |
+| `npm run coverage`                        | What each object still lacks: model, map, pictures, links       |
 
 Before the first `npm run e2e`, install the browsers (`npx playwright install chromium
 webkit`) and fetch data (`npm run data`): the map tests use what's in `public/data/`.
