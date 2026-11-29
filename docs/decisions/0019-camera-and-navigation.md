@@ -1,4 +1,4 @@
-# 0019. The camera turns with what it follows
+# 0019. The camera turns with what it follows; going back is explicit
 
 - Status: Accepted (designed with the owner, taken unsupervised, 2026-11-29). Amends ADR
   0004 (the floating origin) and the flights of step 4.1.
@@ -49,6 +49,21 @@ round with the pair: the parent stays put in the view, the stars drift instead.
   and put into that frame. Back at the Sun the stars' frame is the plain one, so the
   overview is always the same way up.
 - **No toggle for now.** Fixed to the stars was the old behaviour and isn't on offer.
+
+### Navigation
+
+Until v0.7.5 "nothing selected" meant "the camera on the Sun": the card's ×, the picker's
+× and (through them) any way of clearing sent the camera back to the Sun.
+
+- **Selected and centred are two things.** Closing the card clears the selection (card,
+  ring, bold label); the camera stays centred where it was.
+- **Going back is explicit:** the tool column's home button, which in 3D flies the camera
+  back to the Sun's overview, as it first opened.
+- **A tap on empty space does nothing,** on the map and in 3D. A pinch is never a tap.
+- **`focus` in the address is what the camera centres on,** and what's selected when a
+  link opens. A closed card comes back on a reload: one parameter, not two, for a state
+  that matters little.
+- **The selection's label always shows,** even over its planet's disc.
 
 ## Consequences
 

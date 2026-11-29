@@ -7,7 +7,14 @@ import type { BodyKind } from '../core/ephemeris.ts';
 import { placeLabels, type LabelRequest } from '../core/labels.ts';
 
 /** Where a body appears on screen this frame, in CSS px from the canvas's top left. */
-export type ScreenBody = { id: string; x: number; y: number; radius: number };
+export type ScreenBody = {
+  id: string;
+  x: number;
+  y: number;
+  radius: number;
+  /** Its label shows whatever is in the way (the selection's). */
+  always?: boolean;
+};
 
 /** Label text: 12 px, as on the map. */
 const LABEL_HEIGHT = 16;

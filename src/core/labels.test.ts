@@ -78,4 +78,12 @@ describe('placeLabels', () => {
     const placed = placeLabels([label('a', 0, 0), label('b', 20, 0)], bounds);
     expect(placed.get('a')!.left).toBeLessThan(0);
   });
+
+  it('shows a label that must show over a marker that leaves it no free spot', () => {
+    // A planet's disc all round a spacecraft drawn over it.
+    const planet: LabelRequest = { ...label('jupiter', 0, 0), radius: 150 };
+    const juno = (always: boolean) => ({ ...label('juno', 10, 10), always });
+    expect(placeLabels([juno(false), planet], bounds).has('juno')).toBe(false);
+    expect(placeLabels([juno(true), planet], bounds).get('juno')).toMatchObject({ left: 18 });
+  });
 });

@@ -9,8 +9,8 @@ import type { View } from './view-switch.ts';
 const ZOOM_STEP = 2;
 
 /**
- * @component The tool column along the right edge of the view: zoom in and out, back
- * to the whole map (on the map only), and the scale (on the map, log or true distances;
+ * @component The tool column along the right edge of the view: zoom in and out, home
+ * (the whole map; in 3D, back to the Sun's overview, ADR 0019), and the scale (on the map, log or true distances;
  * in 3D, enlarged or true sizes, ADR 0005).
  *
  * Properties: `view`, which view it's for; `trueScale`, whether true scale is showing;
@@ -64,7 +64,10 @@ export class ViewTools extends LitElement {
           : msg('Ver tamaños reales', { id: 'scene-scale-to-true' });
     const zoomIn = msg('Acercar', { id: 'zoom-in' });
     const zoomOut = msg('Alejar', { id: 'zoom-out' });
-    const home = msg('Ver todo el mapa', { id: 'map-home' });
+    const home =
+      this.view === 'map'
+        ? msg('Ver todo el mapa', { id: 'map-home' })
+        : msg('Volver al sistema solar', { id: 'scene-home' });
     const tabletop = msg('El sistema solar en tu mesa (RA)', { id: 'tabletop-open' });
     return html`<div class="glass pill" role="toolbar" aria-orientation="vertical">
       <button
@@ -85,20 +88,16 @@ export class ViewTools extends LitElement {
       >
         ${icons.zoomOut()}
       </button>
-      ${
-        this.view === 'map'
-          ? html`<button
-              type="button"
-              class="icon-button"
-              title=${home}
-              aria-label=${home}
-              ?disabled=${this.atHome}
-              @click=${() => this.#send('view-home', undefined)}
-            >
-              ${icons.recentre()}
-            </button>`
-          : nothing
-      }
+      <button
+        type="button"
+        class="icon-button"
+        title=${home}
+        aria-label=${home}
+        ?disabled=${this.view === 'map' && this.atHome}
+        @click=${() => this.#send('view-home', undefined)}
+      >
+        ${icons.recentre()}
+      </button>
       <hr />
       <button
         type="button"

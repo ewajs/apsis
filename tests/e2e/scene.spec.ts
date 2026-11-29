@@ -215,10 +215,63 @@ test('zooms from the tool column', async ({ page }, testInfo) => {
   await expect.poll(apart).toBeGreaterThan(start * 1.3);
   await page.getByRole('button', { name: /Zoom out|Alejar/ }).click();
   await expect.poll(apart).toBeLessThan(start * 1.2);
-  // Going back to the whole map is for the map only.
-  await expect(
-    page.getByRole('button', { name: /Show the whole map|Ver todo el mapa/ }),
-  ).toHaveCount(0);
+});
+
+test('keeps the view when the card closes, and goes home on request', async ({
+  page,
+}, testInfo) => {
+  await page.goto(sceneAddress(testInfo.project.name, '&focus=neptune'));
+  await expect(page.locator('canvas[data-backend]')).toBeVisible({ timeout: 20_000 });
+  const neptune = page.locator('[data-label="neptune"]');
+  await expect(neptune).toHaveCSS('visibility', 'visible', { timeout: 20_000 });
+  const canvas = (await page.locator('canvas[data-backend]').boundingBox())!;
+  const fromMiddle = async () => {
+    const box = (await neptune.boundingBox())!;
+    return Math.hypot(
+      box.x - (canvas.x + canvas.width / 2),
+      box.y + box.height / 2 - (canvas.y + canvas.height / 2),
+    );
+  };
+  const before = await fromMiddle();
+  // Closing the card clears the selection, not the view (ADR 0019).
+  await page
+    .locator('mission-card')
+    .getByRole('button', { name: /Clear|Quitar/ })
+    .click();
+  await expect(page.locator('mission-card')).toHaveCount(0);
+  await expect(neptune).toHaveCSS('font-weight', '400');
+  await expect(page).toHaveURL(/focus=neptune/);
+  expect(Math.abs((await fromMiddle()) - before)).toBeLessThan(4);
+  await expect
+    .poll(() => countMiddlePixels(page, 'neptune'), { timeout: PIXELS_MS })
+    .toBeGreaterThan(200);
+
+  // Home: back to the Sun's overview.
+  await page
+    .getByRole('button', { name: /Back to the solar system|Volver al sistema solar/ })
+    .click();
+  await expect(page).not.toHaveURL(/focus=/);
+  await expect
+    .poll(() => countMiddlePixels(page, 'sun'), { timeout: PIXELS_MS })
+    .toBeGreaterThan(100);
+});
+
+test('does nothing when you tap empty space', async ({ page }, testInfo) => {
+  await page.goto(sceneAddress(testInfo.project.name, '&focus=neptune'));
+  await expect(page.locator('canvas[data-backend]')).toBeVisible({ timeout: 20_000 });
+  await expect(page.locator('[data-label="neptune"]')).toHaveCSS('visibility', 'visible', {
+    timeout: 20_000,
+  });
+  const address = page.url();
+  const canvas = (await page.locator('canvas[data-backend]').boundingBox())!;
+  // Near the bottom left corner, above the time dock: nothing drawn there up close.
+  await page.mouse.click(canvas.x + 20, canvas.y + canvas.height * 0.7);
+  await page.waitForTimeout(500);
+  expect(page.url()).toBe(address);
+  await expect(page.locator('mission-card')).toHaveCount(1);
+  await expect
+    .poll(() => countMiddlePixels(page, 'neptune'), { timeout: PIXELS_MS })
+    .toBeGreaterThan(200);
 });
 
 test('dives to a spacecraft’s model, and back out', async ({ page }, testInfo) => {

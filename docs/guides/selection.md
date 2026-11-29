@@ -34,7 +34,8 @@ the displayed instant, the card says so instead of guessing.
 `main.ts` builds the card (`showCard`) whenever the time, the selection, the language or
 the loaded years change; the component only formats. On a desktop it sits top left, all
 of it showing; on a phone it sits above the time dock, short, with the blurb and links
-behind "Más sobre la misión". Its × clears the selection; its fold button (˄) tucks it into a pill with the name,
+behind "Más sobre la misión". Its × clears the selection (the ring, the bold label, the card) but leaves the 3D
+camera where it is, still centred on what you were looking at (ADR 0019); its fold button (˄) tucks it into a pill with the name,
 the close-up toggle and the ×, out of the way of what it describes, keeping the
 selection. Going close up folds it by itself, so the spacecraft is in plain view; a tap
 on the name opens it again.
@@ -54,6 +55,12 @@ on the name opens it again.
    from under your finger would be jarring. At start-up (`?focus=` in the address) the
    camera is simply there, without a flight.
 4. The address follows (`history.replaceState`, as the time does).
+
+`focus` in the address is what the 3D camera **centres on** (`centred` in `main.ts`): the
+last body selected, kept when the card closes, and cleared only by the tool column's home
+button in 3D, which flies the camera back to the Sun's overview (`scene.home`). A link
+selects it again when it opens: an address can't tell an open card from a closed one, so
+a reload after closing the card shows the same view with the card back.
 
 Every way of selecting ends in a `body-select` event (detail: an id, or `null` to clear)
 or, from the 3D view, the scene's `onPick` callback. Both lead to `select()`.
@@ -86,7 +93,13 @@ returns the nearest whose edge is within `PICK_REACH_PX` (22 px) of the tap.
   that moved less than `TAP_SLOP_PX`. A double tap still zooms (it selects, too).
 - **The 3D view** keeps each frame's screen positions (the same list its labels are
   placed from) and picks on a press that stayed put; a drag still turns the camera
-  (OrbitControls).
+  (OrbitControls). A second finger makes the press a pinch, never a tap, even if the
+  first finger stays put (until v0.8.0 a pinch could pick whatever was under it).
+
+A tap on empty space does nothing in either view: the selection, the view and the address
+stay as they are. The selection's label always shows: with no free spot round it (a
+spacecraft drawn over its planet's disc), it may cover other markers (`always` in
+`placeLabels`).
 
 ## On the map
 
