@@ -6,7 +6,15 @@
 import type { LooseDate } from './catalogue.ts';
 import type { Facts } from './facts.ts';
 import type { GalleryImage } from './gallery.ts';
-import { aroundAt, satellitesAt, type Link, type ObjectKind, type SpaceObject } from './objects.ts';
+import {
+  aroundAt,
+  satellitesAt,
+  type Link,
+  type ObjectKind,
+  type SmallBodyClass,
+  type SpaceObject,
+} from './objects.ts';
+import type { ShapeEntry } from './shapes.ts';
 import { lightTimeSeconds } from './units.ts';
 
 /** A language Apsis speaks, as text in the objects has it. */
@@ -26,14 +34,13 @@ export type CardLink = { id: string; name: string };
 export type CardGroup = { kind: ObjectKind; items: CardLink[] };
 
 /**
- * Something that circles an object but isn't on the model yet (moons, small bodies and
- * spacecraft, until step 9.5): its name in the language showing, what it circles and,
- * for an orbiter, from when and until when (UTC ms).
+ * A spacecraft that circles an object but isn't on the model yet (until step 9.5): its
+ * name, what it circles and, for an orbiter, from when and until when (UTC ms).
  */
 export type Unmodelled = {
   id: string;
   name: string;
-  kind: Exclude<ObjectKind, 'star' | 'planet'>;
+  kind: 'spacecraft';
   around: string;
   fromMs?: number;
   toMs?: number;
@@ -51,6 +58,12 @@ export type CardView = {
   up?: CardLink | 'solar-system';
   /** Where it is now; `null` when there's no position for this instant. */
   live: LiveRow[] | null;
+  /** Whether that position is computed from daily orbital elements (ADR 0015). */
+  computed: boolean;
+  /** What a small body is. */
+  class?: SmallBodyClass;
+  /** An irregular body's real shape, for its credit. */
+  shape?: ShapeEntry;
   /** Its mean radius, for a natural body. */
   radiusKm?: number;
   facts: { label: string; value: string }[];
@@ -69,16 +82,22 @@ const GROUPS: readonly ObjectKind[] = ['planet', 'moon', 'small', 'spacecraft'];
 /**
  * The card for `object` at `instantMs` (UTC ms), in `lang`.
  * @param context `position`: its distances and speed now (`factsAt`), or `null` with no
- *   position; `unmodelled`: what else circles things, until it's on the model.
+ *   position; `computed`: whether that comes from daily orbital elements; `unmodelled`:
+ *   the spacecraft circling things, until they're on the model.
  * @example cardView(jupiter, Date.UTC(2026, 10, 29), { lang: 'es', position, unmodelled })
  *   // { name: 'Júpiter', up: 'solar-system', down: [{ kind: 'moon', … }, …], … }
  */
 export function cardView(
   object: SpaceObject,
   instantMs: number,
-  context: { lang: Lang; position: Facts | null; unmodelled?: readonly Unmodelled[] },
+  context: {
+    lang: Lang;
+    position: Facts | null;
+    computed?: boolean;
+    unmodelled?: readonly Unmodelled[];
+  },
 ): CardView {
-  const { lang, position, unmodelled = [] } = context;
+  const { lang, position, computed = false, unmodelled = [] } = context;
   const parent = aroundAt(object, instantMs);
   const natural = object.kind !== 'spacecraft' ? object : undefined;
   const view: CardView = {
@@ -86,6 +105,7 @@ export function cardView(
     kind: object.kind,
     name: object.name[lang],
     live: position && liveRows(object, position),
+    computed: computed && position !== null,
     facts: (natural?.facts ?? []).map(({ label, value }) => ({
       label: label[lang],
       value: value[lang],
@@ -98,6 +118,8 @@ export function cardView(
   if (parent?.kind === 'star' || (!parent && object.kind !== 'star')) view.up = 'solar-system';
   else if (parent) view.up = { id: parent.id, name: parent.name[lang] };
   if (natural) view.radiusKm = natural.size.radiusKm;
+  if (object.kind === 'small') view.class = object.class;
+  if (object.look.shape) view.shape = object.look.shape;
   if (natural?.discovered) {
     view.discovered = { date: natural.discovered.date, by: natural.discovered.by[lang] };
   }

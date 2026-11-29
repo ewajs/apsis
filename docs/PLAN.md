@@ -203,7 +203,7 @@ Contract first, on the Sun and planets; then moons, small bodies and spacecraft.
       bodies with their shapes; real size only for spacecraft up to about 30 m.
 - [ ] **9.4 A spacecraft, straight to it:** selecting one goes to the spacecraft itself,
       with no separate close-up step.
-- [ ] **9.5 Moons, small bodies and spacecraft** move onto the model, in that order.
+- [~] **9.5 Moons, small bodies and spacecraft** move onto the model, in that order.
 
 ## M10 — World and time (v0.10.0)
 

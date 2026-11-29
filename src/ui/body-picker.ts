@@ -3,7 +3,6 @@ import { customElement, property, query, state } from 'lit/decorators.js';
 import { live } from 'lit/directives/live.js';
 import { msg, str, updateWhenLocaleChanges } from '@lit/localize';
 import type { Mission } from '../core/catalogue.ts';
-import { bodyName, bodyType } from '../i18n/bodies.ts';
 import { localized } from '../i18n/localization.ts';
 import { glass } from './glass.ts';
 import { icons } from './icons.ts';
@@ -23,14 +22,16 @@ export type PickerEntry = {
  * The picker's list, in the language showing now: missions under way, then ended ones,
  * each in catalogue order, then the Sun and the planets.
  * @param planets The Sun and the planets, outwards, with their names.
- * @param moons The moons and the planet each circles; listed after their planet.
- * @param small Dwarf planets, asteroids and comets, in a group of their own.
+ * @param moons The moons, with their names and the id of what each circles; listed after
+ *   their planet (or Pluto).
+ * @param small Dwarf planets, asteroids and comets, with what each is, in a group of their
+ *   own.
  */
 export function pickerEntries(
   missions: readonly Mission[],
   planets: readonly { id: string; name: string }[],
-  moons: readonly { id: string; parent: string }[] = [],
-  small: readonly string[] = [],
+  moons: readonly { id: string; name: string; parent: string }[] = [],
+  small: readonly { id: string; name: string; detail: string }[] = [],
 ) {
   const entries: PickerEntry[] = missions.map((mission) => {
     const detail = `${mission.agency} · ${localized(mission.target)}`;
@@ -43,20 +44,22 @@ export function pickerEntries(
         mission.status === 'ended' ? `${detail} · ${mission.launch.slice(0, 4)}–${end}` : detail,
     };
   });
-  // Each planet followed by its moons.
-  for (const { id, name: parent } of planets) {
-    entries.push({ id, name: parent, group: 'planets', detail: '' });
-    for (const moon of moons.filter((entry) => entry.parent === id)) {
-      entries.push({
+  const moonsOf = (id: string, parent: string, group: PickerEntry['group']): PickerEntry[] =>
+    moons
+      .filter((moon) => moon.parent === id)
+      .map((moon) => ({
         id: moon.id,
-        name: bodyName(moon.id),
-        group: 'planets',
+        name: moon.name,
+        group,
         detail: msg(str`Luna de ${parent}`, { id: 'card-moon-of' }),
-      });
-    }
+      }));
+  // Each planet followed by its moons; Pluto too, in the small bodies.
+  for (const { id, name } of planets) {
+    entries.push({ id, name, group: 'planets', detail: '' }, ...moonsOf(id, name, 'planets'));
   }
-  for (const id of small)
-    entries.push({ id, name: bodyName(id), group: 'small', detail: bodyType(id) });
+  for (const { id, name, detail } of small) {
+    entries.push({ id, name, group: 'small', detail }, ...moonsOf(id, name, 'small'));
+  }
   return entries;
 }
 

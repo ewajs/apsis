@@ -6,9 +6,7 @@ import type { EarthOrbitFacts, Facts } from '../core/facts.ts';
 import type { ArSize } from '../core/ar.ts';
 import type { GalleryImage } from '../core/gallery.ts';
 import type { ModelEntry } from '../core/models.ts';
-import type { ShapeEntry } from '../core/shapes.ts';
 import { lightTimeSeconds } from '../core/units.ts';
-import { bodyType } from '../i18n/bodies.ts';
 import { currentLocale, localized } from '../i18n/localization.ts';
 import { formatDistance, formatDuration, formatLooseDate, formatSpeed } from './format.ts';
 import { cardStyles } from './card-styles.ts';
@@ -18,21 +16,21 @@ import { icons } from './icons.ts';
 import type { ImageViewer } from './image-viewer.ts';
 import './image-viewer.ts';
 
-/** What the card shows: the selection at the displayed instant. */
+/**
+ * What the card shows: the selected spacecraft at the displayed instant. (Everything else
+ * has the object card, ADR 0020; spacecraft move there in step 9.5.)
+ */
 export type Card = {
   id: string;
-  kind: 'sun' | 'planet' | 'spacecraft' | 'moon' | 'small';
   /** In the language showing. */
   name: string;
-  /** The catalogue's entry, for a spacecraft. */
-  mission?: Mission | undefined;
+  /** The catalogue's entry. */
+  mission: Mission;
   /** Distances and speed now; `null` when there's no position for this instant. */
   facts: Facts | null;
-  /** For a moon: its planet's name. */
-  parent?: string | undefined;
   /**
-   * One level up (ADR 0019): the body it circles now (a moon's or a satellite's planet, an
-   * orbiter's while it's there), or the whole solar system; none for the Sun.
+   * One level up (ADR 0019): the body it circles now (a satellite's Earth, an orbiter's
+   * planet while it's there), or the whole solar system.
    */
   up?: { id: string; name: string } | 'solar-system' | undefined;
   /** Whether the position is computed from daily orbital elements (ADR 0015). */
@@ -53,8 +51,6 @@ export type Card = {
   gallery?: GalleryImage[] | undefined;
   /** Its 3D model, if it has one: the close-up button and the credit. */
   model?: ModelEntry | undefined;
-  /** An irregular body's real shape, if it has one: its credit. */
-  shape?: ShapeEntry | undefined;
   /** Whether the 3D view is close up to the model. */
   closeUp: boolean;
   /**
@@ -141,13 +137,11 @@ export class MissionCard extends LitElement {
         ],
       );
     } else if (facts) {
-      if (card.kind !== 'sun') {
-        rows.push([
-          msg('Distancia al Sol', { id: 'card-from-sun' }),
-          formatDistance(facts.fromSunKm, locale, au),
-        ]);
-      }
-      if (card.id !== 'earth' && facts.fromEarthKm !== null) {
+      rows.push([
+        msg('Distancia al Sol', { id: 'card-from-sun' }),
+        formatDistance(facts.fromSunKm, locale, au),
+      ]);
+      if (facts.fromEarthKm !== null) {
         rows.push(
           [
             msg('Distancia a la Tierra', { id: 'card-from-earth' }),
@@ -159,14 +153,12 @@ export class MissionCard extends LitElement {
           ],
         );
       }
-      if (card.kind !== 'sun') {
-        rows.push([
-          msg('Velocidad respecto del Sol', { id: 'card-speed' }),
-          formatSpeed(facts.speedKmS, locale),
-        ]);
-      }
+      rows.push([
+        msg('Velocidad respecto del Sol', { id: 'card-speed' }),
+        formatSpeed(facts.speedKmS, locale),
+      ]);
     }
-    const around = mission ? milestonesAround(mission.milestones, card.instantMs) : {};
+    const around = milestonesAround(mission.milestones, card.instantMs);
     return html`<article class="glass" aria-labelledby="name">
       <header>
         <div>
@@ -218,7 +210,6 @@ export class MissionCard extends LitElement {
             </p>`
           : nothing
       }
-      ${card.shape ? html`<p class="credit">${this.#shapeCredit(card.shape)}</p>` : nothing}
       ${
         card.model
           ? html`<div class="actions">
@@ -246,38 +237,32 @@ export class MissionCard extends LitElement {
             </ul>`
           : nothing
       }
-      ${
-        mission
-          ? html`<button
-                type="button"
-                class="more"
-                aria-expanded=${this.expanded}
-                aria-controls="story"
-                @click=${() => (this.expanded = !this.expanded)}
-              >
-                ${
-                  this.expanded
-                    ? msg('Menos', { id: 'card-less' })
-                    : msg('Más sobre la misión', { id: 'card-more' })
-                }
-              </button>
-              <div id="story" class="story ${this.expanded ? 'open' : ''}">
-                <p>${localized(mission.blurb)}</p>
-                ${card.gallery ? this.#gallery(card.gallery) : nothing}
-                <ul>
-                  ${mission.links.map(
-                    (link) =>
-                      html`<li>
-                        <a href=${link} target="_blank" rel="noopener"
-                          >${new URL(link).hostname} ↗</a
-                        >
-                      </li>`,
-                  )}
-                </ul>
-                ${card.model ? html`<p class="credit">${this.#credit(card.model)}</p>` : nothing}
-              </div>`
-          : nothing
-      }
+      <button
+        type="button"
+        class="more"
+        aria-expanded=${this.expanded}
+        aria-controls="story"
+        @click=${() => (this.expanded = !this.expanded)}
+      >
+        ${
+          this.expanded
+            ? msg('Menos', { id: 'card-less' })
+            : msg('Más sobre la misión', { id: 'card-more' })
+        }
+      </button>
+      <div id="story" class="story ${this.expanded ? 'open' : ''}">
+        <p>${localized(mission.blurb)}</p>
+        ${card.gallery ? this.#gallery(card.gallery) : nothing}
+        <ul>
+          ${mission.links.map(
+            (link) =>
+              html`<li>
+                <a href=${link} target="_blank" rel="noopener">${new URL(link).hostname} ↗</a>
+              </li>`,
+          )}
+        </ul>
+        ${card.model ? html`<p class="credit">${this.#credit(card.model)}</p>` : nothing}
+      </div>
     </article>`;
   }
 
@@ -351,14 +336,8 @@ export class MissionCard extends LitElement {
     </div>`;
   }
 
-  /** The line under the name: the agency, the target and how it stands; or what it is. */
+  /** The line under the name: the agency, the target and how it stands. */
   #about(card: Card) {
-    if (card.kind === 'sun') return msg('Nuestra estrella', { id: 'card-star' });
-    if (card.kind === 'small') return bodyType(card.id);
-    if (card.kind === 'moon') {
-      return card.parent ? msg(str`Luna de ${card.parent}`, { id: 'card-moon-of' }) : '';
-    }
-    if (!card.mission) return msg('Planeta', { id: 'card-planet' });
     const { agency, target, status } = card.mission;
     return html`${agency} · ${localized(target)} ·
       <span class="status">
@@ -430,19 +409,6 @@ export class MissionCard extends LitElement {
   }
 
   /** Who made the model, and its licence; or that we made it, simplified. */
-  /** Where an irregular body's real shape comes from, linked, and under what licence. */
-  #shapeCredit(shape: ShapeEntry) {
-    if (shape.ours) {
-      return msg('Forma 3D aproximada, hecha para Apsis.', { id: 'card-shape-ours' });
-    }
-    const licence =
-      shape.licence === 'Public domain'
-        ? msg('dominio público', { id: 'licence-public-domain' })
-        : shape.licence;
-    return html`${msg('Forma 3D:', { id: 'card-shape' })}
-      <a href=${shape.source} target="_blank" rel="noopener">${shape.credit}</a> · ${licence}`;
-  }
-
   #credit(model: ModelEntry) {
     if (model.ours) {
       return msg('Modelo 3D simplificado, hecho para Apsis.', { id: 'card-model-ours' });

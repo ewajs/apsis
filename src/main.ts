@@ -14,11 +14,9 @@ import '@fontsource-variable/inter';
 import '@fontsource-variable/space-grotesk';
 import './ui/styles.css';
 import { localized, pickLocale, setLocale, type Locale } from './i18n/localization.ts';
-import { RADIUS_KM } from './core/bodies.ts';
-import { findObject, linkCatalogue, type Objects } from './core/objects.ts';
+import { findObject, linkCatalogue, type Objects, type SpaceObject } from './core/objects.ts';
 import { COLORS, RING_TEXTURES, TEXTURES } from './core/looks.ts';
 import { ROTATION } from './core/rotation.ts';
-import { bodyName } from './i18n/bodies.ts';
 import { SPEEDS, type Playback, type Speed } from './core/playback.ts';
 import { parseInstant, tdbSecondsFromUtcMs } from './core/time.ts';
 import { TimeController } from './time/controller.ts';
@@ -60,6 +58,7 @@ import {
   sceneFailed,
   sceneLabel,
   sceneLoading,
+  smallBodyClass,
 } from './ui/messages.ts';
 import { openInQuickLook } from './scene/quick-look.ts';
 import type { ModelEntry } from './core/models.ts';
@@ -103,11 +102,10 @@ function relink() {
   });
 }
 
-/** A body's mean radius, km: the Sun's and the planets' from the objects. Spacecraft: 0. */
+/** A body's mean radius, km, from the objects. Spacecraft: 0 (they're metres across). */
 function radiusKm(id: string): number {
   const object = findObject(objects, id);
-  if (object) return object.kind === 'spacecraft' ? 0 : object.size.radiusKm;
-  return RADIUS_KM[id] ?? 0;
+  return object && object.kind !== 'spacecraft' ? object.size.radiusKm : 0;
 }
 
 /** A planet's rings, if it has any to draw. */
@@ -398,40 +396,34 @@ function showCard() {
     showCard();
   });
   const tdb = tdbSecondsFromUtcMs(time.playback.instantMs);
+  const world = store.world;
+  const at = positionAt(selected, tdb, world);
+  const velocity = velocityAt(selected, tdb, world);
+  const earth = positionAt('earth', tdb, world);
+  // Computed from orbital elements when its track covers this instant (ADR 0015).
+  const track = world.get(selected)?.track;
+  const computed = track !== undefined && trackOffset(track.chunks, tdb) !== null;
   const object = findObject(objects, selected);
   if (object) {
-    const [at, velocity] = [
-      positionAt(selected, tdb, store.world),
-      velocityAt(selected, tdb, store.world),
-    ];
     app.card = undefined;
     app.objectCard = cardView(object, time.playback.instantMs, {
       lang: app.locale === 'en' ? 'en' : 'es',
-      position:
-        at && velocity ? factsAt(at, velocity, positionAt('earth', tdb, store.world)) : null,
+      position: at && velocity ? factsAt(at, velocity, earth) : null,
+      computed,
       unmodelled: unmodelled(),
     });
     return;
   }
   app.objectCard = undefined;
   const entry = data.index.bodies.find((b) => b.id === selected);
-  const kind = selected === 'sun' ? 'sun' : entry?.kind;
-  if (!kind) return;
-  const world = store.world;
-  const at = positionAt(selected, tdb, world);
-  const velocity = velocityAt(selected, tdb, world);
-  // Computed from orbital elements when its track covers this instant (ADR 0015).
-  const track = world.get(selected)?.track;
-  const computed = track !== undefined && trackOffset(track.chunks, tdb) !== null;
+  const mission = data.missions.find((m) => m.id === selected);
+  if (!mission) return;
   const name = names()[selected] ?? selected;
   const model = models.find((entry) => entry.id === selected);
   if (model) prepareAr(model);
-  const mission = data.missions.find((m) => m.id === selected);
-  const earth = positionAt('earth', tdb, world);
   const earthVelocity = velocityAt('earth', tdb, world);
   app.card = {
     id: selected,
-    kind,
     name,
     mission,
     gallery: gallery?.get(selected),
@@ -444,12 +436,10 @@ function showCard() {
       periodSeconds: 86_400 / entry.satellite.MEAN_MOTION,
       epochMs: gpEpochMs(entry.satellite),
     },
-    parent: entry?.track && kind === 'moon' ? names()[entry.track.center] : undefined,
-    up: upFrom(kind, entry, computed),
+    up: upFrom(entry, computed),
     computed,
     instantMs: time.playback.instantMs,
     model,
-    shape: shapes.find((entry) => entry.id === selected),
     closeUp,
     ar: !model
       ? undefined
@@ -462,25 +452,12 @@ function showCard() {
 }
 
 /**
- * What circles the objects but isn't on the model yet (step 9.5), for their cards: moons
- * and small bodies always, satellites around Earth, orbiters while they're there.
+ * The spacecraft circling objects, not on the model yet (step 9.5), for their cards:
+ * satellites around Earth, orbiters while they're there.
  */
 function unmodelled(): Unmodelled[] {
   if (!data) return [];
-  const named = names();
-  const bodies = data.index.bodies.flatMap((body): Unmodelled[] =>
-    (body.kind === 'moon' || body.kind === 'small') && body.track
-      ? [
-          {
-            id: body.id,
-            name: named[body.id] ?? body.id,
-            kind: body.kind,
-            around: body.track.center,
-          },
-        ]
-      : [],
-  );
-  const craft = data.missions.flatMap((mission): Unmodelled[] => {
+  return data.missions.flatMap((mission): Unmodelled[] => {
     const base = { id: mission.id, name: mission.name, kind: 'spacecraft' as const };
     if (mission.celestrak !== undefined) return [{ ...base, around: 'earth' }];
     if (!mission.orbiting) return [];
@@ -494,23 +471,19 @@ function unmodelled(): Unmodelled[] {
       },
     ];
   });
-  return [...bodies, ...craft];
 }
 
 /**
- * One level up from the selection (ADR 0019): a satellite's Earth, a moon's planet, an
- * orbiter's while its track covers the instant; the solar system for the rest; none for
- * the Sun.
+ * One level up from a spacecraft (ADR 0019): a satellite's Earth, an orbiter's planet while
+ * its track covers the instant; the solar system in cruise.
  */
 function upFrom(
-  kind: string,
   entry: Catalogue['index']['bodies'][number] | undefined,
   computed: boolean,
-): { id: string; name: string } | 'solar-system' | undefined {
-  if (kind === 'sun') return undefined;
+): { id: string; name: string } | 'solar-system' {
   const parent = entry?.satellite
     ? 'earth'
-    : entry?.track && entry.track.center !== 'sun' && (kind === 'moon' || computed)
+    : entry?.track && entry.track.center !== 'sun' && computed
       ? entry.track.center
       : undefined;
   return parent ? { id: parent, name: names()[parent] ?? parent } : 'solar-system';
@@ -541,17 +514,15 @@ app.addEventListener('close-up', (event) => {
 /** The picker's list, in the language showing now. */
 function fillPicker() {
   if (!data) return;
-  const planets = data.index.bodies.filter((body) => body.kind === 'planet');
-  const moons = data.index.bodies.flatMap((body) =>
-    body.kind === 'moon' && body.track ? [{ id: body.id, parent: body.track.center }] : [],
-  );
-  const small = data.index.bodies.filter((body) => body.kind === 'small').map((body) => body.id);
-  const named = names();
+  const all = [...objects.values()];
+  const named = (object: SpaceObject) => ({ id: object.id, name: localized(object.name) });
   app.pickerEntries = pickerEntries(
     data.missions,
-    ['sun', ...planets.map((body) => body.id)].map((id) => ({ id, name: named[id] ?? id })),
-    moons,
-    small,
+    [...all.filter((o) => o.kind === 'star'), ...all.filter((o) => o.kind === 'planet')].map(named),
+    all.flatMap((o) => (o.kind === 'moon' ? [{ ...named(o), parent: o.around.id }] : [])),
+    all.flatMap((o) =>
+      o.kind === 'small' ? [{ ...named(o), detail: smallBodyClass(o.class) }] : [],
+    ),
   );
 }
 
@@ -697,19 +668,11 @@ function startScene(): Promise<SolarScene | undefined> {
   return sceneStarting;
 }
 
-/**
- * Every body's name in the language showing now: the objects' (the Sun, the planets),
- * moons and small bodies translated, missions as named.
- */
+/** Every body's name in the language showing now: the objects', and missions as named. */
 function names(): Record<string, string> {
   const all: Record<string, string> = {};
   for (const object of objects.values()) all[object.id] = localized(object.name);
-  for (const body of data?.index.bodies ?? []) {
-    all[body.id] ??=
-      body.kind === 'moon' || body.kind === 'small'
-        ? bodyName(body.id)
-        : (data!.missions.find((mission) => mission.id === body.id)?.name ?? body.id);
-  }
+  for (const mission of data?.missions ?? []) all[mission.id] ??= mission.name;
   return all;
 }
 

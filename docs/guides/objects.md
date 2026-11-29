@@ -1,7 +1,7 @@
 # Objects
 
-Everything Apsis shows is an **object**: the Sun, the planets, and (from step 9.5)
-moons, small bodies and spacecraft. Code: `src/core/objects.ts` (the types, the
+Everything Apsis shows is an **object**: the Sun, the planets, their moons and the small
+bodies (dwarf planets, asteroids, comets); spacecraft join in step 9.5. Code: `src/core/objects.ts` (the types, the
 validator, the linking), `data/objects/*.yaml` (the objects), `scripts/data/objects.ts`
 (reads them), `src/data/load.ts` (loads them), `src/main.ts` (links them). Decision: ADR 0020.
 
@@ -72,7 +72,7 @@ from 6 July 2016. So the time-dependent relations are functions of an instant (U
 | ------------------------------------------ | --------------------------------------- |
 | ![Jupiter's card](object-card-desktop.png) | ![Saturn's card](object-card-phone.png) |
 
-One card for every object (step 9.2; the Sun and the planets so far): `cardView(object,
+One card for every object (step 9.2; all but spacecraft so far): `cardView(object,
 t, { lang, position, unmodelled })` in `core/card.ts` works out, purely, what it says;
 `ui/object-card.ts` only lays it out and formats the numbers.
 
@@ -82,11 +82,13 @@ t, { lang, position, unmodelled })` in `core/card.ts` works out, purely, what it
 - **What it is:** the blurb, the radius, the facts as written, the discovery.
 - **Up** (`aroundAt`): what it circles now. Something around the Sun goes up to the
   whole solar system (the overview, ADR 0019), not to the Sun's card; the Sun has no up.
-- **Down** (`satellitesAt`), grouped by kind: the Sun's planets; a planet's moons and the
-  spacecraft orbiting it now, each a button that selects it. Moons and spacecraft aren't
-  on the model yet, so `main.ts` hands them in as `unmodelled` (what each circles, and an
-  orbiter's dates from the catalogue's `orbiting`): Jupiter lists Juno from 2016, Galileo
-  only until 2003. The bridge goes in step 9.5.
+- **Down** (`satellitesAt`), grouped by kind: the Sun's planets and small bodies; a
+  planet's moons and the spacecraft orbiting it now, each a button that selects it.
+  Spacecraft aren't on the model yet, so `main.ts` hands them in as `unmodelled` (what
+  each circles, and an orbiter's dates from the catalogue's `orbiting`): Jupiter lists
+  Juno from 2016, Galileo only until 2003. The bridge goes in step 9.5.
+- For a moon or a small body, what it is ("Luna de Júpiter", "Planeta enano"), whether its
+  position is computed from daily orbital elements, and its real shape's credit.
 - **Pictures** (`gallery`, [gallery.md](gallery.md)) and **links** for the language
   showing: Wikipedia in it, and the agency's page.
 
@@ -114,7 +116,6 @@ milestone's to-do, until it says `✓` everywhere.
 
 ## Where things still live
 
-Until step 9.5, only the Sun and the planets are objects; the rest keep the mission card. Moons' and small bodies' names
-are in `src/i18n/bodies.ts` and their radii in `src/core/bodies.ts`; missions are in
-`data/catalogue.yaml` (ADR 0009); textures and colours in `core/looks.ts`; Horizons ids, for
+Until step 9.5, spacecraft aren't objects: they keep the mission card, and their missions
+are in `data/catalogue.yaml` (ADR 0009); textures and colours in `core/looks.ts`; Horizons ids, for
 every body, in `scripts/data/bodies.ts`.
