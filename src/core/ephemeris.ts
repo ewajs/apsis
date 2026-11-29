@@ -128,6 +128,23 @@ export function yearOf(tdbSeconds: number): number {
 }
 
 /**
+ * Whether an instant lies before a body's first sample or after its last, as far as its
+ * loaded chunks tell: within its first or last year, before launch or after the end, it
+ * is simply not there, rather than missing data. `years` are the years it has data for.
+ * @example beyondItsSpan(ulysses.chunks, [1990, …, 2009], June 1990) // true: launched in October
+ */
+export function beyondItsSpan(
+  chunks: ReadonlyMap<number, Chunk>,
+  years: readonly number[],
+  t: number,
+): boolean {
+  if (years.length === 0) return true;
+  const first = chunks.get(Math.min(...years))?.samples[0];
+  const last = chunks.get(Math.max(...years))?.samples.at(-1);
+  return (first !== undefined && t < first[0]) || (last !== undefined && t > last[0]);
+}
+
+/**
  * Throws unless samples are usable for interpolation: at least two, times strictly
  * increasing, every number finite.
  */

@@ -1,7 +1,14 @@
 import { LitElement, css, html, svg, nothing } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
 import { msg, updateWhenLocaleChanges } from '@lit/localize';
-import { position, yearOf, type BodyKind, type Chunk, type Sample } from '../core/ephemeris.ts';
+import {
+  beyondItsSpan,
+  position,
+  yearOf,
+  type BodyKind,
+  type Chunk,
+  type Sample,
+} from '../core/ephemeris.ts';
 import { stateFromChunks } from '../core/interpolate.ts';
 import { trailPoints } from '../core/trails.ts';
 import { orbitPath, orbitPathThrough, type OrbitalElements } from '../core/orbits.ts';
@@ -317,10 +324,13 @@ export class SolarMap extends LitElement {
     const { shown, edgeAu } = this.#positions();
     // Only bodies that should have data this year but don't at this instant (a gap, a
     // coverage edge) are worth a mention; before launch or after the end they're simply
-    // not there yet, or any more.
+    // not there yet, or any more, even within those years.
     const year = yearOf(this.time);
     const missing = this.bodies.filter(
-      (body) => body.years.includes(year) && !shown.some((s) => s.body === body),
+      (body) =>
+        body.years.includes(year) &&
+        !shown.some((s) => s.body === body) &&
+        !beyondItsSpan(body.chunks, body.years, this.time),
     );
     const toPx = (xKm: number, yKm: number) =>
       toScreen(view, mapPoint(xKm, yKm, this.scale, edgeAu), radius);
