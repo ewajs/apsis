@@ -456,6 +456,8 @@ function showCard() {
     ar: model
       ? arOffer(view.id, view.name, arSizes(model.lengthM, 'spacecraft'), arSizeNotes(model))
       : view.ar && arOffer(view.id, view.name, ['room'], { room: arRoomNote(view.ar.lengthM) }),
+    // In 3D, selecting a spacecraft with a model goes straight to it (step 9.4).
+    closeUp: Boolean(model) && app.view === 'scene',
   };
 }
 
@@ -590,6 +592,7 @@ async function showView(view: View, notice = '') {
   app.view = view;
   app.trueScale = trueScale[view];
   app.notice = notice;
+  showCard();
   map.hidden = view !== 'map';
   sceneView.hidden = view !== 'scene';
   writeAddress(time.playback);

@@ -85,11 +85,12 @@ export class ObjectCard extends LitElement {
   override willUpdate(changed: Map<PropertyKey, unknown>) {
     if (!changed.has('card')) return;
     const before = changed.get('card') as ObjectCardData | undefined;
-    // Each new selection opens whole, with the rest folded on a phone.
+    // Each new selection opens whole, with the rest folded on a phone; going close up to a
+    // spacecraft's model folds the card out of its way (the visitor can unfold it).
     if (before?.view.id !== this.card?.view.id) {
       this.expanded = false;
-      this.folded = false;
-    }
+      this.folded = Boolean(this.card?.closeUp);
+    } else if (!before?.closeUp && this.card?.closeUp) this.folded = true;
   }
 
   override render() {
@@ -454,7 +455,12 @@ export class ObjectCard extends LitElement {
 }
 
 /** What the object card shows: the card, and how this phone can show it in AR. */
-export type ObjectCardData = { view: CardView; ar?: ArOffer | undefined };
+export type ObjectCardData = {
+  view: CardView;
+  ar?: ArOffer | undefined;
+  /** Whether the 3D camera goes close up to the object's model: the card folds itself. */
+  closeUp?: boolean;
+};
 
 declare global {
   interface HTMLElementTagNameMap {
