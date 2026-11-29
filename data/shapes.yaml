@@ -1,7 +1,11 @@
 # Real shapes for irregular bodies (docs/guides/close-ups.md): `npm run shapes` builds
-# public/models/bodies/ from this list. Each is a published shape model in km, in the
-# body's own frame (x towards longitude 0, z towards the north pole), simplified to at
-# most `triangles`. Bodies without one stay spheres (Psyche for now).
+# public/models/bodies/ from this list. Each is a shape model in km, in the body's own
+# frame (x towards longitude 0, z towards the north pole), simplified to at most
+# `triangles`:
+# - published, downloaded from its `url` (put by hand in .cache/shapes/<id>.obj or .tab
+#   where the archive turns scripts away), with `longitudes` for a radius grid (.tab);
+# - or ours, approximate (`blender: true`), from scripts/models/blender/<id>.py, where no
+#   shape was published; `page` names the work its dimensions come from.
 
 - id: phobos
   url: https://sbn.psi.edu/pds/shape-models/files/phobos/phobos_ver512q.tab.obj
@@ -71,4 +75,11 @@
   page: https://sbn.psi.edu/pds/resource/apophis_shape.html
   credit: NASA/JPL-Caltech (radar shape, Brozović et al.), NASA Planetary Data System
   licence: Public domain
+  triangles: 200000
+
+- id: psyche-asteroid
+  blender: true
+  page: https://doi.org/10.3847/PSJ/abfdba
+  credit: Apsis, after Shepard et al. 2021
+  licence: MIT
   triangles: 200000

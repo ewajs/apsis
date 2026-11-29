@@ -15,8 +15,13 @@ export type ShapeEntry = {
   credit: string;
   /** The licence, by name. */
   licence: string;
-  /** Where it came from. */
+  /** Where it came from: the model, or for our own the work its dimensions come from. */
   source: string;
+  /**
+   * Approximate, built by us where no shape was published (Psyche before the probe
+   * arrives, Pluto's small moons): the card says so.
+   */
+  ours?: boolean;
 };
 
 /** The shapes index. */
@@ -36,6 +41,9 @@ export function parseShapeIndex(data: unknown): ShapeIndex {
       if (typeof entry[key] !== 'string' || entry[key] === '') {
         problems.push(`shapes[${i}].${key} is missing`);
       }
+    }
+    if (entry.ours !== undefined && typeof entry.ours !== 'boolean') {
+      problems.push(`shapes[${i}].ours must be true or false`);
     }
     return undefined;
   });

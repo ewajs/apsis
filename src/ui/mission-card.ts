@@ -656,6 +656,9 @@ export class MissionCard extends LitElement {
   /** Who made the model, and its licence; or that we made it, simplified. */
   /** Where an irregular body's real shape comes from, linked, and under what licence. */
   #shapeCredit(shape: ShapeEntry) {
+    if (shape.ours) {
+      return msg('Forma 3D aproximada, hecha para Apsis.', { id: 'card-shape-ours' });
+    }
     const licence =
       shape.licence === 'Public domain'
         ? msg('dominio público', { id: 'licence-public-domain' })

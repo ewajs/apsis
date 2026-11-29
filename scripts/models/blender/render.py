@@ -3,7 +3,7 @@ Renders a model under one hard light, to compare it with photos of the real spac
 (docs/guides/models.md, "Our own"):
 
     blender -b --factory-startup -P scripts/models/blender/render.py -- \
-        <model.glb> <out.png> [reference images…] [--ar <ar-1m.glb>]
+        <model.glb or shape.obj> <out.png> [reference images…] [--ar <ar-1m.glb>]
 
 Writes a contact sheet: the model from three-quarters, from +X, from +Y and from +Z (the
 antenna's side), lit by a single sun from the upper front with a faint fill, as the app
@@ -147,13 +147,24 @@ def sheet(tiles, refs, path):
 
 
 scene = setup()
-bpy.ops.import_scene.gltf(filepath=model)
+if model.endswith(".obj"):
+    # A small body's shape (`npm run shapes`), in km, its axes kept.
+    bpy.ops.wm.obj_import(filepath=model, forward_axis="Y", up_axis="Z")
+    rock = bpy.data.materials.new("rock")
+    rock.use_nodes = True
+    rock.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.18, 0.17, 0.16, 1)
+    rock.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = 0.9
+    for o in scene.objects:
+        o.data.materials.append(rock)
+        o.data.shade_smooth()
+else:
+    bpy.ops.import_scene.gltf(filepath=model)
 objects = list(scene.objects)
 # The importer turns glTF's Y-up into Blender's Z-up, (x, y, z) to (x, −z, y); the
 # export kept Blender's axes, so a turn of −90° about x brings the body frame back.
 body = bpy.data.objects.new("body-frame", None)
 scene.collection.objects.link(body)
-body.rotation_euler = (math.radians(-90), 0, 0)
+body.rotation_euler = (0 if model.endswith(".obj") else math.radians(-90), 0, 0)
 for o in objects:
     if o.parent is None:
         o.parent = body

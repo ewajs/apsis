@@ -2,7 +2,8 @@
  * Builds the irregular bodies' real shapes (docs/guides/close-ups.md): `npm run shapes`.
  *
  * Reads `data/shapes.yaml`; for each body, downloads its published shape model once (into
- * `.cache/shapes/`), simplifies it to its triangle budget, turns it into the scene's unit
+ * `.cache/shapes/`, or put there by hand) or builds our approximate one in Blender;
+ * simplifies it to its triangle budget, turns it into the scene's unit
  * sphere's frame and size with the sphere's texture coordinates (`shape-uv.ts`), and
  * writes `public/models/bodies/<id>.glb` (Meshopt-compressed) and
  * `public/models/bodies/index.json`.
@@ -10,6 +11,7 @@
  *   npm run shapes                  every shape
  *   npm run shapes -- --id phobos   one
  */
+import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import { Document, NodeIO } from '@gltf-transform/core';
@@ -20,13 +22,25 @@ import { format, resolveConfig } from 'prettier';
 import { parse } from 'yaml';
 import { RADIUS_KM } from '../../src/core/bodies.ts';
 import { parseShapeIndex, type ShapeEntry } from '../../src/core/shapes.ts';
-import { mapLikeSphere, parseObj, toSphereFrame, type Mesh } from './shape-uv.ts';
+import { mapLikeSphere, parseObj, parseRadiusGrid, toSphereFrame, type Mesh } from './shape-uv.ts';
 
 /** One line of `data/shapes.yaml`. */
 type Recipe = {
   id: string;
-  /** A direct download of the shape model, an OBJ in km in the body's own frame. */
-  url: string;
+  /**
+   * A direct download of the shape model, in km in the body's own frame: an OBJ, or radii
+   * on a latitude–longitude grid (`.tab`, P. Stooke's). Kept in `.cache/shapes/` as
+   * `<id>.obj` or `<id>.tab`, where it can also be put by hand when the archive turns
+   * scripts away.
+   */
+  url?: string;
+  /** Which way a radius grid's longitudes count. */
+  longitudes?: 'east' | 'west';
+  /**
+   * Ours, approximate, where no shape was published: built in Blender by
+   * `scripts/models/blender/<id>.py`, which writes an OBJ in km in the body's frame.
+   */
+  blender?: boolean;
   page: string;
   credit: string;
   licence: string;
@@ -57,7 +71,7 @@ for (const recipe of recipes) {
   if (values.id && recipe.id !== values.id) continue;
   const radius = RADIUS_KM[recipe.id];
   if (!radius) throw new Error(`${recipe.id}: no radius in core/bodies.ts`);
-  const source = parseObj(await download(recipe));
+  const source = await shapeOf(recipe);
   const simplified = await simplifiedTo(source, recipe.triangles);
   const mapped = mapLikeSphere(toSphereFrame(simplified, radius));
   const file = `${recipe.id}.glb`;
@@ -69,6 +83,7 @@ for (const recipe of recipes) {
     credit: recipe.credit,
     licence: recipe.licence,
     source: recipe.page,
+    ...(recipe.blender && { ours: true }),
   } satisfies ShapeEntry);
   console.log(
     `  ${recipe.id.padEnd(12)} ${source.indices.length / 3} → ${mapped.indices.length / 3} triangles, ${(bytes.byteLength / 1e6).toFixed(2)} MB`,
@@ -89,15 +104,40 @@ writeFileSync(
 );
 console.log(`Wrote ${index.shapes.length} shape(s) to ${OUT}/`);
 
-/** The shape model's text, downloaded once. */
-async function download(recipe: Recipe): Promise<string> {
-  const cached = `${CACHE}/${recipe.id}.obj`;
+/** The shape model, in km in the body's own frame: downloaded once (or by hand), or ours. */
+async function shapeOf(recipe: Recipe): Promise<Mesh> {
+  if (recipe.blender) {
+    const out = `${CACHE}/${recipe.id}-blender.obj`;
+    execFileSync(
+      'blender',
+      [
+        '-b',
+        '--factory-startup',
+        '--python-exit-code',
+        '1',
+        '-P',
+        `scripts/models/blender/${recipe.id}.py`,
+        '--',
+        out,
+      ],
+      { stdio: ['ignore', 'ignore', 'inherit'] },
+    );
+    return parseObj(readFileSync(out, 'utf8'));
+  }
+  if (!recipe.url) throw new Error(`${recipe.id}: needs a url or blender: true`);
+  const grid = recipe.url.endsWith('.tab');
+  const cached = `${CACHE}/${recipe.id}.${grid ? 'tab' : 'obj'}`;
   if (!existsSync(cached)) {
     const response = await fetch(recipe.url);
-    if (!response.ok) throw new Error(`${recipe.id}: ${response.status} for ${recipe.url}`);
+    if (!response.ok) {
+      throw new Error(
+        `${recipe.id}: ${response.status} for ${recipe.url}; download it by hand into ${cached}`,
+      );
+    }
     writeFileSync(cached, await response.text());
   }
-  return readFileSync(cached, 'utf8');
+  const text = readFileSync(cached, 'utf8');
+  return grid ? parseRadiusGrid(text, { west: recipe.longitudes === 'west' }) : parseObj(text);
 }
 
 /** The mesh with at most `triangles` triangles (Meshopt's simplifier keeps the outline). */
