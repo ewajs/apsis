@@ -153,13 +153,13 @@ catalogue; the rest are checked when they join it, one pull request each.
 | OSIRIS-REx / APEX  | `-64`  | 2016-09-08 → 2030-03-22 | active, on to Apophis, in the catalogue (8.1)                                                              |
 | Hayabusa2          | `-37`  | 2014-12-03 → 2027-02-19 | active, on to 1998 KY26, in the catalogue (8.1)                                                            |
 | DART               | `-135` | 2021-11-24 → 2099-01-01 | ended 2022-09-26 (impact), in the catalogue (8.1); at Didymos after                                        |
-| JUICE              | `-28`  | 2023-04-14 → 2031-07-21 | to check                                                                                                   |
+| JUICE              | `-28`  | 2023-04-14 → 2031-07-21 | active, in the catalogue (8.1)                                                                             |
 | Europa Clipper     | `-159` | 2024-10-14 → 2034-09-03 | active, in the catalogue                                                                                   |
 | Psyche             | `-255` | 2023-10-13 → 2029-02-24 | active, in the catalogue                                                                                   |
 | Juno               | `-61`  | 2011-08-05 → 2028-09-02 | active, in the catalogue                                                                                   |
-| Lucy               | `-49`  | 2021-10-16 → 2033-03-13 | to check                                                                                                   |
+| Lucy               | `-49`  | 2021-10-16 → 2033-03-13 | active, in the catalogue (8.1)                                                                             |
 | Parker Solar Probe | `-96`  | 2018-08-12 → 2030-01-01 | active, in the catalogue                                                                                   |
-| Solar Orbiter      | `-144` | 2020-02-10 → 2030-11-20 | to check                                                                                                   |
+| Solar Orbiter      | `-144` | 2020-02-10 → 2030-11-20 | active, in the catalogue (8.1)                                                                             |
 | New Horizons       | `-98`  | 2006-01-19 → 2050-01-01 | active, in the catalogue (4.3)                                                                             |
 | James Webb (JWST)  | `-170` | 2021-12-25 → 2031-11-16 | active, in the catalogue (4.3)                                                                             |
 | Voyager 1          | `-31`  | 1977-09-05 → 2100-01-01 | active, in the catalogue                                                                                   |
