@@ -118,7 +118,7 @@ export class InfoPanel extends LitElement {
         <li>${msg('Posiciones: JPL Horizons, NASA/JPL-Caltech.', { id: 'credit-horizons' })}</li>
         <li>
           ${msg(
-            'Formas de Fobos, Deimos, Vesta, Dídimo, el cometa 67P y Arrokoth: modelos publicados por la NASA (PDS) y la ESA (Rosetta y su servicio SPICE). Cada ficha dice de dónde sale la suya.',
+            'Formas de Fobos, Deimos, Vesta, Dídimo, Bennu, Ryugu, Apofis, el cometa 67P y Arrokoth: modelos publicados por la NASA (PDS), la ESA (Rosetta y su servicio SPICE) y JAXA (Hayabusa2). Cada ficha dice de dónde sale la suya.',
             { id: 'credit-shapes' },
           )}
         </li>
