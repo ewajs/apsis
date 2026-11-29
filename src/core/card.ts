@@ -3,8 +3,8 @@
  * what it is, one level up and what circles it, its pictures and where to read more.
  * Pure: the card component only lays it out and formats the numbers.
  */
-import type { LooseDate } from './catalogue.ts';
-import type { Facts } from './facts.ts';
+import { milestonesAround, type LooseDate } from './catalogue.ts';
+import type { EarthOrbitFacts, Facts } from './facts.ts';
 import type { GalleryImage } from './gallery.ts';
 import {
   aroundAt,
@@ -14,37 +14,43 @@ import {
   type SmallBodyClass,
   type SpaceObject,
 } from './objects.ts';
+import type { ModelEntry } from './models.ts';
 import type { ShapeEntry } from './shapes.ts';
 import { lightTimeSeconds } from './units.ts';
 
 /** A language Apsis speaks, as text in the objects has it. */
 export type Lang = 'es' | 'en';
 
-/** A number about where the object is now; the card labels and formats it. */
+/**
+ * A number about where the object is now; the card labels and formats it. A satellite
+ * around Earth gets its height, its speed relative to Earth and the time a turn takes.
+ */
 export type LiveRow =
   | { kind: 'from-sun'; km: number }
   | { kind: 'from-earth'; km: number }
   | { kind: 'light-time'; seconds: number }
-  | { kind: 'speed'; kmS: number };
+  | { kind: 'speed'; kmS: number }
+  | { kind: 'altitude'; km: number }
+  | { kind: 'speed-earth'; kmS: number }
+  | { kind: 'period'; seconds: number };
+
+/** A satellite's orbit around Earth (ADR 0016), as the shell works it out. */
+export type AroundEarth = {
+  /** Its height and speed now; `null` too far from the data's date to compute. */
+  facts: EarthOrbitFacts | null;
+  periodSeconds: number;
+  /** The orbital data's date, UTC ms. */
+  epochMs: number;
+};
+
+/** A milestone, dated, in the language asked for. */
+export type CardMilestone = { date: LooseDate; text: string };
 
 /** Another object to go to from the card. */
 export type CardLink = { id: string; name: string };
 
 /** What circles the object now, of one kind: its moons, the spacecraft orbiting it… */
 export type CardGroup = { kind: ObjectKind; items: CardLink[] };
-
-/**
- * A spacecraft that circles an object but isn't on the model yet (until step 9.5): its
- * name, what it circles and, for an orbiter, from when and until when (UTC ms).
- */
-export type Unmodelled = {
-  id: string;
-  name: string;
-  kind: 'spacecraft';
-  around: string;
-  fromMs?: number;
-  toMs?: number;
-};
 
 /** An object's card at one instant, in one language. */
 export type CardView = {
@@ -64,8 +70,23 @@ export type CardView = {
   class?: SmallBodyClass;
   /** An irregular body's real shape, for its credit. */
   shape?: ShapeEntry;
-  /** Its 1 m AR copy, if it has one: its real longest dimension, for the scale. */
+  /** A natural body's 1 m AR copy, if it has one: its real longest dimension. */
   ar?: { lengthM: number };
+  /** A spacecraft's model, if it has one: its credit, and its sizes for AR. */
+  model?: ModelEntry;
+  /**
+   * A spacecraft's mission: who flies it, what for, how it stands, and its last and next
+   * milestones around the instant.
+   */
+  mission?: {
+    agency: string;
+    target: string;
+    status: 'active' | 'ended';
+    last?: CardMilestone;
+    next?: CardMilestone;
+  };
+  /** A satellite's orbital data (ADR 0016): its date, and whether the instant is near it. */
+  satellite?: { epochMs: number; current: boolean };
   /** Its mean radius, for a natural body. */
   radiusKm?: number;
   facts: { label: string; value: string }[];
@@ -84,9 +105,9 @@ const GROUPS: readonly ObjectKind[] = ['planet', 'moon', 'small', 'spacecraft'];
 /**
  * The card for `object` at `instantMs` (UTC ms), in `lang`.
  * @param context `position`: its distances and speed now (`factsAt`), or `null` with no
- *   position; `computed`: whether that comes from daily orbital elements; `unmodelled`:
- *   the spacecraft circling things, until they're on the model.
- * @example cardView(jupiter, Date.UTC(2026, 10, 29), { lang: 'es', position, unmodelled })
+ *   position; `computed`: whether that comes from daily orbital elements; `aroundEarth`:
+ *   a satellite's orbit, which its numbers then come from.
+ * @example cardView(jupiter, Date.UTC(2026, 10, 29), { lang: 'es', position })
  *   // { name: 'Júpiter', up: 'solar-system', down: [{ kind: 'moon', … }, …], … }
  */
 export function cardView(
@@ -96,24 +117,24 @@ export function cardView(
     lang: Lang;
     position: Facts | null;
     computed?: boolean;
-    unmodelled?: readonly Unmodelled[];
+    aroundEarth?: AroundEarth;
   },
 ): CardView {
-  const { lang, position, computed = false, unmodelled = [] } = context;
+  const { lang, position, computed = false, aroundEarth } = context;
   const parent = aroundAt(object, instantMs);
   const natural = object.kind !== 'spacecraft' ? object : undefined;
   const view: CardView = {
     id: object.id,
     kind: object.kind,
     name: object.name[lang],
-    live: position && liveRows(object, position),
+    live: aroundEarth ? earthRows(aroundEarth) : position && liveRows(object, position),
     computed: computed && position !== null,
     facts: (natural?.facts ?? []).map(({ label, value }) => ({
       label: label[lang],
       value: value[lang],
     })),
     blurb: object.blurb[lang],
-    down: down(object, instantMs, lang, unmodelled),
+    down: down(object, instantMs, lang),
     gallery: object.gallery,
     links: object.links.filter((link) => link.lang === undefined || link.lang === lang),
   };
@@ -123,6 +144,22 @@ export function cardView(
   if (object.kind === 'small') view.class = object.class;
   if (object.look.shape) view.shape = object.look.shape;
   if (object.look.ar) view.ar = object.look.ar;
+  if (object.look.model) view.model = object.look.model;
+  if (object.kind === 'spacecraft') {
+    const { agency, target, status, milestones } = object.mission;
+    const { last, next } = milestonesAround(milestones, instantMs);
+    const dated = (m: (typeof milestones)[number]) => ({ date: m.date, text: m[lang] });
+    view.mission = {
+      agency,
+      target: target[lang],
+      status,
+      ...(last && { last: dated(last) }),
+      ...(next && { next: dated(next) }),
+    };
+  }
+  if (aroundEarth) {
+    view.satellite = { epochMs: aroundEarth.epochMs, current: aroundEarth.facts !== null };
+  }
   if (natural?.discovered) {
     view.discovered = { date: natural.discovered.date, by: natural.discovered.by[lang] };
   }
@@ -146,22 +183,23 @@ function liveRows(object: SpaceObject, position: Facts): LiveRow[] {
   return rows;
 }
 
-/** What circles the object at the instant, from the model and from what isn't on it yet. */
-function down(
-  object: SpaceObject,
-  instantMs: number,
-  lang: Lang,
-  unmodelled: readonly Unmodelled[],
-): CardGroup[] {
-  const links = [
-    ...satellitesAt(object, instantMs).map((s) => ({ id: s.id, name: s.name[lang], kind: s.kind })),
-    ...unmodelled.filter(
-      (other) =>
-        other.around === object.id &&
-        (other.fromMs === undefined || other.fromMs <= instantMs) &&
-        (other.toMs === undefined || instantMs < other.toMs),
-    ),
+/** A satellite's numbers around Earth, or none when its orbit can't be computed. */
+function earthRows({ facts, periodSeconds }: AroundEarth): LiveRow[] | null {
+  if (!facts) return null;
+  return [
+    { kind: 'altitude', km: facts.altitudeKm },
+    { kind: 'speed-earth', kmS: facts.speedKmS },
+    { kind: 'period', seconds: periodSeconds },
   ];
+}
+
+/** What circles the object at the instant, by kind. */
+function down(object: SpaceObject, instantMs: number, lang: Lang): CardGroup[] {
+  const links = satellitesAt(object, instantMs).map((s) => ({
+    id: s.id,
+    name: s.name[lang],
+    kind: s.kind,
+  }));
   return GROUPS.flatMap((kind) => {
     const items = links.filter((link) => link.kind === kind).map(({ id, name }) => ({ id, name }));
     return items.length > 0 ? [{ kind, items }] : [];

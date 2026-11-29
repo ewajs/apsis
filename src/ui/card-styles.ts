@@ -1,9 +1,9 @@
 import { css } from 'lit';
 
 /**
- * The cards' look, shared by the object card and the mission card (until spacecraft move
- * onto the object card, step 9.5): the header, the rows of numbers, the story behind
- * "More" on a phone, the thumbnails, the folded pill. Used beside `glass`.
+ * The card's look (`object-card`): the header, the rows of numbers, the story behind
+ * "More" on a phone, the thumbnails, the folded pill, the AR buttons (`ar-actions.ts`).
+ * Used beside `glass`.
  */
 export const cardStyles = css`
   :host {

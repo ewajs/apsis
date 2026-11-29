@@ -1,7 +1,9 @@
 # 0009. The catalogue
 
-- Status: Accepted; implemented in step 1.2. Amended 2026-11-22: a dated `milestones`
-  list instead of one `nextMilestone`, and `coverage` written by hand.
+- Status: Superseded by ADR 0020 (2026-11-29): the missions are spacecraft objects in
+  `data/objects/spacecraft.yaml`, with the same fields under `mission`. Implemented in
+  step 1.2; amended 2026-11-22: a dated `milestones` list instead of one `nextMilestone`,
+  and `coverage` written by hand.
 - Date: 2026-11-22
 
 ## Decision

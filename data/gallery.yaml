@@ -1,6 +1,5 @@
 # The photo galleries (ADR 0017, docs/guides/gallery.md): `npm run gallery` builds
-# public/gallery/ from this list. Per mission (catalogue id) or object (data/objects/,
-# after the missions), 3 or 4 pictures in
+# public/gallery/ from this list. Per object (its id in data/objects/), 3 or 4 pictures in
 # the order shown: the page that states each one's credit and licence, a direct download
 # of the original, the credit as the source asks, the licence, and a caption in both
 # languages (also its alternative text).

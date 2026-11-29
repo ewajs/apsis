@@ -1,4 +1,4 @@
-import type { Mission } from '../../src/core/catalogue.ts';
+import type { SpacecraftRecord } from './objects.ts';
 import type { BodyKind } from '../../src/core/ephemeris.ts';
 
 /** A body whose ephemeris the data script fetches. */
@@ -233,39 +233,42 @@ export const SMALL_BODIES: readonly Body[] = [
 ];
 
 /**
- * Every body with an ephemeris: the planets, their moons, then the catalogue's missions
- * in order.
+ * Every body with an ephemeris from Horizons: the planets, their moons, then the
+ * spacecraft in order (those from CelesTrak have none).
  */
-export function allBodies(missions: readonly Mission[]): Body[] {
+export function allBodies(spacecraft: readonly SpacecraftRecord[]): Body[] {
   return [
     ...PLANETS,
     ...SMALL_BODIES,
     ...MOONS,
-    ...missions.flatMap((mission) =>
-      mission.horizons === null
-        ? []
-        : [
-            {
-              id: mission.id,
-              horizonsId: mission.horizons,
-              kind: 'spacecraft' as const,
-              ...(mission.coverage && { coverage: mission.coverage }),
-              encounters: mission.milestones.filter((m) => m.encounter).map((m) => m.date),
-              ...(mission.orbiting && { track: orbiterTrack(mission.orbiting) }),
-            },
-          ],
-    ),
+    ...spacecraft.flatMap(({ id, mission }) => {
+      if (!('horizons' in mission.positions)) return [];
+      const orbit = mission.orbits[0];
+      return [
+        {
+          id,
+          horizonsId: mission.positions.horizons,
+          kind: 'spacecraft' as const,
+          coverage: mission.positions.coverage,
+          encounters: mission.milestones.filter((m) => m.encounter).map((m) => m.date),
+          ...(orbit && { track: orbiterTrack(orbit) }),
+        },
+      ];
+    }),
   ];
 }
 
-/** An orbiter's track around its planet (ADR 0015): that planet's centre, for its dates. */
-function orbiterTrack(orbiting: { body: string; from: string; to?: string }) {
-  const planet = PLANETS.find((p) => p.id === orbiting.body);
-  if (!planet) throw new Error(`orbiting: no planet "${orbiting.body}"`);
+/**
+ * An orbiter's track around its planet (ADR 0015): that planet's centre, for its dates.
+ * One orbit per spacecraft so far: a second would need a track per stay.
+ */
+function orbiterTrack(orbit: { around: string; from: string; to?: string }) {
+  const planet = PLANETS.find((p) => p.id === orbit.around);
+  if (!planet) throw new Error(`orbits: no planet "${orbit.around}"`);
   return {
     center: planet.id,
     centerCode: `500@${planet.horizonsId}`,
-    from: orbiting.from,
-    ...(orbiting.to && { to: orbiting.to }),
+    from: orbit.from,
+    ...(orbit.to && { to: orbit.to }),
   };
 }

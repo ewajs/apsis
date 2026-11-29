@@ -1,9 +1,8 @@
 /**
- * Loads what `npm run data` built (ADR 0011): first the index, the catalogue, the objects
- * (ADR 0020) and the planet orbits, then each body's years on demand, as the shown instant needs them
+ * Loads what `npm run data` built (ADR 0011): first the index, the objects (ADR 0020) and
+ * the planet orbits, then each body's years on demand, as the shown instant needs them
  * (`ChunkStore`). See docs/guides/data.md.
  */
-import type { Mission } from '../core/catalogue.ts';
 import {
   CHUNK_FORMAT,
   chunkPath,
@@ -26,7 +25,6 @@ import { assertOrbitFile, type OrbitFile } from '../core/orbit-file.ts';
 /** What's known before any positions load. */
 export type Catalogue = {
   index: DataIndex;
-  missions: Mission[];
   /** Checked, not linked yet: the look and pictures join them as they arrive. */
   objects: ObjectRecord[];
   orbits: OrbitFile;
@@ -39,15 +37,14 @@ async function getJson<T>(url: string): Promise<T> {
 }
 
 /**
- * Fetches the index, the catalogue, the objects and the orbits under `base` (the site's base URL plus
+ * Fetches the index, the objects and the orbits under `base` (the site's base URL plus
  * `data/`). Right after an app update, the service worker may still hold an index in
  * the previous format: then a fresh one is fetched, past the cache (the query string
  * makes it a different address).
  */
 export async function loadCatalogue(base: string): Promise<Catalogue> {
-  const [cached, missions, objects, orbits] = await Promise.all([
+  const [cached, objects, orbits] = await Promise.all([
     getJson<DataIndex>(`${base}index.json`),
-    getJson<Mission[]>(`${base}catalogue.json`),
     getJson<unknown>(`${base}objects.json`),
     getJson<unknown>(`${base}orbits.json`),
   ]);
@@ -59,7 +56,7 @@ export async function loadCatalogue(base: string): Promise<Catalogue> {
   const planets = index.bodies.filter((body) => body.kind === 'planet').map((body) => body.id);
   assertOrbitFile(orbits, planets);
   // Checked again here: only the check makes ids `ObjectId`s, and it's cheap.
-  return { index, missions, objects: parseObjects(objects), orbits };
+  return { index, objects: parseObjects(objects), orbits };
 }
 
 /** Bodies' yearly chunks, fetched on demand and kept for the visit. */
@@ -182,15 +179,15 @@ export async function loadShapes(base: string): Promise<ShapeEntry[]> {
 }
 
 /**
- * The missions' pictures (`npm run gallery`, ADR 0017), from the gallery folder `base`,
- * by mission id, with `file` and `thumb` made full URLs. None if the index can't be read:
+ * The objects' pictures (`npm run gallery`, ADR 0017), from the gallery folder `base`,
+ * by object id, with `file` and `thumb` made full URLs. None if the index can't be read:
  * the cards show no pictures.
  */
 export async function loadGallery(base: string): Promise<Map<string, GalleryImage[]>> {
   try {
-    const { missions } = parseGalleryIndex(await getJson<unknown>(`${base}index.json`));
+    const { objects } = parseGalleryIndex(await getJson<unknown>(`${base}index.json`));
     return new Map(
-      Object.entries(missions).map(([id, images]) => [
+      Object.entries(objects).map(([id, images]) => [
         id,
         images.map((image) => ({
           ...image,

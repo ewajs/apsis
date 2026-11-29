@@ -280,7 +280,7 @@ test('goes straight to a spacecraft’s model, and pinches out to its neighbourh
   await page.goto(sceneAddress(testInfo.project.name, '&focus=psyche'));
   const canvas = page.locator('canvas[data-backend]');
   await expect(canvas).toBeVisible({ timeout: 20_000 });
-  const card = page.locator('mission-card');
+  const card = page.locator('object-card');
   await expect(card).toContainText(/Simplified 3D model, made for Apsis|Modelo 3D simplificado/);
   // Selected, it's there up close (step 9.4); the card names it, its label steps aside.
   await expect(canvas).toHaveAttribute('data-model', 'psyche', { timeout: 15_000 });
@@ -313,7 +313,7 @@ test('goes straight to the selected spacecraft when 3D opens from the map', asyn
 }, testInfo) => {
   test.skip(testInfo.project.name === 'webgpu', 'The map is the same on every backend');
   await page.goto('./?t=2026-11-23T12:00Z&focus=psyche&backend=webgl2');
-  await expect(page.locator('mission-card')).toBeVisible();
+  await expect(page.locator('object-card')).toBeVisible();
   await page.getByRole('button', { name: /Vista en 3D|3D view/ }).click();
   await expect(page.locator('canvas[data-backend]')).toHaveAttribute('data-model', 'psyche', {
     timeout: 20_000,
@@ -341,7 +341,7 @@ test.describe('with its data held back', () => {
     await page.waitForTimeout(3_000);
     release();
     // Once its position is in and the camera has got there (the card's numbers say it has)…
-    await expect(page.locator('mission-card')).toContainText(/From the Sun|Distancia al Sol/, {
+    await expect(page.locator('object-card')).toContainText(/From the Sun|Distancia al Sol/, {
       timeout: 20_000,
     });
     // …it's at Juno, up close (step 9.4).
@@ -396,7 +396,7 @@ test('holds the view on Earth while a satellite has no position, and comes back'
   const canvas = page.locator('canvas[data-backend]');
   await expect(canvas).toBeVisible({ timeout: 20_000 });
   await page
-    .locator('mission-card')
+    .locator('object-card')
     .getByRole('button', { name: /Fold the card|Plegar la ficha/ })
     .click();
   const earthInView = () =>

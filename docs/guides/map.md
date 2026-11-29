@@ -38,7 +38,7 @@ The map drops each position's height above the ecliptic and keeps its direction 
 plane: +x points to the vernal equinox, +y is 90° ahead along Earth's orbit, so the
 planets go round anticlockwise. Most bodies sit close to the plane; Voyager 1 is 35°
 above it, so its distance on the map (141 AU in the plane) is shorter than its real one
-(172 AU). The mission card shows real distances.
+(172 AU). The card shows real distances.
 
 ## Two scales
 

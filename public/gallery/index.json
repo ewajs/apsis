@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "missions": {
+  "objects": {
     "juno": [
       {
         "file": "juno/7ac9fd7f16.webp",

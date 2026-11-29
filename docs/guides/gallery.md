@@ -5,8 +5,7 @@ row of three or four pictures; a tap
 opens one large, with its caption, credit and licence (ADR 0017). Code:
 `data/gallery.yaml` (what to show), `scripts/gallery/` (the pipeline), `public/gallery/`
 (what it built), `src/core/gallery.ts` (the index and the licences allowed),
-`src/ui/image-viewer.ts` (the viewer), `src/ui/mission-card.ts` and `src/ui/object-card.ts`
-(the thumbnails).
+`src/ui/image-viewer.ts` (the viewer), `src/ui/object-card.ts` (the thumbnails).
 
 | The story, on a phone           | The viewer, on a phone              | On a desktop                           |
 | ------------------------------- | ----------------------------------- | -------------------------------------- |

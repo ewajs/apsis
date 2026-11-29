@@ -9,7 +9,6 @@ time), 0011 (archive and loading).
 
 | Data                                 | Where                                    | Written by             | How often                          | In git |
 | ------------------------------------ | ---------------------------------------- | ---------------------- | ---------------------------------- | ------ |
-| Catalogue (`data/catalogue.yaml`)    | repository                               | a person, in a PR      | when facts change                  | yes    |
 | Objects (`data/objects/*.yaml`)      | repository                               | a person, in a PR      | when facts change                  | yes    |
 | Planet orbits (`data/orbits.json`)   | repository                               | `npm run data:orbits`  | once; again only to move the epoch | yes    |
 | Live positions (this year, +60 days) | `public/data/live/` → the deploy         | `npm run data`, in CI  | every build: each push and daily   | no     |
@@ -49,8 +48,8 @@ Archive → Run workflow**, with an optional year. Two things about its token:
 
 `npm run data` (and CI, before every build, including the daily scheduled one):
 
-1. reads and validates `data/catalogue.yaml` (`parseCatalogue`) and `data/objects/`
-   (`parseObjects`); any problem stops the run with the full list;
+1. reads and validates `data/objects/` (`parseObjects`), spacecraft included; any
+   problem stops the run with the full list;
 2. takes the live window: from 1 January (or 60 days back, if earlier) to 60 days ahead,
    at a 1-day step, clipped to each spacecraft's coverage and skipping years already
    archived; around each `encounter: true` milestone, hourly for 3 days either side
@@ -61,8 +60,7 @@ Archive → Run workflow**, with an optional year. Two things about its token:
 4. parses and validates each answer (`parseVectors`, `assertValidSamples`);
 5. splits each body's samples into calendar-year chunks (`chunkByYear`);
 6. only if every body succeeded, replaces `public/data/` with the live chunks, a copy
-   of `data/archive/`, `index.json`, `catalogue.json` (the validated catalogue, for the
-   browser), `objects.json` (every `data/objects/*.yaml`, validated: see
+   of `data/archive/`, `index.json`, `objects.json` (every `data/objects/*.yaml`, validated: see
    [objects.md](objects.md)) and `orbits.json` (the committed planet orbits, validated, ADR 0010). Vite
    copies `public/` into the build, so the app finds them under `/apsis/data/`.
 
@@ -114,7 +112,7 @@ second file. A body-year at a daily step is about 30 KB (14 KB gzipped).
 
 ## Loading in the browser
 
-`loadCatalogue` fetches the index, the catalogue and the orbits. Right after an app
+`loadCatalogue` fetches the index, the objects and the orbits. Right after an app
 update, the service worker may hand the new code an index in the previous format; then
 it fetches a fresh one (`index.json?format=3`, an address the cache hasn't seen).
 
@@ -135,8 +133,8 @@ visit they open instantly and offline) and the rest of `data/` stale-while-reval
 
 Planets are listed in `scripts/data/bodies.ts`: Horizons numbers their centres `199`
 (Mercury) to `899` (Neptune); `5` alone would be Jupiter's system barycentre, which we
-don't want. Spacecraft come from the catalogue (`data/catalogue.yaml`, ADR 0009), and
-have negative IDs.
+don't want. Spacecraft come from `data/objects/spacecraft.yaml` (`mission.positions.horizons`, ADR
+0020), and have negative IDs.
 
 ### Finding a spacecraft
 

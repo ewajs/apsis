@@ -35,12 +35,13 @@ const valid = () => [
     name: text('Juno'),
     blurb: text('Orbita Júpiter.', 'Orbits Jupiter.'),
     links,
-    size: { lengthM: 20, dimensionsM: [20, 4, 9] },
     mission: {
       agency: 'NASA',
       launch: '2011-08-05',
       status: 'active',
+      target: text('Júpiter', 'Jupiter'),
       targets: ['jupiter'],
+      positions: { horizons: '-61', coverage: { from: '2011-08-06', to: '2028-09-01' } },
       orbits: [{ around: 'jupiter', from: '2016-07-06', to: '2028-09-01' }],
       milestones: [
         { date: '2016-07-05', encounter: true, with: 'jupiter', ...text('Llega', 'Arrives') },

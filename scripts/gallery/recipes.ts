@@ -1,5 +1,5 @@
 /**
- * What `data/gallery.yaml` holds (ADR 0017): for each mission or object, the pictures to show, each
+ * What `data/gallery.yaml` holds (ADR 0017): for each object, the pictures to show, each
  * with where it comes from, who to credit, its licence and a caption in both languages.
  */
 import { createHash } from 'node:crypto';
@@ -24,12 +24,12 @@ export type Recipe = {
 /** Where the hand-written list lives. */
 export const GALLERY_FILE = new URL('../../data/gallery.yaml', import.meta.url);
 
-/** The fewest and most pictures a mission's gallery has. */
-export const IMAGES_PER_MISSION = { min: 3, max: 4 } as const;
+/** The fewest and most pictures an object's gallery has. */
+export const IMAGES_PER_OBJECT = { min: 3, max: 4 } as const;
 
 /**
- * Reads and checks `data/gallery.yaml` against the ids it may use (the catalogue's
- * missions and the objects); throws with every problem found.
+ * Reads and checks `data/gallery.yaml` against the objects' ids; throws with every problem
+ * found.
  */
 export function readRecipes(
   ids: readonly string[],
@@ -37,19 +37,19 @@ export function readRecipes(
 ): Map<string, Recipe[]> {
   const data: unknown = parse(readFileSync(file, 'utf8'));
   if (typeof data !== 'object' || data === null || Array.isArray(data)) {
-    throw new Error('gallery.yaml: needs a map of mission id to images');
+    throw new Error('gallery.yaml: needs a map of object id to images');
   }
   const problems: string[] = [];
   const recipes = new Map<string, Recipe[]>();
   const urls = new Set<string>();
   for (const [id, list] of Object.entries(data as Record<string, unknown>)) {
-    if (!ids.includes(id)) problems.push(`${id}: not in the catalogue`);
+    if (!ids.includes(id)) problems.push(`${id}: no such object`);
     if (
       !Array.isArray(list) ||
-      list.length < IMAGES_PER_MISSION.min ||
-      list.length > IMAGES_PER_MISSION.max
+      list.length < IMAGES_PER_OBJECT.min ||
+      list.length > IMAGES_PER_OBJECT.max
     ) {
-      problems.push(`${id}: needs ${IMAGES_PER_MISSION.min} to ${IMAGES_PER_MISSION.max} images`);
+      problems.push(`${id}: needs ${IMAGES_PER_OBJECT.min} to ${IMAGES_PER_OBJECT.max} images`);
       continue;
     }
     list.forEach((entry: Record<string, unknown>, i) => {

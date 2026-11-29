@@ -29,8 +29,8 @@ import {
   loadShapes,
   type Catalogue,
 } from './data/load.ts';
-import { instantWithData, looseDateStart } from './core/catalogue.ts';
-import { cardView, type Unmodelled } from './core/card.ts';
+import { instantWithData } from './core/catalogue.ts';
+import { cardView } from './core/card.ts';
 import { earthOrbitFacts, factsAt } from './core/facts.ts';
 import {
   positionAt,
@@ -386,7 +386,8 @@ let centred: string | null = selected;
  *   to the middle. A tap on the map selects in place; at start-up, it's simply there.
  */
 function select(id: string | null, move: 'fly' | 'jump' | 'stay' = 'fly') {
-  const mission = id ? data?.missions.find((entry) => entry.id === id) : undefined;
+  const object = id ? findObject(objects, id) : undefined;
+  const positions = object?.kind === 'spacecraft' ? object.mission.positions : undefined;
   const satellite = id ? data?.index.bodies.find((body) => body.id === id)?.satellite : undefined;
   if (satellite) {
     // Its orbital data holds for a few days (ADR 0016): far from them, back to its date.
@@ -394,8 +395,8 @@ function select(id: string | null, move: 'fly' | 'jump' | 'stay' = 'fly') {
     if (Math.abs(time.playback.instantMs - epochMs) > SATELLITE_DAYS * 86_400_000) {
       time.seek(epochMs);
     }
-  } else if (mission) {
-    const instant = instantWithData(mission, time.playback.instantMs);
+  } else if (positions && 'coverage' in positions) {
+    const instant = instantWithData(positions.coverage, time.playback.instantMs);
     if (instant !== time.playback.instantMs) time.seek(instant);
   }
   selected = id;
@@ -414,8 +415,9 @@ app.addEventListener('body-select', (event) => {
 
 /** The selection's card at the displayed instant: its distances, speed and story. */
 function showCard() {
-  if (!selected || !data || !store) {
-    app.card = app.objectCard = undefined;
+  const object = selected ? findObject(objects, selected) : undefined;
+  if (!object || !store || !data) {
+    app.card = undefined;
     return;
   }
   galleryLoading ??= loadGallery(`${import.meta.env.BASE_URL}gallery/`).then((loaded) => {
@@ -425,92 +427,36 @@ function showCard() {
   });
   const tdb = tdbSecondsFromUtcMs(time.playback.instantMs);
   const world = store.world;
-  const at = positionAt(selected, tdb, world);
-  const velocity = velocityAt(selected, tdb, world);
+  const at = positionAt(object.id, tdb, world);
+  const velocity = velocityAt(object.id, tdb, world);
   const earth = positionAt('earth', tdb, world);
   // Computed from orbital elements when its track covers this instant (ADR 0015).
-  const track = world.get(selected)?.track;
+  const track = world.get(object.id)?.track;
   const computed = track !== undefined && trackOffset(track.chunks, tdb) !== null;
-  const object = findObject(objects, selected);
-  if (object) {
-    app.card = undefined;
-    const view = cardView(object, time.playback.instantMs, {
-      lang: app.locale === 'en' ? 'en' : 'es',
-      position: at && velocity ? factsAt(at, velocity, earth) : null,
-      computed,
-      unmodelled: unmodelled(),
-    });
-    app.objectCard = {
-      view,
-      ar: view.ar && arOffer(view.id, view.name, ['room'], { room: arRoomNote(view.ar.lengthM) }),
-    };
-    return;
-  }
-  app.objectCard = undefined;
-  const entry = data.index.bodies.find((b) => b.id === selected);
-  const mission = data.missions.find((m) => m.id === selected);
-  if (!mission) return;
-  const name = names()[selected] ?? selected;
-  const model = models.find((entry) => entry.id === selected);
+  const satellite = data.index.bodies.find((b) => b.id === object.id)?.satellite;
   const earthVelocity = velocityAt('earth', tdb, world);
-  app.card = {
-    id: selected,
-    name,
-    mission,
-    gallery: gallery?.get(selected),
-    facts: at && velocity ? factsAt(at, velocity, earth) : null,
-    aroundEarth: entry?.satellite && {
-      facts:
-        at && velocity && earth && earthVelocity
-          ? earthOrbitFacts(at, velocity, earth, earthVelocity)
-          : null,
-      periodSeconds: 86_400 / entry.satellite.MEAN_MOTION,
-      epochMs: gpEpochMs(entry.satellite),
-    },
-    up: upFrom(entry, computed),
+  const view = cardView(object, time.playback.instantMs, {
+    lang: app.locale === 'en' ? 'en' : 'es',
+    position: at && velocity ? factsAt(at, velocity, earth) : null,
     computed,
-    instantMs: time.playback.instantMs,
-    model,
-    ar: model && arOffer(model.id, name, arSizes(model.lengthM, 'spacecraft'), arSizeNotes(model)),
-  };
-}
-
-/**
- * The spacecraft circling objects, not on the model yet (step 9.5), for their cards:
- * satellites around Earth, orbiters while they're there.
- */
-function unmodelled(): Unmodelled[] {
-  if (!data) return [];
-  return data.missions.flatMap((mission): Unmodelled[] => {
-    const base = { id: mission.id, name: mission.name, kind: 'spacecraft' as const };
-    if (mission.celestrak !== undefined) return [{ ...base, around: 'earth' }];
-    if (!mission.orbiting) return [];
-    const { body, from, to } = mission.orbiting;
-    return [
-      {
-        ...base,
-        around: body,
-        fromMs: looseDateStart(from),
-        ...(to !== undefined && { toMs: looseDateStart(to) }),
+    ...(satellite && {
+      aroundEarth: {
+        facts:
+          at && velocity && earth && earthVelocity
+            ? earthOrbitFacts(at, velocity, earth, earthVelocity)
+            : null,
+        periodSeconds: 86_400 / satellite.MEAN_MOTION,
+        epochMs: gpEpochMs(satellite),
       },
-    ];
+    }),
   });
-}
-
-/**
- * One level up from a spacecraft (ADR 0019): a satellite's Earth, an orbiter's planet while
- * its track covers the instant; the solar system in cruise.
- */
-function upFrom(
-  entry: Catalogue['index']['bodies'][number] | undefined,
-  computed: boolean,
-): { id: string; name: string } | 'solar-system' {
-  const parent = entry?.satellite
-    ? 'earth'
-    : entry?.track && entry.track.center !== 'sun' && computed
-      ? entry.track.center
-      : undefined;
-  return parent ? { id: parent, name: names()[parent] ?? parent } : 'solar-system';
+  const { model } = object.look;
+  app.card = {
+    view,
+    ar: model
+      ? arOffer(view.id, view.name, arSizes(model.lengthM, 'spacecraft'), arSizeNotes(model))
+      : view.ar && arOffer(view.id, view.name, ['room'], { room: arRoomNote(view.ar.lengthM) }),
+  };
 }
 
 // The card's "Sistema solar": nothing selected, both views back to their overview.
@@ -529,7 +475,20 @@ function fillPicker() {
   const all = [...objects.values()];
   const named = (object: SpaceObject) => ({ id: object.id, name: localized(object.name) });
   app.pickerEntries = pickerEntries(
-    data.missions,
+    all.flatMap((o) => {
+      if (o.kind !== 'spacecraft') return [];
+      const { agency, target, status, launch, positions } = o.mission;
+      return [
+        {
+          ...named(o),
+          agency,
+          target: localized(target),
+          status,
+          launch,
+          ...('coverage' in positions && { end: positions.coverage.to }),
+        },
+      ];
+    }),
     [...all.filter((o) => o.kind === 'star'), ...all.filter((o) => o.kind === 'planet')].map(named),
     all.flatMap((o) => (o.kind === 'moon' ? [{ ...named(o), parent: o.around.id }] : [])),
     all.flatMap((o) =>
@@ -679,11 +638,10 @@ function startScene(): Promise<SolarScene | undefined> {
   return sceneStarting;
 }
 
-/** Every body's name in the language showing now: the objects', and missions as named. */
+/** Every object's name in the language showing now, by id. */
 function names(): Record<string, string> {
   const all: Record<string, string> = {};
   for (const object of objects.values()) all[object.id] = localized(object.name);
-  for (const mission of data?.missions ?? []) all[mission.id] ??= mission.name;
   return all;
 }
 

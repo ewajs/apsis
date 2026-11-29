@@ -86,15 +86,24 @@ export type Orbit<R> = { around: R; from: string; to?: string };
 export type MissionMilestone<R> = Milestone & { with?: R };
 
 /**
- * A spacecraft's mission. Where its positions come from (Horizons, CelesTrak) joins it
- * when spacecraft move onto the model (step 9.5).
+ * Where a spacecraft's positions come from: JPL Horizons, by its ID, over the span it
+ * covers (fetches are clipped to it; ADR 0002); or for a satellite around Earth, its
+ * catalogue number at CelesTrak, whose daily orbital data positions it (ADR 0016).
  */
+export type Positions =
+  { horizons: string; coverage: { from: string; to: string } } | { celestrak: number };
+
+/** A spacecraft's mission. */
 export interface Mission<R> {
   agency: string;
   /** YYYY-MM-DD. */
   launch: string;
   status: 'active' | 'ended';
+  /** What it's for, in words, for its card: "Júpiter", "el espacio interestelar". */
+  target: Localized;
+  /** The objects it visits, of those on the model. */
   targets: R[];
+  positions: Positions;
   /** In date order. */
   orbits: Orbit<R>[];
   /** In date order. */
@@ -103,11 +112,9 @@ export interface Mission<R> {
   afterData: 'coasts' | 'gone';
 }
 
-/** A spacecraft. */
+/** A spacecraft. Its size comes with its model (`look.model`, measured by `npm run models`). */
 export interface Spacecraft<R> extends SpaceObjectBase<R> {
   kind: 'spacecraft';
-  /** Its largest dimension, and its size across, up and front to back. */
-  size: { lengthM: number; dimensionsM: [number, number, number] };
   mission: Mission<R>;
 }
 
@@ -184,7 +191,7 @@ const KEYS: Record<ObjectKind, readonly string[]> = {
   planet: ['facts', 'discovered', 'size', 'rings'],
   moon: ['facts', 'discovered', 'size'],
   small: ['facts', 'discovered', 'size', 'class'],
-  spacecraft: ['size', 'mission'],
+  spacecraft: ['mission'],
 };
 const BASE_KEYS = ['id', 'kind', 'name', 'blurb', 'links', 'around'];
 /** The kinds that must say what they circle. */
@@ -309,22 +316,12 @@ export function parseObjects(data: unknown): ObjectRecord[] {
   return data as ObjectRecord[];
 }
 
-/** A spacecraft's own fields: its size and its mission. */
+/** A spacecraft's own field: its mission. */
 function checkSpacecraft(
   entry: Record<string, unknown>,
   check: ReturnType<typeof checker>,
   problem: (text: string) => void,
 ) {
-  const size = entry.size;
-  if (
-    !isRecord(size) ||
-    !isPositive(size.lengthM) ||
-    !Array.isArray(size.dimensionsM) ||
-    size.dimensionsM.length !== 3 ||
-    !size.dimensionsM.every(isPositive)
-  ) {
-    problem('size needs lengthM and dimensionsM ([across, up, front to back]), in metres');
-  }
   const mission = entry.mission;
   if (!isRecord(mission)) return problem('mission is required');
   if (typeof mission.agency !== 'string' || mission.agency.trim() === '') {
@@ -335,6 +332,27 @@ function checkSpacecraft(
   }
   if (mission.status !== 'active' && mission.status !== 'ended') {
     problem('mission.status must be active or ended');
+  }
+  check.localized(mission.target, 'mission.target');
+  const positions = mission.positions;
+  if (isRecord(positions) && positions.celestrak !== undefined) {
+    if (!Number.isInteger(positions.celestrak) || (positions.celestrak as number) <= 0) {
+      problem('mission.positions.celestrak must be a catalogue number, such as 25544');
+    }
+  } else if (
+    !isRecord(positions) ||
+    typeof positions.horizons !== 'string' ||
+    !/^-?\d+$/.test(positions.horizons) ||
+    !isRecord(positions.coverage) ||
+    typeof positions.coverage.from !== 'string' ||
+    !DAY.test(positions.coverage.from) ||
+    typeof positions.coverage.to !== 'string' ||
+    !DAY.test(positions.coverage.to) ||
+    positions.coverage.from >= positions.coverage.to
+  ) {
+    problem(
+      'mission.positions needs { horizons: "-61" (quoted), coverage: { from, to } } or { celestrak }',
+    );
   }
   if (mission.afterData !== 'coasts' && mission.afterData !== 'gone') {
     problem('mission.afterData must be coasts or gone');

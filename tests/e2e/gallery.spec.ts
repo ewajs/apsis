@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 
 test.use({ locale: 'es-AR' });
 
-const card = (page: Page) => page.locator('mission-card');
+const card = (page: Page) => page.locator('object-card');
 const thumbnails = (page: Page) =>
   card(page).getByRole('list', { name: 'Imágenes' }).getByRole('button');
 
@@ -19,14 +19,16 @@ test('a mission’s story shows its pictures; one opens large, with its credit',
     // On a phone the story waits behind "More", and so do its pictures.
     await expect(thumbnails(page).first()).toBeHidden();
     expect(fetched).toEqual([]);
-    await card(page).getByRole('button', { name: 'Más sobre la misión' }).click();
+    await card(page)
+      .getByRole('button', { name: /^Más sobre / })
+      .click();
   }
   await expect(thumbnails(page)).toHaveCount(4);
   const first = thumbnails(page).first();
   await expect(first.getByRole('img', { name: /Juno sobre Júpiter/ })).toBeVisible();
 
   await first.click();
-  const viewer = page.getByRole('dialog', { name: 'Imágenes de la misión' });
+  const viewer = page.getByRole('dialog', { name: 'Imágenes' });
   await expect(viewer).toBeVisible();
   await expect(viewer.getByRole('img', { name: /Juno sobre Júpiter/ })).toBeVisible();
   await expect(viewer.getByRole('link', { name: 'NASA/JPL-Caltech' })).toBeVisible();
@@ -48,10 +50,12 @@ test('a mission’s story shows its pictures; one opens large, with its credit',
 test('a picture under a Creative Commons licence links to it', async ({ page }, testInfo) => {
   await page.goto('./?t=2026-11-23T12:00Z&focus=rosetta');
   if (testInfo.project.name !== 'desktop') {
-    await card(page).getByRole('button', { name: 'Más sobre la misión' }).click();
+    await card(page)
+      .getByRole('button', { name: /^Más sobre / })
+      .click();
   }
   await thumbnails(page).nth(2).click();
-  const viewer = page.getByRole('dialog', { name: 'Imágenes de la misión' });
+  const viewer = page.getByRole('dialog', { name: 'Imágenes' });
   await expect(viewer.getByRole('link', { name: 'CC BY-SA 3.0 IGO' })).toHaveAttribute(
     'href',
     'https://creativecommons.org/licenses/by-sa/3.0/igo/',

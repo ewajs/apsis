@@ -14,20 +14,18 @@ and names it first, the 3D camera flies to it and orbits it, and the address say
 | ------------------------------ | ------------------------------------- |
 | ![Juno's card](card-phone.png) | ![Voyager 1's card](card-desktop.png) |
 
-Two cards for now: the Sun, planets, moons and small bodies have the object card
-(`ui/object-card.ts`, described in [objects.md](objects.md#the-card)), with their facts,
-pictures and what circles them; missions keep the mission card until step 9.5 moves them
-onto the model. Both show the selection at the displayed instant, so as time
-plays the numbers move. `ui/mission-card.ts`:
+One card for every object, `ui/object-card.ts` (what it says is worked out by `cardView`,
+[objects.md](objects.md#the-card)). It shows the selection at the displayed instant, so
+as time plays the numbers move:
 
 - **Distance from the Sun and from Earth,** in AU with three significant digits, or in
   km below 0.01 AU (`formatDistance`).
 - **How long a signal from Earth takes** (light-time, `lightTimeSeconds`): "24 h 0 min"
   for Voyager 1 on 23 November 2026, a light-day away since the 18th.
 - **Speed relative to the Sun** (heliocentric, as Horizons gives it).
-- For a mission: the agency, the target and whether it's under way; the **last and
+- For a spacecraft: the agency, the target and whether it's under way; the **last and
   next milestones** around the displayed instant (`milestonesAround`, which reads a
-  loose date like "2029" from its start); the blurb and the links.
+  loose date like "2029" from its start); the blurb, the pictures and the links.
 
 The numbers come from `factsAt` (`core/facts.ts`, pure): the body's state and Earth's,
 both interpolated at the same instant. The Sun's card has only the distance from Earth
@@ -37,10 +35,10 @@ the displayed instant, the card says so instead of guessing.
 `main.ts` builds the card (`showCard`) whenever the time, the selection, the language or
 the loaded years change; the component only formats. On a desktop it sits top left, all
 of it showing; on a phone it sits above the time dock, short, with the blurb and links
-behind "Más sobre la misión". Its × clears the selection (the ring, the bold label, the card) but leaves the 3D
+behind "Más sobre Juno". Its × clears the selection (the ring, the bold label, the card) but leaves the 3D
 camera where it is, still centred on what you were looking at (ADR 0019); its fold button (˄) tucks it into a pill with the name
-and the ×, out of the way of what it describes, keeping the selection. Above the name, a way **one level up** (`up`, worked out by `upFrom` in `main.ts`): a
-moon's or a satellite's planet, an orbiter's while its track covers the instant ("‹
+and the ×, out of the way of what it describes, keeping the selection. Above the name, a way **one level up** (`up`, from `aroundAt`): a
+moon's or a satellite's planet, an orbiter's while one of its `orbits` covers the instant ("‹
 Júpiter" on Io's card selects Jupiter), and "Sistema solar" for a planet, a small body or
 a spacecraft in cruise, which clears the selection and takes both views back to their
 overview (the `overview` event). The Sun's card has none.

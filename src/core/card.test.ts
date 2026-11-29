@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cardView, type Unmodelled } from './card.ts';
+import { cardView } from './card.ts';
 import { findObject, linkCatalogue, parseObjects } from './objects.ts';
 
 const text = (es: string, en = es) => ({ es, en });
@@ -30,6 +30,46 @@ const objects = linkCatalogue(
       ...body('earth', 'planet', ['Tierra', 'Earth'], 'sun'),
       discovered: { date: '1781-03-13', by: text('Alguien', 'Someone') },
     },
+    {
+      id: 'juno',
+      kind: 'spacecraft',
+      name: text('Juno'),
+      blurb: text('Orbita Júpiter.', 'Orbits Jupiter.'),
+      links: [{ url: 'https://science.nasa.gov/mission/juno/' }],
+      mission: {
+        agency: 'NASA',
+        launch: '2011-08-05',
+        status: 'active',
+        target: text('Júpiter', 'Jupiter'),
+        targets: ['jupiter'],
+        positions: { horizons: '-61', coverage: { from: '2011-08-06', to: '2028-09-01' } },
+        orbits: [{ around: 'jupiter', from: '2016-07-06', to: '2028-09-01' }],
+        milestones: [
+          { date: '2016-07-05', ...text('Llega a Júpiter', 'Arrives at Jupiter') },
+          { date: '2027', ...text('Termina', 'Ends') },
+        ],
+        afterData: 'coasts',
+      },
+    },
+    {
+      id: 'iss',
+      kind: 'spacecraft',
+      around: 'earth',
+      name: text('ISS'),
+      blurb: text('Una estación.', 'A station.'),
+      links: [{ url: 'https://www.nasa.gov/international-space-station/' }],
+      mission: {
+        agency: 'NASA',
+        launch: '1998-11-20',
+        status: 'active',
+        target: text('Órbita terrestre', 'Earth orbit'),
+        targets: [],
+        positions: { celestrak: 25544 },
+        orbits: [],
+        milestones: [],
+        afterData: 'gone',
+      },
+    },
   ]),
   {},
 );
@@ -37,21 +77,9 @@ const get = (id: string) => findObject(objects, id)!;
 const now = Date.UTC(2026, 10, 29);
 const position = { fromSunKm: 778e6, fromEarthKm: 700e6, speedKmS: 13 };
 
-/** Juno, not on the model yet, around Jupiter from 2016 to 2028. */
-const unmodelled: Unmodelled[] = [
-  {
-    id: 'juno',
-    name: 'Juno',
-    kind: 'spacecraft',
-    around: 'jupiter',
-    fromMs: Date.UTC(2016, 6, 6),
-    toMs: Date.UTC(2028, 8, 1),
-  },
-];
-
 describe('cardView', () => {
   it('says it all in the language asked for', () => {
-    const card = cardView(get('jupiter'), now, { lang: 'en', position, unmodelled });
+    const card = cardView(get('jupiter'), now, { lang: 'en', position });
     expect(card).toMatchObject({
       id: 'jupiter',
       kind: 'planet',
@@ -83,7 +111,7 @@ describe('cardView', () => {
       },
       { kind: 'small', items: [{ id: 'ceres', name: 'Ceres' }] },
     ]);
-    expect(cardView(get('jupiter'), now, { lang: 'es', position, unmodelled }).down).toEqual([
+    expect(cardView(get('jupiter'), now, { lang: 'es', position }).down).toEqual([
       { kind: 'moon', items: [{ id: 'io', name: 'Ío' }] },
       { kind: 'spacecraft', items: [{ id: 'juno', name: 'Juno' }] },
     ]);
@@ -91,7 +119,6 @@ describe('cardView', () => {
     const cruise = cardView(get('jupiter'), Date.UTC(2014, 0, 1), {
       lang: 'es',
       position,
-      unmodelled,
     });
     expect(cruise.down).toEqual([{ kind: 'moon', items: [{ id: 'io', name: 'Ío' }] }]);
   });
@@ -127,6 +154,45 @@ describe('cardView', () => {
     expect(cardView(get('io'), now, { lang: 'es', position: null, computed: true }).computed).toBe(
       false,
     );
+  });
+
+  it("tells a spacecraft's mission, its milestones around the instant, and goes up", () => {
+    const juno = cardView(get('juno'), now, { lang: 'es', position });
+    expect(juno.mission).toEqual({
+      agency: 'NASA',
+      target: 'Júpiter',
+      status: 'active',
+      last: { date: '2016-07-05', text: 'Llega a Júpiter' },
+      next: { date: '2027', text: 'Termina' },
+    });
+    expect(juno.up).toEqual({ id: 'jupiter', name: 'Júpiter' });
+    // In cruise, up is the whole solar system.
+    expect(cardView(get('juno'), Date.UTC(2014, 0, 1), { lang: 'es', position }).up).toBe(
+      'solar-system',
+    );
+  });
+
+  it("gives a satellite's numbers around Earth, while its data holds", () => {
+    const orbit = {
+      facts: { altitudeKm: 420, speedKmS: 7.66 },
+      periodSeconds: 5_550,
+      epochMs: now,
+    };
+    const iss = cardView(get('iss'), now, { lang: 'es', position, aroundEarth: orbit });
+    expect(iss.live).toEqual([
+      { kind: 'altitude', km: 420 },
+      { kind: 'speed-earth', kmS: 7.66 },
+      { kind: 'period', seconds: 5_550 },
+    ]);
+    expect(iss.satellite).toEqual({ epochMs: now, current: true });
+    expect(iss.up).toEqual({ id: 'earth', name: 'Tierra' });
+    const stale = cardView(get('iss'), now, {
+      lang: 'es',
+      position,
+      aroundEarth: { ...orbit, facts: null },
+    });
+    expect(stale.live).toBeNull();
+    expect(stale.satellite?.current).toBe(false);
   });
 
   it('says so when there is no position', () => {

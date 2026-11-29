@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 test.use({ locale: 'es-AR' });
 
-const card = (page: import('@playwright/test').Page) => page.locator('mission-card');
+const card = (page: import('@playwright/test').Page) => page.locator('object-card');
 
 for (const [mission, instant, planetAu] of [
   ['juno', '2026-11-28T12:00Z', /^5,3\d UA$/],
