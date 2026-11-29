@@ -90,7 +90,9 @@ A **track** (ADR 0015) is a body's orbital elements around a parent, daily: `tra
 { center: 'jupiter', years }` in the index, `trackPath` for the files. A moon has only a
 track (no heliocentric `years`); `positionAt` (`core/positions.ts`) adds it to the
 parent's position. The moons (`MOONS` in `scripts/data/bodies.ts`) are archived from
-1972: about 2 MB per moon (40 KB a year; samples rounded by `roundElements`).
+1972: about 2 MB per moon (40 KB a year; samples rounded by `roundElements`). Every moon's
+year loads with the year shown (about 16 KB gzipped), so each moon adds that to every
+year a visit looks at.
 
 `chunkPath` (in `core/ephemeris.ts`) is the one place that turns a body and a year
 entry into a path, for the scripts and the browser alike. Each chunk also holds the

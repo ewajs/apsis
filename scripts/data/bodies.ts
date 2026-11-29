@@ -114,6 +114,48 @@ export const MOONS: readonly Body[] = [
     kind: 'moon',
     track: { center: 'pluto', centerCode: '500@999' },
   },
+  {
+    id: 'mimas',
+    horizonsId: '601',
+    kind: 'moon',
+    track: { center: 'saturn', centerCode: '500@699' },
+  },
+  {
+    id: 'tethys',
+    horizonsId: '603',
+    kind: 'moon',
+    track: { center: 'saturn', centerCode: '500@699' },
+  },
+  {
+    id: 'dione',
+    horizonsId: '604',
+    kind: 'moon',
+    track: { center: 'saturn', centerCode: '500@699' },
+  },
+  {
+    id: 'rhea',
+    horizonsId: '605',
+    kind: 'moon',
+    track: { center: 'saturn', centerCode: '500@699' },
+  },
+  {
+    id: 'hyperion',
+    horizonsId: '607',
+    kind: 'moon',
+    track: { center: 'saturn', centerCode: '500@699' },
+  },
+  {
+    id: 'iapetus',
+    horizonsId: '608',
+    kind: 'moon',
+    track: { center: 'saturn', centerCode: '500@699' },
+  },
+  {
+    id: 'phoebe',
+    horizonsId: '609',
+    kind: 'moon',
+    track: { center: 'saturn', centerCode: '500@699' },
+  },
 ];
 
 /** Around the Sun on slow ellipses: elements every 10 days are plenty (ADR 0015). */
