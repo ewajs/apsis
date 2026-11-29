@@ -267,6 +267,26 @@
 # ESA's SPICE kernels (CC BY-NC 3.0 IGO): shapes in pieces, without materials, so each
 # part gets ours (ADR 0013). Only files under a mission's kernels/ folder, which the
 # licence names.
+- id: near-shoemaker
+  url: https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/NEAR%20Shoemaker/NEAR%20Shoemaker.glb
+  page: https://github.com/nasa/NASA-3D-Resources
+  credit: NASA
+  licence: Public domain
+  lengthM: 5.3
+  # Its dish faces +y in the file, one pair of panels along x.
+  rotate: [0, 90, 90]
+  materials: { shiny_panels: cells }
+
+- id: stardust
+  url: https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Stardust/Stardust.glb
+  page: https://github.com/nasa/NASA-3D-Resources
+  credit: NASA
+  licence: Public domain
+  lengthM: 4.8
+  # Its dish and cells face +y in the file, the arrays run along z.
+  rotate: [90, 180, 0]
+  materials: { shiny_panels: cells }
+
 - id: mars-express
   parts:
     # The bus and its antenna, clipped to leave out the MARSIS radar's 40 m booms.
