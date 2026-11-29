@@ -126,7 +126,9 @@ ecliptic) and adds Earth's position, within three days of the data (`SATELLITE_D
 The card gives the height above Earth, the speed relative to Earth and the time a turn
 takes, with the note "Órbita aproximada, calculada con datos de CelesTrak del…". Picked
 in 3D, a satellite is framed with Earth (`framedByParent`), with its ellipse around it
-(`elementsFromState`, from its position and velocity). The map and the tabletop leave
+(`elementsFromState`, from its position and velocity); played or dragged past its few
+days, the view holds beside Earth until time comes back
+([scene.md](scene.md#when-the-focus-has-no-position)). The map and the tabletop leave
 satellites out.
 
 ## Real shapes

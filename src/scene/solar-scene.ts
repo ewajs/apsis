@@ -50,6 +50,7 @@ import { BodyShapes } from './body-shapes.ts';
 import { CraftModels } from './craft-models.ts';
 import { LabelLayer, type ScreenBody } from './label-layer.ts';
 import { flightOrigin } from './flight.ts';
+import { heldFocus, type Sighting } from './held-focus.ts';
 import { sphereBasis } from './sphere-basis.ts';
 
 /** A body the scene can draw. */
@@ -219,6 +220,10 @@ export class SolarScene {
   #selected: string | null = null;
   /** The origin used last frame: the focus's position, or a point on the way to it. */
   #origin: Vector3 = [0, 0, 0];
+  /** Where the focus was last seen, for instants it has no position (`#focusAt`). */
+  #lastSeen: Sighting | undefined;
+  /** Whether the focus has no position this frame, and the view holds. */
+  #held = false;
   /**
    * A flight under way: where it started and when; where it ends and how long it takes
    * are worked out on its first frame, once the target's position is known.
@@ -384,6 +389,7 @@ export class SolarScene {
     const target = this.#drawn.find((drawn) => drawn.body.id === focus);
     if (!target || (focus === this.#focus && !this.#closeUp)) return;
     this.#focus = focus;
+    this.#lastSeen = undefined;
     this.#closeUp = false;
     this.#startFlight(fly);
   }
@@ -571,7 +577,11 @@ export class SolarScene {
       const state = stateFromChunks(body.chunks, this.#time);
       if (state) states.set(body.id, position(state));
     }
-    const origin = this.#fly(states.get(this.#focus) ?? sunAt);
+    const focusAt = this.#focusAt(states);
+    // Not seen since it became the focus (its year still loading): the view, and a flight
+    // to it, wait where they are.
+    if (!focusAt && this.#flight) this.#flight.at = performance.now();
+    const origin = focusAt ? this.#fly(focusAt) : this.#origin;
     this.#origin = origin;
 
     // Orbits and trails only move when the time or the origin does, not with the camera.
@@ -594,9 +604,14 @@ export class SolarScene {
       const { body, mesh, orbit, trail } = drawn;
       const at = states.get(body.id);
       mesh.visible = at !== undefined;
-      if (orbit) orbit.visible = !closeUp;
+      // Nowhere at this instant: its lines, and its model, would stay where they were
+      // last drawn, by whatever the view looks at now.
+      if (orbit) orbit.visible = at !== undefined && !closeUp;
       if (trail) trail.visible = at !== undefined && !closeUp;
-      if (!at) continue;
+      if (!at) {
+        this.#hideModel(drawn);
+        continue;
+      }
       mesh.position.set(...toScene(subtract(at, origin)));
       const minimum = MINIMUM_PX[body.id === 'sun' ? 'sun' : body.kind];
       const distance = this.#camera.position.distanceTo(mesh.position);
@@ -630,6 +645,24 @@ export class SolarScene {
     this.#sky?.position.copy(this.#camera.position);
     this.#placeLabels();
     this.#renderer.render(this.#scene, this.#camera);
+  }
+
+  /**
+   * Where the focus is. At an instant it has no position for (a satellite days from its
+   * data, a spacecraft past its coverage, a year still loading), where it was last seen,
+   * carried along with its parent (`heldFocus`): the view holds, rather than falling back
+   * to the Sun, and comes back to the focus once time does. `null` if it hasn't been seen.
+   */
+  #focusAt(states: ReadonlyMap<string, Vector3>): Vector3 | null {
+    const parent = this.#drawn.find((drawn) => drawn.body.id === this.#focus)?.body.parent;
+    const parentAt = parent ? states.get(parent) : undefined;
+    const at = states.get(this.#focus);
+    this.#held = !at;
+    if (at) {
+      this.#lastSeen = { at, parentAt };
+      return at;
+    }
+    return heldFocus(this.#lastSeen, parentAt);
   }
 
   /**
@@ -730,6 +763,13 @@ export class SolarScene {
     if (shows) drawn.mesh.visible = false;
   }
 
+  /** Hides a spacecraft's model, if it has loaded: for an instant it has no position. */
+  #hideModel(drawn: Drawn): void {
+    const model = this.#models?.loaded(drawn.body.id);
+    if (model) model.visible = false;
+    drawn.modelShown = false;
+  }
+
   /**
    * Swaps an irregular body's sphere for its real shape (`BodyShapes`) once it's drawn at
    * its true size and big enough on screen for the shape to tell: from then on, for good.
@@ -792,6 +832,9 @@ export class SolarScene {
     const canvas = this.#renderer.domElement;
     if (close) canvas.dataset.model = this.#focus;
     else delete canvas.dataset.model;
+    // Whether the view holds for a focus with no position at this instant (`#focusAt`).
+    if (this.#held) canvas.dataset.held = this.#focus;
+    else delete canvas.dataset.held;
     // And every model drawn this frame, whatever the focus.
     canvas.dataset.models = this.#scene.children
       .filter((object) => object.name.startsWith('model:') && object.visible)
