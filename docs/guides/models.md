@@ -123,6 +123,9 @@ its magnetometer boom deployed, away from it.
 | Hayabusa2      | ours, in Blender                                                | Apsis                           | 0.4 MB |
 | Akatsuki       | ours, in Blender                                                | Apsis                           | 0.2 MB |
 | Solar Orbiter  | ours, in Blender                                                | Apsis                           | 0.3 MB |
+| Lucy           | ours, in Blender                                                | Apsis                           | 0.2 MB |
+| DART           | ours, in Blender                                                | Apsis                           | 0.2 MB |
+| Hera           | ours, in Blender                                                | Apsis                           | 0.3 MB |
 
 BepiColombo stays ours: its SPICE kernels are binary (DSK), not OBJ.
 
@@ -200,6 +203,15 @@ Reference photos go in `.cache/references/<id>/`, never committed (they aren't o
   (`pointing: sun`): dark Solar Black with silver tape and the instruments' doors, over
   a bus in black blanket; the arrays along ±Y, tilted alike, part mirrors; the dish on
   +X, the instrument boom out of the back and the three radio antennas.
+- **Lucy** is a small bus in silver blanket between two round fold-out arrays (UltraFlex,
+  7.3 m across: ten gores of dark cells on gold substrate between ribs), facing the
+  dish's way; its 2 m dish under a silver cover on +Z, the instrument platform on its
+  arm on +X. The wings are drawn fully open; one latched at about 347° in flight.
+- **DART** is a box in gold blanket between two roll-out arrays (ROSA, 8.6 by 2.4 m:
+  a blanket of cells between two booms, the roller at the tip), its flat radial-slot
+  antenna on +Z, DRACO on +X (the way it flew into Dimorphos) and the ion engine on −X.
+- **Hera** is a box in gold blanket with its 1.13 m dish on +Z, the instruments on +X,
+  and two wings of three panels on V yokes.
 
 ### In code
 

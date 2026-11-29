@@ -53,6 +53,24 @@
   # The heat shield on +Z, flown to the Sun, as Parker's.
   pointing: sun
 
+- id: lucy
+  blender: true
+  lengthM: 15.82
+  credit: Apsis
+  licence: MIT
+
+- id: dart
+  blender: true
+  lengthM: 19
+  credit: Apsis
+  licence: MIT
+
+- id: hera
+  blender: true
+  lengthM: 11.5
+  credit: Apsis
+  licence: MIT
+
 - id: juno
   url: https://assets.science.nasa.gov/content/dam/science/psd/solar/2023/09/j/Juno.glb
   page: https://science.nasa.gov/resource/juno-3d-model/
