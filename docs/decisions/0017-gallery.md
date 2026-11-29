@@ -21,7 +21,7 @@ the rest of Apsis.
   Licence"), and ESA/Webb's and ESA/Hubble's CC BY 4.0. `core/gallery.ts` refuses any
   other, so a slip in the data can't ship. Missions with no picture under such terms get
   none: Tiangong (China's space agency states none), Hope (the UAE's mission publishes
-  images without a licence), Hayabusa2 (JAXA allows educational use but no change to a
+  images without a licence), Hayabusa2 and Akatsuki (JAXA allows educational use but no change to a
   picture, and resizing or cropping is one) and Hera (ESA's standard licence, all but
   one).
 - **Converted once by `npm run gallery`,** committed: a WebP at most 1600 px on its

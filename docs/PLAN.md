@@ -174,7 +174,7 @@ The owner's priority: models and AR first, and they should look stunning (up to 
   room, its launch, its most famous picture), with credit, licence and a caption,
   in the card's story and a full-screen viewer (ADR 0017). The 21 missions first
   (all but Tiangong and Hope, which have no freely licensed pictures); 8.1's new
-  missions as they land (OSIRIS-REx, DART, Voyager 2 and the Pioneers so far; not Hayabusa2 or Hera).
+  missions as they land (OSIRIS-REx, DART, Voyager 2, the Pioneers, Ulysses and MESSENGER so far; not Hayabusa2, Akatsuki or Hera).
 - [ ] **8.2 Coming up.** A list of upcoming events across missions (flybys, arrivals).
 - [ ] **8.3 The January archive, automatic.** A scheduled job opens the archive PR.
 
