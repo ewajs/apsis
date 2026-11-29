@@ -4,7 +4,8 @@
   /apsis/scripts/models/preview.html?id=juno. It shows public/models/<id>.glb as the
   pipeline wrote it, from four sides, with the body frame's axes: +X red, +Y green,
   +Z blue. The high-gain antenna should face +Z (blue), the arrays run along +Y (green);
-  fix `rotate` in data/models.yaml until they do.
+  fix `rotate` in data/models.yaml until they do. Its part labels (`labels` in
+  data/models.yaml) show as white dots, named; `&from=0,0,-1;1,1,1` picks other sides.
 -->
 <html lang="en">
   <head>
@@ -33,6 +34,13 @@
         left: 8px;
         top: 6px;
       }
+      figure span {
+        position: absolute;
+        translate: 6px -50%;
+        white-space: nowrap;
+        color: #fff;
+        text-shadow: 0 0 3px #000;
+      }
       canvas {
         width: 100%;
         height: 100%;
@@ -55,12 +63,26 @@
         .setMeshoptDecoder(MeshoptDecoder)
         .loadAsync(`/apsis/models/${entry.file}`);
       const size = entry.lengthM;
-      const views = [
-        ['from +Z (the antenna should face you)', [0, 0, 1]],
-        ['from +X', [1, 0, 0]],
-        ['from +Y (along the arrays)', [0, 1, 0]],
-        ['three-quarters', [1, 0.7, 1.2]],
-      ];
+      const from = new URLSearchParams(location.search).get('from');
+      const views = from
+        ? from.split(';').map((side) => [`from ${side}`, side.split(',').map(Number)])
+        : [
+            ['from +Z (the antenna should face you)', [0, 0, 1]],
+            ['from +X', [1, 0, 0]],
+            ['from +Y (along the arrays)', [0, 1, 0]],
+            ['three-quarters', [1, 0.7, 1.2]],
+          ];
+      document.getElementById('views').style.gridTemplateRows =
+        `repeat(${Math.ceil(views.length / 2)}, 1fr)`;
+      const dots = new THREE.Group();
+      for (const { at } of entry.labels ?? []) {
+        const dot = new THREE.Mesh(
+          new THREE.SphereGeometry(size / 120),
+          new THREE.MeshBasicMaterial({ color: 0xffffff }),
+        );
+        dot.position.set(...at);
+        dots.add(dot);
+      }
       for (const [caption, direction] of views) {
         const figure = document.createElement('figure');
         const canvas = document.createElement('canvas');
@@ -80,15 +102,23 @@
         scene.environmentIntensity = 0.45;
         const sun = new THREE.DirectionalLight(0xffffff, 2.5);
         sun.position.set(1, 1, 2);
-        scene.add(sun, gltf.scene.clone(), new THREE.AxesHelper(size * 0.75));
+        scene.add(sun, gltf.scene.clone(), dots.clone(), new THREE.AxesHelper(size * 0.75));
         const camera = new THREE.PerspectiveCamera(35, width / height, size / 100, size * 10);
         camera.position
           .set(...direction)
           .normalize()
           .multiplyScalar(size * 1.8);
-        camera.up.set(...(direction[1] === 1 ? [0, 0, 1] : [0, 1, 0]));
+        const alongY = Math.abs(direction[1]) > 0.9 * Math.hypot(...direction);
+        camera.up.set(...(alongY ? [0, 0, 1] : [0, 1, 0]));
         camera.lookAt(0, 0, 0);
         renderer.render(scene, camera);
+        for (const { part, at } of entry.labels ?? []) {
+          const point = new THREE.Vector3(...at).project(camera);
+          const name = Object.assign(document.createElement('span'), { textContent: part });
+          name.style.left = `${((point.x + 1) / 2) * width}px`;
+          name.style.top = `${((1 - point.y) / 2) * height}px`;
+          figure.append(name);
+        }
       }
       document.body.dataset.ready = 'true';
     </script>

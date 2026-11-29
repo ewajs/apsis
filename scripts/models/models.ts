@@ -42,7 +42,7 @@ import {
 import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 import { format, resolveConfig } from 'prettier';
 import { parse } from 'yaml';
-import { parseModelIndex, type ModelEntry } from '../../src/core/models.ts';
+import { parseModelIndex, type ModelEntry, type PartLabel } from '../../src/core/models.ts';
 import { materials } from './materials.ts';
 import { writeArVariants } from './ar-variants.ts';
 import { parseObj } from './shape-uv.ts';
@@ -107,6 +107,12 @@ type Recipe = {
    * nadir side, a telescope's aft end), so it doesn't stand on its head. `+z` when absent.
    */
   arUp?: '+z' | '-z';
+  /**
+   * The parts named in close-up (step 11.2): each a part and the point its label is pinned
+   * to, in the built model's body frame (metres, centred, after `rotate`). Read them off
+   * the preview (`preview.html` draws them); twins share theirs with a YAML alias.
+   */
+  labels?: PartLabel[];
 };
 
 /** A box, `min` to `max` corners. */
@@ -184,6 +190,7 @@ for (const recipe of recipes) {
     ours: recipe.blender === true,
     ...(recipe.page && { source: recipe.page }),
     ...(recipe.pointing && { pointing: recipe.pointing }),
+    ...(recipe.labels && { labels: recipe.labels }),
   };
   built.set(recipe.id, entry);
   const over = bytes.byteLength > BUDGET_BYTES ? '  over the 5 MB budget' : '';

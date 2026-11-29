@@ -34,6 +34,19 @@ export type ModelEntry = {
    * shield or sunshield: Parker, James Webb). Earth when absent.
    */
   pointing?: 'earth' | 'sun';
+  /**
+   * Its parts worth naming in close-up (step 11.2), each where its label is pinned: a
+   * point on the part's outer side, in the body frame's metres.
+   */
+  labels?: PartLabel[];
+};
+
+/** A part of a spacecraft named on its model: which (`high-gain-antenna`), and where. */
+export type PartLabel = {
+  /** What the part is, from a shared list (the app names it: "Antena de alta ganancia"). */
+  part: string;
+  /** Where its label is pinned, in the body frame's metres. */
+  at: [number, number, number];
 };
 
 /** The models index. */
@@ -74,8 +87,39 @@ export function parseModelIndex(data: unknown): ModelIndex {
     if (entry.source !== undefined && typeof entry.source !== 'string') {
       problems.push(`${where}.source must be a URL`);
     }
+    if (entry.labels !== undefined) {
+      problems.push(...labelProblems(entry.labels, entry.lengthM, `${where}.labels`));
+    }
     return undefined;
   });
   if (problems.length > 0) throw new Error(`models index:\n  ${problems.join('\n  ')}`);
   return data as ModelIndex;
+}
+
+/**
+ * What's wrong with a model's part labels: each needs a part in kebab case, once, and a
+ * point within the model (no farther from its centre than its length).
+ */
+function labelProblems(labels: unknown, lengthM: unknown, where: string): string[] {
+  if (!Array.isArray(labels)) return [`${where} must be a list`];
+  const problems: string[] = [];
+  const seen = new Set<unknown>();
+  labels.forEach((label: unknown, i) => {
+    const at = `${where}[${i}]`;
+    const { part, at: point } = (label ?? {}) as Record<string, unknown>;
+    if (typeof part !== 'string' || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(part)) {
+      problems.push(`${at}.part must be a name in kebab case`);
+    } else if (seen.has(part)) {
+      problems.push(`${at}.part ${part} is there twice`);
+    }
+    seen.add(part);
+    const within =
+      Array.isArray(point) &&
+      point.length === 3 &&
+      point.every((v) => typeof v === 'number' && Number.isFinite(v)) &&
+      typeof lengthM === 'number' &&
+      Math.hypot(...(point as number[])) <= lengthM;
+    if (!within) problems.push(`${at}.at must be a point within the model, in metres`);
+  });
+  return problems;
 }

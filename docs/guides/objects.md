@@ -109,7 +109,7 @@ Júpiter". Its look is in `ui/card-styles.ts`.
 ## What's missing
 
 `npm run coverage` (`scripts/coverage/`) lists everything Apsis shows with what it still
-lacks: an entry on the model, its look (a spacecraft's 3D model; the Sun's or a planet's
+lacks: an entry on the model, its look (a spacecraft's 3D model, then its part labels; the Sun's or a planet's
 map; a moon's or small body's map or real shape, a plain colour not counting), pictures,
 Wikipedia in each language. It reads the objects and the generated indexes; `gaps` in `report.ts` holds the rules. The
 milestone's to-do, until it says `✓` everywhere.

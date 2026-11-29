@@ -6,6 +6,9 @@
 # - `blender: true` builds ours in Blender, from scripts/models/blender/<id>.py; the card
 #   says so.
 # - `lengthM` is the real largest dimension; the model is scaled to it.
+# - `labels` names parts in close-up (step 11.2): each a part, in kebab case, and the point
+#   its label is pinned to, in the built model's body frame (metres, centred). preview.html
+#   draws them; docs/guides/models.md says how to find them.
 
 - id: bepicolombo
   blender: true
@@ -78,6 +81,11 @@
   licence: Public domain
   lengthM: 20.1
   rotate: [90, 0, 0]
+  labels:
+    - { part: high-gain-antenna, at: [-2.93, 0, 2.35] }
+    - { part: solar-arrays, at: [-6.3, 5.8, 0.37] }
+    - { part: magnetometer, at: [8.4, 0, 0.37] }
+    - { part: main-engine, at: [-2.9, 0, -2.3] }
 
 - id: europa-clipper
   url: https://assets.science.nasa.gov/content/dam/science/psd/solar/2023/09/c/clipper_spacecraft.glb
@@ -104,6 +112,12 @@
   licence: Public domain
   lengthM: 13
   rotate: [90, 0, 0]
+  # Voyager 2 shares these (*voyager), as it shares the model.
+  labels: &voyager
+    - { part: high-gain-antenna, at: [0, 3.26, -0.85] }
+    - { part: magnetometer, at: [0.1, -6.45, 4.2] }
+    - { part: rtg, at: [0.05, 0.3, -2.7] }
+    - { part: cameras, at: [0, 6.3, -2.3] }
 
 - id: new-horizons
   url: https://assets.science.nasa.gov/content/dam/science/psd/solar/2023/09/n/New_Horizons.glb
@@ -123,6 +137,11 @@
   pointing: sun
   # Mirror up in AR: standing on the sunshield, not hiding the telescope under it.
   arUp: -z
+  labels:
+    - { part: primary-mirror, at: [1.4, 1.95, -1.6] }
+    - { part: secondary-mirror, at: [0, 8.6, -1] }
+    - { part: sunshield, at: [-2.5, 5.5, 3.75] }
+    - { part: solar-arrays, at: [0, -4.54, 3.9] }
 
 - id: cassini
   url: https://assets.science.nasa.gov/content/dam/science/psd/solar/2023/09/c/Cassini.glb
@@ -131,6 +150,12 @@
   licence: Public domain
   lengthM: 11
   rotate: [90, 0, 0]
+  labels:
+    - { part: high-gain-antenna, at: [0, -2.66, 2.95] }
+    - { part: huygens-probe, at: [1.12, -2.76, 0.8] }
+    - { part: magnetometer, at: [0, 3.85, 2.2] }
+    - { part: rtg, at: [0, -3.95, 0.05] }
+    - { part: main-engine, at: [0, -2.75, -0.45] }
 
 - id: galileo
   url: https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Galileo/Galileo.glb
@@ -190,6 +215,14 @@
   # +Z to nadir (the modules' side), +Y along the truss: it flies with one side to Earth.
   rotate: [0, -90, 90]
   simplify: 0.5
+  # Module and truss centres: the station is big enough that a part's own walls are
+  # within the occlusion margin.
+  labels:
+    - { part: solar-arrays, at: [1.7, 34.5, -18.5] }
+    - { part: radiators, at: [6, 14.9, 0.3] }
+    - { part: canadarm2, at: [-15, -12, -6] }
+    - { part: zvezda, at: [22, 0, 4.5] }
+    - { part: kibo, at: [-20.5, 10, 5.2] }
   simplifyError: 0.003
   arUp: -z
 
@@ -211,6 +244,7 @@
   licence: Public domain
   lengthM: 13
   rotate: [90, 0, 0]
+  labels: *voyager
 
 # Pioneer 11 is Pioneer 10's twin: the same model, in metres (its dish is 2.74 m).
 - id: pioneer-10
