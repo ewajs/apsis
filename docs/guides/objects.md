@@ -103,9 +103,18 @@ Júpiter". Its look is the mission card's (`ui/card-styles.ts`, shared).
 3. `npm test` checks the files (`scripts/data/objects.test.ts`); `npm run data` builds
    them, with the rest of the data.
 
+## What's missing
+
+`npm run coverage` (`scripts/coverage/`) lists everything Apsis shows with what it still
+lacks: an entry on the model, its look (a spacecraft's 3D model; the Sun's or a planet's
+map; a moon's or small body's map or real shape, a plain colour not counting), pictures,
+Wikipedia in each language. It reads the objects, the catalogue, the bodies the data
+script fetches and the generated indexes; `gaps` in `report.ts` holds the rules. The
+milestone's to-do, until it says `✓` everywhere.
+
 ## Where things still live
 
 Until step 9.5, only the Sun and the planets are objects; the rest keep the mission card. Moons' and small bodies' names
 are in `src/i18n/bodies.ts` and their radii in `src/core/bodies.ts`; missions are in
-`data/catalogue.yaml` (ADR 0009); textures and colours in `main.ts`; Horizons ids, for
+`data/catalogue.yaml` (ADR 0009); textures and colours in `core/looks.ts`; Horizons ids, for
 every body, in `scripts/data/bodies.ts`.
