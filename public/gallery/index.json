@@ -1365,6 +1365,155 @@
           "en": "Mercury in enhanced colour, which shows what its surface is made of."
         }
       }
+    ],
+    "juice": [
+      {
+        "file": "juice/b9d6ce3ac8.webp",
+        "thumb": "juice/b9d6ce3ac8-thumb.webp",
+        "width": 1600,
+        "height": 1067,
+        "credit": "ESA–G. Porter",
+        "licence": "CC BY-SA 3.0 IGO",
+        "source": "https://www.esa.int/media/juice-s-magnetometer-boom",
+        "caption": {
+          "es": "Prueba del brazo de 10,5 m que aleja el magnetómetro de la nave, 2019.",
+          "en": "Testing the 10.5 m boom that holds the magnetometer away from the spacecraft, 2019."
+        }
+      },
+      {
+        "file": "juice/90e621c671.webp",
+        "thumb": "juice/90e621c671-thumb.webp",
+        "width": 1024,
+        "height": 1024,
+        "credit": "ESA/Juice/JMC",
+        "licence": "CC BY-SA 3.0 IGO",
+        "source": "https://www.esa.int/media/juice-leaves-earth-en-263104",
+        "caption": {
+          "es": "La Tierra desde una cámara de Juice, poco después del lanzamiento del 14 de abril de 2023.",
+          "en": "Earth from one of Juice's cameras, shortly after launch on 14 April 2023."
+        }
+      },
+      {
+        "file": "juice/5cf32768ec.webp",
+        "thumb": "juice/5cf32768ec-thumb.webp",
+        "width": 1020,
+        "height": 1020,
+        "credit": "ESA/Juice/JMC",
+        "licence": "CC BY-SA 3.0 IGO",
+        "source": "https://www.esa.int/media/juice-snaps-moon-en-route-to-earth",
+        "caption": {
+          "es": "La Luna junto a la nave, en el primer sobrevuelo doble Luna-Tierra de la historia, agosto de 2024.",
+          "en": "The Moon beside the spacecraft on the first-ever lunar-Earth flyby, August 2024."
+        }
+      },
+      {
+        "file": "juice/164a966fad.webp",
+        "thumb": "juice/164a966fad-thumb.webp",
+        "width": 1024,
+        "height": 1024,
+        "credit": "ESA/Juice/JMC",
+        "licence": "CC BY-SA 3.0 IGO",
+        "source": "https://www.esa.int/media/juice-images-earth-during-lunar-earth-flyby",
+        "caption": {
+          "es": "La Tierra en el mismo sobrevuelo, al día siguiente.",
+          "en": "Earth on the same flyby, a day later."
+        }
+      }
+    ],
+    "lucy": [
+      {
+        "file": "lucy/30c07f07a3.webp",
+        "thumb": "lucy/30c07f07a3-thumb.webp",
+        "width": 1600,
+        "height": 1067,
+        "credit": "NASA/Glenn Benson",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/KSC-20210819-PH-GEB01_0105",
+        "caption": {
+          "es": "Prueba de uno de los dos paneles solares de Lucy, cada uno de más de 7 m, en Florida, 2021.",
+          "en": "Testing one of Lucy's two solar arrays, each over 7 m across, in Florida, 2021."
+        }
+      },
+      {
+        "file": "lucy/dbaa13304f.webp",
+        "thumb": "lucy/dbaa13304f-thumb.webp",
+        "width": 1067,
+        "height": 1600,
+        "credit": "NASA/Kim Shiflett",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/KSC-20210806-PH-KLS01_0033",
+        "caption": {
+          "es": "La antena de alta ganancia baja para instalarse en la nave, agosto de 2021.",
+          "en": "The high-gain antenna being lowered onto the spacecraft, August 2021."
+        }
+      },
+      {
+        "file": "lucy/9fd31366dc.webp",
+        "thumb": "lucy/9fd31366dc-thumb.webp",
+        "width": 1397,
+        "height": 1600,
+        "credit": "NASA/Bill Ingalls",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/NHQ202110160002",
+        "caption": {
+          "es": "Despega el Atlas V con Lucy desde Cabo Cañaveral, el 16 de octubre de 2021.",
+          "en": "An Atlas V lifts off with Lucy from Cape Canaveral, 16 October 2021."
+        }
+      },
+      {
+        "file": "lucy/de8760b8ab.webp",
+        "thumb": "lucy/de8760b8ab-thumb.webp",
+        "width": 588,
+        "height": 365,
+        "credit": "NASA/Goddard/SwRI/Johns Hopkins APL",
+        "licence": "Public domain",
+        "source": "https://science.nasa.gov/missions/lucy/nasas-lucy-surprises-again-observes-1st-ever-contact-binary-orbiting-asteroid",
+        "caption": {
+          "es": "El asteroide Dinkinesh y su luna Selam, dos rocas pegadas, al alejarse Lucy, 1 de noviembre de 2023.",
+          "en": "Asteroid Dinkinesh and its moon Selam, two rocks stuck together, as Lucy flew away, 1 November 2023."
+        }
+      }
+    ],
+    "solar-orbiter": [
+      {
+        "file": "solar-orbiter/c8f20b9861.webp",
+        "thumb": "solar-orbiter/c8f20b9861-thumb.webp",
+        "width": 1600,
+        "height": 1067,
+        "credit": "NASA/Ben Smegelsky",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/KSC-20200120-PH-JBS01_0029",
+        "caption": {
+          "es": "Solar Orbiter a punto de encapsularse en la cofia, en Florida, enero de 2020.",
+          "en": "Solar Orbiter about to be enclosed in the fairing, in Florida, January 2020."
+        }
+      },
+      {
+        "file": "solar-orbiter/7089a765c7.webp",
+        "thumb": "solar-orbiter/7089a765c7-thumb.webp",
+        "width": 986,
+        "height": 1600,
+        "credit": "NASA/Tony Gray and Tim Terry",
+        "licence": "Public domain",
+        "source": "https://images.nasa.gov/details/KSC-20200209-PH-AWG03_0008",
+        "caption": {
+          "es": "Despega el Atlas V con Solar Orbiter desde Cabo Cañaveral, el 10 de febrero de 2020 (hora UTC).",
+          "en": "An Atlas V lifts off with Solar Orbiter from Cape Canaveral, 10 February 2020 (UTC)."
+        }
+      },
+      {
+        "file": "solar-orbiter/fc5dde55d8.webp",
+        "thumb": "solar-orbiter/fc5dde55d8-thumb.webp",
+        "width": 1600,
+        "height": 1600,
+        "credit": "ESA & NASA/Solar Orbiter/EUI Team, E. Kraaikamp (ROB)",
+        "licence": "CC BY-SA 3.0 IGO",
+        "source": "https://www.esa.int/media/solar-orbiter-s-widest-high-res-view-of-the-sun",
+        "caption": {
+          "es": "El Sol entero en ultravioleta extremo, el mosaico más detallado de Solar Orbiter, 2025.",
+          "en": "The whole Sun in extreme ultraviolet, Solar Orbiter's most detailed mosaic, 2025."
+        }
+      }
     ]
   }
 }
