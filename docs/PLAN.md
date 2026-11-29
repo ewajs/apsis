@@ -179,7 +179,7 @@ The owner's priority: models and AR first, and they should look stunning (up to 
       (all but Tiangong and Hope, which have no freely licensed pictures); 8.1's new
       missions as they land (OSIRIS-REx, DART, Voyager 2, the Pioneers, Ulysses, MESSENGER, JUICE, Lucy, Solar Orbiter, NEAR Shoemaker and Stardust; not Hayabusa2, Akatsuki or Hera).
 - [ ] **8.2 Coming up.** A list of upcoming events across missions (flybys, arrivals).
-- [ ] **8.3 The January archive, automatic.** A scheduled job opens the archive PR.
+- [x] **8.3 The January archive, automatic.** A scheduled job opens the archive PR.
 - [x] **8.4 Updates while open.** A new version waits for a safe moment, then the page
       reloads where it was and says so; a missing lazy file reloads once (ADR 0018).
 - [x] **8.5 The camera and navigation** (ADR 0019): the 3D camera turns with the focus

@@ -111,6 +111,8 @@ km, invisible).
 
 1. **The year roll-over is a manual command** (`npm run data:archive -- --year <last
 year>`) run in January; nothing breaks while it waits.
+   (Amended in step 8.3: a scheduled job, `archive.yml`, runs it on 3 January and opens
+   the PR; the review and merge stay by hand.)
 2. **Planets go back to 1977**, so the slider never shows spacecraft without planets.
    (Amended in step 8.1: back to 1972, with the moons and small bodies, for Pioneer 10
    and 11; the same rule, an earlier first mission.)

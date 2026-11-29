@@ -29,9 +29,20 @@ npm run data:archive -- --year 2025 --body juno  # one body
 
 Each year runs from 1 January to the next 1 January, so the file ends with the next
 year's first sample, like every chunk. Years already archived are skipped (`--force`
-fetches them again); bodies are clipped to their coverage. **In January**, archive the
-year just ended: until then the live window still reaches 60 days back, so nothing
-goes missing (ADR 0011).
+fetches them again); bodies are clipped to their coverage.
+
+**In January** the year just ended is archived by a scheduled job,
+`.github/workflows/archive.yml`, on 3 January: it runs the command above for last year
+and, if anything was written, opens a PR from `archive/<year>` (nothing new, no PR).
+Until it's merged the live window still reaches 60 days back, so nothing goes missing
+(ADR 0011). To try it, or to archive another year, run it by hand from **Actions →
+Archive → Run workflow**, with an optional year. Two things about its token:
+
+- It needs the repository setting _Allow GitHub Actions to create and approve pull
+  requests_ (Settings → Actions → General); without it the PR step fails.
+- A PR opened with `GITHUB_TOKEN` doesn't trigger CI, so the job starts CI on the
+  branch itself (`gh workflow run ci.yml`); its checks show on the PR. If they don't,
+  close and reopen the PR.
 
 ## What runs
 
