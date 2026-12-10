@@ -56,8 +56,10 @@ export function coastsOf(
   const coasts = new Map<string, Coast>();
   for (const { id, mission } of spacecraft) {
     if (mission.afterData !== 'coasts' || !('horizons' in mission.positions)) continue;
-    if (Date.parse(`${mission.positions.coverage.to}T00:00Z`) >= end) continue;
     const entry = index.bodies.find((body) => body.id === id);
+    // As fetched: Horizons' data may now end before the catalogue says.
+    const coverage = entry?.coverage ?? mission.positions.coverage;
+    if (Date.parse(`${coverage.to}T00:00Z`) >= end) continue;
     const lastYear = entry?.years.at(-1);
     const chunk = lastYear && read<Chunk>(chunkPath(id, lastYear));
     const last = chunk?.samples.at(-1);

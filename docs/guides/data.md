@@ -167,7 +167,10 @@ don't want. Spacecraft come from `data/objects/spacecraft.yaml` (`mission.positi
    answers "No ephemeris … prior to A.D. 2024-OCT-07", one for 2199 answers "… after
    A.D. 2027-JAN-13". Put the inner whole days in the catalogue's `coverage`: the fetch
    is clipped to it, so a mission that launches or whose predictions end inside the
-   live window still works.
+   live window still works. If Horizons later cuts a span short, the fetch follows it
+   (ADR 0023): it narrows the coverage to the day inside the refusal's edge, fetches
+   again, records the span in `index.json` and leaves a `::warning::` on the CI run.
+   Update the catalogue from that warning.
 
 ### The candidates, checked 2026-11-22 (2026-11-23/24 for those added in 4.3 and 4.4, 2026-11-28 for 8.1)
 

@@ -5,8 +5,10 @@
 import { assertValidSamples, mergeSamples, type Sample } from '../../src/core/ephemeris.ts';
 import { periapsisTimes, type ElementSample } from '../../src/core/elements.ts';
 import {
+  coverageEdge,
   elementSeriesQuery,
   HORIZONS_API,
+  HorizonsError,
   parseElementSeries,
   parseVectors,
   vectorsQuery,
@@ -42,6 +44,34 @@ export async function fetchJson(url: string): Promise<unknown> {
 }
 
 /**
+ * Runs `request` once more when Horizons refuses it because the body's data now ends
+ * sooner, or starts later, than its `coverage` in the catalogue: the coverage is narrowed
+ * to the whole days Horizons has, so this and every later request for the body use it,
+ * and CI shows a warning to update the catalogue. Any other refusal, or a second one,
+ * stops the run (ADR 0002).
+ */
+async function narrowedOnRefusal<T>(body: Body, request: () => Promise<T>): Promise<T> {
+  try {
+    return await request();
+  } catch (error) {
+    const edge = error instanceof HorizonsError ? coverageEdge(error.message) : undefined;
+    const coverage = body.coverage;
+    if (!edge || !coverage) throw error;
+    const narrowed = { ...coverage, ...edge };
+    if (narrowed.from <= coverage.from && narrowed.to >= coverage.to) throw error;
+    // A GitHub Actions annotation: the run goes on, but the change shows on its page.
+    console.warn(
+      `::warning::${body.id}: Horizons covers ${narrowed.from} to ${narrowed.to}, not ` +
+        `${coverage.from} to ${coverage.to}; fetched the narrower span. Update its coverage ` +
+        `in data/objects/spacecraft.yaml.`,
+    );
+    // A new object: the catalogue's record shares the old one.
+    body.coverage = narrowed;
+    return request();
+  }
+}
+
+/**
  * A body's validated samples from `start` to `stop` (calendar dates, TDB), clipped to
  * its coverage: none when the span is outside it.
  */
@@ -51,15 +81,18 @@ export async function fetchSamples(
   stop: string,
   step: string,
 ): Promise<Sample[]> {
-  if (body.coverage) {
-    if (body.coverage.from > start) start = body.coverage.from;
-    if (body.coverage.to < stop) stop = body.coverage.to;
-  }
-  if (start >= stop) return [];
-  const query = vectorsQuery({ horizonsId: body.horizonsId, start, stop, step });
-  const samples = parseVectors(await fetchJson(`${HORIZONS_API}?${new URLSearchParams(query)}`));
-  assertValidSamples(samples, body.id);
-  return samples;
+  return narrowedOnRefusal(body, async () => {
+    let [from, to] = [start, stop];
+    if (body.coverage) {
+      if (body.coverage.from > from) from = body.coverage.from;
+      if (body.coverage.to < to) to = body.coverage.to;
+    }
+    if (from >= to) return [];
+    const query = vectorsQuery({ horizonsId: body.horizonsId, start: from, stop: to, step });
+    const samples = parseVectors(await fetchJson(`${HORIZONS_API}?${new URLSearchParams(query)}`));
+    assertValidSamples(samples, body.id);
+    return samples;
+  });
 }
 
 /**
@@ -71,27 +104,35 @@ export async function fetchTrack(
   start: string,
   stop: string,
 ): Promise<ElementSample[]> {
-  if (!body.track) return [];
-  // Clipped to the coverage, and to the track's own dates (an orbiter at its planet).
-  for (const span of [body.coverage, body.track]) {
-    if (span?.from && span.from > start) start = span.from;
-    if (span?.to && span.to < stop) stop = span.to;
-  }
-  if (start >= stop) return [];
-  const query = elementSeriesQuery({
-    horizonsId: body.horizonsId,
-    start,
-    stop,
-    step: body.track.step ?? '1d',
-    center: body.track.centerCode,
+  const track = body.track;
+  if (!track) return [];
+  const daily = await narrowedOnRefusal(body, async () => {
+    let [from, to] = [start, stop];
+    // Clipped to the coverage, and to the track's own dates (an orbiter at its planet).
+    for (const span of [body.coverage, track]) {
+      if (span?.from && span.from > from) from = span.from;
+      if (span?.to && span.to < to) to = span.to;
+    }
+    if (from >= to) return undefined;
+    const query = elementSeriesQuery({
+      horizonsId: body.horizonsId,
+      start: from,
+      stop: to,
+      step: track.step ?? '1d',
+      center: track.centerCode,
+    });
+    // Only closed orbits: on the day of an arrival the path can still be hyperbolic.
+    const samples = parseElementSeries(
+      await fetchJson(`${HORIZONS_API}?${new URLSearchParams(query)}`),
+    ).filter(([, a, e]) => e < 1 && a > 0);
+    return { samples, from, to };
   });
-  // Only closed orbits: on the day of an arrival the path can still be hyperbolic.
-  const samples = parseElementSeries(
-    await fetchJson(`${HORIZONS_API}?${new URLSearchParams(query)}`),
-  ).filter(([, a, e]) => e < 1 && a > 0);
+  if (!daily) return [];
   // An orbiter whips past its planet at periapsis: hourly samples around each pass.
   const merged =
-    body.kind === 'spacecraft' ? await withPeriapses(body, samples, start, stop) : samples;
+    body.kind === 'spacecraft'
+      ? await withPeriapses(body, daily.samples, daily.from, daily.to)
+      : daily.samples;
   merged.forEach((sample, i) => {
     if (!sample.every(Number.isFinite) || (i > 0 && sample[0] <= merged[i - 1]![0])) {
       throw new Error(`${body.id}: track sample ${i} is not in order or not finite`);

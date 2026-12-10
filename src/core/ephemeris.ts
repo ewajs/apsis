@@ -90,6 +90,12 @@ export type DataIndex = {
     years: YearEntry[];
     /** Years of orbital elements around a parent, if any (ADR 0015). */
     track?: { center: string; years: YearEntry[] };
+    /**
+     * The span the body's data was fetched within (calendar dates, TDB): the catalogue's
+     * `coverage`, or narrower where Horizons' data now ends sooner. Optional, so the
+     * format stays 4.
+     */
+    coverage?: { from: string; to: string };
     /** A satellite's orbital data from CelesTrak, fetched with the rest (ADR 0016). */
     satellite?: GpElements;
     /**

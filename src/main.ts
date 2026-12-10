@@ -412,7 +412,7 @@ function select(id: string | null, move: 'fly' | 'jump' | 'stay' = 'fly') {
     // One that coasts on after its data (ADR 0022) is there after it too: only before
     // launch does time go to it.
     const coasts = data?.index.bodies.some((body) => body.id === id && body.coast);
-    const instant = instantWithData(positions.coverage, time.playback.instantMs);
+    const instant = instantWithData(coverageOf(id!, positions.coverage), time.playback.instantMs);
     if (instant !== time.playback.instantMs && !(coasts && instant < time.playback.instantMs)) {
       time.seek(instant);
     }
@@ -493,6 +493,14 @@ app.addEventListener('overview', () => {
   writeAddress(time.playback);
 });
 
+/**
+ * A spacecraft's span with data: as the data was fetched, which is narrower than the
+ * catalogue's when Horizons' data now ends sooner, or the catalogue's before it loads.
+ */
+function coverageOf(id: string, catalogue: { from: string; to: string }) {
+  return data?.index.bodies.find((body) => body.id === id)?.coverage ?? catalogue;
+}
+
 /** The picker's list, in the language showing now. */
 function fillPicker() {
   if (!data) return;
@@ -509,7 +517,7 @@ function fillPicker() {
           target: localized(target),
           status,
           launch,
-          ...('coverage' in positions && { end: positions.coverage.to }),
+          ...('coverage' in positions && { end: coverageOf(o.id, positions.coverage).to }),
         },
       ];
     }),
