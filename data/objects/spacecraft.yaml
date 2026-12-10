@@ -434,7 +434,7 @@
     status: active
     target: { es: Marte, en: Mars }
     targets: [mars]
-    positions: { horizons: '-74', coverage: { from: 2005-08-13, to: 2027-01-17 } }
+    positions: { horizons: '-74', coverage: { from: 2005-08-13, to: 2027-01-03 } }
     orbits: [{ around: mars, from: 2006-03-11 }]
     afterData: coasts
     milestones:
