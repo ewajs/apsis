@@ -167,17 +167,20 @@ don't want. Spacecraft come from `data/objects/spacecraft.yaml` (`mission.positi
    answers "No ephemeris … prior to A.D. 2024-OCT-07", one for 2199 answers "… after
    A.D. 2027-JAN-13". Put the inner whole days in the catalogue's `coverage`: the fetch
    is clipped to it, so a mission that launches or whose predictions end inside the
-   live window still works.
+   live window still works. If Horizons later cuts a span short, the fetch follows it
+   (ADR 0023): it narrows the coverage to the day inside the refusal's edge, fetches
+   again, records the span in `index.json` and leaves a `::warning::` on the CI run.
+   Update the catalogue from that warning.
 
 ### The candidates, checked 2026-11-22 (2026-11-23/24 for those added in 4.3 and 4.4, 2026-11-28 for 8.1)
 
 Coverage is what Horizons had on that date; predicted spans usually grow as missions
 update them, but they can also shrink. When one ends before the catalogue's
-`coverage.to`, `npm run data` fails with "No ephemeris for target … after A.D. …", and
-every CI run fails until the catalogue follows. On 2026-12-10, MRO's had gone from
-2027-01-17 to 2027-01-04 06:48 and Mars Odyssey's from 2027-03-10 to 2027-02-23, so their
-`coverage.to` became 2027-01-03 and 2027-02-22, the last whole days. The fetch stops at
-the first failure, so check the next run for another one. Status was checked against agency sources only for the
+`coverage.to`, Horizons answers "No ephemeris for target … after A.D. …" and the fetch
+follows the shorter span with a `::warning::` (ADR 0023); update the catalogue from it.
+On 2026-12-10, before that existed, MRO's had gone from 2027-01-17 to 2027-01-04 06:48
+and Mars Odyssey's from 2027-03-10 to 2027-02-23, which failed every CI run until their
+`coverage.to` became 2027-01-03 and 2027-02-22, the last whole days. Status was checked against agency sources only for the
 missions in the catalogue; the rest are checked when they join it, one pull request each.
 
 | Mission            | ID     | Coverage in Horizons    | Status                                                                                                     |

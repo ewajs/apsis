@@ -2,9 +2,10 @@ import { describe, expect, it } from 'vitest';
 import earth from '../../tests/fixtures/horizons/earth-new-year.json';
 import juno from '../../tests/fixtures/horizons/juno.json';
 import noSuchRecord from '../../tests/fixtures/horizons/error-no-such-record.json';
+import afterCoverage from '../../tests/fixtures/horizons/error-after-coverage.json';
 import outsideCoverage from '../../tests/fixtures/horizons/error-outside-coverage.json';
 import { position } from './ephemeris.ts';
-import { HorizonsError, parseVectors, vectorsQuery } from './horizons.ts';
+import { coverageEdge, HorizonsError, parseVectors, vectorsQuery } from './horizons.ts';
 import { length } from './math.ts';
 import { KM_PER_AU } from './units.ts';
 
@@ -67,5 +68,28 @@ describe('vectorsQuery', () => {
       START_TIME: "'2026-11-20'",
       STEP_SIZE: "'1d'",
     });
+  });
+});
+
+describe('coverageEdge', () => {
+  it('reads the last whole day from a refusal past the end of the data', () => {
+    expect(coverageEdge(afterCoverage.error)).toEqual({ to: '2027-01-03' });
+  });
+
+  it('reads the first whole day from a refusal before the start of the data', () => {
+    expect(coverageEdge(outsideCoverage.error)).toEqual({ from: '2023-10-14' });
+  });
+
+  it('steps a day inside even at midnight, and across a month', () => {
+    expect(
+      coverageEdge('No ephemeris for target "X" after A.D. 2027-MAR-01 00:00:00.0000 TDB'),
+    ).toEqual({
+      to: '2027-02-28',
+    });
+  });
+
+  it('ignores any other message', () => {
+    expect(coverageEdge(noSuchRecord.error ?? '')).toBeUndefined();
+    expect(coverageEdge('Something else')).toBeUndefined();
   });
 });

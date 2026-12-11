@@ -36,6 +36,29 @@ export class HorizonsError extends Error {
   override name = 'HorizonsError';
 }
 
+const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+const DAY_MS = 86_400_000;
+
+/**
+ * Where a body's data ends, read from Horizons' refusal of a span outside it: "No
+ * ephemeris for target … after A.D. 2027-JAN-04 06:48:00.0000 TDB" gives the last whole
+ * day inside it, `{ to: '2027-01-03' }`; "… prior to A.D. 2023-OCT-13 …" the first,
+ * `{ from: '2023-10-14' }`. Undefined for any other message. Horizons documents no way to
+ * ask for a target's span, so this is how the data scripts find it (ADR 0002).
+ */
+export function coverageEdge(message: string): { from: string } | { to: string } | undefined {
+  const match =
+    /No ephemeris for target .* (prior to|after) A\.D\. (\d{4})-([A-Z]{3})-(\d{2})/.exec(message);
+  if (!match) return undefined;
+  const [, side, year, month, day] = match;
+  const monthIndex = MONTHS.indexOf(month!);
+  if (monthIndex < 0) return undefined;
+  const edge = Date.UTC(Number(year), monthIndex, Number(day));
+  const iso = (ms: number) => new Date(ms).toISOString().slice(0, 10);
+  // The edge's own day is only partly covered: step a whole day inside.
+  return side === 'after' ? { to: iso(edge - DAY_MS) } : { from: iso(edge + DAY_MS) };
+}
+
 /**
  * The query parameters for a vectors request: heliocentric (the Sun's centre),
  * ecliptic J2000, km and km/s, position and velocity only, as CSV (ADR 0004).

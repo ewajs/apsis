@@ -3,7 +3,8 @@
  *
  * - `live/<body>/<year>.json`: fetched from JPL Horizons now, from the earlier of
  *   1 January and 60 days ago, to 10 years ahead (clipped to each spacecraft's coverage:
- *   beyond 60 days, its flight plan), skipping years already archived;
+ *   beyond 60 days, its flight plan), skipping years already archived; a coverage that
+ *   Horizons has since narrowed is followed, with a warning, and recorded in the index;
  * - `archive/<body>/<year>.json`: copied from the committed `data/archive/`;
  * - `index.json` (every body's years, and where each is, and the satellites' orbital
  *   data from CelesTrak, ADR 0016), `objects.json` (every `data/objects/*.yaml`,
@@ -129,8 +130,16 @@ try {
       );
     }
     if (years.length === 0 && !track?.years.length) continue;
-    const { id, horizonsId, kind } = body;
-    index.bodies.push({ id, horizonsId, kind, years, ...(track && { track }) });
+    const { id, horizonsId, kind, coverage } = body;
+    // The coverage as fetched: narrower than the catalogue's if Horizons' is now.
+    index.bodies.push({
+      id,
+      horizonsId,
+      kind,
+      years,
+      ...(track && { track }),
+      ...(coverage && { coverage }),
+    });
   }
   // Satellites around Earth: one CelesTrak request each, also one at a time.
   for (const { id, mission } of spacecraft) {
